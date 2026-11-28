@@ -82,6 +82,13 @@ LIBRARY = {
     ("bot1", 1846413225),  # 149 BTC vs S&P vs gold Sharpe (retired 2026-11-26)
     ("bot1", 1363241271),  # 321 Capex % of cash flow, qtrly (retired 2026-11-27)
     ("bot1", 928247042),  # 251 Fed deferred asset (retired 2026-11-27)
+    ("bot1", 1718545259),  # 54 Trimmed vs core PCE (retired 2026-11-28)
+    ("bot1", 2061031585),  # 154 Semis vs S&P 500 (retired 2026-11-28)
+    ("bot1", 261268035),  # 133 Gold miners vs gold (retired 2026-11-28)
+    ("bot1", 499197860),  # 245 Household debt vs income (retired 2026-11-28)
+    ("bot1", 794507932),  # 06 Mortgage-10Y spread (retired 2026-11-28)
+    ("bot3", 1064087884),  # NASDAQ price data (excluded 2026-11-28; tab kept)
+    ("bot3", 1643569414),  # Reference Stock Prices (excluded 2026-11-28; tab kept)
 }
 DATED_2026_11_17 = {
     ("bot1", 909478550), ("bot1", 1828414017), ("bot1", 902803117),
