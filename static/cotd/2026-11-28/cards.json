@@ -2,59 +2,59 @@
  "date": "2026-11-28",
  "items": [
   {
+   "book": "bot2",
+   "gid": 847213730,
+   "chart_n": 1,
+   "tab": "8 MSTR BTC cost by year",
+   "title": "What Strategy paid for its bitcoin, by year: 2025's $99,819 average is 14% underwater",
+   "kind": "chart",
+   "section": "picks",
+   "description": "Strategy's average price paid per bitcoin by purchase year, 2020 to 2026 YTD: about $16K in 2020, $85K in 2024, $99.8K in 2025 and $78.3K so far in 2026. The flat line is the Oct 6 close, $85.6K.",
+   "reason": "Bitcoin is near $59.5K on Saturday and down about 23% in November. That puts every Strategy vintage from 2024 on underwater, and its 851,305 BTC sit below their $75,446 average cost after mNAV slipped under 1."
+  },
+  {
+   "book": "bot1",
+   "gid": 1718545259,
+   "chart_n": 1,
+   "tab": "54 Trimmed vs core PCE",
+   "title": "Underlying inflation: Dallas Fed trimmed-mean PCE vs core PCE",
+   "kind": "chart",
+   "section": "picks",
+   "description": "Dallas Fed trimmed-mean PCE vs core PCE, 12-month rates, 1995 to Aug 2026. Core PCE was 3.0% in August and the trimmed mean was 2.2%.",
+   "reason": "Traders now price a near-certain Fed hike at the December meeting after strong Q3 GDP and hotter October inflation. This shows how much of the inflation is broad and how much is a few hot categories."
+  },
+  {
    "book": "bot3",
-   "gid": 1898876351,
+   "gid": 1491835473,
    "chart_n": 1,
-   "tab": "Bitcoin ETF Inflows and Outflows",
-   "title": "US Spot Bitcoin ETF Daily Net Flows ($ millions)",
+   "tab": "SPCX and TSLA Correlation",
+   "title": "30-Day rolling Correlation: TSLA vs SPCX",
    "kind": "chart",
    "section": "picks",
-   "description": "Daily net flows into US spot bitcoin ETFs in $ millions, late July to Nov 20, 2026. Outflows dominate November, with the largest red bars near -$600M+ around Nov 19–20.",
-   "reason": "US spot bitcoin ETFs just logged a record $1.64B weekly outflow with BTC near $60K."
+   "description": "30-day rolling correlation of daily TSLA and SPCX returns since the June 2026 SPCX IPO. It rose from about 0.1 in late July to about 0.6 by mid-October.",
+   "reason": "Tesla-SpaceX merger talk is driving both stocks. Tesla rose 5% on Friday and almost 16% on the week, and SPCX gained about 4.8% on the FCC Starmind approval. They have been moving as one trade."
   },
   {
    "book": "bot3",
-   "gid": 1145735379,
-   "chart_n": 5,
-   "tab": "MSTR Debt",
-   "title": "MSTR Market Cap vs. BTC Reserve Value",
+   "gid": 978356289,
+   "chart_n": 1,
+   "tab": "Anthropic Revenue vs Compute",
+   "title": "Anthropic Q3: $17bn of revenue on $9.9bn of compute.. 1.72x, from 2.08x in Q2",
    "kind": "chart",
    "section": "picks",
-   "description": "Strategy's market cap vs the value of its bitcoin by quarter, with the ratio line. It was 0.64x on 11/23/26, down from 1.77x in mid-2025.",
-   "reason": "MSTR is trading below the value of its bitcoin, and JPMorgan called it a sign of capitulation."
+   "description": "Anthropic's quarterly revenue vs compute & infrastructure expense, Q1 2025 to Q3 2026. Q3 2026 revenue was $17.0bn on $9.9bn of compute, a 1.72x ratio, down from 2.08x in Q2.",
+   "reason": "Anthropic briefly traded below its IPO price this week, then rallied almost 11% to about $92 on Friday. SpaceX also disclosed more than $70bn of compute deals with Google and Anthropic, and Musk says Google wants to rent more."
   },
   {
    "book": "bot1",
-   "gid": 762190162,
+   "gid": 2061031585,
    "chart_n": 1,
-   "tab": "82 TSLA vs Mag 7",
-   "title": "Tesla vs the rest of the Magnificent 7 since end-2022 (rebased to 100)",
+   "tab": "154 Semis vs S&P 500",
+   "title": "Chip stocks vs the S&P 500 (SOXX ÷ SPY, total return)",
    "kind": "chart",
    "section": "picks",
-   "description": "Tesla vs the equal-weight average of the other Magnificent 7 and the Nasdaq-100, rebased to 100 at end-2022.",
-   "reason": "TSLA closed at exactly $400 on Nov 27 after a 5% jump amid SpaceX merger talk."
-  },
-  {
-   "book": "bot1",
-   "gid": 884128402,
-   "chart_n": 1,
-   "tab": "313 Starlink subscribers",
-   "title": "Starlink subscribers (millions): 2.3m at end-2023, 12.0m by June 2026",
-   "kind": "chart",
-   "section": "picks",
-   "description": "Starlink subscribers in millions: 2.3m at end-2023, rising to 12.0m by June 2026.",
-   "reason": "SpaceX is in the headlines with Musk's SpaceX-share pledge to American kids and orbital AI data center talk."
-  },
-  {
-   "book": "bot1",
-   "gid": 322752733,
-   "chart_n": 1,
-   "tab": "229 Nvidia vs country GDPs",
-   "title": "Nvidia's market value ($5.6tn) vs annual GDP of the largest economies (2025, excluding the US)",
-   "kind": "chart",
-   "section": "picks",
-   "description": "Nvidia's market value ($5.6tn as of Oct 2, 2026) vs the 2025 GDP of the largest economies outside the US; only China's is larger.",
-   "reason": "Nvidia is in the news for halting AI server shipments to four Southeast Asian countries, as AI stocks led a $1T Black Friday rally."
+   "description": "Chip stocks relative to the S&P 500 (SOXX ÷ SPY, total return, Jul 2001 = 100), plus the SOXX drawdown from its peak. Through Nov 6, the ratio fell back to 212 from a 2026 peak above 320 and SOXX was 36% off its high.",
+   "reason": "Chips led Friday's Black Friday rally: the Philadelphia semiconductor index rose 4.7%, Micron and Marvell gained more than 7%, and the S&P 500 had its best week since April 2025. It still comes after the worst November drawdown for semis in years."
   },
   {
    "book": "bot3",
@@ -239,59 +239,59 @@
  ],
  "picks": [
   {
+   "book": "bot2",
+   "gid": 847213730,
+   "chart_n": 1,
+   "tab": "8 MSTR BTC cost by year",
+   "title": "What Strategy paid for its bitcoin, by year: 2025's $99,819 average is 14% underwater",
+   "kind": "chart",
+   "section": "picks",
+   "description": "Strategy's average price paid per bitcoin by purchase year, 2020 to 2026 YTD: about $16K in 2020, $85K in 2024, $99.8K in 2025 and $78.3K so far in 2026. The flat line is the Oct 6 close, $85.6K.",
+   "reason": "Bitcoin is near $59.5K on Saturday and down about 23% in November. That puts every Strategy vintage from 2024 on underwater, and its 851,305 BTC sit below their $75,446 average cost after mNAV slipped under 1."
+  },
+  {
+   "book": "bot1",
+   "gid": 1718545259,
+   "chart_n": 1,
+   "tab": "54 Trimmed vs core PCE",
+   "title": "Underlying inflation: Dallas Fed trimmed-mean PCE vs core PCE",
+   "kind": "chart",
+   "section": "picks",
+   "description": "Dallas Fed trimmed-mean PCE vs core PCE, 12-month rates, 1995 to Aug 2026. Core PCE was 3.0% in August and the trimmed mean was 2.2%.",
+   "reason": "Traders now price a near-certain Fed hike at the December meeting after strong Q3 GDP and hotter October inflation. This shows how much of the inflation is broad and how much is a few hot categories."
+  },
+  {
    "book": "bot3",
-   "gid": 1898876351,
+   "gid": 1491835473,
    "chart_n": 1,
-   "tab": "Bitcoin ETF Inflows and Outflows",
-   "title": "US Spot Bitcoin ETF Daily Net Flows ($ millions)",
+   "tab": "SPCX and TSLA Correlation",
+   "title": "30-Day rolling Correlation: TSLA vs SPCX",
    "kind": "chart",
    "section": "picks",
-   "description": "Daily net flows into US spot bitcoin ETFs in $ millions, late July to Nov 20, 2026. Outflows dominate November, with the largest red bars near -$600M+ around Nov 19–20.",
-   "reason": "US spot bitcoin ETFs just logged a record $1.64B weekly outflow with BTC near $60K."
+   "description": "30-day rolling correlation of daily TSLA and SPCX returns since the June 2026 SPCX IPO. It rose from about 0.1 in late July to about 0.6 by mid-October.",
+   "reason": "Tesla-SpaceX merger talk is driving both stocks. Tesla rose 5% on Friday and almost 16% on the week, and SPCX gained about 4.8% on the FCC Starmind approval. They have been moving as one trade."
   },
   {
    "book": "bot3",
-   "gid": 1145735379,
-   "chart_n": 5,
-   "tab": "MSTR Debt",
-   "title": "MSTR Market Cap vs. BTC Reserve Value",
+   "gid": 978356289,
+   "chart_n": 1,
+   "tab": "Anthropic Revenue vs Compute",
+   "title": "Anthropic Q3: $17bn of revenue on $9.9bn of compute.. 1.72x, from 2.08x in Q2",
    "kind": "chart",
    "section": "picks",
-   "description": "Strategy's market cap vs the value of its bitcoin by quarter, with the ratio line. It was 0.64x on 11/23/26, down from 1.77x in mid-2025.",
-   "reason": "MSTR is trading below the value of its bitcoin, and JPMorgan called it a sign of capitulation."
+   "description": "Anthropic's quarterly revenue vs compute & infrastructure expense, Q1 2025 to Q3 2026. Q3 2026 revenue was $17.0bn on $9.9bn of compute, a 1.72x ratio, down from 2.08x in Q2.",
+   "reason": "Anthropic briefly traded below its IPO price this week, then rallied almost 11% to about $92 on Friday. SpaceX also disclosed more than $70bn of compute deals with Google and Anthropic, and Musk says Google wants to rent more."
   },
   {
    "book": "bot1",
-   "gid": 762190162,
+   "gid": 2061031585,
    "chart_n": 1,
-   "tab": "82 TSLA vs Mag 7",
-   "title": "Tesla vs the rest of the Magnificent 7 since end-2022 (rebased to 100)",
+   "tab": "154 Semis vs S&P 500",
+   "title": "Chip stocks vs the S&P 500 (SOXX ÷ SPY, total return)",
    "kind": "chart",
    "section": "picks",
-   "description": "Tesla vs the equal-weight average of the other Magnificent 7 and the Nasdaq-100, rebased to 100 at end-2022.",
-   "reason": "TSLA closed at exactly $400 on Nov 27 after a 5% jump amid SpaceX merger talk."
-  },
-  {
-   "book": "bot1",
-   "gid": 884128402,
-   "chart_n": 1,
-   "tab": "313 Starlink subscribers",
-   "title": "Starlink subscribers (millions): 2.3m at end-2023, 12.0m by June 2026",
-   "kind": "chart",
-   "section": "picks",
-   "description": "Starlink subscribers in millions: 2.3m at end-2023, rising to 12.0m by June 2026.",
-   "reason": "SpaceX is in the headlines with Musk's SpaceX-share pledge to American kids and orbital AI data center talk."
-  },
-  {
-   "book": "bot1",
-   "gid": 322752733,
-   "chart_n": 1,
-   "tab": "229 Nvidia vs country GDPs",
-   "title": "Nvidia's market value ($5.6tn) vs annual GDP of the largest economies (2025, excluding the US)",
-   "kind": "chart",
-   "section": "picks",
-   "description": "Nvidia's market value ($5.6tn as of Oct 2, 2026) vs the 2025 GDP of the largest economies outside the US; only China's is larger.",
-   "reason": "Nvidia is in the news for halting AI server shipments to four Southeast Asian countries, as AI stocks led a $1T Black Friday rally."
+   "description": "Chip stocks relative to the S&P 500 (SOXX ÷ SPY, total return, Jul 2001 = 100), plus the SOXX drawdown from its peak. Through Nov 6, the ratio fell back to 212 from a 2026 peak above 320 and SOXX was 36% off its high.",
+   "reason": "Chips led Friday's Black Friday rally: the Philadelphia semiconductor index rose 4.7%, Micron and Marvell gained more than 7%, and the S&P 500 had its best week since April 2025. It still comes after the worst November drawdown for semis in years."
   }
  ],
  "random": [
