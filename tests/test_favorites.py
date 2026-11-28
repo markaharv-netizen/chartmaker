@@ -18,7 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATIC = os.path.join(ROOT, "static")
 FAVK = "chartmaker_sheet_favs"
 MULTI = "bot2/1078237833"  # 13 BTC cost basis by holder, two charts
-ONE = "bot1/1718545259"  # 54 Trimmed vs core PCE, one chart that stays in the library
+ONE = "bot1/1892662496"  # 68 Trade balance % GDP, one chart that stays in the library
 TABLE = "bot2/1132545646"  # 10 MSTR convertibles table, no charts
 ROBOTAXI = "bot2/1670158709"  # table favorite, not tied to today's edition
 
@@ -169,7 +169,7 @@ class FavoritesTest(unittest.TestCase):
         self.cdp.evaluate("document.getElementById('mSheets').click()")
         self.wait(
             "document.querySelectorAll('#shlist .row').length",
-            lambda n: isinstance(n, int) and n == 387)
+            lambda n: isinstance(n, int) and n == 380)
         self.wait(
             "(document.getElementById('favlocal')||{}).textContent||''",
             lambda t: "this browser" in t and "not stored on the server" in t)
@@ -212,7 +212,7 @@ class FavoritesTest(unittest.TestCase):
         self.assertIn("No favorites yet", empty)
         self.assertIn("this browser", self.cdp.evaluate("document.getElementById('favlocal').textContent"))
         self.cdp.evaluate("document.getElementById('shfav').click()")
-        self.wait("document.querySelectorAll('#shlist .row').length", lambda n: isinstance(n, int) and n == 387)
+        self.wait("document.querySelectorAll('#shlist .row').length", lambda n: isinstance(n, int) and n == 380)
         rows = self.search("10 MSTR convertibles table")
         self.assertEqual(rows, [{"tab": "10 MSTR convertibles table", "keys": [TABLE + "/1"]}])
         label = self.cdp.evaluate("document.querySelector('button.fav').getAttribute('aria-label')")
@@ -276,13 +276,13 @@ class FavoritesTest(unittest.TestCase):
           const prefCharts=sheetCharts(pref);
           const held=sheetCharts(SHEETS.tabs.find(t=>t.gid===1078237833)).map(c=>c.n);
           return {
-            one: n(cotdChart({title:'editorial title',sheet_url:url(bot1,1718545259)}, SHEETS)),
+            one: n(cotdChart({title:'editorial title',sheet_url:url(bot1,1892662496)}, SHEETS)),
             editorial: cotdChart({title:"Bitcoin's price versus what ETFs, companies and Strategy paid",sheet_url:multi}, SHEETS),
             byN: n(cotdChart({title:"Bitcoin's price versus what ETFs, companies and Strategy paid",chart_n:1,sheet_url:multi}, SHEETS)),
             byN2: n(cotdChart({title:'not a chart title',chart_n:2,sheet_url:multi}, SHEETS)),
             missN: cotdChart({title:'not a chart title',chart_n:9,sheet_url:multi}, SHEETS),
             missNTitle: n(cotdChart({title:'Average acquisition cost: treasury companies vs. miners',chart_n:9,sheet_url:multi}, SHEETS)),
-            missOnSingle: cotdChart({title:'editorial title',chart_n:9,sheet_url:url(bot1,1718545259)}, SHEETS),
+            missOnSingle: cotdChart({title:'editorial title',chart_n:9,sheet_url:url(bot1,1892662496)}, SHEETS),
             exact: n(cotdChart({title:'Average acquisition cost: treasury companies vs. miners',sheet_url:multi}, SHEETS)),
             exactOverridden: n(cotdChart({title:'Average acquisition cost: treasury companies vs. miners',chart_n:1,sheet_url:multi}, SHEETS)),
             missing: n(cotdChart({title:'Anthropic',sheet_url:url(bot3,978356289)}, SHEETS)),
@@ -401,7 +401,7 @@ class FavoritesTest(unittest.TestCase):
     def test_missing_retired_and_retitled_charts_are_not_shown(self):
         self.open_sheets()
         title = self.cdp.evaluate(
-            "sheetCharts(SHEETS.tabs.find(t=>t.book==='bot1'&&t.gid===1718545259))[0].title")
+            "sheetCharts(SHEETS.tabs.find(t=>t.book==='bot1'&&t.gid===1892662496))[0].title")
         payload = {
             "v": 1,
             "items": [
@@ -455,7 +455,7 @@ class FavoritesTest(unittest.TestCase):
         self.cdp.call("Page.reload", {"ignoreCache": True})
         self.wait("document.readyState==='complete' && typeof setMode==='function'", lambda v: v is True)
         self.open_sheets()
-        self.search("54 Trimmed vs core PCE")
+        self.search("68 Trade balance % GDP")
         self.assertEqual(self.cdp.evaluate(
             "document.querySelector('button.fav').getAttribute('aria-pressed')"), "true")
         stored = json.loads(self.cdp.evaluate("localStorage.getItem(%s)" % json.dumps(FAVK)))
@@ -483,7 +483,7 @@ class FavoritesTest(unittest.TestCase):
         self.cdp.call("Page.reload", {"ignoreCache": True})
         self.wait("document.readyState==='complete' && typeof setMode==='function'", lambda v: v is True)
         self.open_sheets()
-        self.search("54 Trimmed vs core PCE")
+        self.search("68 Trade balance % GDP")
         state = self.cdp.evaluate(r"""(() => {
           const b=document.querySelector('button.fav');
           return {disabled:b.disabled, pressed:b.getAttribute('aria-pressed'), msg:document.getElementById('favmsg').textContent, raw:localStorage.getItem('chartmaker_sheet_favs')};
@@ -499,7 +499,7 @@ class FavoritesTest(unittest.TestCase):
         self.cdp.call("Page.reload", {"ignoreCache": True})
         self.wait("document.readyState==='complete' && typeof setMode==='function'", lambda v: v is True)
         self.open_sheets()
-        self.search("54 Trimmed vs core PCE")
+        self.search("68 Trade balance % GDP")
         self.cdp.evaluate(r"""(() => {
           const proto=Storage.prototype, orig=proto.setItem;
           proto.setItem=function(){throw new Error('blocked')};
@@ -521,7 +521,7 @@ class FavoritesTest(unittest.TestCase):
             self.open_sheets()
             msg = self.cdp.evaluate("document.getElementById('favmsg').textContent")
             self.assertIn("blocked storage", msg)
-            self.search("54 Trimmed vs core PCE")
+            self.search("68 Trade balance % GDP")
             self.assertTrue(self.cdp.evaluate("document.querySelector('button.fav').disabled"))
         finally:
             ident = added.get("identifier")
@@ -530,7 +530,7 @@ class FavoritesTest(unittest.TestCase):
 
     def test_keyboard_and_narrow_layout(self):
         self.open_sheets()
-        self.search("54 Trimmed vs core PCE")
+        self.search("68 Trade balance % GDP")
         self.cdp.evaluate("document.querySelector('button.fav').focus()")
         self.assertEqual(self.cdp.evaluate("document.activeElement.className"), "fav")
         for kind, text in (("rawKeyDown", ""), ("keyDown", ""), ("char", "\r"), ("keyUp", "")):

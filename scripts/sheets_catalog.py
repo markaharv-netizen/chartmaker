@@ -762,8 +762,8 @@ def self_test():
     }
     _book, tabs, hidden, excluded = one(doc)
     gids = [t["gid"] for t in tabs]
-    assert gids == [999, 171599627, 1027143376, 1718545259, 1892662496], gids
-    assert hidden == 1 and excluded == 35, (hidden, excluded)
+    assert gids == [999, 171599627, 1892662496], gids
+    assert hidden == 1 and excluded == 37, (hidden, excluded)
     assert ("bot1", 333185169) in EXCLUDED_TABS
     assert tab_excluded("bot1", 1547332232) and tab_excluded("bot1", 643299192)
     assert tab_excluded("bot1", 1791345316) and tab_excluded("bot1", 1370617918)
@@ -871,7 +871,7 @@ def self_test():
     assert tab_excluded("bot1", 550839420)  # 164 Car insurance vs CPI (retired 2026-11-24)
     assert tab_excluded("bot1", 102043516)  # 27 BTC vs real yield corr (retired 2026-11-24)
     assert tab_excluded("bot2", 1942752546)  # 17 Treasury stocks 2026 YTD (retired 2026-11-24)
-    assert not tab_excluded("bot1", 1718545259)  # 54 Trimmed vs core PCE (kept)
+    assert tab_excluded("bot1", 1718545259)  # 54 Trimmed vs core PCE (retired 2026-11-28)
     assert tab_excluded("bot1", 1363241271)  # 321 Capex % of cash flow, qtrly (retired 2026-11-27)
     assert not tab_excluded("bot1", 577053605)  # 207 Hyperscaler free cash flow (kept)
     assert not tab_excluded("bot2", 1172553519)  # 4 MSTR preferred stack (kept)
@@ -901,13 +901,20 @@ def self_test():
     assert tab_excluded("bot1", 1846413225)  # 149 BTC vs S&P vs gold Sharpe (retired 2026-11-26)
     assert tab_excluded("bot1", 1363241271)  # 321 Capex % of cash flow, qtrly (retired 2026-11-27)
     assert tab_excluded("bot1", 928247042)  # 251 Fed deferred asset (retired 2026-11-27)
+    assert tab_excluded("bot1", 1718545259)  # 54 Trimmed vs core PCE (retired 2026-11-28)
+    assert tab_excluded("bot1", 2061031585)  # 154 Semis vs S&P 500 (retired 2026-11-28)
+    assert tab_excluded("bot1", 261268035)  # 133 Gold miners vs gold (retired 2026-11-28)
+    assert tab_excluded("bot1", 499197860)  # 245 Household debt vs income (retired 2026-11-28)
+    assert tab_excluded("bot1", 794507932)  # 06 Mortgage-10Y spread (retired 2026-11-28)
+    assert tab_excluded("bot3", 1064087884)  # NASDAQ price data (excluded 2026-11-28; tab kept)
+    assert tab_excluded("bot3", 1643569414)  # Reference Stock Prices (excluded 2026-11-28; tab kept)
     assert not tab_excluded("bot3", 1828716508)  # Meta Active Users (kept)
     assert not tab_excluded("bot1", 868062827)  # 172 Job openings per jobless (kept)
     assert not tab_excluded("bot1", 1597166284)  # 249 Youth unemployment (kept)
     assert not tab_excluded("bot2", 2055282175)  # 22 Big Tech unbooked leases by co (kept)
     assert not tab_excluded("bot1", 171599627)
     assert tab_excluded("bot1", 1027143376)  # 97 MSTR vol vs BTC vol (retired 2026-11-25)
-    assert not tab_excluded("bot1", 1718545259)  # 54 Trimmed vs core PCE
+    assert tab_excluded("bot1", 1718545259)  # 54 Trimmed vs core PCE (retired 2026-11-28)
     assert not tab_excluded("bot1", 1892662496)
     assert not tab_excluded("bot1", 1167074374)  # 299 Real yield vs breakeven
     assert tab_excluded("bot1", 1363241271)  # 321 Capex % of cash flow, qtrly (retired 2026-11-27)
@@ -949,7 +956,7 @@ def self_test():
     live = {(t["book"], t["gid"]) for t in cat["tabs"]}
     for book, gid in EXCLUDED_TABS:
         assert (book, gid) not in live, (book, gid)
-    for gid in (171599627, 1718545259, 397488583, 1892662496, 1167074374,
+    for gid in (171599627, 397488583, 1892662496, 1167074374,
                 2092406374):
         assert ("bot1", gid) in live, gid
     assert ("bot2", 1713824403) in live  # 55 Capex intensity vs legacy
@@ -1133,7 +1140,6 @@ def self_test():
         "229 Nvidia vs country GDPs",
         "75 CoreWeave backlog vs revenue",
         "92 MSTR priced in BTC",
-        "54 Trimmed vs core PCE",
         "68 Trade balance % GDP",
         "299 Real yield vs breakeven",
         "190 Work minutes gas & eggs",
@@ -1352,7 +1358,6 @@ def self_test():
         "static/sheets/full/bot2/530554790.png",
         "static/sheets/thumbs/bot2/530554790.jpg",
         "static/sheets/full/bot1/171599627.png",
-        "static/sheets/full/bot1/1718545259.png",
         "static/sheets/full/bot1/397488583.png",
         "static/sheets/full/bot1/1892662496.png",
         "static/sheets/full/bot1/1167074374.png",

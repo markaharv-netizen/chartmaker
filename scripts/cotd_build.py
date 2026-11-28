@@ -829,6 +829,7 @@ def self_test():
     import tempfile
     bot1 = "1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY"
     bot2 = "1wlWT_RRprgy3KrvWuBR49xr_LVxZAZCxSLZ_bBolbdQ"
+    bot3 = "1BiV5QZti6uHTK1xBFDrTxcY9pimy0tR9o5YZb2fIqNU"
     assert EDITION_MAX == 20 and EDITION_SIZE == 20 and PICKS_SIZE == 5
     assert ("bot2", 645072508) in COTD_EXCLUDED
     assert pick_excluded({"spreadsheetId": bot1, "gid": 1547332232})
@@ -942,7 +943,7 @@ def self_test():
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 2055282175})  # 22 Big Tech unbooked leases by co (kept)
     # Neighbors that stay: Korea/Taiwan's neighbor, CoreWeave backlog, CPI charts, trade balance, real yield.
     assert not pick_excluded({"spreadsheetId": bot1, "gid": 171599627})
-    assert not pick_excluded({"spreadsheetId": bot1, "gid": 1718545259})  # 54 Trimmed vs core PCE
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 1718545259})  # 54 Trimmed vs core PCE (retired 2026-11-28)
     assert pick_excluded({"spreadsheetId": bot1, "gid": 829703707})  # 18 Electricity vs CPI (retired 2026-11-23)
     assert not pick_excluded({"spreadsheetId": bot1, "gid": 1892662496})  # 68 Trade balance % GDP
     assert not pick_excluded({"spreadsheetId": bot1, "gid": 1167074374})  # 299 Real yield vs breakeven
@@ -957,6 +958,13 @@ def self_test():
     assert pick_excluded({"spreadsheetId": bot1, "gid": 1846413225})  # 149 BTC vs S&P vs gold Sharpe (retired 2026-11-26)
     assert pick_excluded({"spreadsheetId": bot1, "gid": 1363241271})  # 321 Capex % of cash flow, qtrly (retired 2026-11-27)
     assert pick_excluded({"spreadsheetId": bot1, "gid": 928247042})  # 251 Fed deferred asset (retired 2026-11-27)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 1718545259})  # 54 Trimmed vs core PCE (retired 2026-11-28)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 2061031585})  # 154 Semis vs S&P 500 (retired 2026-11-28)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 261268035})  # 133 Gold miners vs gold (retired 2026-11-28)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 499197860})  # 245 Household debt vs income (retired 2026-11-28)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 794507932})  # 06 Mortgage-10Y spread (retired 2026-11-28)
+    assert pick_excluded({"spreadsheetId": bot3, "gid": 1064087884})  # NASDAQ price data (excluded 2026-11-28; tab kept)
+    assert pick_excluded({"spreadsheetId": bot3, "gid": 1643569414})  # Reference Stock Prices (excluded 2026-11-28; tab kept)
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 530554790})  # 75 CoreWeave backlog vs revenue
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 817552047})  # 73 US ETF BTC holdings
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 1793142140})  # 76 Neocloud capex vs revenue
@@ -997,7 +1005,7 @@ def self_test():
         today_blob = json.dumps(today_doc)
     assert "645072508" in catalog_blob
     assert "645072508" not in today_blob
-    for gid in (530554790, 1718545259, 397488583, 1892662496, 1167074374, 978356289, 1713824403, 82966268, 1546024641, 134436208):
+    for gid in (530554790, 397488583, 1892662496, 1167074374, 978356289, 1713824403, 82966268, 1546024641, 134436208):
         assert str(gid) in catalog_blob, gid
     # The published edition moves every day. Check its shape against that date,
     # not against the edition that happened to be current when this test was written.
@@ -1035,8 +1043,8 @@ def self_test():
     assert resolved(gid=1078237833, title="Average acquisition cost: treasury companies vs. miners") == 2
     assert resolved(gid=1078237833, title="editorial", chart_n=1) == 1
     assert resolved(gid=1078237833, title="Average acquisition cost: spot ETFs vs. companies", chart_n=2) == 2
-    # 1718545259 is "54 Trimmed vs core PCE", a single chart that stays in the catalog.
-    assert resolved(spreadsheetId=bot1, gid=1718545259, title="editorial title") == 1
+    # 1892662496 is "68 Trade balance % GDP", a single chart that stays in the catalog.
+    assert resolved(spreadsheetId=bot1, gid=1892662496, title="editorial title") == 1
     # 978356289 is one chart ("Anthropic Revenue vs Compute") and stays in the library.
     assert resolved(spreadsheetId=bot3, gid=978356289, title="Anthropic") == 1
     assert resolved(spreadsheetId=bot3, gid=1045685066, title="Strive denominated in BTC (ASST/BTC)") is None
@@ -1111,7 +1119,7 @@ def self_test():
     neighbor[1] = item(2, gid=171599627, tab="160 China vs Mexico vs Taiwan", spreadsheetId=bot1)
     validate(neighbor)
     kept_cpi = [item(i) for i in range(1, 4)]
-    kept_cpi[0] = item(1, gid=1718545259, tab="54 Trimmed vs core PCE", spreadsheetId=bot1)
+    kept_cpi[0] = item(1, gid=868062827, tab="172 Job openings per jobless", spreadsheetId=bot1)
     kept_cpi[1] = item(2, gid=1892662496, tab="68 Trade balance % GDP", spreadsheetId=bot1)
     kept_cpi[2] = item(3, gid=1167074374, tab="299 Real yield vs breakeven", spreadsheetId=bot1)
     validate(kept_cpi)

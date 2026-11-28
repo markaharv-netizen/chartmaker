@@ -21,7 +21,7 @@ import server
 from test_cotd_build import Chrome
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ONE = "bot1/1718545259/1"
+ONE = "bot1/1892662496/1"
 OTHER = "bot1/310431964/1"  # 338 Utility capex boom; stays in the library
 RETIRED = "bot1/1547332232/1"
 
@@ -427,7 +427,7 @@ class TwoBrowserSyncTest(unittest.TestCase):
     def open_chart(self, cdp):
         cdp.evaluate("document.getElementById('mSheets').click()")
         self.wait(cdp, "document.getElementById('favlocal') && document.getElementById('favlocal').dataset.sync", lambda v: v == "file")
-        cdp.evaluate("""(()=>{const i=document.getElementById('shq');i.value='54 Trimmed vs core PCE';i.dispatchEvent(new Event('input'));})()""")
+        cdp.evaluate("""(()=>{const i=document.getElementById('shq');i.value='68 Trade balance % GDP';i.dispatchEvent(new Event('input'));})()""")
         self.wait(cdp, "!!document.querySelector('button.fav[data-fav=%s]')" % json.dumps(ONE), lambda v: v is True)
 
     def test_star_on_a_shows_on_b_and_unstar_comes_back(self):
