@@ -965,6 +965,9 @@ def self_test():
     assert pick_excluded({"spreadsheetId": bot1, "gid": 794507932})  # 06 Mortgage-10Y spread (retired 2026-11-28)
     assert pick_excluded({"spreadsheetId": bot3, "gid": 1064087884})  # NASDAQ price data (excluded 2026-11-28; tab kept)
     assert pick_excluded({"spreadsheetId": bot3, "gid": 1643569414})  # Reference Stock Prices (excluded 2026-11-28; tab kept)
+    assert pick_excluded({"spreadsheetId": bot2, "gid": 98936326})  # 28 Robotaxi promises vs reality (retired 2026-11-29)
+    assert pick_excluded({"spreadsheetId": bot3, "gid": 1020524065})  # Cloud Backlog RPO (retired 2026-11-29)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 14803985})  # 187 Young grads jobless rate (retired 2026-11-29)
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 530554790})  # 75 CoreWeave backlog vs revenue
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 817552047})  # 73 US ETF BTC holdings
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 1793142140})  # 76 Neocloud capex vs revenue

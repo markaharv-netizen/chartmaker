@@ -89,6 +89,9 @@ LIBRARY = {
     ("bot1", 794507932),  # 06 Mortgage-10Y spread (retired 2026-11-28)
     ("bot3", 1064087884),  # NASDAQ price data (excluded 2026-11-28; tab kept)
     ("bot3", 1643569414),  # Reference Stock Prices (excluded 2026-11-28; tab kept)
+    ("bot2", 98936326),  # 28 Robotaxi promises vs reality (retired 2026-11-29)
+    ("bot3", 1020524065),  # Cloud Backlog RPO (retired 2026-11-29)
+    ("bot1", 14803985),  # 187 Young grads jobless rate (retired 2026-11-29)
 }
 DATED_2026_11_17 = {
     ("bot1", 909478550), ("bot1", 1828414017), ("bot1", 902803117),
