@@ -6,7 +6,7 @@
   "sheet": "BTCTC Top 100",
   "gid": 73825060,
   "description": "Top 100 corporate bitcoin holdings from the BTCTC Top 100 tab of My Bot's Sheets. USD value is BTC times a live BTC price and is not part of this file.",
-  "fetchedAt": "2026-11-26T16:20:17Z",
+  "fetchedAt": "2026-11-30T16:27:36Z",
   "supply": 21000000,
   "companies": [
     {
@@ -14,13 +14,13 @@
       "name": "Strategy",
       "ticker": "MSTR",
       "country": "US",
-      "change": null,
-      "btc": 851305,
-      "asOf": "2026-11-22",
-      "source": "SEC Form 8-K (filed 2026-11-23)",
+      "change": "+1,195",
+      "btc": 852500,
+      "asOf": "2026-11-29",
+      "source": "SEC Form 8-K (filed 2026-11-30)",
       "sourceLabel": "SEC 8-K",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526470961/mstr-20261123.htm",
-      "notes": "Bought 457 BTC Nov 16-22, 2026 (avg ~$64,898)."
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526480940/mstr-20261130.htm",
+      "notes": "Bought 1,195 BTC Nov 23-29, 2026 (avg ~$59,842)."
     },
     {
       "rank": 2,
@@ -53,13 +53,13 @@
       "name": "Strive",
       "ticker": "ASST",
       "country": "US",
-      "change": null,
-      "btc": 43404,
-      "asOf": "2026-11-20",
-      "source": "SEC Form 8-K (filed 2026-11-23)",
-      "sourceLabel": "SEC 8-K",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1920406/000162828026075372/asst-20261123.htm",
-      "notes": "Company-stated total 43,404 as of Nov 20, 2026 (unchanged from Nov 13; no BTC purchases in the week)."
+      "change": "+48",
+      "btc": 43452,
+      "asOf": "2026-11-27",
+      "source": "Strive treasury dashboard (strive.com/treasury), company-stated",
+      "sourceLabel": "Strive dashboard",
+      "sourceUrl": "https://strive.com/treasury",
+      "notes": "Company-stated total 43,452 BTC as of Nov 27, 2026 (bought 48 BTC at avg ~$62,257)."
     },
     {
       "rank": 5,
@@ -952,10 +952,10 @@
       "country": "US",
       "change": null,
       "btc": 216,
-      "asOf": "2026-11-22",
-      "source": "SEC 8-K Ex.99.1 holdings update (filed 2026-11-23)",
+      "asOf": "2026-11-29",
+      "source": "SEC 8-K Ex.99.1 holdings update (filed 2026-11-30)",
       "sourceLabel": "SEC 8-K",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1829311/000149315226053668/ex99-1.htm",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1829311/000149315226054588/ex99-1.htm",
       "notes": "Primarily an ETH treasury company."
     },
     {
