@@ -1,0 +1,70 @@
+{
+ "version": 1,
+ "generated": "2026-11-30T16:10:39Z",
+ "supported": true,
+ "book": "bot3",
+ "gid": 19854586,
+ "n": 1,
+ "chartId": 1054586,
+ "title": "Options open interest as a % of market cap (Nov 25, 2026 close)",
+ "subtitle": "",
+ "type": "column",
+ "horizontal": false,
+ "stacked": null,
+ "connectNulls": false,
+ "legend": true,
+ "categories": [
+  "IREN",
+  "FSLR",
+  "SNDK",
+  "CRWV",
+  "WULF",
+  "NBIS",
+  "MSTR",
+  "MARA",
+  "CORZ",
+  "RIOT",
+  "AAOI",
+  "GME",
+  "SLS"
+ ],
+ "x": {
+  "title": ""
+ },
+ "y": [
+  {
+   "title": "OI % of market cap",
+   "format": "percent",
+   "log": false
+  }
+ ],
+ "series": [
+  {
+   "name": "OI % of market cap",
+   "type": "column",
+   "axis": "left",
+   "color": "#6B707A",
+   "data": [
+    97.233,
+    78.2496,
+    74.4679,
+    70.8233,
+    67.7225,
+    63.6948,
+    61.2127,
+    51.7677,
+    50.9379,
+    50.4368,
+    49.853,
+    45.2023,
+    41.2826
+   ],
+   "labels": false,
+   "smooth": false,
+   "step": false
+  }
+ ],
+ "source": "My Bot's Sheets · Options OI % of Market Cap",
+ "tab": "Options OI % of Market Cap",
+ "workbook": "My Bot's Sheets"
+}
