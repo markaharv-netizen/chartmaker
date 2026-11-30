@@ -1,7 +1,7 @@
 {
- "generated": "2026-11-23T13:36:47Z",
+ "generated": "2026-11-30T15:31:09Z",
  "note": "Offline tab list. Regenerate tabs with scripts/sheets_catalog.py. Search previews are compressed thumbnails under static/sheets/thumbs/, built by scripts/sheets_thumbs.py. The Sheets tab shows a thumbnail only while the search box has a query. View PNG and Download PNG open static/sheets/full/<book>/<gid>.png when that file is committed, and the thumbnail otherwise. Import full PNGs with scripts/import_full_pngs.py.",
- "thumbsGenerated": "2026-11-30T12:52:21Z",
+ "thumbsGenerated": "2026-11-30T15:32:30Z",
  "books": [
   {
    "id": "bot1",
@@ -2455,6 +2455,21 @@
   },
   {
    "book": "bot1",
+   "tab": "320 SpaceX R&D by segment",
+   "gid": 1214530761,
+   "charts": [
+    "SpaceX R&D spending by segment (USD bn): Starship vs Starlink vs AI"
+   ],
+   "chartList": [
+    {
+     "n": 1,
+     "title": "SpaceX R&D spending by segment (USD bn): Starship vs Starlink vs AI"
+    }
+   ],
+   "thumb": "sheets/thumbs/bot1/1214530761.jpg"
+  },
+  {
+   "book": "bot1",
    "tab": "287 DeFi market share by chain",
    "gid": 757588511,
    "charts": [
@@ -2782,21 +2797,6 @@
     }
    ],
    "thumb": "sheets/thumbs/bot1/467293370.jpg"
-  },
-  {
-   "book": "bot1",
-   "tab": "320 SpaceX R&D by segment",
-   "gid": 1214530761,
-   "charts": [
-    "SpaceX R&D spending by segment (USD bn): Starship vs Starlink vs AI"
-   ],
-   "chartList": [
-    {
-     "n": 1,
-     "title": "SpaceX R&D spending by segment (USD bn): Starship vs Starlink vs AI"
-    }
-   ],
-   "thumb": "sheets/thumbs/bot1/1214530761.jpg"
   },
   {
    "book": "bot1",
@@ -3908,22 +3908,6 @@
   },
   {
    "book": "bot2",
-   "tab": "93 BTC treasury buys vs sales",
-   "gid": 73869283,
-   "charts": [
-    "Bitcoin treasury companies: weekly net BTC flows (last 3 months)"
-   ],
-   "chartList": [
-    {
-     "n": 1,
-     "title": "Bitcoin treasury companies: weekly net BTC flows (last 3 months)"
-    }
-   ],
-   "pin": true,
-   "thumb": "sheets/thumbs/bot2/73869283.jpg"
-  },
-  {
-   "book": "bot2",
    "tab": "VIX vs S&P 500",
    "gid": 1373480110,
    "charts": [
@@ -3954,6 +3938,22 @@
   },
   {
    "book": "bot2",
+   "tab": "93 BTC treasury buys vs sales",
+   "gid": 73869283,
+   "charts": [
+    "Bitcoin treasury companies: weekly net BTC flows (last 3 months)"
+   ],
+   "chartList": [
+    {
+     "n": 1,
+     "title": "Bitcoin treasury companies: weekly net BTC flows (last 3 months)"
+    }
+   ],
+   "pin": true,
+   "thumb": "sheets/thumbs/bot2/73869283.jpg"
+  },
+  {
+   "book": "bot2",
    "tab": "94 BTC treasury monthly flows",
    "gid": 855902063,
    "charts": [
@@ -3967,38 +3967,6 @@
    ],
    "pin": true,
    "thumb": "sheets/thumbs/bot2/855902063.jpg"
-  },
-  {
-   "book": "bot2",
-   "tab": "95 Tesla revenue by year",
-   "gid": 572335799,
-   "charts": [
-    "Tesla revenue by year"
-   ],
-   "chartList": [
-    {
-     "n": 1,
-     "title": "Tesla revenue by year"
-    }
-   ],
-   "pin": true,
-   "thumb": "sheets/thumbs/bot2/572335799.jpg"
-  },
-  {
-   "book": "bot2",
-   "tab": "96 SpaceX revenue by year",
-   "gid": 818663135,
-   "charts": [
-    "SpaceX revenue by year"
-   ],
-   "chartList": [
-    {
-     "n": 1,
-     "title": "SpaceX revenue by year"
-    }
-   ],
-   "pin": true,
-   "thumb": "sheets/thumbs/bot2/818663135.jpg"
   },
   {
    "book": "bot3",
@@ -4982,7 +4950,8 @@
    "gid": 222613956,
    "charts": [
     "Bitcoin vs 200-Week Moving Average",
-    "Bitcoin: Rolling 4-Year compound annual growth rate (CAGR)"
+    "Bitcoin: Rolling 4-Year compound annual growth rate (CAGR)",
+    "Bitcoin: Rolling 5-Year compound annual growth rate (CAGR)"
    ],
    "chartList": [
     {
@@ -4992,6 +4961,10 @@
     {
      "n": 2,
      "title": "Bitcoin: Rolling 4-Year compound annual growth rate (CAGR)"
+    },
+    {
+     "n": 3,
+     "title": "Bitcoin: Rolling 5-Year compound annual growth rate (CAGR)"
     }
    ],
    "thumb": "sheets/thumbs/bot3/222613956.jpg"
@@ -5399,6 +5372,70 @@
    "thumb": "sheets/thumbs/bot3/564681563.jpg"
   },
   {
+   "book": "bot2",
+   "tab": "95 Tesla revenue by year",
+   "gid": 572335799,
+   "charts": [
+    "Tesla revenue by year"
+   ],
+   "chartList": [
+    {
+     "n": 1,
+     "title": "Tesla revenue by year"
+    }
+   ],
+   "pin": true,
+   "thumb": "sheets/thumbs/bot2/572335799.jpg"
+  },
+  {
+   "book": "bot2",
+   "tab": "96 SpaceX revenue by year",
+   "gid": 818663135,
+   "charts": [
+    "SpaceX revenue by year"
+   ],
+   "chartList": [
+    {
+     "n": 1,
+     "title": "SpaceX revenue by year"
+    }
+   ],
+   "pin": true,
+   "thumb": "sheets/thumbs/bot2/818663135.jpg"
+  },
+  {
+   "book": "bot3",
+   "tab": "Options OI % of Market Cap",
+   "gid": 19854586,
+   "charts": [
+    "Options open interest as a % of market cap"
+   ],
+   "chartList": [
+    {
+     "n": 1,
+     "title": "Options open interest as a % of market cap"
+    }
+   ],
+   "pin": true,
+   "thumb": "sheets/thumbs/bot3/19854586.jpg"
+  },
+  {
+   "book": "bot3",
+   "tab": "Tesla Delivery Growth",
+   "gid": 1642407363,
+   "charts": [
+    "Tesla Delivery Growth (YoY %)"
+   ],
+   "chartList": [
+    {
+     "n": 1,
+     "title": "Tesla Delivery Growth (YoY %)"
+    }
+   ],
+   "pin": true,
+   "thumb": "sheets/thumbs/bot3/1642407363.jpg"
+  },
+  {
    "book": "bot3",
    "tab": "Tesla Robotaxi service area (sq mi)",
    "gid": 9000000001,
@@ -5467,38 +5504,6 @@
    "notes": "Portraits from Wikimedia Commons (CC BY, CC BY-SA, and CC0; attribution requested). Abel Avellan is a silhouette placeholder because no freely licensed portrait was found.",
    "credits": "sheets/full/bot3/9000000004.SOURCES.md",
    "thumb": "sheets/thumbs/bot3/9000000004.jpg"
-  },
-  {
-   "book": "bot3",
-   "tab": "Options OI % of Market Cap",
-   "gid": 19854586,
-   "charts": [
-    "Options open interest as a % of market cap"
-   ],
-   "chartList": [
-    {
-     "n": 1,
-     "title": "Options open interest as a % of market cap"
-    }
-   ],
-   "pin": true,
-   "thumb": "sheets/thumbs/bot3/19854586.jpg"
-  },
-  {
-   "book": "bot3",
-   "tab": "Tesla Delivery Growth",
-   "gid": 1642407363,
-   "charts": [
-    "Tesla Delivery Growth (YoY %)"
-   ],
-   "chartList": [
-    {
-     "n": 1,
-     "title": "Tesla Delivery Growth (YoY %)"
-    }
-   ],
-   "pin": true,
-   "thumb": "sheets/thumbs/bot3/1642407363.jpg"
   }
  ]
 }
