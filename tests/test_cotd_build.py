@@ -52,6 +52,11 @@ RETIRED = (
     "79264442",    # 173 Continuing/initial claims
     "1755343475",  # 239 Foreign vs native-born jobs
     "1067583608",  # 233 Older workers participation
+    "1538787023",  # 238 Health care job gains
+    "1358538622",  # 208 Depreciation vs revenue
+    "640768342",   # 54 Tesla vs legacy stocks 2026 YTD
+    "875924121",   # 58 Import prices vs dollar
+    "345236488",   # 197 BTC 4-year rolling return
 )
 RETIRED_TABS = (
     "161 Nvidia P-S and P-E",
@@ -77,6 +82,11 @@ RETIRED_TABS = (
     "173 Continuing/initial claims",
     "239 Foreign vs native-born jobs",
     "233 Older workers participation",
+    "238 Health care job gains",
+    "208 Depreciation vs revenue",
+    "54 Tesla vs legacy stocks 2026 YTD",
+    "58 Import prices vs dollar",
+    "197 BTC 4-year rolling return",
 )
 
 

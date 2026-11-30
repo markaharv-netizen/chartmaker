@@ -575,11 +575,11 @@ def self_test():
             os.path.join(b1, "337 US power sales by sector.png"),
             os.path.join(b1, "184 Buffett indicator.png"),
             os.path.join(b1, "131 Refining crack spread.png"),
+            os.path.join(b1, "97 MSTR vol vs BTC vol.png"),
+            os.path.join(b1, "54 Trimmed vs core PCE.png"),
         ]
         kept_new = [
             (os.path.join(mstr_dir, "75 CoreWeave backlog vs revenue.png"), "bot2", "530554790.png"),
-            (os.path.join(b1, "97 MSTR vol vs BTC vol.png"), "bot1", "1027143376.png"),
-            (os.path.join(b1, "54 Trimmed vs core PCE.png"), "bot1", "1718545259.png"),
             (os.path.join(b1, "68 Trade balance % GDP.png"), "bot1", "1892662496.png"),
             (os.path.join(b1, "299 Real yield vs breakeven.png"), "bot1", "1167074374.png"),
             (os.path.join(b1, "331 Big Tech D&A per quarter.png"), "bot1", "397488583.png"),
@@ -594,12 +594,14 @@ def self_test():
             with open(path, "wb") as f:
                 f.write(old_bytes)
         n2, u2, a2 = run(repo, [src], optimize_png=False, dry=False)
-        # original five, plus 156 Nasdaq dot-com vs AI era, China/Mexico/Taiwan, the red-dot tracker, and six neighbors
-        assert n2 == 14, n2
-        # prior eight unmatched, plus the retired exports and the tariff chart-2 file.
+        # original five, plus 156 Nasdaq dot-com vs AI era, China/Mexico/Taiwan, the red-dot
+        # tracker, and four neighbors. 54 Trimmed vs core PCE (1718545259) and 97 MSTR vol vs
+        # BTC vol (1027143376) were retired 2026-11-28 and are unmatched like the other retired exports.
+        assert n2 == 12, n2
+        # prior eight unmatched, plus the retired exports (including 54 and 97) and the tariff chart-2 file.
         # "173 Continuing/initial claims" stays in this fixture as gid 173, the slash-in-name
         # example. The retired sheet is gid 79264442, so that export is not added again.
-        assert u2 == 57, u2
+        assert u2 == 59, u2
         assert a2 == 0, a2
         assert not os.path.exists(os.path.join(repo, "static", "sheets", "full", "bot1", "1547332232.png"))
         assert not os.path.exists(os.path.join(repo, "static", "sheets", "full", "bot1", "643299192.png"))

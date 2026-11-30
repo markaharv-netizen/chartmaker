@@ -29,9 +29,9 @@ GID = 73869283
 CHART_ID = 1261407373
 TAB = "93 BTC treasury buys vs sales"
 CHART = "Bitcoin treasury companies: weekly net BTC flows (last 3 months)"
-FULL_SHA = "907e3b7fede66ce1f7ee43a212a450cf8d7585d0a34bb73e84e7faf91df9dce0"
-FULL_SIZE = 95340
-THUMB_SIZE = 9291
+FULL_SHA = "2f032d8f1a608f443dde596c09488b8cefd21bde082c2de181d29ea000e2c661"
+FULL_SIZE = 95704
+THUMB_SIZE = 9420
 LAST_WEEK = "2026-11-22"
 
 

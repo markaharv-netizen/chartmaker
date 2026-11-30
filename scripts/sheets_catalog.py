@@ -945,7 +945,11 @@ def self_test():
     assert not tab_excluded("bot1", 1164178367)  # 132 Energy stocks vs oil
     assert not tab_excluded("bot1", 595180551)   # 183 Fed net liquidity vs S&P
     assert tab_excluded("bot1", 1828414017)  # 185 r minus g
-    assert not tab_excluded("bot1", 345236488)   # 197 BTC 4-year rolling return
+    assert tab_excluded("bot1", 345236488)   # 197 BTC 4-year rolling return (retired 2026-11-30)
+    assert tab_excluded("bot1", 1538787023)  # 238 Health care job gains (retired 2026-11-30)
+    assert tab_excluded("bot1", 1358538622)  # 208 Depreciation vs revenue (retired 2026-11-30)
+    assert tab_excluded("bot2", 640768342)   # 54 Tesla vs legacy stocks 2026 YTD (retired 2026-11-30)
+    assert tab_excluded("bot1", 875924121)   # 58 Import prices vs dollar (retired 2026-11-30)
     assert tab_excluded("bot1", 626951791)  # 199 Margin debt vs S&P
     assert not tab_excluded("bot1", 577053605)   # 207 Hyperscaler free cash flow
     assert not tab_excluded("bot1", 1934181206)  # 255 2Y yield minus fed funds
@@ -990,10 +994,16 @@ def self_test():
     assert ("bot3", 970035917) in live  # Buybacks TTM
     assert ("bot3", 922821390) in live  # Nasdaq-100 Forward PE
     assert ("bot2", 73869283) in live  # 93 BTC treasury buys vs sales
-    assert ("bot3", 1608741572) not in live  # Bitcoin ETFs Weekly Flows (Python ETF draft)
-    assert len(cat["tabs"]) == 421, len(cat["tabs"])
-    assert sum(1 for t in cat["tabs"] if t.get("book") == "bot3") == 96
-    assert sum(1 for t in cat["tabs"] if t.get("book") == "bot2") == 85
+    assert ("bot3", 1608741572) in live  # Bitcoin ETFs Weekly Flows (Python render, published)
+    assert len(cat["tabs"]) == 372, len(cat["tabs"])
+    assert sum(1 for t in cat["tabs"] if t.get("book") == "bot1") == 191
+    assert sum(1 for t in cat["tabs"] if t.get("book") == "bot2") == 80
+    assert sum(1 for t in cat["tabs"] if t.get("book") == "bot3") == 101
+    assert ("bot1", 1538787023) not in live  # 238 Health care job gains (retired 2026-11-30)
+    assert ("bot1", 1358538622) not in live  # 208 Depreciation vs revenue (retired 2026-11-30)
+    assert ("bot2", 640768342) not in live  # 54 Tesla vs legacy stocks 2026 YTD (retired 2026-11-30)
+    assert ("bot1", 875924121) not in live  # 58 Import prices vs dollar (retired 2026-11-30)
+    assert ("bot1", 345236488) not in live  # 197 BTC 4-year rolling return (retired 2026-11-30)
     blob = json.dumps(cat)
     assert "09 Real S&P 500" not in blob
     assert "41 VIX term structure" not in blob
@@ -1166,7 +1176,6 @@ def self_test():
         "130 Brent-WTI spread",
         "132 Energy stocks vs oil",
         "183 Fed net liquidity vs S&P",
-        "197 BTC 4-year rolling return",
         "207 Hyperscaler free cash flow",
         "255 2Y yield minus fed funds",
         "257 Federal debt % of GDP",
@@ -1588,25 +1597,9 @@ def self_test():
         # The fixture dump is bot3-only and does not include the pinned tabs.
         # Restoring them warns; that is the pinned-tab behavior, not a bad rebuild.
         pinned_warns = {
-            "bot2 gid 855902063 (94 BTC treasury monthly flows): missing from dump and no existing catalog entry; added the pinned table tab",
-            "bot2 gid 978808662 (84 STRC buybacks share of volume): missing from dump and no existing catalog entry; added the pinned table tab",
-            "bot3 gid 197035552 (Waymo vs Tesla Robotaxi Fleets): missing from dump and no existing catalog entry; added the pinned table tab",
-            "bot3 gid 1408701012 (Waymo vs Tesla Texas): missing from dump and no existing catalog entry; added the pinned table tab",
-            "bot3 gid 874288811 (Central Bank Ranking): missing from dump and no existing catalog entry; added the pinned table tab",
-            "bot3 gid 797114604 (NASDAQ Returns by Year): missing from dump and no existing catalog entry; added the pinned table tab",
-            "bot3 gid 819961031 (BTC Returns by Year): missing from dump and no existing catalog entry; added the pinned table tab",
-            "bot3 gid 9000000001 (Tesla Robotaxi service area (sq mi)): missing from dump and no existing catalog entry; added the pinned table tab",
-            "bot3 gid 9000000002 (Strategy's accretive swaps, week by week): missing from dump and no existing catalog entry; added the pinned table tab",
-            "bot3 gid 9000000003 (Hyperscaler free cash flow (incl. SpaceX)): missing from dump and no existing catalog entry; added the pinned table tab",
-            "bot3 gid 318084443 (SpaceX Free Cash Flow): missing from dump and no existing catalog entry; added the pinned table tab",
-            "bot3 gid 1027111563 (SpaceX Capex): missing from dump and no existing catalog entry; added the pinned table tab",
-            "bot3 gid 1921102868 (Share Count Change): missing from dump and no existing catalog entry; added the pinned table tab",
-            "bot3 gid 970035917 (Buybacks TTM): missing from dump and no existing catalog entry; added the pinned table tab",
-            "bot3 gid 922821390 (Nasdaq-100 Forward PE): missing from dump and no existing catalog entry; added the pinned table tab",
-            "bot2 gid 73869283 (93 BTC treasury buys vs sales): missing from dump and no existing catalog entry; added the pinned table tab",
-            "bot2 gid 572335799 (95 Tesla revenue by year): missing from dump and no existing catalog entry; added the pinned table tab",
-            "bot2 gid 818663135 (96 SpaceX revenue by year): missing from dump and no existing catalog entry; added the pinned table tab",
-            "bot3 gid 9000000004 (Founder-CEO Tier List): missing from dump and no existing catalog entry; added the pinned table tab",
+            "%s gid %s (%s): missing from dump and no existing catalog entry; added the pinned table tab"
+            % (book, gid, title)
+            for (book, gid), title in PINNED_TABS.items()
         }
         assert set(warns2) == pinned_warns, warns2
         assert by_gid2[1145735379].get("thumb") == thumb_rel
