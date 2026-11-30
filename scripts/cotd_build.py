@@ -968,6 +968,11 @@ def self_test():
     assert pick_excluded({"spreadsheetId": bot2, "gid": 98936326})  # 28 Robotaxi promises vs reality (retired 2026-11-29)
     assert pick_excluded({"spreadsheetId": bot3, "gid": 1020524065})  # Cloud Backlog RPO (retired 2026-11-29)
     assert pick_excluded({"spreadsheetId": bot1, "gid": 14803985})  # 187 Young grads jobless rate (retired 2026-11-29)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 1538787023})  # 238 Health care job gains (retired 2026-11-30)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 1358538622})  # 208 Depreciation vs revenue (retired 2026-11-30)
+    assert pick_excluded({"spreadsheetId": bot2, "gid": 640768342})  # 54 Tesla vs legacy stocks 2026 YTD (retired 2026-11-30)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 875924121})  # 58 Import prices vs dollar (retired 2026-11-30)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 345236488})  # 197 BTC 4-year rolling return (retired 2026-11-30)
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 530554790})  # 75 CoreWeave backlog vs revenue
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 817552047})  # 73 US ETF BTC holdings
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 1793142140})  # 76 Neocloud capex vs revenue

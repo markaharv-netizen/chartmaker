@@ -92,6 +92,11 @@ LIBRARY = {
     ("bot2", 98936326),  # 28 Robotaxi promises vs reality (retired 2026-11-29)
     ("bot3", 1020524065),  # Cloud Backlog RPO (retired 2026-11-29)
     ("bot1", 14803985),  # 187 Young grads jobless rate (retired 2026-11-29)
+    ("bot1", 1538787023),  # 238 Health care job gains (retired 2026-11-30)
+    ("bot1", 1358538622),  # 208 Depreciation vs revenue (retired 2026-11-30)
+    ("bot2", 640768342),  # 54 Tesla vs legacy stocks 2026 YTD (retired 2026-11-30)
+    ("bot1", 875924121),  # 58 Import prices vs dollar (retired 2026-11-30)
+    ("bot1", 345236488),  # 197 BTC 4-year rolling return (retired 2026-11-30)
 }
 DATED_2026_11_17 = {
     ("bot1", 909478550), ("bot1", 1828414017), ("bot1", 902803117),
