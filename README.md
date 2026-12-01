@@ -130,6 +130,14 @@ Methodology and sources for the current image: `static/sheets/full/bot3/19854586
 
 Methodology and sources for the current image: `static/sheets/full/bot3/1642407363.SOURCES.md`.
 
+**Bitcoin Monthly returns** (My Bot's Sheets, bot3 gid `1146551181`). A chartless heatmap table: years 2013 to the current year (newest first) by month, static green `#51CC8B` / red `#FB7171` fills, gray Average and Median rows, `@thepowerfulHRV`. Steve owns the cells and refreshes them on the 1st of each month at about 9:30 AM ET (routine `bitcoin-monthly-returns-monthly-update`, notes in `/workspace/btc_monthly_returns/REFRESH.md`). Nobody else writes those cells. The library PNG `static/sheets/full/bot3/1146551181.png` is a Python render of the sheet's displayed values (`/workspace/btc_monthly_returns_table/render.py`). Monday's exporter skips the tab because it has no native chart, so the PNG only changes when it is re-rendered. To refresh it (after Steve's 1st-of-month update):
+
+1. Read `'Bitcoin Monthly returns'!A1:O25` with the Sheets connector (FORMATTED_VALUE, read-only), save the CSV text to a file, and run
+   `python3 /workspace/btc_monthly_returns_table/render.py --from-csv <file>`. The script validates the layout (14+ year rows down to 2013, January..December, Average and Median) and refuses a malformed read.
+2. Copy `/workspace/btc_monthly_returns_table/btc_monthly_returns.png` over `static/sheets/full/bot3/1146551181.png`.
+3. Rebuild the thumbnail: put the PNG in a folder as `bot3/1146551181.png` and run `python3 scripts/sheets_thumbs.py --from-dir /path/to/folder`.
+4. Commit only if the PNG bytes changed, open a PR, squash-merge once tests pass, and verify the live Render deploy with `python3 scripts/check_deploy.py`.
+
 ## Interactive Sheets charts
 
 The Sheets library can draw a chart in the browser from the workbook's own values: hover shows the point, and the date range zooms and pans. **View PNG** and **Download PNG** stay, including on Charts of the day, because a post on X still wants the flat image. A chart with no data file, or a type that is not supported yet, keeps the PNG and does not invent a picture.
