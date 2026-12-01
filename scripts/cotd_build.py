@@ -973,6 +973,9 @@ def self_test():
     assert pick_excluded({"spreadsheetId": bot2, "gid": 640768342})  # 54 Tesla vs legacy stocks 2026 YTD (retired 2026-11-30)
     assert pick_excluded({"spreadsheetId": bot1, "gid": 875924121})  # 58 Import prices vs dollar (retired 2026-11-30)
     assert pick_excluded({"spreadsheetId": bot1, "gid": 345236488})  # 197 BTC 4-year rolling return (retired 2026-11-30)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 1690203185})  # 40 Europe vs US natgas (retired 2026-12-01)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 1136586665})  # 78 Software & IP investment (retired 2026-12-01)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 595180551})  # 183 Fed net liquidity vs S&P (retired 2026-12-01)
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 530554790})  # 75 CoreWeave backlog vs revenue
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 817552047})  # 73 US ETF BTC holdings
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 1793142140})  # 76 Neocloud capex vs revenue

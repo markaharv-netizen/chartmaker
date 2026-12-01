@@ -97,6 +97,9 @@ LIBRARY = {
     ("bot2", 640768342),  # 54 Tesla vs legacy stocks 2026 YTD (retired 2026-11-30)
     ("bot1", 875924121),  # 58 Import prices vs dollar (retired 2026-11-30)
     ("bot1", 345236488),  # 197 BTC 4-year rolling return (retired 2026-11-30)
+    ("bot1", 1690203185),  # 40 Europe vs US natgas (retired 2026-12-01)
+    ("bot1", 1136586665),  # 78 Software & IP investment (retired 2026-12-01)
+    ("bot1", 595180551),  # 183 Fed net liquidity vs S&P (retired 2026-12-01)
 }
 DATED_2026_11_17 = {
     ("bot1", 909478550), ("bot1", 1828414017), ("bot1", 902803117),
