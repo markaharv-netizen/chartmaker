@@ -3,47 +3,58 @@
  "items": [
   {
    "book": "bot3",
-   "gid": 1310881550,
+   "gid": 1608741572,
    "chart_n": 1,
-   "tab": "BTC Company Flipping",
-   "title": "Bitcoin Market Cap vs. Top Companies (Trillions USD)",
+   "tab": "Bitcoin ETFs Weekly Flows",
+   "title": "Bitcoin ETFs Weekly Flows",
    "kind": "chart",
    "section": "picks",
-   "description": "Bitcoin's market cap against the 15 largest companies, in trillions: Nvidia $5.45T leads, SpaceX is 6th at $2.08T, Tesla 11th at $1.54T and Bitcoin 13th at $1.24T.",
-   "reason": "Tesla and SpaceX are reported to be in all-stock merger talks; combined they would sit near the top of this ranking."
-  },
-  {
-   "book": "bot3",
-   "gid": 1795571477,
-   "chart_n": 1,
-   "tab": "ASST Avg Purchase Price",
-   "title": "ASST average cost per Bitcoin (cost basis)",
-   "kind": "chart",
-   "section": "picks",
-   "description": "Strive's (ASST) average cost per bitcoin, falling steadily from about $116K, plotted against the bitcoin price since Oct 2025.",
-   "reason": "Strive bought 48 more BTC at about $62,257 each (Nov 21–29), pulling its average cost lower again."
+   "description": "US spot bitcoin ETF net flows by week (Farside) under the weekly BTC close, Aug 2025 to the week ending Nov 27, 2026. The latest week shows a $1.64bn net outflow with bitcoin at $59,858.",
+   "reason": "Spot bitcoin ETFs closed November with a record $6.2bn of net outflows and extended the streak into Monday, even as BTC bounced back above $61,000 this morning."
   },
   {
    "book": "bot2",
-   "gid": 757276361,
+   "gid": 855902063,
    "chart_n": 1,
-   "tab": "16 Strategy vs other corp BTC",
-   "title": "Strategy owns 65% of all bitcoin held by public companies: 848,000 of 1.30M BTC (Oct 7 2026)",
+   "tab": "94 BTC treasury monthly flows",
+   "title": "Monthly net bitcoin flows of public treasury companies",
    "kind": "chart",
    "section": "picks",
-   "description": "Bitcoin held by public companies by quarter, Strategy vs everyone else: Strategy owns about 65% (848,000 of 1.30M BTC).",
-   "reason": "MSCI dropped Strategy from its USA indexes at the Nov 30 close under its new rules for asset-heavy companies."
+   "description": "Monthly net BTC change per company (Strategy, MARA, Riot, Metaplanet, Strive incl. Semler, Trump Media, Nakamoto, plus other companies) from company filings, with the BTC price line. November month to date (through Nov 19) shows MARA at -13,597 BTC while Strategy added 2,332.",
+   "reason": "CoinDesk reports the bitcoin held by public companies fell 1.9% in November even as Strategy kept buying, and Trump Media is reportedly preparing to sell bitcoin."
   },
   {
    "book": "bot1",
-   "gid": 467293370,
+   "gid": 450495048,
    "chart_n": 1,
-   "tab": "319 SpaceX free cash flow",
-   "title": "SpaceX free cash flow (operating cash flow minus capex, USD bn)",
+   "tab": "83 TSLA drawdown",
+   "title": "Tesla drawdowns from its record close vs the Nasdaq-100",
    "kind": "chart",
    "section": "picks",
-   "description": "SpaceX free cash flow (operating cash flow minus capex, USD bn) by year: roughly break-even in 2023, then deepening cash burn through the latest trailing twelve months.",
-   "reason": "The Tesla merger talks and reports of a $24bn AI supercomputer powered by Bloom fuel cells put SpaceX's spending in focus."
+   "description": "Tesla's weekly drawdown from its record close against the Nasdaq-100's since 2019. In the latest reading (Nov 6, 2026) TSLA sat 26.9% below its record versus 13.6% for the Nasdaq-100.",
+   "reason": "Reported SpaceX-Tesla all-stock merger talks put a $500-per-share Tesla valuation in focus, about 20% above Monday's $413.73 close."
+  },
+  {
+   "book": "bot3",
+   "gid": 41300134,
+   "chart_n": 1,
+   "tab": "AI Buildout Scale",
+   "title": "The Scale of the AI Buildout",
+   "kind": "chart",
+   "section": "picks",
+   "description": "Average and peak investment as a share of GDP for six US infrastructure build-outs. The AI build-out averages 3.63% and peaks at 5.1% of GDP, above railroads (2.24% average, 4.0% peak), telecom & fiber, highways, electrification and canals.",
+   "reason": "Nvidia jumped this morning after unveiling Kyber Galaxy, an orbital AI computer designed with SpaceX, and restating its plan for up to $500bn of US AI infrastructure, while Musk said Starbase's AI supercomputer could need 8-10 GW."
+  },
+  {
+   "book": "bot1",
+   "gid": 639374194,
+   "chart_n": 1,
+   "tab": "13 Real oil price",
+   "title": "Oil in today's dollars (WTI, CPI-adjusted)",
+   "kind": "chart",
+   "section": "picks",
+   "description": "Monthly WTI crude since 1995, nominal and adjusted to August 2026 dollars. The September 2026 average was $97.31 nominal ($96.68 real), against a real peak of $205.71 in June 2008.",
+   "reason": "Oil jumped today after Iranian attacks and mines hit tankers in the Strait of Hormuz, with Brent up around 5% toward $95 after November's steepest monthly drop since the pandemic."
   },
   {
    "book": "bot3",
@@ -211,47 +222,58 @@
  "picks": [
   {
    "book": "bot3",
-   "gid": 1310881550,
+   "gid": 1608741572,
    "chart_n": 1,
-   "tab": "BTC Company Flipping",
-   "title": "Bitcoin Market Cap vs. Top Companies (Trillions USD)",
+   "tab": "Bitcoin ETFs Weekly Flows",
+   "title": "Bitcoin ETFs Weekly Flows",
    "kind": "chart",
    "section": "picks",
-   "description": "Bitcoin's market cap against the 15 largest companies, in trillions: Nvidia $5.45T leads, SpaceX is 6th at $2.08T, Tesla 11th at $1.54T and Bitcoin 13th at $1.24T.",
-   "reason": "Tesla and SpaceX are reported to be in all-stock merger talks; combined they would sit near the top of this ranking."
-  },
-  {
-   "book": "bot3",
-   "gid": 1795571477,
-   "chart_n": 1,
-   "tab": "ASST Avg Purchase Price",
-   "title": "ASST average cost per Bitcoin (cost basis)",
-   "kind": "chart",
-   "section": "picks",
-   "description": "Strive's (ASST) average cost per bitcoin, falling steadily from about $116K, plotted against the bitcoin price since Oct 2025.",
-   "reason": "Strive bought 48 more BTC at about $62,257 each (Nov 21–29), pulling its average cost lower again."
+   "description": "US spot bitcoin ETF net flows by week (Farside) under the weekly BTC close, Aug 2025 to the week ending Nov 27, 2026. The latest week shows a $1.64bn net outflow with bitcoin at $59,858.",
+   "reason": "Spot bitcoin ETFs closed November with a record $6.2bn of net outflows and extended the streak into Monday, even as BTC bounced back above $61,000 this morning."
   },
   {
    "book": "bot2",
-   "gid": 757276361,
+   "gid": 855902063,
    "chart_n": 1,
-   "tab": "16 Strategy vs other corp BTC",
-   "title": "Strategy owns 65% of all bitcoin held by public companies: 848,000 of 1.30M BTC (Oct 7 2026)",
+   "tab": "94 BTC treasury monthly flows",
+   "title": "Monthly net bitcoin flows of public treasury companies",
    "kind": "chart",
    "section": "picks",
-   "description": "Bitcoin held by public companies by quarter, Strategy vs everyone else: Strategy owns about 65% (848,000 of 1.30M BTC).",
-   "reason": "MSCI dropped Strategy from its USA indexes at the Nov 30 close under its new rules for asset-heavy companies."
+   "description": "Monthly net BTC change per company (Strategy, MARA, Riot, Metaplanet, Strive incl. Semler, Trump Media, Nakamoto, plus other companies) from company filings, with the BTC price line. November month to date (through Nov 19) shows MARA at -13,597 BTC while Strategy added 2,332.",
+   "reason": "CoinDesk reports the bitcoin held by public companies fell 1.9% in November even as Strategy kept buying, and Trump Media is reportedly preparing to sell bitcoin."
   },
   {
    "book": "bot1",
-   "gid": 467293370,
+   "gid": 450495048,
    "chart_n": 1,
-   "tab": "319 SpaceX free cash flow",
-   "title": "SpaceX free cash flow (operating cash flow minus capex, USD bn)",
+   "tab": "83 TSLA drawdown",
+   "title": "Tesla drawdowns from its record close vs the Nasdaq-100",
    "kind": "chart",
    "section": "picks",
-   "description": "SpaceX free cash flow (operating cash flow minus capex, USD bn) by year: roughly break-even in 2023, then deepening cash burn through the latest trailing twelve months.",
-   "reason": "The Tesla merger talks and reports of a $24bn AI supercomputer powered by Bloom fuel cells put SpaceX's spending in focus."
+   "description": "Tesla's weekly drawdown from its record close against the Nasdaq-100's since 2019. In the latest reading (Nov 6, 2026) TSLA sat 26.9% below its record versus 13.6% for the Nasdaq-100.",
+   "reason": "Reported SpaceX-Tesla all-stock merger talks put a $500-per-share Tesla valuation in focus, about 20% above Monday's $413.73 close."
+  },
+  {
+   "book": "bot3",
+   "gid": 41300134,
+   "chart_n": 1,
+   "tab": "AI Buildout Scale",
+   "title": "The Scale of the AI Buildout",
+   "kind": "chart",
+   "section": "picks",
+   "description": "Average and peak investment as a share of GDP for six US infrastructure build-outs. The AI build-out averages 3.63% and peaks at 5.1% of GDP, above railroads (2.24% average, 4.0% peak), telecom & fiber, highways, electrification and canals.",
+   "reason": "Nvidia jumped this morning after unveiling Kyber Galaxy, an orbital AI computer designed with SpaceX, and restating its plan for up to $500bn of US AI infrastructure, while Musk said Starbase's AI supercomputer could need 8-10 GW."
+  },
+  {
+   "book": "bot1",
+   "gid": 639374194,
+   "chart_n": 1,
+   "tab": "13 Real oil price",
+   "title": "Oil in today's dollars (WTI, CPI-adjusted)",
+   "kind": "chart",
+   "section": "picks",
+   "description": "Monthly WTI crude since 1995, nominal and adjusted to August 2026 dollars. The September 2026 average was $97.31 nominal ($96.68 real), against a real peak of $205.71 in June 2008.",
+   "reason": "Oil jumped today after Iranian attacks and mines hit tankers in the Strait of Hormuz, with Brent up around 5% toward $95 after November's steepest monthly drop since the pandemic."
   }
  ],
  "random": [
