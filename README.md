@@ -138,6 +138,13 @@ Methodology and sources for the current image: `static/sheets/full/bot3/16424073
 3. Rebuild the thumbnail: put the PNG in a folder as `bot3/1146551181.png` and run `python3 scripts/sheets_thumbs.py --from-dir /path/to/folder`.
 4. Commit only if the PNG bytes changed, open a PR, squash-merge once tests pass, and verify the live Render deploy with `python3 scripts/check_deploy.py`.
 
+**Bitcoin treasury companies: monthly net BTC flows** (sheetless, bot3 gid `9000000005`). Steve's monthly Python render of aggregate net BTC bought minus sold by public bitcoin treasury companies, December 2024 through the latest complete month, from CoinGecko's public treasury transaction history (green net-buying bars, red net-selling bars). There is no Google Sheet tab, so the catalog row is `sheetless` and Open in Sheets is hidden. This is not bx2 tab 94 (`855902063`, per-company monthly flows) and not tab 93 (`73869283`, weekly net flows). The image has no source footnote and no watermark; do not add either. Steve's routine `Treasury monthly net BTC flows chart` refreshes `/workspace/treasury_flows/monthly_net_flows.csv` and `/workspace/treasury_flows/treasury_monthly_net_flows.png` on the 5th of each month at about 11:30 AM ET. Chartmaker never runs or edits that script. Monday's importer must not overwrite `static/sheets/full/bot3/9000000005.png` (`KEEP_MANUAL_PNGS` already skips this gid). To swap in a new image after Steve's refresh:
+
+1. Confirm `/workspace/treasury_flows/treasury_monthly_net_flows.png` still has no source footnote and no watermark. If it does, stop and report rather than editing Steve's script.
+2. Copy those exact bytes over `static/sheets/full/bot3/9000000005.png`.
+3. Rebuild the thumbnail: put the PNG in a folder as `bot3/9000000005.png` and run `python3 scripts/sheets_thumbs.py --from-dir /path/to/folder`.
+4. Commit only if the PNG bytes changed, open a PR, squash-merge once tests pass, and verify the live Render deploy with `python3 scripts/check_deploy.py`.
+
 ## Interactive Sheets charts
 
 The Sheets library can draw a chart in the browser from the workbook's own values: hover shows the point, and the date range zooms and pans. **View PNG** and **Download PNG** stay, including on Charts of the day, because a post on X still wants the flat image. A chart with no data file, or a type that is not supported yet, keeps the PNG and does not invent a picture.
