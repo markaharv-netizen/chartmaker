@@ -916,6 +916,9 @@ def self_test():
     assert tab_excluded("bot2", 640768342)  # 54 Tesla vs legacy stocks 2026 YTD (retired 2026-11-30)
     assert tab_excluded("bot1", 875924121)  # 58 Import prices vs dollar (retired 2026-11-30)
     assert tab_excluded("bot1", 345236488)  # 197 BTC 4-year rolling return (retired 2026-11-30)
+    assert tab_excluded("bot1", 1690203185)  # 40 Europe vs US natgas (retired 2026-12-01)
+    assert tab_excluded("bot1", 1136586665)  # 78 Software & IP investment (retired 2026-12-01)
+    assert tab_excluded("bot1", 595180551)  # 183 Fed net liquidity vs S&P (retired 2026-12-01)
     assert not tab_excluded("bot3", 1828716508)  # Meta Active Users (kept)
     assert not tab_excluded("bot1", 868062827)  # 172 Job openings per jobless (kept)
     assert not tab_excluded("bot1", 1597166284)  # 249 Youth unemployment (kept)
@@ -946,6 +949,9 @@ def self_test():
     assert not tab_excluded("bot1", 595180551)   # 183 Fed net liquidity vs S&P
     assert tab_excluded("bot1", 1828414017)  # 185 r minus g
     assert tab_excluded("bot1", 345236488)   # 197 BTC 4-year rolling return (retired 2026-11-30)
+    assert tab_excluded("bot1", 1690203185)  # 40 Europe vs US natgas (retired 2026-12-01)
+    assert tab_excluded("bot1", 1136586665)  # 78 Software & IP investment (retired 2026-12-01)
+    assert tab_excluded("bot1", 595180551)  # 183 Fed net liquidity vs S&P (retired 2026-12-01)
     assert tab_excluded("bot1", 1538787023)  # 238 Health care job gains (retired 2026-11-30)
     assert tab_excluded("bot1", 1358538622)  # 208 Depreciation vs revenue (retired 2026-11-30)
     assert tab_excluded("bot2", 640768342)   # 54 Tesla vs legacy stocks 2026 YTD (retired 2026-11-30)
@@ -1004,6 +1010,9 @@ def self_test():
     assert ("bot2", 640768342) not in live  # 54 Tesla vs legacy stocks 2026 YTD (retired 2026-11-30)
     assert ("bot1", 875924121) not in live  # 58 Import prices vs dollar (retired 2026-11-30)
     assert ("bot1", 345236488) not in live  # 197 BTC 4-year rolling return (retired 2026-11-30)
+    assert ("bot1", 1690203185) not in live  # 40 Europe vs US natgas (retired 2026-12-01)
+    assert ("bot1", 1136586665) not in live  # 78 Software & IP investment (retired 2026-12-01)
+    assert ("bot1", 595180551) not in live  # 183 Fed net liquidity vs S&P (retired 2026-12-01)
     blob = json.dumps(cat)
     assert "09 Real S&P 500" not in blob
     assert "41 VIX term structure" not in blob
