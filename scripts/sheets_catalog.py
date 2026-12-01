@@ -171,6 +171,13 @@ EXCLUDED_TABS = retired_charts.library_pairs()
 # The tab is real, so the catalog row is not sheetless and Open in Sheets
 # stays on. There is no refresh routine. Script:
 # /workspace/tesla_deliveries/tesla_delivery_growth.py.
+# ("bot3", 1146551181) is "Bitcoin Monthly returns" in My Bot's Sheets: no
+# native chart. A heatmap table (years 2013-current newest-first by month,
+# static green #51CC8B / red #FB7171 fills, gray Average and Median rows,
+# @thepowerfulHRV). Steve owns the cells and refreshes them on the 1st of each
+# month (routine bitcoin-monthly-returns-monthly-update). The library PNG is a
+# Python render of the sheet's displayed values; Monday's exporter skips the
+# tab because it is chartless. Script: /workspace/btc_monthly_returns_table/render.py.
 # A later catalog rebuild must not drop these.
 PINNED_TABS = {
     ("bot3", 874288811): "Central Bank Ranking",
@@ -194,6 +201,7 @@ PINNED_TABS = {
     ("bot2", 818663135): "96 SpaceX revenue by year",
     ("bot3", 19854586): "Options OI % of Market Cap",
     ("bot3", 1642407363): "Tesla Delivery Growth",
+    ("bot3", 1146551181): "Bitcoin Monthly returns",
 }
 # Google Sheets sheetId is a non-negative int32 (max 2,147,483,647). A library
 # gid at or above this value is synthetic and can never collide with a real tab.
@@ -994,6 +1002,7 @@ def self_test():
     assert ("bot3", 9000000004) in live  # Founder-CEO Tier List
     assert ("bot3", 797114604) in live  # NASDAQ Returns by Year
     assert ("bot3", 819961031) in live  # BTC Returns by Year
+    assert ("bot3", 1146551181) in live  # Bitcoin Monthly returns
     assert ("bot3", 318084443) in live  # SpaceX Free Cash Flow
     assert ("bot3", 1027111563) in live  # SpaceX Capex
     assert ("bot3", 1921102868) in live  # Share Count Change
