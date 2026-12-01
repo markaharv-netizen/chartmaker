@@ -178,6 +178,18 @@ EXCLUDED_TABS = retired_charts.library_pairs()
 # month (routine bitcoin-monthly-returns-monthly-update). The library PNG is a
 # Python render of the sheet's displayed values; Monday's exporter skips the
 # tab because it is chartless. Script: /workspace/btc_monthly_returns_table/render.py.
+# ("bot3", 9000000005) is "Bitcoin treasury companies: monthly net BTC flows":
+# Steve's monthly Python render of aggregate net BTC bought minus sold, Dec
+# 2024 through the latest complete month, from CoinGecko's public treasury
+# transaction history (green net-buying / red net-selling bars, no source
+# footnote, no watermark). There is no Google Sheet tab. The gid is reserved
+# above Google's int32 sheetId max (SYNTHETIC_GID_MIN), so it cannot collide
+# with a real tab. KEEP_MANUAL_PNGS blocks any import from overwriting the
+# PNG. The catalog row is sheetless so Open in Sheets is hidden. This is
+# not bx2 tab 94 (per-company monthly flows, gid 855902063) and not tab 93
+# (weekly net flows, gid 73869283). Steve's routine "Treasury monthly net
+# BTC flows chart" refreshes the CSV/PNG on the 5th of each month at about
+# 11:30 AM ET. Script: /workspace/treasury_flows/plot_monthly.py.
 # A later catalog rebuild must not drop these.
 PINNED_TABS = {
     ("bot3", 874288811): "Central Bank Ranking",
@@ -202,6 +214,7 @@ PINNED_TABS = {
     ("bot3", 19854586): "Options OI % of Market Cap",
     ("bot3", 1642407363): "Tesla Delivery Growth",
     ("bot3", 1146551181): "Bitcoin Monthly returns",
+    ("bot3", 9000000005): "Bitcoin treasury companies: monthly net BTC flows",
 }
 # Google Sheets sheetId is a non-negative int32 (max 2,147,483,647). A library
 # gid at or above this value is synthetic and can never collide with a real tab.
@@ -214,6 +227,7 @@ SHEETLESS_TABS = {
     ("bot3", 9000000002): "Strategy's accretive swaps, week by week",
     ("bot3", 9000000003): "Hyperscaler free cash flow (incl. SpaceX)",
     ("bot3", 9000000004): "Founder-CEO Tier List",
+    ("bot3", 9000000005): "Bitcoin treasury companies: monthly net BTC flows",
 }
 # Optional library notes / credit file for sheetless rows. apply_pinned_flags
 # writes these onto the catalog row so a rebuild cannot drop the attribution.
@@ -1000,6 +1014,7 @@ def self_test():
     assert ("bot3", 9000000002) in live  # Strategy's accretive swaps, week by week
     assert ("bot3", 9000000003) in live  # Hyperscaler free cash flow (incl. SpaceX)
     assert ("bot3", 9000000004) in live  # Founder-CEO Tier List
+    assert ("bot3", 9000000005) in live  # Bitcoin treasury companies: monthly net BTC flows
     assert ("bot3", 797114604) in live  # NASDAQ Returns by Year
     assert ("bot3", 819961031) in live  # BTC Returns by Year
     assert ("bot3", 1146551181) in live  # Bitcoin Monthly returns
