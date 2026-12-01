@@ -6,7 +6,7 @@
   "sheet": "BTCTC Top 100",
   "gid": 73825060,
   "description": "Top 100 corporate bitcoin holdings from the BTCTC Top 100 tab of My Bot's Sheets. USD value is BTC times a live BTC price and is not part of this file.",
-  "fetchedAt": "2026-11-30T16:27:36Z",
+  "fetchedAt": "2026-12-01T16:21:56Z",
   "supply": 21000000,
   "companies": [
     {
@@ -14,7 +14,7 @@
       "name": "Strategy",
       "ticker": "MSTR",
       "country": "US",
-      "change": "+1,195",
+      "change": null,
       "btc": 852500,
       "asOf": "2026-11-29",
       "source": "SEC Form 8-K (filed 2026-11-30)",
@@ -53,7 +53,7 @@
       "name": "Strive",
       "ticker": "ASST",
       "country": "US",
-      "change": "+48",
+      "change": null,
       "btc": 43452,
       "asOf": "2026-11-27",
       "source": "Strive treasury dashboard (strive.com/treasury), company-stated",
@@ -544,19 +544,6 @@
     },
     {
       "rank": 42,
-      "name": "Cango Inc",
-      "ticker": "CANG",
-      "country": "US",
-      "change": null,
-      "btc": 1056,
-      "asOf": "2026-06-30",
-      "source": "SEC Form 6-K Ex.99.1 1H2026 results (filed 2026-08-31)",
-      "sourceLabel": "SEC 6-K",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1725123/000149315226040816/ex99-1.htm",
-      "notes": null
-    },
-    {
-      "rank": 43,
       "name": "ZOOZ Power",
       "ticker": "ZOOZ",
       "country": "IL",
@@ -569,7 +556,7 @@
       "notes": null
     },
     {
-      "rank": 44,
+      "rank": 43,
       "name": "USBC, Inc.",
       "ticker": "USBC",
       "country": "US",
@@ -580,6 +567,19 @@
       "sourceLabel": "SEC S-1/A",
       "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1074828/000107482826000089/usbc-20261029.htm",
       "notes": "479 BTC pledged as loan collateral."
+    },
+    {
+      "rank": 44,
+      "name": "Cango Inc",
+      "ticker": "CANG",
+      "country": "US",
+      "change": "-30",
+      "btc": 1026,
+      "asOf": "2026-09-30",
+      "source": "SEC Form 6-K Ex.99.1 Q3 2026 results (filed 2026-12-01)",
+      "sourceLabel": "SEC 6-K",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1725123/000149315226054725/ex99-1.htm",
+      "notes": "1,026 BTC held as of Sep 30, 2026, pledged as collateral (mined 322 BTC in Q3)."
     },
     {
       "rank": 45,
