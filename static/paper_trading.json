@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated": "2026-12-01T13:40:45Z",
+  "generated": "2026-12-02T13:42:02Z",
   "note": "Paper book sized by paperWeight on static/price_targets.json. paperWeight is a signed percent of NAV (10 = 10% long, -5 = 5% short, 0 or missing = cash), copied from the sheet column \"Paper weight %\". Gross exposure is capped at 100%. No leverage, no fees. After any price_targets.json update: python3 scripts/paper_trading.py",
   "config": {
     "startingCash": 100000.0,
@@ -81,8 +81,8 @@
       "entryPrice": 156.25205172639562,
       "entryDate": "2026-11-18",
       "realized": 0,
-      "weight": 17.0,
-      "weightRequested": 17.0
+      "weight": 20.0,
+      "weightRequested": 20.0
     },
     {
       "ticker": "CRWV",
@@ -105,8 +105,8 @@
       "entryPrice": 679.0455469171454,
       "entryDate": "2026-11-06",
       "realized": 185.89,
-      "weight": 20.0,
-      "weightRequested": 20.0
+      "weight": 16.0,
+      "weightRequested": 16.0
     },
     {
       "ticker": "META",
@@ -117,8 +117,8 @@
       "entryPrice": 607.2750244140625,
       "entryDate": "2026-11-06",
       "realized": 388.21,
-      "weight": 6.0,
-      "weightRequested": 6.0
+      "weight": 3.0,
+      "weightRequested": 3.0
     },
     {
       "ticker": "RKLB",
@@ -165,8 +165,8 @@
       "entryPrice": 524.7337674787829,
       "entryDate": "2026-11-06",
       "realized": -24.58,
-      "weight": 12.0,
-      "weightRequested": 12.0
+      "weight": 16.0,
+      "weightRequested": 16.0
     },
     {
       "ticker": "GOOG",
@@ -221,7 +221,28 @@
     "AGLT": 0.0,
     "ANT": 0.0
   },
-  "pending": null,
+  "pending": {
+    "executeOn": "2026-12-02",
+    "detected": "2026-12-02",
+    "detectedAt": "2026-12-02T08:42:01-05:00",
+    "weights": {
+      "SPCX": 0.0,
+      "TSLA": 0.0,
+      "MSTR": 16.0,
+      "NVDA": 20.0,
+      "CRWV": -2.0,
+      "MU": 16.0,
+      "META": 3.0,
+      "RKLB": -7.0,
+      "ASTS": 0.0,
+      "ASST": 0.0,
+      "MSFT": 16.0,
+      "GOOG": 20.0,
+      "AGLT": 0.0,
+      "ANT": 0.0
+    },
+    "reason": "weight"
+  },
   "trades": [
     {
       "id": 1,
@@ -712,6 +733,11 @@
       "date": "2026-11-30",
       "nav": 92980.65,
       "spyClose": 732.9199829101562
+    },
+    {
+      "date": "2026-12-01",
+      "nav": 95259.43,
+      "spyClose": 739.0499877929688
     }
   ],
   "spyInceptionOpen": 734.8200073242188,
