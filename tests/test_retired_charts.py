@@ -100,6 +100,9 @@ LIBRARY = {
     ("bot1", 1690203185),  # 40 Europe vs US natgas (retired 2026-12-01)
     ("bot1", 1136586665),  # 78 Software & IP investment (retired 2026-12-01)
     ("bot1", 595180551),  # 183 Fed net liquidity vs S&P (retired 2026-12-01)
+    ("bot1", 1114766401),  # 20 AI equipment capex (retired 2026-12-02)
+    ("bot1", 1931780454),  # 114 High beta vs low vol (retired 2026-12-02)
+    ("bot1", 1303544197),  # 168 Debt service split (retired 2026-12-02)
 }
 DATED_2026_11_17 = {
     ("bot1", 909478550), ("bot1", 1828414017), ("bot1", 902803117),
