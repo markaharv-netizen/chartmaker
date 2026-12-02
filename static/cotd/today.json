@@ -1,6 +1,6 @@
 {
  "date": "2026-12-02",
- "theme": "4 picks, plus 18 items drawn at random from the sheet library.",
+ "theme": "5 picks, plus 20 items drawn at random from the sheet library.",
  "items": [
   {
    "sheet": "My Bot's Sheets",
@@ -78,6 +78,16 @@
    "title": "Tesla Energy Gross Margin",
    "sheet_url": "https://docs.google.com/spreadsheets/d/1BiV5QZti6uHTK1xBFDrTxcY9pimy0tR9o5YZb2fIqNU/edit#gid=1284634184",
    "image": "cotd/2026-12-02/13.png",
+   "kind": "chart",
+   "chart_n": 1,
+   "section": "random"
+  },
+  {
+   "sheet": "Bot experiments",
+   "tab": "37 Gold-silver ratio",
+   "title": "Gold/silver ratio (ounces of silver per ounce of gold)",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=1465433288",
+   "image": "cotd/2026-12-02/14.png",
    "kind": "chart",
    "chart_n": 1,
    "section": "random"
@@ -163,6 +173,16 @@
    "section": "random"
   },
   {
+   "sheet": "Bot experiments",
+   "tab": "281 $1 invested since 1928",
+   "title": "What $1 invested at the start of 1928 became: stocks vs bonds, bills, gold and housing (nominal, log scale)",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=1959457920",
+   "image": "cotd/2026-12-02/23.png",
+   "kind": "chart",
+   "chart_n": 1,
+   "section": "random"
+  },
+  {
    "sheet": "My Bot's Sheets",
    "tab": "Cash on Balance Sheets",
    "title": "Cash and BTC Holdings (billions)",
@@ -185,52 +205,64 @@
  ],
  "picks": [
   {
-   "sheet": "My Bot's Sheets",
-   "tab": "Bitcoin Monthly returns",
-   "title": "Bitcoin Monthly returns",
-   "sheet_url": "https://docs.google.com/spreadsheets/d/1BiV5QZti6uHTK1xBFDrTxcY9pimy0tR9o5YZb2fIqNU/edit#gid=1146551181",
+   "sheet": "bot experiments 2",
+   "tab": "63 BTC 200-week ratio",
+   "title": "Bitcoin vs its 200-week average",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1wlWT_RRprgy3KrvWuBR49xr_LVxZAZCxSLZ_bBolbdQ/edit#gid=1397281632",
    "image": "cotd/2026-12-02/01.png",
-   "kind": "table",
-   "chart_n": 1,
-   "section": "picks",
-   "description": "Bitcoin's return in every month since 2013, with averages and medians by calendar month. November 2026 shows −23%, after −7% in October.",
-   "reason": "Bitcoin just closed its worst month since June 2022 and is holding near $60K as December starts."
-  },
-  {
-   "sheet": "My Bot's Sheets",
-   "tab": "MSTR vs IBIT",
-   "title": "MSTR vs IBIT Bitcoin holdings",
-   "sheet_url": "https://docs.google.com/spreadsheets/d/1BiV5QZti6uHTK1xBFDrTxcY9pimy0tR9o5YZb2fIqNU/edit#gid=1396309136",
-   "image": "cotd/2026-12-02/02.png",
    "kind": "chart",
    "chart_n": 1,
    "section": "picks",
-   "description": "Bitcoin held by Strategy vs BlackRock's IBIT at each quarter end since March 2024. As of Nov 30, 2026 Strategy has 851,305 BTC and IBIT 738,677.",
-   "reason": "Strategy bought 1,195 more BTC before its MSCI exit while spot ETFs logged a record $6.2B of November outflows, most of it from IBIT."
+   "description": "Bitcoin's daily close divided by its 200-week moving average since 2014. The ratio fell to 0.86 on November 20 and was 0.87 on November 29, the deepest discount to the 200-week average since March 2023.",
+   "reason": "Bitcoin slipped back below $60,000 this morning, and Glassnode named a weekly close back above the roughly $68,000 200-week average as one of its recovery signals."
+  },
+  {
+   "sheet": "My Bot's Sheets",
+   "tab": "MSTR Debt",
+   "title": "MSTR Market Cap vs. BTC Reserve Value",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1BiV5QZti6uHTK1xBFDrTxcY9pimy0tR9o5YZb2fIqNU/edit#gid=1145735379",
+   "image": "cotd/2026-12-02/02.png",
+   "kind": "chart",
+   "chart_n": 5,
+   "section": "picks",
+   "description": "Strategy's market cap against the value of its bitcoin at each quarter end, with the market cap divided by BTC value as a line. At the November 30 mark the market cap was $35.0bn against $50.1bn of bitcoin, or 0.70x.",
+   "reason": "Strategy disclosed 1,195 more BTC this week (852,500 total, average cost $75,424) while bitcoin trades below $60,000, so the stock still trades below the coins it holds."
   },
   {
    "sheet": "Bot experiments",
-   "tab": "167 Interest vs defense",
-   "title": "The US now spends more on interest than on defense",
-   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=29052839",
+   "tab": "255 2Y yield minus fed funds",
+   "title": "What the bond market expects from the Fed: 2-year Treasury yield minus the effective fed funds rate (month-end)",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=1934181206",
    "image": "cotd/2026-12-02/03.png",
    "kind": "chart",
    "chart_n": 1,
    "section": "picks",
-   "description": "Federal interest payments vs national defense spending, annualized, since 1970. Interest reached about $1.33T in Q3 2026 against about $1.23T for defense.",
-   "reason": "The 10-year Treasury yield is back above 5% and markets are pricing a Fed hike next week, which keeps pushing the interest bill up."
+   "description": "The 2-year Treasury yield minus the effective fed funds rate at each month end since 2000. Positive means the bond market expects hikes; the spread peaked at +1.00 point in September 2026 and was +0.58 in November.",
+   "reason": "Strong job openings data this week raised bets on a Fed hike next week, and the 10-year yield pushed above 5% today."
   },
   {
-   "sheet": "bot experiments 2",
-   "tab": "26 Tesla FSD subscriptions",
-   "title": "Tesla's active FSD subscriptions: 1.74M, up 67% in a year (Q3 2026)",
-   "sheet_url": "https://docs.google.com/spreadsheets/d/1wlWT_RRprgy3KrvWuBR49xr_LVxZAZCxSLZ_bBolbdQ/edit#gid=1936535169",
+   "sheet": "My Bot's Sheets",
+   "tab": "SPCX and TSLA Correlation",
+   "title": "30-Day rolling Correlation: TSLA vs SPCX",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1BiV5QZti6uHTK1xBFDrTxcY9pimy0tR9o5YZb2fIqNU/edit#gid=1491835473",
    "image": "cotd/2026-12-02/04.png",
    "kind": "chart",
    "chart_n": 1,
    "section": "picks",
-   "description": "Tesla's active FSD subscriptions by quarter: 1.74M in Q3 2026, up 67% from 1.04M a year earlier.",
-   "reason": "Deutsche Bank cited a 25x improvement in FSD V15 disengagements ahead of Tesla's Dec 3 shareholder meeting, with SpaceX merger talks in the headlines."
+   "description": "30-day rolling correlation of daily TSLA and SPCX returns since SpaceX listed. It rose from about 0.1 in late July to 0.72 on November 27, with a high of 0.75 on November 10.",
+   "reason": "Both stocks dipped this morning on Tesla–SpaceX merger talk a day before Tesla's annual shareholder meeting, and this shows how closely they already trade."
+  },
+  {
+   "sheet": "Bot experiments",
+   "tab": "144 BTC miners AI pivot",
+   "title": "Bitcoin miners that pivoted to AI data centers vs MARA and bitcoin (Dec 29 2023 = 100)",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=1414734123",
+   "image": "cotd/2026-12-02/05.png",
+   "kind": "chart",
+   "chart_n": 1,
+   "section": "picks",
+   "description": "Bitcoin miners that pivoted to AI data centers (IREN, CIFR and WULF, equal weight) against MARA and bitcoin, indexed to 100 on December 29, 2023. On November 6 the AI-pivot group was at 312 (down from a June peak of 918), bitcoin at 180 and MARA at 27.",
+   "reason": "Hut 8 signed an 18-year, $7.2 billion AI data-center lease with a frontier AI developer this week, the latest miner to trade hashrate for AI hosting."
   }
  ],
  "random": true
