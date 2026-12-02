@@ -220,6 +220,27 @@ EXCLUDED_TABS = retired_charts.library_pairs()
 # (weekly net flows, gid 73869283). Steve's routine "Treasury monthly net
 # BTC flows chart" refreshes the CSV/PNG on the 5th of each month at about
 # 11:30 AM ET. Script: /workspace/treasury_flows/plot_monthly.py.
+# ("bot3", 9000000006) is "November Firearm Background Checks (NSSF-Adjusted
+# NICS)": Steve's Python bar chart of NSSF-adjusted NICS checks in November
+# of each year, 2015–2026 (latest bar highlighted). There is no Google Sheet
+# tab. The gid is reserved above Google's int32 sheetId max
+# (SYNTHETIC_GID_MIN), so it cannot collide with a real tab.
+# KEEP_MANUAL_PNGS blocks any import from overwriting the PNG. The catalog
+# row is sheetless so Open in Sheets is hidden. Chartmaker does not add a
+# footnote or watermark. Steve refreshes the PNG on the 3rd of each month
+# (from January the bar file is named for the month just ended) and pings
+# after each re-render; Chartmaker is not wired into a routine. Script:
+# /workspace/nics/plot.py. Chartmaker never runs or edits that script.
+# ("bot3", 9000000007) is "Monthly Firearm Background Checks (NSSF-Adjusted
+# NICS)": Steve's Python line chart of monthly NSSF-adjusted NICS, January
+# 2019 through November 2026 (latest month highlighted). There is no Google
+# Sheet tab. The gid is reserved above Google's int32 sheetId max
+# (SYNTHETIC_GID_MIN), so it cannot collide with a real tab.
+# KEEP_MANUAL_PNGS blocks any import from overwriting the PNG. The catalog
+# row is sheetless so Open in Sheets is hidden. Chartmaker does not add a
+# footnote or watermark. Steve refreshes /workspace/nics/nics_monthly.png
+# on the 3rd of each month and pings after each re-render; Chartmaker is
+# not wired into a routine. Same script as 9000000006.
 # A later catalog rebuild must not drop these.
 PINNED_TABS = {
     ("bot3", 874288811): "Central Bank Ranking",
@@ -249,6 +270,8 @@ PINNED_TABS = {
     ("bot3", 1898460187): "TSLA Energy Revenue",
     ("bot3", 1146551181): "Bitcoin Monthly returns",
     ("bot3", 9000000005): "Bitcoin treasury companies: monthly net BTC flows",
+    ("bot3", 9000000006): "November Firearm Background Checks (NSSF-Adjusted NICS)",
+    ("bot3", 9000000007): "Monthly Firearm Background Checks (NSSF-Adjusted NICS)",
 }
 # Google Sheets sheetId is a non-negative int32 (max 2,147,483,647). A library
 # gid at or above this value is synthetic and can never collide with a real tab.
@@ -262,6 +285,8 @@ SHEETLESS_TABS = {
     ("bot3", 9000000003): "Hyperscaler free cash flow (incl. SpaceX)",
     ("bot3", 9000000004): "Founder-CEO Tier List",
     ("bot3", 9000000005): "Bitcoin treasury companies: monthly net BTC flows",
+    ("bot3", 9000000006): "November Firearm Background Checks (NSSF-Adjusted NICS)",
+    ("bot3", 9000000007): "Monthly Firearm Background Checks (NSSF-Adjusted NICS)",
 }
 # Optional library notes / credit file for sheetless rows. apply_pinned_flags
 # writes these onto the catalog row so a rebuild cannot drop the attribution.
@@ -1049,6 +1074,8 @@ def self_test():
     assert ("bot3", 9000000003) in live  # Hyperscaler free cash flow (incl. SpaceX)
     assert ("bot3", 9000000004) in live  # Founder-CEO Tier List
     assert ("bot3", 9000000005) in live  # Bitcoin treasury companies: monthly net BTC flows
+    assert ("bot3", 9000000006) in live  # November Firearm Background Checks (NSSF-Adjusted NICS)
+    assert ("bot3", 9000000007) in live  # Monthly Firearm Background Checks (NSSF-Adjusted NICS)
     assert ("bot3", 797114604) in live  # NASDAQ Returns by Year
     assert ("bot3", 819961031) in live  # BTC Returns by Year
     assert ("bot3", 1146551181) in live  # Bitcoin Monthly returns
@@ -1063,10 +1090,10 @@ def self_test():
     assert ("bot3", 922821390) in live  # Nasdaq-100 Forward PE
     assert ("bot2", 73869283) in live  # 93 BTC treasury buys vs sales
     assert ("bot3", 1608741572) in live  # Bitcoin ETFs Weekly Flows (Python render, published)
-    assert len(cat["tabs"]) == 375, len(cat["tabs"])
+    assert len(cat["tabs"]) == 377, len(cat["tabs"])
     assert sum(1 for t in cat["tabs"] if t.get("book") == "bot1") == 188
     assert sum(1 for t in cat["tabs"] if t.get("book") == "bot2") == 80
-    assert sum(1 for t in cat["tabs"] if t.get("book") == "bot3") == 107
+    assert sum(1 for t in cat["tabs"] if t.get("book") == "bot3") == 109
     assert ("bot1", 1538787023) not in live  # 238 Health care job gains (retired 2026-11-30)
     assert ("bot1", 1358538622) not in live  # 208 Depreciation vs revenue (retired 2026-11-30)
     assert ("bot2", 640768342) not in live  # 54 Tesla vs legacy stocks 2026 YTD (retired 2026-11-30)
