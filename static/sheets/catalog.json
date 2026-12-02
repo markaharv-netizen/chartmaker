@@ -1,7 +1,7 @@
 {
  "generated": "2026-11-30T15:31:09Z",
  "note": "Offline tab list. Regenerate tabs with scripts/sheets_catalog.py. Search previews are compressed thumbnails under static/sheets/thumbs/, built by scripts/sheets_thumbs.py. The Sheets tab shows a thumbnail only while the search box has a query. View PNG and Download PNG open static/sheets/full/<book>/<gid>.png when that file is committed, and the thumbnail otherwise. Import full PNGs with scripts/import_full_pngs.py.",
- "thumbsGenerated": "2026-12-01T18:48:51Z",
+ "thumbsGenerated": "2026-12-02T03:15:39Z",
  "books": [
   {
    "id": "bot1",
@@ -5389,6 +5389,75 @@
    ],
    "pin": true,
    "thumb": "sheets/thumbs/bot3/1642407363.jpg"
+  },
+  {
+   "book": "bot3",
+   "tab": "TSLA Quarterly Deliveries",
+   "gid": 573914758,
+   "charts": [
+    "Tesla Deliveries by Quarter",
+    "Tesla Deliveries by Year"
+   ],
+   "chartList": [
+    {
+     "n": 1,
+     "title": "Tesla Deliveries by Quarter"
+    },
+    {
+     "n": 2,
+     "title": "Tesla Deliveries by Year"
+    }
+   ],
+   "pin": true,
+   "thumb": "sheets/thumbs/bot3/573914758.jpg"
+  },
+  {
+   "book": "bot3",
+   "tab": "TSLA CapEx",
+   "gid": 514941984,
+   "charts": [
+    "Tesla's CapEx (millions)"
+   ],
+   "chartList": [
+    {
+     "n": 1,
+     "title": "Tesla's CapEx (millions)"
+    }
+   ],
+   "pin": true,
+   "thumb": "sheets/thumbs/bot3/514941984.jpg"
+  },
+  {
+   "book": "bot3",
+   "tab": "TSLA Energy Gross Margin",
+   "gid": 1284634184,
+   "charts": [
+    "Tesla Energy Gross Margin"
+   ],
+   "chartList": [
+    {
+     "n": 1,
+     "title": "Tesla Energy Gross Margin"
+    }
+   ],
+   "pin": true,
+   "thumb": "sheets/thumbs/bot3/1284634184.jpg"
+  },
+  {
+   "book": "bot3",
+   "tab": "TSLA Energy Revenue",
+   "gid": 1898460187,
+   "charts": [
+    "Tesla Energy Revenue, millions"
+   ],
+   "chartList": [
+    {
+     "n": 1,
+     "title": "Tesla Energy Revenue, millions"
+    }
+   ],
+   "pin": true,
+   "thumb": "sheets/thumbs/bot3/1898460187.jpg"
   },
   {
    "book": "bot3",

@@ -108,6 +108,18 @@ CHART_SUFFIX = re.compile(r"\s+\((\d{1,2})\)(?=(?:\s+\d{4}-\d{2}-\d{2})?\.png$)"
 # bot3 1642407363 ("Tesla Delivery Growth") has a native column chart;
 # its library PNG is Steve's static annual Python render at
 # static/sheets/full/bot3/1642407363.png.
+# bot3 573914758 ("TSLA Quarterly Deliveries") has two native column charts;
+# its library PNGs are Steve's Python renders at
+# static/sheets/full/bot3/573914758.png (quarterly) and
+# static/sheets/full/bot3/573914758_2.png (annual).
+# bot3 514941984 ("TSLA CapEx") has a native column chart; its library PNG
+# is Steve's Python render at static/sheets/full/bot3/514941984.png.
+# bot3 1284634184 ("TSLA Energy Gross Margin") has a native column chart;
+# its library PNG is Steve's Python render at
+# static/sheets/full/bot3/1284634184.png.
+# bot3 1898460187 ("TSLA Energy Revenue") has a native column chart; its
+# library PNG is Steve's Python render at
+# static/sheets/full/bot3/1898460187.png.
 KEEP_MANUAL_PNGS = {
     ("bot3", 197035552),  # Waymo vs Tesla Robotaxi Fleets
     ("bot2", 855902063),  # 94 BTC treasury monthly flows (Python render)
@@ -128,6 +140,10 @@ KEEP_MANUAL_PNGS = {
     ("bot2", 818663135),  # 96 SpaceX revenue by year (Python render)
     ("bot3", 19854586),  # Options OI % of Market Cap (Python render)
     ("bot3", 1642407363),  # Tesla Delivery Growth (Python render)
+    ("bot3", 573914758),  # TSLA Quarterly Deliveries (Python renders)
+    ("bot3", 514941984),  # TSLA CapEx (Python render)
+    ("bot3", 1284634184),  # TSLA Energy Gross Margin (Python render)
+    ("bot3", 1898460187),  # TSLA Energy Revenue (Python render)
 }
 
 

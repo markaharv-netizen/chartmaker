@@ -171,6 +171,36 @@ EXCLUDED_TABS = retired_charts.library_pairs()
 # The tab is real, so the catalog row is not sheetless and Open in Sheets
 # stays on. There is no refresh routine. Script:
 # /workspace/tesla_deliveries/tesla_delivery_growth.py.
+# ("bot3", 573914758) is "TSLA Quarterly Deliveries" in My Bot's Sheets: it
+# has two native column charts ("Tesla Deliveries by Quarter", n=1, chart
+# 1968962205, and "Tesla Deliveries by Year", n=2, chart 316680809), but
+# the library PNGs are Steve's Python renders (red bars, Q1 2018–Q3 2026
+# quarterly and 2018–2025 plus 2026 YTD annual) from Tesla P&D 8-Ks and
+# 10-Ks. KEEP_MANUAL_PNGS blocks Monday's native export from overwriting
+# those PNGs. The tab is real, so the catalog row is not sheetless and
+# Open in Sheets stays on. Steve re-renders both PNGs after each Tesla
+# delivery release. Script: /workspace/tsla_qdeliv/plot.py (reads data.py
+# in the same folder). Chartmaker never runs or edits that script.
+# ("bot3", 514941984) is "TSLA CapEx" in My Bot's Sheets: it has a native
+# column chart, but the library PNG is Steve's Python render of Tesla
+# quarterly capex in $ millions, Q1 2018–Q3 2026, from the cash-flow
+# statement (purchases of property and equipment). KEEP_MANUAL_PNGS blocks
+# Monday's native export from overwriting that PNG. The tab is real, so the
+# catalog row is not sheetless and Open in Sheets stays on. Script:
+# /workspace/tsla_earn/plot.py (reads data.py). Chartmaker never runs or
+# edits that script.
+# ("bot3", 1284634184) is "TSLA Energy Gross Margin" in My Bot's Sheets: it
+# has a native column chart, but the library PNG is Steve's Python render
+# of Tesla Energy generation and storage gross margin, Q1 2018–Q3 2026,
+# from 10-Q / 10-K MD&A. KEEP_MANUAL_PNGS blocks Monday's native export
+# from overwriting that PNG. The tab is real, so the catalog row is not
+# sheetless and Open in Sheets stays on. Same script as TSLA CapEx.
+# ("bot3", 1898460187) is "TSLA Energy Revenue" in My Bot's Sheets: it has
+# a native column chart, but the library PNG is Steve's Python render of
+# Tesla Energy generation and storage revenue in $ millions, Q1 2018–Q3
+# 2026, from 10-Q / 10-K MD&A. KEEP_MANUAL_PNGS blocks Monday's native
+# export from overwriting that PNG. The tab is real, so the catalog row is
+# not sheetless and Open in Sheets stays on. Same script as TSLA CapEx.
 # ("bot3", 1146551181) is "Bitcoin Monthly returns" in My Bot's Sheets: no
 # native chart. A heatmap table (years 2013-current newest-first by month,
 # static green #51CC8B / red #FB7171 fills, gray Average and Median rows,
@@ -213,6 +243,10 @@ PINNED_TABS = {
     ("bot2", 818663135): "96 SpaceX revenue by year",
     ("bot3", 19854586): "Options OI % of Market Cap",
     ("bot3", 1642407363): "Tesla Delivery Growth",
+    ("bot3", 573914758): "TSLA Quarterly Deliveries",
+    ("bot3", 514941984): "TSLA CapEx",
+    ("bot3", 1284634184): "TSLA Energy Gross Margin",
+    ("bot3", 1898460187): "TSLA Energy Revenue",
     ("bot3", 1146551181): "Bitcoin Monthly returns",
     ("bot3", 9000000005): "Bitcoin treasury companies: monthly net BTC flows",
 }
@@ -1018,6 +1052,10 @@ def self_test():
     assert ("bot3", 797114604) in live  # NASDAQ Returns by Year
     assert ("bot3", 819961031) in live  # BTC Returns by Year
     assert ("bot3", 1146551181) in live  # Bitcoin Monthly returns
+    assert ("bot3", 573914758) in live  # TSLA Quarterly Deliveries
+    assert ("bot3", 514941984) in live  # TSLA CapEx
+    assert ("bot3", 1284634184) in live  # TSLA Energy Gross Margin
+    assert ("bot3", 1898460187) in live  # TSLA Energy Revenue
     assert ("bot3", 318084443) in live  # SpaceX Free Cash Flow
     assert ("bot3", 1027111563) in live  # SpaceX Capex
     assert ("bot3", 1921102868) in live  # Share Count Change
@@ -1025,10 +1063,10 @@ def self_test():
     assert ("bot3", 922821390) in live  # Nasdaq-100 Forward PE
     assert ("bot2", 73869283) in live  # 93 BTC treasury buys vs sales
     assert ("bot3", 1608741572) in live  # Bitcoin ETFs Weekly Flows (Python render, published)
-    assert len(cat["tabs"]) == 372, len(cat["tabs"])
-    assert sum(1 for t in cat["tabs"] if t.get("book") == "bot1") == 191
+    assert len(cat["tabs"]) == 375, len(cat["tabs"])
+    assert sum(1 for t in cat["tabs"] if t.get("book") == "bot1") == 188
     assert sum(1 for t in cat["tabs"] if t.get("book") == "bot2") == 80
-    assert sum(1 for t in cat["tabs"] if t.get("book") == "bot3") == 101
+    assert sum(1 for t in cat["tabs"] if t.get("book") == "bot3") == 107
     assert ("bot1", 1538787023) not in live  # 238 Health care job gains (retired 2026-11-30)
     assert ("bot1", 1358538622) not in live  # 208 Depreciation vs revenue (retired 2026-11-30)
     assert ("bot2", 640768342) not in live  # 54 Tesla vs legacy stocks 2026 YTD (retired 2026-11-30)
