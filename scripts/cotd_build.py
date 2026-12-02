@@ -976,6 +976,9 @@ def self_test():
     assert pick_excluded({"spreadsheetId": bot1, "gid": 1690203185})  # 40 Europe vs US natgas (retired 2026-12-01)
     assert pick_excluded({"spreadsheetId": bot1, "gid": 1136586665})  # 78 Software & IP investment (retired 2026-12-01)
     assert pick_excluded({"spreadsheetId": bot1, "gid": 595180551})  # 183 Fed net liquidity vs S&P (retired 2026-12-01)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 1114766401})  # 20 AI equipment capex (retired 2026-12-02)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 1931780454})  # 114 High beta vs low vol (retired 2026-12-02)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 1303544197})  # 168 Debt service split (retired 2026-12-02)
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 530554790})  # 75 CoreWeave backlog vs revenue
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 817552047})  # 73 US ETF BTC holdings
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 1793142140})  # 76 Neocloud capex vs revenue
