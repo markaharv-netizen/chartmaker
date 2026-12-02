@@ -6,7 +6,7 @@
   "sheet": "BTCTC Top 100",
   "gid": 73825060,
   "description": "Top 100 corporate bitcoin holdings from the BTCTC Top 100 tab of My Bot's Sheets. USD value is BTC times a live BTC price and is not part of this file.",
-  "fetchedAt": "2026-12-01T16:21:56Z",
+  "fetchedAt": "2026-12-02T16:26:32Z",
   "supply": 21000000,
   "companies": [
     {
@@ -33,7 +33,7 @@
       "source": "TSE timely disclosure 'Notice of Additional Purchase of Bitcoin' (2026-10-05, via metaplanet.jp disclosures)",
       "sourceLabel": "TSE disclosure",
       "sourceUrl": "https://contents.xj-storage.jp/xcontents/33500/4b5f0c2e/ab52/4d40/9d89/e2aa6e3f3524/140120261005546274.pdf",
-      "notes": "Q3 2026 net +1,000 BTC (sold 10,000 and repurchased 11,000 to demonstrate liquidity). Announced Aug 18 2026 it will contribute 2,100 BTC to Super League ('Superplanet'); may reduce directly held BTC."
+      "notes": "Q3 2026 net +1,000 BTC (sold 10,000 and repurchased 11,000 to demonstrate liquidity). Superplanet (formerly Super League / SLE; ticker to SUPA) investment closed 2026-12-01 ET: contributed 2,100 BTC; Superplanet is a consolidated subsidiary and held 2,155 BTC at closing, so it is not listed separately. 44,000 remains the last company-stated Metaplanet total (as of 2026-09-30); analytics page is being updated."
     },
     {
       "rank": 3,
@@ -219,19 +219,6 @@
     },
     {
       "rank": 17,
-      "name": "Next Technology Holding Inc.",
-      "ticker": "NXTT",
-      "country": "CN",
-      "change": null,
-      "btc": 5333,
-      "asOf": "2026-11-21",
-      "source": "SEC Form 8-K (filed 2026-11-24)",
-      "sourceLabel": "SEC 8-K",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1784970/000121390026123723/ea0313469-8k_nexttech.htm",
-      "notes": "Sold ~500 BTC on Nov 21, 2026 (avg $58,468 in USDT) under board-approved Bitcoin sale/pledge program; company-stated holdings 5,333 BTC after sale."
-    },
-    {
-      "rank": 18,
       "name": "Silvia, Inc.",
       "ticker": "SVIA",
       "country": "US",
@@ -244,7 +231,7 @@
       "notes": "Approximately 5,130 BTC per press release; down from 5,355 at 6/30."
     },
     {
-      "rank": 19,
+      "rank": 18,
       "name": "Gemini Space Station Inc",
       "ticker": "GEMI",
       "country": "US",
@@ -255,6 +242,19 @@
       "sourceLabel": "SEC 10-Q",
       "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2055592/000205559226000074/gemi-20260930.htm",
       "notes": null
+    },
+    {
+      "rank": 19,
+      "name": "Next Technology Holding Inc.",
+      "ticker": "NXTT",
+      "country": "CN",
+      "change": "-799",
+      "btc": 4534,
+      "asOf": "2026-11-29",
+      "source": "SEC Form 8-K (filed 2026-12-01)",
+      "sourceLabel": "SEC 8-K",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1784970/000121390026125441/ea0314157-8k_nexttech.htm",
+      "notes": "Sold ~800 BTC on Nov 29, 2026 (avg $59,249.04 in USDT) under board-approved Bitcoin Program; company-stated holdings 4,534 BTC after sale. Previously sold ~500 BTC on Nov 21 (8-K filed 11/24). May sell more."
     },
     {
       "rank": 20,
@@ -469,13 +469,13 @@
       "name": "Remixpoint",
       "ticker": "3825.T",
       "country": "JP",
-      "change": null,
-      "btc": 1511,
-      "asOf": "2026-11-05",
-      "source": "TSE timely disclosure (JPX TDnet PDF, 2026-11-05)",
+      "change": "+2",
+      "btc": 1514,
+      "asOf": "2026-12-02",
+      "source": "TSE timely disclosure (JPX TDnet PDF, 2026-12-02)",
       "sourceLabel": "TDnet filing",
-      "sourceUrl": "https://www2.jpx.co.jp/disc/38250/140120261104564729.pdf",
-      "notes": "Holdings as of 11/5/26 0:00 JST; includes BTC lent out, which earns monthly lending fees paid in BTC."
+      "sourceUrl": "https://www.release.tdnet.info/inbs/140120261201590047.pdf",
+      "notes": "Holdings as of 12/2/26 0:00 JST; includes BTC lent out, which earns monthly lending fees paid in BTC."
     },
     {
       "rank": 37,
@@ -573,7 +573,7 @@
       "name": "Cango Inc",
       "ticker": "CANG",
       "country": "US",
-      "change": "-30",
+      "change": null,
       "btc": 1026,
       "asOf": "2026-09-30",
       "source": "SEC Form 6-K Ex.99.1 Q3 2026 results (filed 2026-12-01)",
