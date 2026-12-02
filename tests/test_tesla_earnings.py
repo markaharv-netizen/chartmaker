@@ -123,7 +123,7 @@ class TeslaEarningsChartsTest(unittest.TestCase):
 
     def test_committed_catalog_includes_the_three_new_tabs(self):
         cat = _catalog()
-        self.assertEqual(len(cat["tabs"]), 375)
+        self.assertEqual(len(cat["tabs"]), 377)
         keys = {(t.get("book"), t.get("gid")) for t in cat["tabs"]}
         self.assertEqual(len(keys), len(cat["tabs"]))
         for c in CHARTS:
