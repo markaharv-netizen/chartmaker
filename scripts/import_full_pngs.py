@@ -131,6 +131,8 @@ KEEP_MANUAL_PNGS = {
     ("bot2", 855902063),  # 94 BTC treasury monthly flows (Python render)
     ("bot3", 1408701012),  # Waymo vs Tesla Texas (Python render)
     ("bot3", 9000000001),  # Tesla Robotaxi service area (sq mi) (Python render)
+    ("bot3", 9000000008),  # Tesla Robotaxi service area vs the 50 states (Python render)
+    ("bot3", 9000000009),  # Tesla Robotaxi service area vs countries (Python render)
     ("bot3", 9000000002),  # Strategy's accretive swaps, week by week (Python render)
     ("bot3", 9000000003),  # Hyperscaler free cash flow (incl. SpaceX) (Python render)
     ("bot3", 9000000004),  # Founder-CEO Tier List (static Python card)
