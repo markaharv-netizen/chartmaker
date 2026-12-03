@@ -233,6 +233,17 @@ EXCLUDED_TABS = retired_charts.library_pairs()
 # month (routine bitcoin-monthly-returns-monthly-update). The library PNG is a
 # Python render of the sheet's displayed values; Monday's exporter skips the
 # tab because it is chartless. Script: /workspace/btc_monthly_returns_table/render.py.
+# ("bot3", 1088933824) is "SPCX Largest Shareholders" in My Bot's Sheets: no
+# native chart. A top-10 13F institutional holders table (Q3 2026 vs Q2 2026,
+# valued at the latest close). The sheet is refreshed on the same quarterly
+# cadence as MSTR Largest Shareholders (the 17th of February, May, August and
+# November, a couple of days after the 13F deadline). Notes:
+# /workspace/spcx_holders/REFRESH.md. The library PNG is a Python render of
+# the sheet's displayed values in Mark's table style; Monday's exporter skips
+# the tab because it is chartless. KEEP_MANUAL_PNGS still blocks any import
+# from overwriting the PNG. The tab is real, so the catalog row is not
+# sheetless and Open in Sheets stays on. Script:
+# /workspace/spcx_holders/chartmaker_png/render.py.
 # ("bot3", 9000000005) is "Bitcoin treasury companies: monthly net BTC flows":
 # Steve's monthly Python render of aggregate net BTC bought minus sold, Dec
 # 2024 through the latest complete month, from CoinGecko's public treasury
@@ -296,6 +307,7 @@ PINNED_TABS = {
     ("bot3", 1284634184): "TSLA Energy Gross Margin",
     ("bot3", 1898460187): "TSLA Energy Revenue",
     ("bot3", 1146551181): "Bitcoin Monthly returns",
+    ("bot3", 1088933824): "SPCX Largest Shareholders",
     ("bot3", 9000000005): "Bitcoin treasury companies: monthly net BTC flows",
     ("bot3", 9000000006): "November Firearm Background Checks (NSSF-Adjusted NICS)",
     ("bot3", 9000000007): "Monthly Firearm Background Checks (NSSF-Adjusted NICS)",
@@ -1130,6 +1142,7 @@ def self_test():
     assert ("bot3", 797114604) in live  # NASDAQ Returns by Year
     assert ("bot3", 819961031) in live  # BTC Returns by Year
     assert ("bot3", 1146551181) in live  # Bitcoin Monthly returns
+    assert ("bot3", 1088933824) in live  # SPCX Largest Shareholders
     assert ("bot3", 573914758) in live  # TSLA Quarterly Deliveries
     assert ("bot3", 514941984) in live  # TSLA CapEx
     assert ("bot3", 1284634184) in live  # TSLA Energy Gross Margin
