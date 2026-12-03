@@ -6,7 +6,7 @@
   "sheet": "BTCTC Top 100",
   "gid": 73825060,
   "description": "Top 100 corporate bitcoin holdings from the BTCTC Top 100 tab of My Bot's Sheets. USD value is BTC times a live BTC price and is not part of this file.",
-  "fetchedAt": "2026-12-02T16:26:32Z",
+  "fetchedAt": "2026-12-03T16:26:33Z",
   "supply": 21000000,
   "companies": [
     {
@@ -248,7 +248,7 @@
       "name": "Next Technology Holding Inc.",
       "ticker": "NXTT",
       "country": "CN",
-      "change": "-799",
+      "change": null,
       "btc": 4534,
       "asOf": "2026-11-29",
       "source": "SEC Form 8-K (filed 2026-12-01)",
@@ -354,10 +354,10 @@
       "country": "US",
       "change": null,
       "btc": 2899,
-      "asOf": "2026-09-02",
-      "source": "SEC Form 6-K Ex.99.1 1H2026 results press release (filed 2026-09-02)",
+      "asOf": "2026-09-30",
+      "source": "SEC Form 6-K Ex.99.1 Q3 2026 results press release (filed 2026-12-03)",
       "sourceLabel": "SEC 6-K",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1808110/000121390026096455/ea030422501ex99-1.htm",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1808110/000121390026126191/ea031425301ex99-1.htm",
       "notes": null
     },
     {
@@ -469,7 +469,7 @@
       "name": "Remixpoint",
       "ticker": "3825.T",
       "country": "JP",
-      "change": "+2",
+      "change": null,
       "btc": 1514,
       "asOf": "2026-12-02",
       "source": "TSE timely disclosure (JPX TDnet PDF, 2026-12-02)",
