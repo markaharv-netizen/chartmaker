@@ -238,12 +238,13 @@ EXCLUDED_TABS = retired_charts.library_pairs()
 # valued at the latest close). The sheet is refreshed on the same quarterly
 # cadence as MSTR Largest Shareholders (the 17th of February, May, August and
 # November, a couple of days after the 13F deadline). Notes:
-# /workspace/spcx_holders/REFRESH.md. The library PNG is a Python render of
-# the sheet's displayed values in Mark's table style; Monday's exporter skips
-# the tab because it is chartless. KEEP_MANUAL_PNGS still blocks any import
-# from overwriting the PNG. The tab is real, so the catalog row is not
-# sheetless and Open in Sheets stays on. Script:
-# /workspace/spcx_holders/chartmaker_png/render.py.
+# /workspace/spcx_holders/REFRESH.md. The library PNG is Steve's dark
+# "Who Owns SpaceX (SPCX)?" card from /workspace/spcx_holders/png_x.py.
+# Never replace it with a plain sheet-table render. STYLE_LOCKED_PNGS and
+# KEEP_MANUAL_PNGS block the importer, thumbs, and Charts of the day from
+# swapping in another image. Monday's exporter already skips the tab because
+# it is chartless. The tab is real, so the catalog row is not sheetless and
+# Open in Sheets stays on.
 # ("bot3", 9000000005) is "Bitcoin treasury companies: monthly net BTC flows":
 # Steve's monthly Python render of aggregate net BTC bought minus sold, Dec
 # 2024 through the latest complete month, from CoinGecko's public treasury
@@ -277,6 +278,24 @@ EXCLUDED_TABS = retired_charts.library_pairs()
 # footnote or watermark. Steve refreshes /workspace/nics/nics_monthly.png
 # on the 3rd of each month and pings after each re-render; Chartmaker is
 # not wired into a routine. Same script as 9000000006.
+# Library PNGs that must stay in a specific rendered style. Chartmaker must
+# never replace these with a native Sheets table export or a generic table
+# render: the Monday importer (KEEP_MANUAL_PNGS also lists them), the thumbs
+# script, and Charts of the day all honor this set.
+# ("bot3", 1088933824) is Steve's dark "Who Owns SpaceX (SPCX)?" card
+# (/workspace/spcx_holders/png_x.py). Mark asked that Chartmaker keep this
+# format when the chart or the site is updated.
+STYLE_LOCKED_PNGS = {
+    ("bot3", 1088933824),  # SPCX Largest Shareholders (Steve's Who Owns SpaceX card)
+}
+
+def style_locked(book, gid):
+    """True when the library PNG for this tab must keep its locked style."""
+    try:
+        return (str(book), int(gid)) in STYLE_LOCKED_PNGS
+    except (TypeError, ValueError):
+        return False
+
 # A later catalog rebuild must not drop these.
 PINNED_TABS = {
     ("bot3", 874288811): "Central Bank Ranking",

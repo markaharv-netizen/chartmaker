@@ -380,6 +380,15 @@ def publish(repo, chosen, dry):
     for t in tabs:
         key = (t["book"], int(t["gid"]))
         cands = chosen.get(key) or []
+        # Style-locked tabs keep Steve's (or other locked) library PNG.
+        # Ignore Drive exports or table renders from --from-dir / --from-cotd;
+        # rebuild the thumb only from static/sheets/full/<book>/<gid>.png.
+        if sheets_catalog.style_locked(t["book"], t["gid"]):
+            lib = os.path.join(repo, "static", "sheets", "full", str(t["book"]), "%d.png" % int(t["gid"]))
+            if os.path.isfile(lib) and os.path.getsize(lib) > 0:
+                cands = [{"path": lib, "how": "library"}]
+            else:
+                cands = []
         if not cands: continue
         if chart1_untitled(t):
             print("skip %s / %s (untitled chart)" % (t["book"], t["tab"]))
