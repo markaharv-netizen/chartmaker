@@ -1,11 +1,13 @@
-"""SPCX Largest Shareholders must show a table PNG in the Sheets library.
+"""SPCX Largest Shareholders must show Steve's styled PNG in the Sheets library.
 
 The My Bot's Sheets tab (gid 1088933824) has no native chart, so Chartmaker
-used to render it as a TABLE placeholder. The library now serves a Python
-render of the sheet's displayed values. Monday's exporter skips the tab
-because it is chartless; KEEP_MANUAL_PNGS still blocks any import from
-overwriting the PNG. The tab is real, so it is not sheetless and Open in
-Sheets stays on. Pin it so a truncated dump cannot drop it.
+used to render it as a TABLE placeholder. The library serves Steve's dark
+"Who Owns SpaceX (SPCX)?" card from /workspace/spcx_holders/png_x.py, not a
+plain table render. Monday's exporter skips the tab because it is chartless;
+KEEP_MANUAL_PNGS and STYLE_LOCKED_PNGS block the importer, the thumbs script,
+and Charts of the day from overwriting that card. The tab is real, so it is
+not sheetless and Open in Sheets stays on. Pin it so a truncated dump cannot
+drop it.
 """
 import json
 import os
@@ -70,16 +72,26 @@ class SpcxLargestShareholdersTest(unittest.TestCase):
             self.assertEqual(f.read(8), b"\x89PNG\r\n\x1a\n")
         self.assertLessEqual(os.path.getsize(thumb), 20_000)
 
-    def test_full_png_is_a_wide_table_render(self):
-        from PIL import Image
+    def test_full_png_is_steves_styled_card(self):
+        from PIL import Image, ImageStat
         full = os.path.join(ROOT, "static", "sheets", "full", "bot3", "%d.png" % GID)
         with Image.open(full) as im:
             w, h = im.size
-        self.assertGreater(w, h)
-        self.assertGreaterEqual(w, 2000)
+            luma = ImageStat.Stat(im.convert("L")).mean[0]
+        # Steve's "Who Owns SpaceX (SPCX)?" card is a dark square, not a
+        # wide white table render.
+        self.assertEqual((w, h), (1200, 1200))
+        self.assertLess(luma, 80)
 
     def test_keep_manual_png_blocks_importer(self):
         self.assertIn(("bot3", GID), import_full_pngs.KEEP_MANUAL_PNGS)
+        self.assertTrue(sheets_catalog.style_locked("bot3", GID))
+        self.assertTrue(sheets_catalog.style_locked("bot3", str(GID)))
+        self.assertIn(("bot3", GID), sheets_catalog.STYLE_LOCKED_PNGS)
+        self.assertTrue(import_full_pngs.skip_chart_image(
+            [{"book": "bot3", "gid": GID, "chartList": []}], "bot3", GID, 1))
+        self.assertTrue(import_full_pngs.skip_chart_image(
+            [{"book": "bot3", "gid": GID, "chartList": []}], "bot3", str(GID), 1))
 
     def test_generator_keeps_a_chartless_tab_from_the_dump(self):
         book, rows, hidden, excluded = sheets_catalog.one({
@@ -157,6 +169,99 @@ class SpcxLargestShareholdersTest(unittest.TestCase):
         image = hit.get("image")
         self.assertTrue(image, "COTD card for SPCX Largest Shareholders has no preview image")
         self.assertTrue(os.path.isfile(os.path.join(ROOT, "static", image)), image)
+
+    def test_thumbs_ignores_a_table_export_and_uses_the_library_png(self):
+        import sheets_thumbs
+        from PIL import Image
+        repo = tempfile.mkdtemp(prefix="spcx-holders-thumbs-")
+        try:
+            full_dir = os.path.join(repo, "static", "sheets", "full", "bot3")
+            thumb_dir = os.path.join(repo, "static", "sheets", "thumbs", "bot3")
+            os.makedirs(full_dir)
+            os.makedirs(thumb_dir)
+            src = os.path.join(ROOT, "static", "sheets", "full", "bot3", "%d.png" % GID)
+            shutil.copy2(src, os.path.join(full_dir, "%d.png" % GID))
+            # A white "table export" that would otherwise match by gid name.
+            export_dir = os.path.join(repo, "exports")
+            os.makedirs(export_dir)
+            Image.new("RGB", (800, 400), "white").save(
+                os.path.join(export_dir, "%d.png" % GID), "PNG")
+            cat_dir = os.path.join(repo, "static", "sheets")
+            catalog = {
+                "books": [{"id": "bot3", "name": "My Bot's Sheets", "spreadsheetId": BOT3}],
+                "tabs": [{
+                    "book": "bot3", "tab": TAB, "gid": GID,
+                    "charts": [], "chartList": [],
+                    "thumb": "sheets/thumbs/bot3/%d.jpg" % GID,
+                }],
+            }
+            with open(os.path.join(cat_dir, "catalog.json"), "w", encoding="utf-8") as f:
+                json.dump(catalog, f)
+            chosen = {( "bot3", GID): [{
+                "path": os.path.join(export_dir, "%d.png" % GID),
+                "how": "gid",
+            }]}
+            sheets_thumbs.publish(repo, chosen, dry=False)
+            thumb = os.path.join(thumb_dir, "%d.jpg" % GID)
+            self.assertTrue(os.path.isfile(thumb))
+            with Image.open(thumb) as im:
+                from PIL import ImageStat
+                luma = ImageStat.Stat(im.convert("L")).mean[0]
+                self.assertEqual(im.size[0], im.size[1])
+                self.assertLess(luma, 80)
+        finally:
+            shutil.rmtree(repo, ignore_errors=True)
+
+    def test_cotd_ignores_a_png_override_and_uses_the_library_file(self):
+        import cotd_build
+        from PIL import Image, ImageStat
+        repo = tempfile.mkdtemp(prefix="spcx-holders-cotd-")
+        try:
+            full_dir = os.path.join(repo, "static", "sheets", "full", "bot3")
+            os.makedirs(full_dir)
+            src = os.path.join(ROOT, "static", "sheets", "full", "bot3", "%d.png" % GID)
+            shutil.copy2(src, os.path.join(full_dir, "%d.png" % GID))
+            cat_dir = os.path.join(repo, "static", "sheets")
+            os.makedirs(cat_dir, exist_ok=True)
+            catalog = {
+                "generated": "2099-01-01T00:00:00Z",
+                "books": [{"id": "bot3", "name": "My Bot's Sheets", "spreadsheetId": BOT3}],
+                "tabs": [{
+                    "book": "bot3", "tab": TAB, "gid": GID,
+                    "charts": [], "chartList": [],
+                }],
+            }
+            with open(os.path.join(cat_dir, "catalog.json"), "w", encoding="utf-8") as f:
+                json.dump(catalog, f)
+            fake = os.path.join(repo, "plain_table.png")
+            Image.new("RGB", (800, 400), "white").save(fake, "PNG")
+            cotd_build.publish({
+                "date": "2099-06-01",
+                "theme": "test",
+                "items": [{
+                    "sheet": "My Bot's Sheets",
+                    "spreadsheetId": BOT3,
+                    "book": "bot3",
+                    "tab": TAB,
+                    "gid": GID,
+                    "title": TAB,
+                    "kind": "table",
+                    "chart_n": 1,
+                    "png": fake,
+                }],
+            }, repo, 0)
+            dest = os.path.join(repo, "static", "cotd", "2099-06-01", "01.png")
+            self.assertTrue(os.path.isfile(dest))
+            with Image.open(dest) as im:
+                luma = ImageStat.Stat(im.convert("L")).mean[0]
+                # Letterboxed onto the 1600x900 COTD canvas, but still dark
+                # in the card area — not a white table.
+                self.assertLess(luma, 160)
+                px = im.getpixel((800, 450))
+                self.assertLess(sum(px) / 3, 80)
+        finally:
+            shutil.rmtree(repo, ignore_errors=True)
+
 
 
 if __name__ == "__main__":

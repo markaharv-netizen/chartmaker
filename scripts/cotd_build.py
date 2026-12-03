@@ -732,7 +732,12 @@ def publish(P, repo, keep_old):
         key = pick_chart_key(x)
         src = str(x.get("png") or "").strip()
         from_library = False
-        if not src and key:
+        # Style-locked tabs always use the committed library PNG, even when a
+        # pick or item names another file (for example a plain table render).
+        if key and sheets_catalog.style_locked(key[0], key[1]):
+            src = library_preview(repo, key[0], key[1], key[2] or 1) or ""
+            from_library = bool(src)
+        elif not src and key:
             src = library_preview(repo, key[0], key[1], key[2] or 1) or ""
             from_library = bool(src)
         if from_library and src and file_is_blank(src):

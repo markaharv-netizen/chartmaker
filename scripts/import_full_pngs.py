@@ -53,6 +53,10 @@ CHART_SUFFIX = re.compile(r"\s+\((\d{1,2})\)(?=(?:\s+\d{4}-\d{2}-\d{2})?\.png$)"
 # by Year (bot3 797114604), BTC Returns by Year (bot3 819961031), and
 # Bitcoin Monthly returns (bot3 1146551181) are chartless, so the exporter
 # already skips them;
+# bot3 1088933824 ("SPCX Largest Shareholders") is also chartless; its
+# library PNG is Steve's dark "Who Owns SpaceX (SPCX)?" card and is
+# style-locked (sheets_catalog.STYLE_LOCKED_PNGS). Never import a plain
+# table render over it.
 # this tab has a native chart that would otherwise replace the
 # weekly render at static/sheets/full/bot3/197035552.png.
 # bot2 855902063 has an unstyled native chart; its library PNG is Steve's
@@ -154,7 +158,7 @@ KEEP_MANUAL_PNGS = {
     ("bot3", 514941984),  # TSLA CapEx (Python render)
     ("bot3", 1284634184),  # TSLA Energy Gross Margin (Python render)
     ("bot3", 1898460187),  # TSLA Energy Revenue (Python render)
-    ("bot3", 1088933824),  # SPCX Largest Shareholders (Python table render)
+    ("bot3", 1088933824),  # SPCX Largest Shareholders (Steve's Who Owns SpaceX card; style-locked)
 }
 
 
