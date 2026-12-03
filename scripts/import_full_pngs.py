@@ -154,6 +154,7 @@ KEEP_MANUAL_PNGS = {
     ("bot3", 514941984),  # TSLA CapEx (Python render)
     ("bot3", 1284634184),  # TSLA Energy Gross Margin (Python render)
     ("bot3", 1898460187),  # TSLA Energy Revenue (Python render)
+    ("bot3", 1088933824),  # SPCX Largest Shareholders (Python table render)
 }
 
 
