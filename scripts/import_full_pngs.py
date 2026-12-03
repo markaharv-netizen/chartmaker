@@ -57,6 +57,10 @@ CHART_SUFFIX = re.compile(r"\s+\((\d{1,2})\)(?=(?:\s+\d{4}-\d{2}-\d{2})?\.png$)"
 # library PNG is Steve's dark "Who Owns SpaceX (SPCX)?" card and is
 # style-locked (sheets_catalog.STYLE_LOCKED_PNGS). Never import a plain
 # table render over it.
+# bot3 55678636 ("TSLA Largest Shareholders") and bot3 723768963
+# ("BTC ETF Largest Holders") are the same: chartless, style-locked
+# Steve dark cards ("Who Owns Tesla (TSLA)?" and "Who Owns Bitcoin on
+# Wall Street?"). Never import a plain table render over them.
 # this tab has a native chart that would otherwise replace the
 # weekly render at static/sheets/full/bot3/197035552.png.
 # bot2 855902063 has an unstyled native chart; its library PNG is Steve's
@@ -159,6 +163,8 @@ KEEP_MANUAL_PNGS = {
     ("bot3", 1284634184),  # TSLA Energy Gross Margin (Python render)
     ("bot3", 1898460187),  # TSLA Energy Revenue (Python render)
     ("bot3", 1088933824),  # SPCX Largest Shareholders (Steve's Who Owns SpaceX card; style-locked)
+    ("bot3", 55678636),  # TSLA Largest Shareholders (Steve's Who Owns Tesla card; style-locked)
+    ("bot3", 723768963),  # BTC ETF Largest Holders (Steve's Who Owns Bitcoin card; style-locked)
 }
 
 

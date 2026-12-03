@@ -245,6 +245,29 @@ EXCLUDED_TABS = retired_charts.library_pairs()
 # swapping in another image. Monday's exporter already skips the tab because
 # it is chartless. The tab is real, so the catalog row is not sheetless and
 # Open in Sheets stays on.
+# ("bot3", 55678636) is "TSLA Largest Shareholders" in My Bot's Sheets: no
+# native chart. A top-10 13F institutional holders table (Q3 2026 vs Q2
+# 2026, valued at the latest close). Same quarterly cadence as MSTR /
+# SPCX Largest Shareholders (the 17th of February, May, August and
+# November). Notes: /workspace/tsla_holders/REFRESH.md. The library PNG
+# is Steve's dark "Who Owns Tesla (TSLA)?" card from
+# /workspace/tsla_holders/png_x.py. Never replace it with a plain
+# sheet-table render. STYLE_LOCKED_PNGS and KEEP_MANUAL_PNGS block the
+# importer, thumbs, and Charts of the day from swapping in another
+# image. Monday's exporter already skips the tab because it is
+# chartless. The tab is real, so the catalog row is not sheetless and
+# Open in Sheets stays on.
+# ("bot3", 723768963) is "BTC ETF Largest Holders" in My Bot's Sheets:
+# no native chart. A top-10 13F table of US spot bitcoin ETF holdings
+# converted to BTC (Q3 2026 vs Q2 2026, valued at the latest BTC close).
+# Same quarterly cadence. Notes: /workspace/btc_etf_holders/REFRESH.md.
+# The library PNG is Steve's dark "Who Owns Bitcoin on Wall Street?"
+# card from /workspace/btc_etf_holders/png_x.py. Never replace it with
+# a plain sheet-table render. STYLE_LOCKED_PNGS and KEEP_MANUAL_PNGS
+# block the importer, thumbs, and Charts of the day from swapping in
+# another image. Monday's exporter already skips the tab because it is
+# chartless. The tab is real, so the catalog row is not sheetless and
+# Open in Sheets stays on.
 # ("bot3", 9000000005) is "Bitcoin treasury companies: monthly net BTC flows":
 # Steve's monthly Python render of aggregate net BTC bought minus sold, Dec
 # 2024 through the latest complete month, from CoinGecko's public treasury
@@ -285,8 +308,14 @@ EXCLUDED_TABS = retired_charts.library_pairs()
 # ("bot3", 1088933824) is Steve's dark "Who Owns SpaceX (SPCX)?" card
 # (/workspace/spcx_holders/png_x.py). Mark asked that Chartmaker keep this
 # format when the chart or the site is updated.
+# ("bot3", 55678636) is Steve's dark "Who Owns Tesla (TSLA)?" card
+# (/workspace/tsla_holders/png_x.py). Same rule.
+# ("bot3", 723768963) is Steve's dark "Who Owns Bitcoin on Wall Street?"
+# card (/workspace/btc_etf_holders/png_x.py). Same rule.
 STYLE_LOCKED_PNGS = {
     ("bot3", 1088933824),  # SPCX Largest Shareholders (Steve's Who Owns SpaceX card)
+    ("bot3", 55678636),  # TSLA Largest Shareholders (Steve's Who Owns Tesla card)
+    ("bot3", 723768963),  # BTC ETF Largest Holders (Steve's Who Owns Bitcoin card)
 }
 
 def style_locked(book, gid):
