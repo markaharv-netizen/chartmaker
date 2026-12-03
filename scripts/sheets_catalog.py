@@ -268,6 +268,18 @@ EXCLUDED_TABS = retired_charts.library_pairs()
 # another image. Monday's exporter already skips the tab because it is
 # chartless. The tab is real, so the catalog row is not sheetless and
 # Open in Sheets stays on.
+# ("bot3", 1496030446) is "MSTR Largest Shareholders" in My Bot's Sheets: no
+# native chart. A top-10 13F institutional holders table (Q3 2026 vs Q2
+# 2026, valued at the latest close). Refreshed on the 17th of February,
+# May, August and November, a couple of days after the 13F deadline.
+# Notes: /workspace/mstr_holders/REFRESH.md. The library PNG is Steve's
+# dark "Who Owns Strategy (MSTR)?" card from
+# /workspace/mstr_holders/png_x_v3.py. Never replace it with a plain
+# sheet-table render (including render.py, png.py, or png_q3.py).
+# STYLE_LOCKED_PNGS and KEEP_MANUAL_PNGS block the importer, thumbs, and
+# Charts of the day from swapping in another image. Monday's exporter
+# already skips the tab because it is chartless. The tab is real, so the
+# catalog row is not sheetless and Open in Sheets stays on.
 # ("bot3", 9000000005) is "Bitcoin treasury companies: monthly net BTC flows":
 # Steve's monthly Python render of aggregate net BTC bought minus sold, Dec
 # 2024 through the latest complete month, from CoinGecko's public treasury
@@ -312,10 +324,13 @@ EXCLUDED_TABS = retired_charts.library_pairs()
 # (/workspace/tsla_holders/png_x.py). Same rule.
 # ("bot3", 723768963) is Steve's dark "Who Owns Bitcoin on Wall Street?"
 # card (/workspace/btc_etf_holders/png_x.py). Same rule.
+# ("bot3", 1496030446) is Steve's dark "Who Owns Strategy (MSTR)?" card
+# (/workspace/mstr_holders/png_x_v3.py). Same rule.
 STYLE_LOCKED_PNGS = {
     ("bot3", 1088933824),  # SPCX Largest Shareholders (Steve's Who Owns SpaceX card)
     ("bot3", 55678636),  # TSLA Largest Shareholders (Steve's Who Owns Tesla card)
     ("bot3", 723768963),  # BTC ETF Largest Holders (Steve's Who Owns Bitcoin card)
+    ("bot3", 1496030446),  # MSTR Largest Shareholders (Steve's Who Owns Strategy card)
 }
 
 def style_locked(book, gid):
