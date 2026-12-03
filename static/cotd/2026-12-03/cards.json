@@ -2,48 +2,59 @@
  "date": "2026-12-03",
  "items": [
   {
-   "book": "bot3",
-   "gid": 1898876351,
+   "book": "bot1",
+   "gid": 1810990664,
    "chart_n": 1,
-   "tab": "Bitcoin ETF Inflows and Outflows",
-   "title": "US Spot Bitcoin ETF Daily Net Flows ($ millions)",
+   "tab": "139 BTC MVRV",
+   "title": "Bitcoin MVRV: market value ÷ realized value (on-chain cost basis)",
    "kind": "chart",
    "section": "picks",
-   "description": "Daily net flows into US spot bitcoin ETFs, November 2 to November 27, 2026. Only 2 of 19 sessions had inflows, and net outflows totaled about $5.8 billion over the stretch.",
-   "reason": "Spot bitcoin ETFs took in $190 million on December 2, ending a 10-session outflow streak, yet bitcoin still slid below $58,000 this morning."
+   "description": "Bitcoin's MVRV ratio (market cap divided by realized cap, the on-chain cost basis of every coin) with the BTC price, weekly since 2019. The sheet's readings in late October and early November were about 1.4, with an implied realized price near $54,000.",
+   "reason": "Bitcoin fell below $52,000 today and briefly reached its realized price for the first time since 2023, so MVRV is near 1. It was last there in the 2022–23 bottom."
   },
   {
    "book": "bot2",
-   "gid": 847213730,
+   "gid": 1285597519,
    "chart_n": 1,
-   "tab": "8 MSTR BTC cost by year",
-   "title": "What Strategy paid for its bitcoin, by year: 2025's $99,819 average is 14% underwater",
+   "tab": "12 ETF vs company BTC cost basis",
+   "title": "Aggregate cost basis: US spot ETFs vs. public companies",
    "kind": "chart",
    "section": "picks",
-   "description": "Strategy's average price paid per bitcoin by purchase year: about $16K in 2020, $85K in 2024, $99.8K in 2025 and $78.3K in 2026 year to date, with the October 6 BTC close (about $85.6K) as a reference line.",
-   "reason": "With bitcoin under $60,000, every year of Strategy buying since 2024 is now underwater, and MSTR was reported down sharply premarket today."
+   "description": "Average cost per bitcoin for all US spot ETFs and all public companies, weekly, against the BTC price. As of Oct 14, 2026, ETFs held 1.30M BTC at a $76,645 average and public companies 1.30M BTC at $78,881.",
+   "reason": "With BTC trading around $52,000–54,000 today, both groups of buyers are about 30% underwater on average. Strategy shares fell about 15% premarket as the drop deepened."
   },
   {
    "book": "bot1",
-   "gid": 62435828,
+   "gid": 762190162,
    "chart_n": 1,
-   "tab": "310 Tesla price-to-sales",
-   "title": "Tesla price-to-sales (market cap ÷ trailing 4-quarter revenue), weekly since 2019",
+   "tab": "82 TSLA vs Mag 7",
+   "title": "Tesla vs the rest of the Magnificent 7 since end-2022 (rebased to 100)",
    "kind": "chart",
    "section": "picks",
-   "description": "Tesla market cap divided by trailing four-quarter revenue, weekly since 2019. It peaked at 29.6x in January 2021 and was 13.7x on November 6, 2026.",
-   "reason": "Tesla holds its annual shareholder meeting today while Bloomberg argues Tesla's expensive stock means SpaceX could overpay in a merger."
+   "description": "Tesla against an equal-weight average of the other six Magnificent 7 stocks and the Nasdaq-100, weekly, rebased to 100 at the end of 2022. On Oct 30, TSLA was at 325 and the other Mag 7 were at 500.",
+   "reason": "Tesla holds its annual shareholder meeting today. Bloomberg reports TSLA has been the best Magnificent 7 performer since Oct 20, when the SpaceX merger talks began, and the companies are said to want terms agreed before Christmas."
   },
   {
    "book": "bot1",
-   "gid": 501922147,
+   "gid": 1628691761,
    "chart_n": 1,
-   "tab": "316 SpaceX capex by segment",
-   "title": "SpaceX capex by segment (USD bn): the AI build-out dwarfs rockets and Starlink",
+   "tab": "108 SPCX vs space stocks",
+   "title": "SpaceX vs other listed space stocks since the SPCX IPO (rebased to 100)",
    "kind": "chart",
    "section": "picks",
-   "description": "SpaceX capital spending by segment: AI (xAI, X) capex was $44.6 billion of about $55 billion in the four quarters to September 30, 2026, vs $5.5 billion for Starlink and $4.8 billion for rockets.",
-   "reason": "SpaceX guided Q4 capex to $35 to $40 billion, and the size of its AI spending is central to the Tesla merger talks dominating today's news."
+   "description": "SpaceX (SPCX) against Rocket Lab and AST SpaceMobile since the June 11, 2026 IPO pricing, rebased to 100. On Oct 30, SPCX was at 100 (its $135 IPO price), Rocket Lab at 48 and AST SpaceMobile at 42.",
+   "reason": "SPCX is trading close to its $135 IPO price ahead of the Dec 8 lock-up expiry, when up to 797.6M more shares can be sold, while Tesla merger talks speed up. Even at its IPO price, SPCX is far ahead of its listed space peers."
+  },
+  {
+   "book": "bot3",
+   "gid": 1832638460,
+   "chart_n": 1,
+   "tab": "Global 10-Year Bonds",
+   "title": "10-Year Government Bond Yields",
+   "kind": "chart",
+   "section": "picks",
+   "description": "10-year government bond yields for the US, UK, Germany, France and Japan, weekly since 2007. In the latest weekly row, the UK was at 5.14%, the US 4.94%, France 4.74%, Germany 3.36% and Japan 2.70%.",
+   "reason": "The US 10-year is trading near 5% today, and futures price in about a 92% chance of a Fed rate hike on Dec 9. Rising yields are also being blamed for some of the selling in bitcoin and gold."
   },
   {
    "book": "bot3",
@@ -64,11 +75,29 @@
    "section": "random"
   },
   {
+   "book": "bot1",
+   "gid": 1307998812,
+   "chart_n": 1,
+   "tab": "211 Big Tech debt for AI",
+   "title": "Borrowing for AI: total debt at each fiscal year end vs the latest quarter",
+   "kind": "chart",
+   "section": "random"
+  },
+  {
    "book": "bot3",
    "gid": 110478647,
    "chart_n": 1,
    "tab": "Prev vol by timeframe",
    "title": "Volatility by Timeframe",
+   "kind": "chart",
+   "section": "random"
+  },
+  {
+   "book": "bot1",
+   "gid": 2133126570,
+   "chart_n": 1,
+   "tab": "96 MSTR vs IBIT",
+   "title": "Strategy vs the iShares Bitcoin ETF since ETF launch (rebased to 100)",
    "kind": "chart",
    "section": "random"
   },
@@ -91,6 +120,15 @@
    "section": "random"
   },
   {
+   "book": "bot1",
+   "gid": 757588511,
+   "chart_n": 1,
+   "tab": "287 DeFi market share by chain",
+   "title": "Ethereum's DeFi dominance: share of total value locked, Ethereum vs Solana vs Tron (month-end)",
+   "kind": "chart",
+   "section": "random"
+  },
+  {
    "book": "bot3",
    "gid": 197035552,
    "chart_n": 1,
@@ -105,6 +143,24 @@
    "chart_n": 2,
    "tab": "US Income vs Outlays",
    "title": "United States Income From Tax vs Spending Items (1971 - 2022)",
+   "kind": "chart",
+   "section": "random"
+  },
+  {
+   "book": "bot2",
+   "gid": 1095486377,
+   "chart_n": 1,
+   "tab": "3 MSTR capital raised",
+   "title": "How Strategy raised $69.5B since 2024: 67% from new MSTR shares (Q1 2024–Q3 2026)",
+   "kind": "chart",
+   "section": "random"
+  },
+  {
+   "book": "bot1",
+   "gid": 1144375750,
+   "chart_n": 1,
+   "tab": "146 USDT vs USDC share",
+   "title": "Stablecoin market share: Tether (USDT) vs USD Coin (USDC)",
    "kind": "chart",
    "section": "random"
   },
@@ -150,6 +206,15 @@
    "chart_n": 1,
    "tab": "SATA Volume Over 100",
    "title": "SATA Daily Volume: Traded Above $100 for 33 consecutive trading days",
+   "kind": "chart",
+   "section": "random"
+  },
+  {
+   "book": "bot1",
+   "gid": 1324885807,
+   "chart_n": 1,
+   "tab": "234 Part-time & second jobs",
+   "title": "Hidden slack: involuntary part-time workers and multiple jobholders as % of employment",
    "kind": "chart",
    "section": "random"
   },
@@ -174,48 +239,59 @@
  ],
  "picks": [
   {
-   "book": "bot3",
-   "gid": 1898876351,
+   "book": "bot1",
+   "gid": 1810990664,
    "chart_n": 1,
-   "tab": "Bitcoin ETF Inflows and Outflows",
-   "title": "US Spot Bitcoin ETF Daily Net Flows ($ millions)",
+   "tab": "139 BTC MVRV",
+   "title": "Bitcoin MVRV: market value ÷ realized value (on-chain cost basis)",
    "kind": "chart",
    "section": "picks",
-   "description": "Daily net flows into US spot bitcoin ETFs, November 2 to November 27, 2026. Only 2 of 19 sessions had inflows, and net outflows totaled about $5.8 billion over the stretch.",
-   "reason": "Spot bitcoin ETFs took in $190 million on December 2, ending a 10-session outflow streak, yet bitcoin still slid below $58,000 this morning."
+   "description": "Bitcoin's MVRV ratio (market cap divided by realized cap, the on-chain cost basis of every coin) with the BTC price, weekly since 2019. The sheet's readings in late October and early November were about 1.4, with an implied realized price near $54,000.",
+   "reason": "Bitcoin fell below $52,000 today and briefly reached its realized price for the first time since 2023, so MVRV is near 1. It was last there in the 2022–23 bottom."
   },
   {
    "book": "bot2",
-   "gid": 847213730,
+   "gid": 1285597519,
    "chart_n": 1,
-   "tab": "8 MSTR BTC cost by year",
-   "title": "What Strategy paid for its bitcoin, by year: 2025's $99,819 average is 14% underwater",
+   "tab": "12 ETF vs company BTC cost basis",
+   "title": "Aggregate cost basis: US spot ETFs vs. public companies",
    "kind": "chart",
    "section": "picks",
-   "description": "Strategy's average price paid per bitcoin by purchase year: about $16K in 2020, $85K in 2024, $99.8K in 2025 and $78.3K in 2026 year to date, with the October 6 BTC close (about $85.6K) as a reference line.",
-   "reason": "With bitcoin under $60,000, every year of Strategy buying since 2024 is now underwater, and MSTR was reported down sharply premarket today."
+   "description": "Average cost per bitcoin for all US spot ETFs and all public companies, weekly, against the BTC price. As of Oct 14, 2026, ETFs held 1.30M BTC at a $76,645 average and public companies 1.30M BTC at $78,881.",
+   "reason": "With BTC trading around $52,000–54,000 today, both groups of buyers are about 30% underwater on average. Strategy shares fell about 15% premarket as the drop deepened."
   },
   {
    "book": "bot1",
-   "gid": 62435828,
+   "gid": 762190162,
    "chart_n": 1,
-   "tab": "310 Tesla price-to-sales",
-   "title": "Tesla price-to-sales (market cap ÷ trailing 4-quarter revenue), weekly since 2019",
+   "tab": "82 TSLA vs Mag 7",
+   "title": "Tesla vs the rest of the Magnificent 7 since end-2022 (rebased to 100)",
    "kind": "chart",
    "section": "picks",
-   "description": "Tesla market cap divided by trailing four-quarter revenue, weekly since 2019. It peaked at 29.6x in January 2021 and was 13.7x on November 6, 2026.",
-   "reason": "Tesla holds its annual shareholder meeting today while Bloomberg argues Tesla's expensive stock means SpaceX could overpay in a merger."
+   "description": "Tesla against an equal-weight average of the other six Magnificent 7 stocks and the Nasdaq-100, weekly, rebased to 100 at the end of 2022. On Oct 30, TSLA was at 325 and the other Mag 7 were at 500.",
+   "reason": "Tesla holds its annual shareholder meeting today. Bloomberg reports TSLA has been the best Magnificent 7 performer since Oct 20, when the SpaceX merger talks began, and the companies are said to want terms agreed before Christmas."
   },
   {
    "book": "bot1",
-   "gid": 501922147,
+   "gid": 1628691761,
    "chart_n": 1,
-   "tab": "316 SpaceX capex by segment",
-   "title": "SpaceX capex by segment (USD bn): the AI build-out dwarfs rockets and Starlink",
+   "tab": "108 SPCX vs space stocks",
+   "title": "SpaceX vs other listed space stocks since the SPCX IPO (rebased to 100)",
    "kind": "chart",
    "section": "picks",
-   "description": "SpaceX capital spending by segment: AI (xAI, X) capex was $44.6 billion of about $55 billion in the four quarters to September 30, 2026, vs $5.5 billion for Starlink and $4.8 billion for rockets.",
-   "reason": "SpaceX guided Q4 capex to $35 to $40 billion, and the size of its AI spending is central to the Tesla merger talks dominating today's news."
+   "description": "SpaceX (SPCX) against Rocket Lab and AST SpaceMobile since the June 11, 2026 IPO pricing, rebased to 100. On Oct 30, SPCX was at 100 (its $135 IPO price), Rocket Lab at 48 and AST SpaceMobile at 42.",
+   "reason": "SPCX is trading close to its $135 IPO price ahead of the Dec 8 lock-up expiry, when up to 797.6M more shares can be sold, while Tesla merger talks speed up. Even at its IPO price, SPCX is far ahead of its listed space peers."
+  },
+  {
+   "book": "bot3",
+   "gid": 1832638460,
+   "chart_n": 1,
+   "tab": "Global 10-Year Bonds",
+   "title": "10-Year Government Bond Yields",
+   "kind": "chart",
+   "section": "picks",
+   "description": "10-year government bond yields for the US, UK, Germany, France and Japan, weekly since 2007. In the latest weekly row, the UK was at 5.14%, the US 4.94%, France 4.74%, Germany 3.36% and Japan 2.70%.",
+   "reason": "The US 10-year is trading near 5% today, and futures price in about a 92% chance of a Fed rate hike on Dec 9. Rising yields are also being blamed for some of the selling in bitcoin and gold."
   }
  ],
  "random": [
@@ -238,11 +314,29 @@
    "section": "random"
   },
   {
+   "book": "bot1",
+   "gid": 1307998812,
+   "chart_n": 1,
+   "tab": "211 Big Tech debt for AI",
+   "title": "Borrowing for AI: total debt at each fiscal year end vs the latest quarter",
+   "kind": "chart",
+   "section": "random"
+  },
+  {
    "book": "bot3",
    "gid": 110478647,
    "chart_n": 1,
    "tab": "Prev vol by timeframe",
    "title": "Volatility by Timeframe",
+   "kind": "chart",
+   "section": "random"
+  },
+  {
+   "book": "bot1",
+   "gid": 2133126570,
+   "chart_n": 1,
+   "tab": "96 MSTR vs IBIT",
+   "title": "Strategy vs the iShares Bitcoin ETF since ETF launch (rebased to 100)",
    "kind": "chart",
    "section": "random"
   },
@@ -265,6 +359,15 @@
    "section": "random"
   },
   {
+   "book": "bot1",
+   "gid": 757588511,
+   "chart_n": 1,
+   "tab": "287 DeFi market share by chain",
+   "title": "Ethereum's DeFi dominance: share of total value locked, Ethereum vs Solana vs Tron (month-end)",
+   "kind": "chart",
+   "section": "random"
+  },
+  {
    "book": "bot3",
    "gid": 197035552,
    "chart_n": 1,
@@ -279,6 +382,24 @@
    "chart_n": 2,
    "tab": "US Income vs Outlays",
    "title": "United States Income From Tax vs Spending Items (1971 - 2022)",
+   "kind": "chart",
+   "section": "random"
+  },
+  {
+   "book": "bot2",
+   "gid": 1095486377,
+   "chart_n": 1,
+   "tab": "3 MSTR capital raised",
+   "title": "How Strategy raised $69.5B since 2024: 67% from new MSTR shares (Q1 2024–Q3 2026)",
+   "kind": "chart",
+   "section": "random"
+  },
+  {
+   "book": "bot1",
+   "gid": 1144375750,
+   "chart_n": 1,
+   "tab": "146 USDT vs USDC share",
+   "title": "Stablecoin market share: Tether (USDT) vs USD Coin (USDC)",
    "kind": "chart",
    "section": "random"
   },
@@ -324,6 +445,15 @@
    "chart_n": 1,
    "tab": "SATA Volume Over 100",
    "title": "SATA Daily Volume: Traded Above $100 for 33 consecutive trading days",
+   "kind": "chart",
+   "section": "random"
+  },
+  {
+   "book": "bot1",
+   "gid": 1324885807,
+   "chart_n": 1,
+   "tab": "234 Part-time & second jobs",
+   "title": "Hidden slack: involuntary part-time workers and multiple jobholders as % of employment",
    "kind": "chart",
    "section": "random"
   },
