@@ -84,6 +84,31 @@ EXCLUDED_TABS = retired_charts.library_pairs()
 # The gid is reserved above Google's int32 sheetId max (SYNTHETIC_GID_MIN), so
 # it cannot collide with a real tab. KEEP_MANUAL_PNGS blocks any import from
 # overwriting the PNG. The catalog row is sheetless so Open in Sheets is hidden.
+# ("bot3", 9000000008) is "Tesla Robotaxi service area vs the 50 states":
+# Steve's weekly Python ranked table of Tesla Robotaxi geofence size vs the
+# official total area of each of the 50 U.S. states (Census Bureau 2010
+# measurements). There is no Google Sheet tab. The gid is reserved above
+# Google's int32 sheetId max (SYNTHETIC_GID_MIN), so it cannot collide with
+# a real tab. KEEP_MANUAL_PNGS blocks any import from overwriting the PNG.
+# The catalog row is sheetless so Open in Sheets is hidden. Steve refreshes
+# /workspace/robotaxi_area/robotaxi_vs_states.png in place every Saturday
+# around 10:17 AM ET. Chartmaker never runs or edits
+# /workspace/robotaxi_area/render_states.py. This is not bot3 gid
+# 9000000001 ("Tesla Robotaxi service area (sq mi)"), which is the time
+# series of the same geofence.
+# ("bot3", 9000000009) is "Tesla Robotaxi service area vs countries":
+# Steve's weekly Python ranked table of Tesla Robotaxi geofence size vs the
+# surface area of the 193 UN member states (World Bank AG.SRF.TOTL.K2,
+# converted to square miles). The chart shows the 12 countries just above
+# and the 12 just below Robotaxi. There is no Google Sheet tab. The gid is
+# reserved above Google's int32 sheetId max (SYNTHETIC_GID_MIN), so it
+# cannot collide with a real tab. KEEP_MANUAL_PNGS blocks any import from
+# overwriting the PNG. The catalog row is sheetless so Open in Sheets is
+# hidden. Steve refreshes /workspace/robotaxi_area/robotaxi_vs_countries.png
+# in place every Saturday around 10:17 AM ET. Chartmaker never runs or
+# edits /workspace/robotaxi_area/render_countries.py. This is not bot3 gid
+# 9000000001 (the service-area time series) or 9000000008 (vs the 50
+# states).
 # ("bot3", 9000000002) is "Strategy's accretive swaps, week by week": Steve's
 # weekly Python render of Strategy's Net BTC per Share accretion from 8-K-
 # reported swaps. There is no Google Sheet tab. The gid is reserved above
@@ -250,6 +275,8 @@ PINNED_TABS = {
     ("bot2", 855902063): "94 BTC treasury monthly flows",
     ("bot3", 1408701012): "Waymo vs Tesla Texas",
     ("bot3", 9000000001): "Tesla Robotaxi service area (sq mi)",
+    ("bot3", 9000000008): "Tesla Robotaxi service area vs the 50 states",
+    ("bot3", 9000000009): "Tesla Robotaxi service area vs countries",
     ("bot3", 9000000002): "Strategy's accretive swaps, week by week",
     ("bot3", 9000000003): "Hyperscaler free cash flow (incl. SpaceX)",
     ("bot3", 9000000004): "Founder-CEO Tier List",
@@ -281,6 +308,8 @@ SYNTHETIC_GID_MIN = 2147483648
 # sheetless flag (so Open in Sheets is hidden). The value is the chart title.
 SHEETLESS_TABS = {
     ("bot3", 9000000001): "Tesla Robotaxi service area (sq mi)",
+    ("bot3", 9000000008): "Tesla Robotaxi service area vs the 50 states",
+    ("bot3", 9000000009): "Tesla Robotaxi service area vs countries",
     ("bot3", 9000000002): "Strategy's accretive swaps, week by week",
     ("bot3", 9000000003): "Hyperscaler free cash flow (incl. SpaceX)",
     ("bot3", 9000000004): "Founder-CEO Tier List",
@@ -1076,6 +1105,8 @@ def self_test():
     assert ("bot2", 855902063) in live  # 94 BTC treasury monthly flows
     assert ("bot3", 1408701012) in live  # Waymo vs Tesla Texas
     assert ("bot3", 9000000001) in live  # Tesla Robotaxi service area (sq mi)
+    assert ("bot3", 9000000008) in live  # Tesla Robotaxi service area vs the 50 states
+    assert ("bot3", 9000000009) in live  # Tesla Robotaxi service area vs countries
     assert ("bot3", 9000000002) in live  # Strategy's accretive swaps, week by week
     assert ("bot3", 9000000003) in live  # Hyperscaler free cash flow (incl. SpaceX)
     assert ("bot3", 9000000004) in live  # Founder-CEO Tier List
@@ -1096,10 +1127,10 @@ def self_test():
     assert ("bot3", 922821390) in live  # Nasdaq-100 Forward PE
     assert ("bot2", 73869283) in live  # 93 BTC treasury buys vs sales
     assert ("bot3", 1608741572) in live  # Bitcoin ETFs Weekly Flows (Python render, published)
-    assert len(cat["tabs"]) == 377, len(cat["tabs"])
+    assert len(cat["tabs"]) == 379, len(cat["tabs"])
     assert sum(1 for t in cat["tabs"] if t.get("book") == "bot1") == 188
     assert sum(1 for t in cat["tabs"] if t.get("book") == "bot2") == 80
-    assert sum(1 for t in cat["tabs"] if t.get("book") == "bot3") == 109
+    assert sum(1 for t in cat["tabs"] if t.get("book") == "bot3") == 111
     assert ("bot1", 1538787023) not in live  # 238 Health care job gains (retired 2026-11-30)
     assert ("bot1", 1358538622) not in live  # 208 Depreciation vs revenue (retired 2026-11-30)
     assert ("bot2", 640768342) not in live  # 54 Tesla vs legacy stocks 2026 YTD (retired 2026-11-30)
