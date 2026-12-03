@@ -946,7 +946,7 @@ def self_test():
     assert pick_excluded({"spreadsheetId": bot1, "gid": 1718545259})  # 54 Trimmed vs core PCE (retired 2026-11-28)
     assert pick_excluded({"spreadsheetId": bot1, "gid": 829703707})  # 18 Electricity vs CPI (retired 2026-11-23)
     assert not pick_excluded({"spreadsheetId": bot1, "gid": 1892662496})  # 68 Trade balance % GDP
-    assert not pick_excluded({"spreadsheetId": bot1, "gid": 1167074374})  # 299 Real yield vs breakeven
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 1167074374})  # 299 Real yield vs breakeven (retired 2026-12-03)
     assert pick_excluded({"spreadsheetId": bot1, "gid": 1027143376})  # 97 MSTR vol vs BTC vol (retired 2026-11-25)
     assert pick_excluded({"spreadsheetId": bot1, "gid": 477622448})  # 240 Real federal minimum wage (retired 2026-11-26)
     assert pick_excluded({"spreadsheetId": bot1, "gid": 1856724711})  # 17 EURUSD vs US-DE spread (retired 2026-11-26)
@@ -979,6 +979,13 @@ def self_test():
     assert pick_excluded({"spreadsheetId": bot1, "gid": 1114766401})  # 20 AI equipment capex (retired 2026-12-02)
     assert pick_excluded({"spreadsheetId": bot1, "gid": 1931780454})  # 114 High beta vs low vol (retired 2026-12-02)
     assert pick_excluded({"spreadsheetId": bot1, "gid": 1303544197})  # 168 Debt service split (retired 2026-12-02)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 1167074374})  # 299 Real yield vs breakeven (retired 2026-12-03)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 2014366922})  # 39 Oil-to-gas ratio (retired 2026-12-03)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 852521452})  # 170 Real credit card debt (retired 2026-12-03)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 962992394})  # 89 TSLA P-E vs Mag 7 (retired 2026-12-03)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 1030630302})  # 48 AUD vs copper (retired 2026-12-03)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 1048508082})  # 175 Apartment share of starts (retired 2026-12-03)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 2032880030})  # 10 Stock-bond corr (retired 2026-12-03)
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 530554790})  # 75 CoreWeave backlog vs revenue
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 817552047})  # 73 US ETF BTC holdings
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 1793142140})  # 76 Neocloud capex vs revenue
@@ -1019,7 +1026,7 @@ def self_test():
         today_blob = json.dumps(today_doc)
     assert "645072508" in catalog_blob
     assert "645072508" not in today_blob
-    for gid in (530554790, 397488583, 1892662496, 1167074374, 978356289, 1713824403, 82966268, 1546024641, 134436208):
+    for gid in (530554790, 397488583, 1892662496, 978356289, 1713824403, 82966268, 1546024641, 134436208):
         assert str(gid) in catalog_blob, gid
     # The published edition moves every day. Check its shape against that date,
     # not against the edition that happened to be current when this test was written.
@@ -1135,7 +1142,7 @@ def self_test():
     kept_cpi = [item(i) for i in range(1, 4)]
     kept_cpi[0] = item(1, gid=868062827, tab="172 Job openings per jobless", spreadsheetId=bot1)
     kept_cpi[1] = item(2, gid=1892662496, tab="68 Trade balance % GDP", spreadsheetId=bot1)
-    kept_cpi[2] = item(3, gid=1167074374, tab="299 Real yield vs breakeven", spreadsheetId=bot1)
+    kept_cpi[2] = item(3, gid=134436208, tab="203 Cloud growth race", spreadsheetId=bot1)
     validate(kept_cpi)
 
     src = os.path.join(tempfile.mkdtemp(prefix="cotd-src-"), "chart.png")

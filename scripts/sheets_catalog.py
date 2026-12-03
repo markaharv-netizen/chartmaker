@@ -1032,6 +1032,13 @@ def self_test():
     assert tab_excluded("bot1", 1114766401)  # 20 AI equipment capex (retired 2026-12-02)
     assert tab_excluded("bot1", 1931780454)  # 114 High beta vs low vol (retired 2026-12-02)
     assert tab_excluded("bot1", 1303544197)  # 168 Debt service split (retired 2026-12-02)
+    assert tab_excluded("bot1", 1167074374)  # 299 Real yield vs breakeven (retired 2026-12-03)
+    assert tab_excluded("bot1", 2014366922)  # 39 Oil-to-gas ratio (retired 2026-12-03)
+    assert tab_excluded("bot1", 852521452)  # 170 Real credit card debt (retired 2026-12-03)
+    assert tab_excluded("bot1", 962992394)  # 89 TSLA P-E vs Mag 7 (retired 2026-12-03)
+    assert tab_excluded("bot1", 1030630302)  # 48 AUD vs copper (retired 2026-12-03)
+    assert tab_excluded("bot1", 1048508082)  # 175 Apartment share of starts (retired 2026-12-03)
+    assert tab_excluded("bot1", 2032880030)  # 10 Stock-bond corr (retired 2026-12-03)
     assert not tab_excluded("bot3", 1828716508)  # Meta Active Users (kept)
     assert not tab_excluded("bot1", 868062827)  # 172 Job openings per jobless (kept)
     assert not tab_excluded("bot1", 1597166284)  # 249 Youth unemployment (kept)
@@ -1040,7 +1047,7 @@ def self_test():
     assert tab_excluded("bot1", 1027143376)  # 97 MSTR vol vs BTC vol (retired 2026-11-25)
     assert tab_excluded("bot1", 1718545259)  # 54 Trimmed vs core PCE (retired 2026-11-28)
     assert not tab_excluded("bot1", 1892662496)
-    assert not tab_excluded("bot1", 1167074374)  # 299 Real yield vs breakeven
+    assert tab_excluded("bot1", 1167074374)  # 299 Real yield vs breakeven (retired 2026-12-03)
     assert tab_excluded("bot1", 1363241271)  # 321 Capex % of cash flow, qtrly (retired 2026-11-27)
     assert tab_excluded("bot1", 1328859831)  # 213 Chip gross margins (retired 2026-11-18)
     assert tab_excluded("bot1", 1459587255)  # 227 Private AI lab valuations
@@ -1068,6 +1075,13 @@ def self_test():
     assert tab_excluded("bot1", 1114766401)  # 20 AI equipment capex (retired 2026-12-02)
     assert tab_excluded("bot1", 1931780454)  # 114 High beta vs low vol (retired 2026-12-02)
     assert tab_excluded("bot1", 1303544197)  # 168 Debt service split (retired 2026-12-02)
+    assert tab_excluded("bot1", 1167074374)  # 299 Real yield vs breakeven (retired 2026-12-03)
+    assert tab_excluded("bot1", 2014366922)  # 39 Oil-to-gas ratio (retired 2026-12-03)
+    assert tab_excluded("bot1", 852521452)  # 170 Real credit card debt (retired 2026-12-03)
+    assert tab_excluded("bot1", 962992394)  # 89 TSLA P-E vs Mag 7 (retired 2026-12-03)
+    assert tab_excluded("bot1", 1030630302)  # 48 AUD vs copper (retired 2026-12-03)
+    assert tab_excluded("bot1", 1048508082)  # 175 Apartment share of starts (retired 2026-12-03)
+    assert tab_excluded("bot1", 2032880030)  # 10 Stock-bond corr (retired 2026-12-03)
     assert tab_excluded("bot1", 1538787023)  # 238 Health care job gains (retired 2026-11-30)
     assert tab_excluded("bot1", 1358538622)  # 208 Depreciation vs revenue (retired 2026-11-30)
     assert tab_excluded("bot2", 640768342)   # 54 Tesla vs legacy stocks 2026 YTD (retired 2026-11-30)
@@ -1090,7 +1104,7 @@ def self_test():
     live = {(t["book"], t["gid"]) for t in cat["tabs"]}
     for book, gid in EXCLUDED_TABS:
         assert (book, gid) not in live, (book, gid)
-    for gid in (171599627, 397488583, 1892662496, 1167074374,
+    for gid in (171599627, 397488583, 1892662496,
                 2092406374):
         assert ("bot1", gid) in live, gid
     assert ("bot2", 1713824403) in live  # 55 Capex intensity vs legacy
@@ -1127,8 +1141,8 @@ def self_test():
     assert ("bot3", 922821390) in live  # Nasdaq-100 Forward PE
     assert ("bot2", 73869283) in live  # 93 BTC treasury buys vs sales
     assert ("bot3", 1608741572) in live  # Bitcoin ETFs Weekly Flows (Python render, published)
-    assert len(cat["tabs"]) == 379, len(cat["tabs"])
-    assert sum(1 for t in cat["tabs"] if t.get("book") == "bot1") == 188
+    assert len(cat["tabs"]) == 369, len(cat["tabs"])
+    assert sum(1 for t in cat["tabs"] if t.get("book") == "bot1") == 178
     assert sum(1 for t in cat["tabs"] if t.get("book") == "bot2") == 80
     assert sum(1 for t in cat["tabs"] if t.get("book") == "bot3") == 111
     assert ("bot1", 1538787023) not in live  # 238 Health care job gains (retired 2026-11-30)
@@ -1142,6 +1156,13 @@ def self_test():
     assert ("bot1", 1114766401) not in live  # 20 AI equipment capex (retired 2026-12-02)
     assert ("bot1", 1931780454) not in live  # 114 High beta vs low vol (retired 2026-12-02)
     assert ("bot1", 1303544197) not in live  # 168 Debt service split (retired 2026-12-02)
+    assert ("bot1", 1167074374) not in live  # 299 Real yield vs breakeven (retired 2026-12-03)
+    assert ("bot1", 2014366922) not in live  # 39 Oil-to-gas ratio (retired 2026-12-03)
+    assert ("bot1", 852521452) not in live  # 170 Real credit card debt (retired 2026-12-03)
+    assert ("bot1", 962992394) not in live  # 89 TSLA P-E vs Mag 7 (retired 2026-12-03)
+    assert ("bot1", 1030630302) not in live  # 48 AUD vs copper (retired 2026-12-03)
+    assert ("bot1", 1048508082) not in live  # 175 Apartment share of starts (retired 2026-12-03)
+    assert ("bot1", 2032880030) not in live  # 10 Stock-bond corr (retired 2026-12-03)
     blob = json.dumps(cat)
     assert "09 Real S&P 500" not in blob
     assert "41 VIX term structure" not in blob
@@ -1297,7 +1318,6 @@ def self_test():
         "75 CoreWeave backlog vs revenue",
         "92 MSTR priced in BTC",
         "68 Trade balance % GDP",
-        "299 Real yield vs breakeven",
         "190 Work minutes gas & eggs",
         "192 S&P 10-yr real returns",
         "294 Median home in BTC & gold",
@@ -1515,7 +1535,6 @@ def self_test():
         "static/sheets/full/bot1/171599627.png",
         "static/sheets/full/bot1/397488583.png",
         "static/sheets/full/bot1/1892662496.png",
-        "static/sheets/full/bot1/1167074374.png",
         "static/sheets/full/bot3/978356289.png",
     ):
         assert os.path.isfile(os.path.join(repo, rel)), rel
@@ -1525,7 +1544,6 @@ def self_test():
             "static/sheets/full/bot1/1796631140.png",
             "static/sheets/full/bot1/171599627.png",
             "static/sheets/full/bot1/1892662496.png",
-            "static/sheets/full/bot1/1167074374.png",
             "static/sheets/full/bot2/645072508.png",
             "static/sheets/full/bot2/530554790.png",
         ]

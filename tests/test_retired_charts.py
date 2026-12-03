@@ -103,6 +103,13 @@ LIBRARY = {
     ("bot1", 1114766401),  # 20 AI equipment capex (retired 2026-12-02)
     ("bot1", 1931780454),  # 114 High beta vs low vol (retired 2026-12-02)
     ("bot1", 1303544197),  # 168 Debt service split (retired 2026-12-02)
+    ("bot1", 1167074374),  # 299 Real yield vs breakeven (retired 2026-12-03)
+    ("bot1", 2014366922),  # 39 Oil-to-gas ratio (retired 2026-12-03)
+    ("bot1", 852521452),  # 170 Real credit card debt (retired 2026-12-03)
+    ("bot1", 962992394),  # 89 TSLA P-E vs Mag 7 (retired 2026-12-03)
+    ("bot1", 1030630302),  # 48 AUD vs copper (retired 2026-12-03)
+    ("bot1", 1048508082),  # 175 Apartment share of starts (retired 2026-12-03)
+    ("bot1", 2032880030),  # 10 Stock-bond corr (retired 2026-12-03)
 }
 DATED_2026_11_17 = {
     ("bot1", 909478550), ("bot1", 1828414017), ("bot1", 902803117),
