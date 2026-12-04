@@ -734,7 +734,10 @@ def publish(P, repo, keep_old):
         from_library = False
         # Style-locked tabs always use the committed library PNG, even when a
         # pick or item names another file (for example a plain table render).
-        if key and sheets_catalog.style_locked(key[0], key[1]):
+        if key and sheets_catalog.table_only(key[0], key[1]):
+            src = ""
+            from_library = False
+        elif key and sheets_catalog.style_locked(key[0], key[1]):
             src = library_preview(repo, key[0], key[1], key[2] or 1) or ""
             from_library = bool(src)
         elif not src and key:

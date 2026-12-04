@@ -110,6 +110,7 @@ LIBRARY = {
     ("bot1", 1030630302),  # 48 AUD vs copper (retired 2026-12-03)
     ("bot1", 1048508082),  # 175 Apartment share of starts (retired 2026-12-03)
     ("bot1", 2032880030),  # 10 Stock-bond corr (retired 2026-12-03)
+    ("bot3", 1487555736),  # A22. Gold Price Data (retired 2026-12-03)
 }
 DATED_2026_11_17 = {
     ("bot1", 909478550), ("bot1", 1828414017), ("bot1", 902803117),

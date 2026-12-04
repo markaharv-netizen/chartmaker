@@ -379,6 +379,9 @@ def publish(repo, chosen, dry):
     used = set()
     for t in tabs:
         key = (t["book"], int(t["gid"]))
+        if sheets_catalog.table_only(t["book"], t["gid"]):
+            t.pop("thumb", None)
+            continue
         cands = chosen.get(key) or []
         # Style-locked tabs keep Steve's (or other locked) library PNG.
         # Ignore Drive exports or table renders from --from-dir / --from-cotd;
@@ -416,6 +419,9 @@ def publish(repo, chosen, dry):
         for t in tabs:
             key = (t["book"], int(t["gid"]))
             if key in used: continue
+            if sheets_catalog.table_only(t["book"], t["gid"]):
+                t.pop("thumb", None)
+                continue
             prev = sheets_catalog.thumb_ok(t["book"], t["gid"], t.get("thumb"), repo)
             if not prev: continue
             src = os.path.join(repo, "static", prev)
