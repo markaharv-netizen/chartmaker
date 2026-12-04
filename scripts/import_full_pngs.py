@@ -303,9 +303,11 @@ def skip_chart_image(tabs, book, gid, n):
 
     A chartList is the charts that still exist on the tab. An empty title, or
     Google's "Chart N", is an untitled chart. A tab with no chartList is unchanged.
-    Tabs in KEEP_MANUAL_PNGS keep their committed Python render.
+    Tabs in TABLE_ONLY_TABS never get a library PNG. Tabs in KEEP_MANUAL_PNGS keep their committed Python render.
     """
     try:
+        if sheets_catalog.table_only(book, gid):
+            return True
         if (str(book), int(gid)) in KEEP_MANUAL_PNGS:
             return True
         if (str(book), int(gid), int(n)) in KEEP_MANUAL_ITEMS:
