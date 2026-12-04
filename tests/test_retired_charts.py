@@ -111,6 +111,14 @@ LIBRARY = {
     ("bot1", 1048508082),  # 175 Apartment share of starts (retired 2026-12-03)
     ("bot1", 2032880030),  # 10 Stock-bond corr (retired 2026-12-03)
     ("bot3", 1487555736),  # A22. Gold Price Data (retired 2026-12-03)
+    ("bot1", 856959974),  # 280 Quantum computing stocks (retired 2026-12-04)
+    ("bot1", 788240941),  # 166 Tuition & childcare vs CPI (retired 2026-12-04)
+    ("bot1", 1450839973),  # 65 Price-to-income (retired 2026-12-04)
+    ("bot1", 1324255202),  # 242 Goods vs services spending (retired 2026-12-04)
+    ("bot1", 520996938),  # 64 Price-to-rent (retired 2026-12-04)
+    ("bot1", 1081306527),  # 116 REITs vs S&P vs 10Y (retired 2026-12-04)
+    ("bot1", 1864361152),  # 200 Stablecoins vs T-bills (retired 2026-12-04)
+    ("bot1", 364521704),  # 72 Corporate debt % GDP (retired 2026-12-04)
 }
 DATED_2026_11_17 = {
     ("bot1", 909478550), ("bot1", 1828414017), ("bot1", 902803117),

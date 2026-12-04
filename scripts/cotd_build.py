@@ -994,6 +994,14 @@ def self_test():
     assert pick_excluded({"spreadsheetId": bot1, "gid": 1030630302})  # 48 AUD vs copper (retired 2026-12-03)
     assert pick_excluded({"spreadsheetId": bot1, "gid": 1048508082})  # 175 Apartment share of starts (retired 2026-12-03)
     assert pick_excluded({"spreadsheetId": bot1, "gid": 2032880030})  # 10 Stock-bond corr (retired 2026-12-03)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 856959974})  # 280 Quantum computing stocks (retired 2026-12-04)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 788240941})  # 166 Tuition & childcare vs CPI (retired 2026-12-04)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 1450839973})  # 65 Price-to-income (retired 2026-12-04)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 1324255202})  # 242 Goods vs services spending (retired 2026-12-04)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 520996938})  # 64 Price-to-rent (retired 2026-12-04)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 1081306527})  # 116 REITs vs S&P vs 10Y (retired 2026-12-04)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 1864361152})  # 200 Stablecoins vs T-bills (retired 2026-12-04)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 364521704})  # 72 Corporate debt % GDP (retired 2026-12-04)
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 530554790})  # 75 CoreWeave backlog vs revenue
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 817552047})  # 73 US ETF BTC holdings
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 1793142140})  # 76 Neocloud capex vs revenue
