@@ -1,6 +1,6 @@
 {
  "date": "2026-12-04",
- "theme": "4 picks, plus 13 items drawn at random from the sheet library.",
+ "theme": "5 picks, plus 20 items drawn at random from the sheet library.",
  "items": [
   {
    "sheet": "bot experiments 2",
@@ -33,11 +33,31 @@
    "section": "random"
   },
   {
+   "sheet": "My Bot's Sheets",
+   "tab": "US Interest Payments",
+   "title": "Interest Payments on US Public Debt",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1BiV5QZti6uHTK1xBFDrTxcY9pimy0tR9o5YZb2fIqNU/edit#gid=30369989",
+   "image": "cotd/2026-12-04/09.png",
+   "kind": "chart",
+   "chart_n": 1,
+   "section": "random"
+  },
+  {
    "sheet": "bot experiments 2",
    "tab": "65 US robotaxi fleets by state",
    "title": "US robotaxi fleets by state, Oct 2026",
    "sheet_url": "https://docs.google.com/spreadsheets/d/1wlWT_RRprgy3KrvWuBR49xr_LVxZAZCxSLZ_bBolbdQ/edit#gid=54674006",
    "image": "cotd/2026-12-04/10.png",
+   "kind": "chart",
+   "chart_n": 1,
+   "section": "random"
+  },
+  {
+   "sheet": "bot experiments 2",
+   "tab": "5 MSTR USD reserve vs dividends",
+   "title": "Strategy's USD reserve covers 37 months of dividends, vs 6 in May (Dec 2025–Oct 2026)",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1wlWT_RRprgy3KrvWuBR49xr_LVxZAZCxSLZ_bBolbdQ/edit#gid=49428948",
+   "image": "cotd/2026-12-04/11.png",
    "kind": "chart",
    "chart_n": 1,
    "section": "random"
@@ -58,6 +78,16 @@
    "title": "Tesla revenue by year",
    "sheet_url": "https://docs.google.com/spreadsheets/d/1wlWT_RRprgy3KrvWuBR49xr_LVxZAZCxSLZ_bBolbdQ/edit#gid=572335799",
    "image": "cotd/2026-12-04/13.png",
+   "kind": "chart",
+   "chart_n": 1,
+   "section": "random"
+  },
+  {
+   "sheet": "bot experiments 2",
+   "tab": "39 Cost per kg to LEO",
+   "title": "Cost to launch 1 kg to low Earth orbit: Shuttle $61,700, Falcon 9 $2,700, Falcon Heavy $1,400; Starship target ~$100",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1wlWT_RRprgy3KrvWuBR49xr_LVxZAZCxSLZ_bBolbdQ/edit#gid=445573214",
+   "image": "cotd/2026-12-04/14.png",
    "kind": "chart",
    "chart_n": 1,
    "section": "random"
@@ -94,10 +124,30 @@
   },
   {
    "sheet": "Bot experiments",
+   "tab": "23 BTC by weekday",
+   "title": "Bitcoin by day of week: average daily return (2016–Oct 2026)",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=300951275",
+   "image": "cotd/2026-12-04/18.png",
+   "kind": "chart",
+   "chart_n": 1,
+   "section": "random"
+  },
+  {
+   "sheet": "Bot experiments",
    "tab": "283 Crypto since 2024 election",
    "title": "Crypto since the Nov 5 2024 US election: Bitcoin vs Ether, Solana and XRP (weekly, Nov 5 2024 = 100)",
    "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=100216645",
    "image": "cotd/2026-12-04/19.png",
+   "kind": "chart",
+   "chart_n": 1,
+   "section": "random"
+  },
+  {
+   "sheet": "bot experiments 2",
+   "tab": "73 US ETF BTC holdings",
+   "title": "U.S. ETF BTC Holdings",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1wlWT_RRprgy3KrvWuBR49xr_LVxZAZCxSLZ_bBolbdQ/edit#gid=817552047",
+   "image": "cotd/2026-12-04/20.png",
    "kind": "chart",
    "chart_n": 1,
    "section": "random"
@@ -123,6 +173,16 @@
    "section": "random"
   },
   {
+   "sheet": "bot experiments 2",
+   "tab": "VIX vs S&P 500",
+   "title": "VIX vs S&P 500 (10Y)",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1wlWT_RRprgy3KrvWuBR49xr_LVxZAZCxSLZ_bBolbdQ/edit#gid=1373480110",
+   "image": "cotd/2026-12-04/23.png",
+   "kind": "chart",
+   "chart_n": 1,
+   "section": "random"
+  },
+  {
    "sheet": "My Bot's Sheets",
    "tab": "BTC Miner Balance Sheets",
    "title": "BTC Miner Balance Sheets",
@@ -131,56 +191,78 @@
    "kind": "table",
    "chart_n": 1,
    "section": "random"
+  },
+  {
+   "sheet": "Bot experiments",
+   "tab": "157 Real chip prices",
+   "title": "Semiconductor producer prices relative to consumer prices (PPI ÷ CPI)",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=1340091746",
+   "image": "cotd/2026-12-04/25.png",
+   "kind": "chart",
+   "chart_n": 1,
+   "section": "random"
   }
  ],
  "picks": [
   {
-   "sheet": "My Bot's Sheets",
-   "tab": "Major Bitcoin Cycles",
-   "title": "Bitcoin Cycle Drawdowns: Peak-to-Trough Recovery Patterns",
-   "sheet_url": "https://docs.google.com/spreadsheets/d/1BiV5QZti6uHTK1xBFDrTxcY9pimy0tR9o5YZb2fIqNU/edit#gid=2017072406",
+   "sheet": "Bot experiments",
+   "tab": "94 MSTR BTC holdings & cost",
+   "title": "Strategy: bitcoin held vs its average purchase cost",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=779854179",
    "image": "cotd/2026-12-04/01.png",
    "kind": "chart",
    "chart_n": 1,
    "section": "picks",
-   "description": "Bitcoin's peak-to-trough drawdowns in each cycle since 2011, plotted by days since the peak, with the current cycle (from Oct 6, 2025) in orange.",
-   "reason": "Bitcoin hovered near $50,000 after what Glassnode called its largest capitulation day ever; this shows where the current drawdown sits against past cycles."
+   "description": "Strategy's bitcoin holdings (848,500 BTC as of Oct 30, 2026) against its average purchase cost of $75,446 per coin and the BTC price, weekly since August 2020.",
+   "reason": "Bitcoin touched about $50,100 on Friday after a 10.4% drop Thursday and MSTR fell 15.5% to $70.96, which puts BTC roughly a third below Strategy's average cost."
   },
   {
-   "sheet": "bot experiments 2",
-   "tab": "71 BTC vs Gold ETF flows",
-   "title": "BTC vs Gold ETF Weekly Net Flows",
-   "sheet_url": "https://docs.google.com/spreadsheets/d/1wlWT_RRprgy3KrvWuBR49xr_LVxZAZCxSLZ_bBolbdQ/edit#gid=63526413",
+   "sheet": "Bot experiments",
+   "tab": "210 AI backlog RPO",
+   "title": "The AI backlog: remaining performance obligations (contracted, not yet recognized revenue)",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=619315429",
    "image": "cotd/2026-12-04/02.png",
    "kind": "chart",
    "chart_n": 1,
    "section": "picks",
-   "description": "Weekly net flows into US spot Bitcoin ETFs vs gold ETFs, in $B, from July through the week of Nov 27.",
-   "reason": "Spot Bitcoin ETFs shed about $716M on Thursday, extending a run of weekly outflows."
+   "description": "Contracted but not yet recognized revenue (RPO) at Microsoft ($684bn), Oracle ($638bn), Alphabet ($519.5bn), Broadcom ($179.2bn) and CoreWeave ($103.7bn) as of mid-2026. Oracle's jumped from $137.8bn to $455.3bn in one quarter.",
+   "reason": "A WSJ report that OpenAI is about 20% behind its internal revenue target sent Nasdaq-100 futures down 2.2%. Much of this backlog depends on OpenAI and other AI labs paying up."
   },
   {
    "sheet": "Bot experiments",
-   "tab": "93 MSTR mNAV premium",
-   "title": "Strategy premium to its bitcoin: market cap ÷ value of BTC held (mNAV)",
-   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=1701983428",
+   "tab": "231 Prime-age employment rate",
+   "title": "Prime-age employment rate vs the unemployment rate (monthly)",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=2092406374",
    "image": "cotd/2026-12-04/03.png",
    "kind": "chart",
    "chart_n": 1,
    "section": "picks",
-   "description": "Strategy's mNAV: diluted market cap divided by the value of the bitcoin it holds, since early 2025.",
-   "reason": "MSTR fell 15.5% Thursday as bitcoin tested $50,000, putting the premium (or discount) to its bitcoin back in focus."
+   "description": "The prime-age (25-54) employment-to-population ratio against the unemployment rate, monthly since 2000. The prime-age rate was 80.7% in September 2026, near its highest since 2001.",
+   "reason": "November payrolls fell by 6,000 against about 90,000 expected, while unemployment dropped to 4.0% because 178,000 people left the labor force. The prime-age rate is the check that the participation drop doesn't distort."
   },
   {
-   "sheet": "Bot experiments",
-   "tab": "236 Temp jobs lead payrolls",
-   "title": "Temp help jobs as a leading indicator: temporary help employment vs total payrolls (YoY)",
-   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=1212802436",
+   "sheet": "bot experiments 2",
+   "tab": "15 Metaplanet BTC holdings",
+   "title": "Metaplanet's bitcoin stack: 1,762 → 44,000 BTC since Dec 2024 (Q3 2026: sold 10,000, bought 11,000)",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1wlWT_RRprgy3KrvWuBR49xr_LVxZAZCxSLZ_bBolbdQ/edit#gid=591025300",
    "image": "cotd/2026-12-04/04.png",
    "kind": "chart",
    "chart_n": 1,
    "section": "picks",
-   "description": "Year-over-year change in temporary help services jobs vs total nonfarm payrolls since 2000; temp jobs tend to turn before overall payrolls.",
-   "reason": "The November jobs report is out this morning."
+   "description": "Metaplanet's bitcoin holdings, from 1,762 BTC in December 2024 to 44,000 BTC at its Q3 2026 report. In Q3 it sold 10,000 and bought 11,000.",
+   "reason": "Metaplanet changed its policy on Friday so it can sell up to about 15% of its bitcoin, and it dropped its 100,000 BTC year-end target. This is the stack that change applies to."
+  },
+  {
+   "sheet": "My Bot's Sheets",
+   "tab": "BTC and NASDAQ Correlation",
+   "title": "30-Day rolling Correlation: BTC vs NASDAQ",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1BiV5QZti6uHTK1xBFDrTxcY9pimy0tR9o5YZb2fIqNU/edit#gid=2017231620",
+   "image": "cotd/2026-12-04/05.png",
+   "kind": "chart",
+   "chart_n": 1,
+   "section": "picks",
+   "description": "The 30-day rolling correlation of bitcoin's daily returns with the Nasdaq, October 2024 to Nov 27, 2026. It reached 0.73 to 0.76 in late November, close to its 0.77 peak from November 2025.",
+   "reason": "Bitcoin fell toward $50,000 on Friday as the AI-stock selloff spread, which fits a correlation already near its highest level in two years."
   }
  ],
  "random": true
