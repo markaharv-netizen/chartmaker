@@ -1145,6 +1145,14 @@ def self_test():
     assert tab_excluded("bot1", 1048508082)  # 175 Apartment share of starts (retired 2026-12-03)
     assert tab_excluded("bot1", 2032880030)  # 10 Stock-bond corr (retired 2026-12-03)
     assert tab_excluded("bot3", 1487555736)  # A22. Gold Price Data (retired 2026-12-03)
+    assert tab_excluded("bot1", 856959974)  # 280 Quantum computing stocks (retired 2026-12-04)
+    assert tab_excluded("bot1", 788240941)  # 166 Tuition & childcare vs CPI (retired 2026-12-04)
+    assert tab_excluded("bot1", 1450839973)  # 65 Price-to-income (retired 2026-12-04)
+    assert tab_excluded("bot1", 1324255202)  # 242 Goods vs services spending (retired 2026-12-04)
+    assert tab_excluded("bot1", 520996938)  # 64 Price-to-rent (retired 2026-12-04)
+    assert tab_excluded("bot1", 1081306527)  # 116 REITs vs S&P vs 10Y (retired 2026-12-04)
+    assert tab_excluded("bot1", 1864361152)  # 200 Stablecoins vs T-bills (retired 2026-12-04)
+    assert tab_excluded("bot1", 364521704)  # 72 Corporate debt % GDP (retired 2026-12-04)
     assert not tab_excluded("bot3", 1828716508)  # Meta Active Users (kept)
     assert not tab_excluded("bot1", 868062827)  # 172 Job openings per jobless (kept)
     assert not tab_excluded("bot1", 1597166284)  # 249 Youth unemployment (kept)
@@ -1168,7 +1176,7 @@ def self_test():
     assert not tab_excluded("bot2", 1793142140)  # 76 Neocloud capex vs revenue
     assert not tab_excluded("bot1", 1672892616)  # 34 BTC supply inflation
     assert not tab_excluded("bot1", 1415455632)  # 36 Gold vs real yield
-    assert not tab_excluded("bot1", 364521704)   # 72 Corporate debt % GDP
+    assert tab_excluded("bot1", 364521704)  # 72 Corporate debt % GDP (retired 2026-12-04)
     assert tab_excluded("bot1", 378380409)  # 74 Real GDP vs GDI (retired 2026-11-18)
     assert not tab_excluded("bot1", 2090456245)  # 130 Brent-WTI spread
     assert not tab_excluded("bot1", 1164178367)  # 132 Energy stocks vs oil
@@ -1189,6 +1197,14 @@ def self_test():
     assert tab_excluded("bot1", 1048508082)  # 175 Apartment share of starts (retired 2026-12-03)
     assert tab_excluded("bot1", 2032880030)  # 10 Stock-bond corr (retired 2026-12-03)
     assert tab_excluded("bot3", 1487555736)  # A22. Gold Price Data (retired 2026-12-03)
+    assert tab_excluded("bot1", 856959974)  # 280 Quantum computing stocks (retired 2026-12-04)
+    assert tab_excluded("bot1", 788240941)  # 166 Tuition & childcare vs CPI (retired 2026-12-04)
+    assert tab_excluded("bot1", 1450839973)  # 65 Price-to-income (retired 2026-12-04)
+    assert tab_excluded("bot1", 1324255202)  # 242 Goods vs services spending (retired 2026-12-04)
+    assert tab_excluded("bot1", 520996938)  # 64 Price-to-rent (retired 2026-12-04)
+    assert tab_excluded("bot1", 1081306527)  # 116 REITs vs S&P vs 10Y (retired 2026-12-04)
+    assert tab_excluded("bot1", 1864361152)  # 200 Stablecoins vs T-bills (retired 2026-12-04)
+    assert tab_excluded("bot1", 364521704)  # 72 Corporate debt % GDP (retired 2026-12-04)
     assert tab_excluded("bot1", 1538787023)  # 238 Health care job gains (retired 2026-11-30)
     assert tab_excluded("bot1", 1358538622)  # 208 Depreciation vs revenue (retired 2026-11-30)
     assert tab_excluded("bot2", 640768342)   # 54 Tesla vs legacy stocks 2026 YTD (retired 2026-11-30)
@@ -1249,8 +1265,8 @@ def self_test():
     assert ("bot3", 922821390) in live  # Nasdaq-100 Forward PE
     assert ("bot2", 73869283) in live  # 93 BTC treasury buys vs sales
     assert ("bot3", 1608741572) in live  # Bitcoin ETFs Weekly Flows (Python render, published)
-    assert len(cat["tabs"]) == 368, len(cat["tabs"])
-    assert sum(1 for t in cat["tabs"] if t.get("book") == "bot1") == 178
+    assert len(cat["tabs"]) == 360, len(cat["tabs"])
+    assert sum(1 for t in cat["tabs"] if t.get("book") == "bot1") == 170
     assert sum(1 for t in cat["tabs"] if t.get("book") == "bot2") == 80
     assert sum(1 for t in cat["tabs"] if t.get("book") == "bot3") == 110
     assert ("bot1", 1538787023) not in live  # 238 Health care job gains (retired 2026-11-30)
@@ -1272,6 +1288,14 @@ def self_test():
     assert ("bot1", 1048508082) not in live  # 175 Apartment share of starts (retired 2026-12-03)
     assert ("bot1", 2032880030) not in live  # 10 Stock-bond corr (retired 2026-12-03)
     assert ("bot3", 1487555736) not in live  # A22. Gold Price Data (retired 2026-12-03)
+    assert ("bot1", 856959974) not in live  # 280 Quantum computing stocks (retired 2026-12-04)
+    assert ("bot1", 788240941) not in live  # 166 Tuition & childcare vs CPI (retired 2026-12-04)
+    assert ("bot1", 1450839973) not in live  # 65 Price-to-income (retired 2026-12-04)
+    assert ("bot1", 1324255202) not in live  # 242 Goods vs services spending (retired 2026-12-04)
+    assert ("bot1", 520996938) not in live  # 64 Price-to-rent (retired 2026-12-04)
+    assert ("bot1", 1081306527) not in live  # 116 REITs vs S&P vs 10Y (retired 2026-12-04)
+    assert ("bot1", 1864361152) not in live  # 200 Stablecoins vs T-bills (retired 2026-12-04)
+    assert ("bot1", 364521704) not in live  # 72 Corporate debt % GDP (retired 2026-12-04)
     blob = json.dumps(cat)
     assert "09 Real S&P 500" not in blob
     assert "41 VIX term structure" not in blob
@@ -1439,7 +1463,6 @@ def self_test():
         "Anthropic Revenue vs Compute",
         "34 BTC supply inflation",
         "36 Gold vs real yield",
-        "72 Corporate debt % GDP",
         "130 Brent-WTI spread",
         "132 Energy stocks vs oil",
         "183 Fed net liquidity vs S&P",
