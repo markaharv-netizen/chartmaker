@@ -27,9 +27,9 @@ TAB = "Options OI % of Market Cap"
 CHART = "Options open interest as a % of market cap"
 NATIVE_CHART_ID = 44617522
 SOURCES = "sheets/full/bot3/19854586.SOURCES.md"
-PNG_SHA256 = "8c187ff009034b99ac4d74782a6176f7969631875ef7e7a6e14d78e40ec77392"
-PNG_SIZE = 147227
-THUMB_SIZE = 10437
+PNG_SHA256 = "3cabe69697032ffd4788666fb3018c37667cabcc442d47470f7e758541f41bb0"
+PNG_SIZE = 146981
+THUMB_SIZE = 10348
 
 
 def _dump(path, sheets, spreadsheet_id=BOT3, title="My Bot's Sheets"):
