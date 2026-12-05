@@ -2,59 +2,59 @@
  "date": "2026-12-05",
  "items": [
   {
-   "book": "bot1",
-   "gid": 1810821762,
+   "book": "bot3",
+   "gid": 1608741572,
    "chart_n": 1,
-   "tab": "04 BTC vs 200-week MA",
-   "title": "Bitcoin vs its 200-week moving average",
+   "tab": "Bitcoin ETFs Weekly Flows",
+   "title": "Bitcoin ETFs Weekly Flows",
    "kind": "chart",
    "section": "picks",
-   "description": "Bitcoin's weekly price against its 200-week moving average on a log scale since 2019. The average has been rising steadily and was near $70,000 at the end of the chart.",
-   "reason": "Bitcoin fell to about $44,000 on Saturday, its lowest since February 2024, which puts it well below the 200-week average that held as a floor through most of 2026."
+   "description": "Weekly net flows into U.S. spot bitcoin ETFs (Farside) against bitcoin's Friday close, Aug 2025 to Nov 27, 2026. Four straight weeks of outflows totaled about $5.8B (–$1.28B, –$1.07B, –$1.79B, –$1.64B) as bitcoin slid from about $75.7K to $59.9K.",
+   "reason": "Bitcoin hit about $41K this morning, its lowest since January 2024, on AI and quantum encryption fears, and spot ETFs bled another $715.6M on Dec 3. This shows the ETF selling was already in place before this week's drop."
   },
   {
    "book": "bot3",
-   "gid": 426970761,
+   "gid": 564771202,
    "chart_n": 1,
-   "tab": "MSTR avg purchase price",
-   "title": "MSTR average cost per Bitcoin (cost basis)",
+   "tab": "mNAV Comparisons",
+   "title": "mNAV Comparisons",
+   "kind": "table",
+   "section": "picks",
+   "description": "Table of bitcoin treasury companies ranked by enterprise value ÷ bitcoin holdings (EV mNAV). It covers BTC held, BTC NAV, market cap, debt, preferreds and cash. On the live sheet at midday Dec 5, with bitcoin around $44.5K, Strategy was at 1.35x, Strive at 1.88x and Metaplanet at 1.16x. DDC (0.32x) and ZOOZ (0.34x) were well below 1.",
+   "reason": "The crash is testing treasury companies. Trump Media posted $25M against a margin call on a bitcoin-backed loan, and Metaplanet now allows itself to sell up to 15% of its BTC and dropped its 100,000 BTC year-end target. This table shows which premiums are holding up."
+  },
+  {
+   "book": "bot3",
+   "gid": 564681563,
+   "chart_n": 1,
+   "tab": "GPU Rental Prices",
+   "title": "GPU rental prices, on-demand ($/GPU-hour)",
    "kind": "chart",
    "section": "picks",
-   "description": "Bitcoin's price against Strategy's average cost per bitcoin since 2020. The average cost has been around $75,000 through 2026.",
-   "reason": "After this week's sell-off Strategy closed Friday at $64.40, and its bitcoin is now worth well below what it paid. Reports put the unrealized loss near $23 billion."
+   "description": "Median on-demand rental prices per GPU-hour for H100, H200, B200 and A100 chips (Price of Compute), Aug 9 to Nov 28, 2026. B200 rose from $6.79 to $8.60 and H100 SXM from $3.29 to $5.02.",
+   "reason": "Musk said this morning that rents for large, well-networked GPU blocks are rising significantly even as small clusters get cheaper. That was his reply to SemiAnalysis reporting a 10% drop in B300/GB300 contract prices in November. He also said SpaceX desperately wants to rent compute for Grok inference."
   },
   {
    "book": "bot2",
-   "gid": 73869283,
+   "gid": 1713824403,
    "chart_n": 1,
-   "tab": "93 BTC treasury buys vs sales",
-   "title": "Bitcoin treasury companies: weekly net BTC flows (last 3 months)",
+   "tab": "55 Capex intensity vs legacy",
+   "title": "Tesla spends 12.5% of revenue on capex, more than any legacy carmaker; Toyota 9.6%, BMW 7.3%, Ford 5.1%, GM 4.7%",
    "kind": "chart",
    "section": "picks",
-   "description": "Weekly net BTC bought minus sold by public bitcoin treasury companies over the last three months, from CoinGecko. Treasuries were net sellers in three of the four weeks to Nov 29, including 13,863 BTC in the week to Nov 15.",
-   "reason": "Treasury balance sheets are under strain this week: Trump Media reportedly met a margin call on its Blockchain.com loan, and Metaplanet revised its treasury plans."
+   "description": "Capital spending as a share of revenue over the 12 months to Jun 30, 2026: Tesla 12.5%, ahead of Toyota 9.6%, BMW 7.3%, Ford 5.1% and GM 4.7%.",
+   "reason": "New reports put a price on Terafab: up to 100 ASML EUV machines from 2027 to 2030 at up to $400M each, on top of about $20B of 2026 capex guidance. That would push Tesla, already the most capital-intensive carmaker, even further ahead."
   },
   {
    "book": "bot1",
-   "gid": 1597166284,
+   "gid": 906159148,
    "chart_n": 1,
-   "tab": "249 Youth unemployment",
-   "title": "Is AI hitting entry-level jobs? Youth (16–24) vs overall unemployment rate",
+   "tab": "317 SpaceX segment profits",
+   "title": "SpaceX operating income by segment (USD bn): Starlink profits vs AI and rocket losses",
    "kind": "chart",
    "section": "picks",
-   "description": "Unemployment rate for 16- to 24-year-olds against the overall rate, monthly since 2000. The youth rate has been near 10% in 2025 and 2026, while the overall rate is near 4%.",
-   "reason": "Friday's November jobs report showed payrolls unexpectedly falling by 6,000 while unemployment slipped to 4.0% as the labor force shrank."
-  },
-  {
-   "book": "bot1",
-   "gid": 450495048,
-   "chart_n": 1,
-   "tab": "83 TSLA drawdown",
-   "title": "Tesla drawdowns from its record close vs the Nasdaq-100",
-   "kind": "chart",
-   "section": "picks",
-   "description": "Tesla's weekly drawdown from its record close against the Nasdaq-100's drawdown, since 2019. Tesla's drawdowns have regularly reached 50% to 70%, while the index's have stayed much smaller.",
-   "reason": "Tesla fell about 3% on Friday after its chair said a SpaceX merger is not guaranteed, during a broader tech sell-off."
+   "description": "SpaceX operating income by segment, 2023 to the latest trailing 12 months. Starlink earned $6.49B, while AI (xAI and X) lost $5.47B and the Space segment lost $1.69B.",
+   "reason": "SpaceX is reported to be lining up a record $40B of debt for Nvidia chips, with Apollo as lead investor, and Musk is asking to rent GPUs for Grok. This shows that Starlink's profits are what fund the AI losses."
   },
   {
    "book": "bot1",
@@ -239,59 +239,59 @@
  ],
  "picks": [
   {
-   "book": "bot1",
-   "gid": 1810821762,
+   "book": "bot3",
+   "gid": 1608741572,
    "chart_n": 1,
-   "tab": "04 BTC vs 200-week MA",
-   "title": "Bitcoin vs its 200-week moving average",
+   "tab": "Bitcoin ETFs Weekly Flows",
+   "title": "Bitcoin ETFs Weekly Flows",
    "kind": "chart",
    "section": "picks",
-   "description": "Bitcoin's weekly price against its 200-week moving average on a log scale since 2019. The average has been rising steadily and was near $70,000 at the end of the chart.",
-   "reason": "Bitcoin fell to about $44,000 on Saturday, its lowest since February 2024, which puts it well below the 200-week average that held as a floor through most of 2026."
+   "description": "Weekly net flows into U.S. spot bitcoin ETFs (Farside) against bitcoin's Friday close, Aug 2025 to Nov 27, 2026. Four straight weeks of outflows totaled about $5.8B (–$1.28B, –$1.07B, –$1.79B, –$1.64B) as bitcoin slid from about $75.7K to $59.9K.",
+   "reason": "Bitcoin hit about $41K this morning, its lowest since January 2024, on AI and quantum encryption fears, and spot ETFs bled another $715.6M on Dec 3. This shows the ETF selling was already in place before this week's drop."
   },
   {
    "book": "bot3",
-   "gid": 426970761,
+   "gid": 564771202,
    "chart_n": 1,
-   "tab": "MSTR avg purchase price",
-   "title": "MSTR average cost per Bitcoin (cost basis)",
+   "tab": "mNAV Comparisons",
+   "title": "mNAV Comparisons",
+   "kind": "table",
+   "section": "picks",
+   "description": "Table of bitcoin treasury companies ranked by enterprise value ÷ bitcoin holdings (EV mNAV). It covers BTC held, BTC NAV, market cap, debt, preferreds and cash. On the live sheet at midday Dec 5, with bitcoin around $44.5K, Strategy was at 1.35x, Strive at 1.88x and Metaplanet at 1.16x. DDC (0.32x) and ZOOZ (0.34x) were well below 1.",
+   "reason": "The crash is testing treasury companies. Trump Media posted $25M against a margin call on a bitcoin-backed loan, and Metaplanet now allows itself to sell up to 15% of its BTC and dropped its 100,000 BTC year-end target. This table shows which premiums are holding up."
+  },
+  {
+   "book": "bot3",
+   "gid": 564681563,
+   "chart_n": 1,
+   "tab": "GPU Rental Prices",
+   "title": "GPU rental prices, on-demand ($/GPU-hour)",
    "kind": "chart",
    "section": "picks",
-   "description": "Bitcoin's price against Strategy's average cost per bitcoin since 2020. The average cost has been around $75,000 through 2026.",
-   "reason": "After this week's sell-off Strategy closed Friday at $64.40, and its bitcoin is now worth well below what it paid. Reports put the unrealized loss near $23 billion."
+   "description": "Median on-demand rental prices per GPU-hour for H100, H200, B200 and A100 chips (Price of Compute), Aug 9 to Nov 28, 2026. B200 rose from $6.79 to $8.60 and H100 SXM from $3.29 to $5.02.",
+   "reason": "Musk said this morning that rents for large, well-networked GPU blocks are rising significantly even as small clusters get cheaper. That was his reply to SemiAnalysis reporting a 10% drop in B300/GB300 contract prices in November. He also said SpaceX desperately wants to rent compute for Grok inference."
   },
   {
    "book": "bot2",
-   "gid": 73869283,
+   "gid": 1713824403,
    "chart_n": 1,
-   "tab": "93 BTC treasury buys vs sales",
-   "title": "Bitcoin treasury companies: weekly net BTC flows (last 3 months)",
+   "tab": "55 Capex intensity vs legacy",
+   "title": "Tesla spends 12.5% of revenue on capex, more than any legacy carmaker; Toyota 9.6%, BMW 7.3%, Ford 5.1%, GM 4.7%",
    "kind": "chart",
    "section": "picks",
-   "description": "Weekly net BTC bought minus sold by public bitcoin treasury companies over the last three months, from CoinGecko. Treasuries were net sellers in three of the four weeks to Nov 29, including 13,863 BTC in the week to Nov 15.",
-   "reason": "Treasury balance sheets are under strain this week: Trump Media reportedly met a margin call on its Blockchain.com loan, and Metaplanet revised its treasury plans."
+   "description": "Capital spending as a share of revenue over the 12 months to Jun 30, 2026: Tesla 12.5%, ahead of Toyota 9.6%, BMW 7.3%, Ford 5.1% and GM 4.7%.",
+   "reason": "New reports put a price on Terafab: up to 100 ASML EUV machines from 2027 to 2030 at up to $400M each, on top of about $20B of 2026 capex guidance. That would push Tesla, already the most capital-intensive carmaker, even further ahead."
   },
   {
    "book": "bot1",
-   "gid": 1597166284,
+   "gid": 906159148,
    "chart_n": 1,
-   "tab": "249 Youth unemployment",
-   "title": "Is AI hitting entry-level jobs? Youth (16–24) vs overall unemployment rate",
+   "tab": "317 SpaceX segment profits",
+   "title": "SpaceX operating income by segment (USD bn): Starlink profits vs AI and rocket losses",
    "kind": "chart",
    "section": "picks",
-   "description": "Unemployment rate for 16- to 24-year-olds against the overall rate, monthly since 2000. The youth rate has been near 10% in 2025 and 2026, while the overall rate is near 4%.",
-   "reason": "Friday's November jobs report showed payrolls unexpectedly falling by 6,000 while unemployment slipped to 4.0% as the labor force shrank."
-  },
-  {
-   "book": "bot1",
-   "gid": 450495048,
-   "chart_n": 1,
-   "tab": "83 TSLA drawdown",
-   "title": "Tesla drawdowns from its record close vs the Nasdaq-100",
-   "kind": "chart",
-   "section": "picks",
-   "description": "Tesla's weekly drawdown from its record close against the Nasdaq-100's drawdown, since 2019. Tesla's drawdowns have regularly reached 50% to 70%, while the index's have stayed much smaller.",
-   "reason": "Tesla fell about 3% on Friday after its chair said a SpaceX merger is not guaranteed, during a broader tech sell-off."
+   "description": "SpaceX operating income by segment, 2023 to the latest trailing 12 months. Starlink earned $6.49B, while AI (xAI and X) lost $5.47B and the Space segment lost $1.69B.",
+   "reason": "SpaceX is reported to be lining up a record $40B of debt for Nvidia chips, with Apollo as lead investor, and Musk is asking to rent GPUs for Grok. This shows that Starlink's profits are what fund the AI losses."
   }
  ],
  "random": [
