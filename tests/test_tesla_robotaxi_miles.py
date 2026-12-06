@@ -3,8 +3,9 @@
 This is a PNG-only library chart: there is no Google Sheet tab. The reserved
 synthetic gid 9000000010 sits in bot3 above Google's int32 sheetId max, so it
 cannot collide with a real tab. The library PNG is Steve's weekly Python render
-of Tesla's live tesla.com/robotaxi "Miles Driven Autonomously" counter, re-based
-on December 2, 2026. Pin the tab so a catalog rebuild cannot drop it, list it
+of Tesla's "Miles Driven Autonomously" figures from 1 Jan 2026, with the
+safety-report/prior live counter kept separate from the 2 Dec 2026 re-base.
+Pin the tab so a catalog rebuild cannot drop it, list it
 when "Has a chart" is on, keep Monday's importer from overwriting the Python
 PNG, hide Open in Sheets, and keep it in the Charts of the day pool.
 
@@ -32,12 +33,13 @@ GID = 9000000010
 TAB = "Tesla Robotaxi miles driven autonomously"
 CHART = "Tesla Robotaxi miles driven autonomously"
 CAPTION = (
-    "Tesla's live tesla.com/robotaxi counter, re-based at 10,175,060 on "
-    "December 2, 2026, then 11,093,574 on December 6."
+    "Tesla Robotaxi miles driven autonomously from 1 Jan 2026, with the "
+    "safety-report/prior live counter kept separate from the 2 Dec 2026 "
+    "re-base (10,175,060 that afternoon, then 11,093,574 on December 6)."
 )
-PNG_SHA256 = "4029efd0eba9ffdabb88264868ef7d4cca2dccc79f7306de21328cb635184358"
-PNG_SIZE = 100404
-THUMB_SIZE = 5980
+PNG_SHA256 = "2fe271ac9fa3a365b6bea2ef75c7b08f28e37ee985c57b14f715bff5c2b81b0d"
+PNG_SIZE = 162613
+THUMB_SIZE = 8202
 
 
 def _dump(path, sheets, spreadsheet_id=BOT3, title="My Bot's Sheets"):
@@ -125,9 +127,15 @@ class TeslaRobotaxiMilesTest(unittest.TestCase):
         with open(sources, encoding="utf-8") as f:
             src = f.read()
         self.assertIn("tesla.com/robotaxi", src)
+        self.assertIn("tesla.com/robotaxi/safety", src)
         self.assertIn("10,175,060", src)
         self.assertIn("11,093,574", src)
+        self.assertIn("3,112,541", src)
+        self.assertIn("1 Jan 2026", src)
+        self.assertIn("18 Oct", src)
+        self.assertIn("re-base", src)
         self.assertIn("9000000010", src)
+        self.assertNotIn("is archived and is not part of this chart", src)
         keys = {(t.get("book"), t.get("gid")) for t in cat["tabs"]}
         self.assertEqual(len(keys), len(cat["tabs"]))
         self.assertIn(("bot3", GID), keys)
