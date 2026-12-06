@@ -109,6 +109,19 @@ EXCLUDED_TABS = retired_charts.library_pairs()
 # edits /workspace/robotaxi_area/render_countries.py. This is not bot3 gid
 # 9000000001 (the service-area time series) or 9000000008 (vs the 50
 # states).
+# ("bot3", 9000000010) is "Tesla Robotaxi miles driven autonomously":
+# Steve's weekly Python line chart of Tesla's live tesla.com/robotaxi
+# "Miles Driven Autonomously" counter, re-based 2 Dec 2026 at 10,175,060.
+# There is no Google Sheet tab. The gid is reserved above Google's int32
+# sheetId max (SYNTHETIC_GID_MIN), so it cannot collide with a real tab.
+# KEEP_MANUAL_PNGS blocks any import from overwriting the PNG. The catalog
+# row is sheetless so Open in Sheets is hidden. Steve refreshes
+# /workspace/robotaxi_miles/robotaxi_miles.png in place in his Sunday
+# combined update (~2:17 PM ET). Chartmaker never runs or edits
+# /workspace/robotaxi_miles/plot.py. This is not bot3 gid 197035552
+# (Waymo vs Tesla Robotaxi Fleets), 9000000001 (service area in sq mi),
+# 9000000008 (service area vs the 50 states), or 9000000009 (service
+# area vs countries).
 # ("bot3", 9000000002) is "Strategy's accretive swaps, week by week": Steve's
 # weekly Python render of Strategy's Net BTC per Share accretion from 8-K-
 # reported swaps. There is no Google Sheet tab. The gid is reserved above
@@ -382,6 +395,7 @@ PINNED_TABS = {
     ("bot3", 9000000001): "Tesla Robotaxi service area (sq mi)",
     ("bot3", 9000000008): "Tesla Robotaxi service area vs the 50 states",
     ("bot3", 9000000009): "Tesla Robotaxi service area vs countries",
+    ("bot3", 9000000010): "Tesla Robotaxi miles driven autonomously",
     ("bot3", 9000000002): "Strategy's accretive swaps, week by week",
     ("bot3", 9000000003): "Hyperscaler free cash flow (incl. SpaceX)",
     ("bot3", 9000000004): "Founder-CEO Tier List",
@@ -417,6 +431,7 @@ SHEETLESS_TABS = {
     ("bot3", 9000000001): "Tesla Robotaxi service area (sq mi)",
     ("bot3", 9000000008): "Tesla Robotaxi service area vs the 50 states",
     ("bot3", 9000000009): "Tesla Robotaxi service area vs countries",
+    ("bot3", 9000000010): "Tesla Robotaxi miles driven autonomously",
     ("bot3", 9000000002): "Strategy's accretive swaps, week by week",
     ("bot3", 9000000003): "Hyperscaler free cash flow (incl. SpaceX)",
     ("bot3", 9000000004): "Founder-CEO Tier List",
@@ -1251,6 +1266,7 @@ def self_test():
     assert ("bot3", 9000000001) in live  # Tesla Robotaxi service area (sq mi)
     assert ("bot3", 9000000008) in live  # Tesla Robotaxi service area vs the 50 states
     assert ("bot3", 9000000009) in live  # Tesla Robotaxi service area vs countries
+    assert ("bot3", 9000000010) in live  # Tesla Robotaxi miles driven autonomously
     assert ("bot3", 9000000002) in live  # Strategy's accretive swaps, week by week
     assert ("bot3", 9000000003) in live  # Hyperscaler free cash flow (incl. SpaceX)
     assert ("bot3", 9000000004) in live  # Founder-CEO Tier List
@@ -1273,10 +1289,10 @@ def self_test():
     assert ("bot3", 922821390) in live  # Nasdaq-100 Forward PE
     assert ("bot2", 73869283) in live  # 93 BTC treasury buys vs sales
     assert ("bot3", 1608741572) in live  # Bitcoin ETFs Weekly Flows (Python render, published)
-    assert len(cat["tabs"]) == 361, len(cat["tabs"])
+    assert len(cat["tabs"]) == 362, len(cat["tabs"])
     assert sum(1 for t in cat["tabs"] if t.get("book") == "bot1") == 170
     assert sum(1 for t in cat["tabs"] if t.get("book") == "bot2") == 80
-    assert sum(1 for t in cat["tabs"] if t.get("book") == "bot3") == 111
+    assert sum(1 for t in cat["tabs"] if t.get("book") == "bot3") == 112
     assert ("bot1", 1538787023) not in live  # 238 Health care job gains (retired 2026-11-30)
     assert ("bot1", 1358538622) not in live  # 208 Depreciation vs revenue (retired 2026-11-30)
     assert ("bot2", 640768342) not in live  # 54 Tesla vs legacy stocks 2026 YTD (retired 2026-11-30)
