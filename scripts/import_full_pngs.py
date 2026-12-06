@@ -53,6 +53,9 @@ CHART_SUFFIX = re.compile(r"\s+\((\d{1,2})\)(?=(?:\s+\d{4}-\d{2}-\d{2})?\.png$)"
 # by Year (bot3 797114604), BTC Returns by Year (bot3 819961031), and
 # Bitcoin Monthly returns (bot3 1146551181) are chartless, so the exporter
 # already skips them;
+# bot3 1231662205 ("BTC Quarterly Declines") is also chartless; its library
+# PNG is Steve's dark "Biggest 13-Week Bitcoin Declines" table. KEEP_MANUAL_PNGS
+# still lists it so a later native export cannot overwrite that render.
 # bot3 1088933824 ("SPCX Largest Shareholders") is also chartless; its
 # library PNG is Steve's dark "Who Owns SpaceX (SPCX)?" card and is
 # style-locked (sheets_catalog.STYLE_LOCKED_PNGS). Never import a plain
@@ -120,6 +123,9 @@ CHART_SUFFIX = re.compile(r"\s+\((\d{1,2})\)(?=(?:\s+\d{4}-\d{2}-\d{2})?\.png$)"
 # bot3 19854586 ("Options OI % of Market Cap") has a native column chart;
 # its library PNG is Steve's monthly Python render at
 # static/sheets/full/bot3/19854586.png.
+# bot3 1231662205 ("BTC Quarterly Declines") has no native chart; its
+# library PNG is Steve's Python render at
+# static/sheets/full/bot3/1231662205.png.
 # bot3 1642407363 ("Tesla Delivery Growth") has a native column chart;
 # its library PNG is Steve's static annual Python render at
 # static/sheets/full/bot3/1642407363.png.
@@ -158,6 +164,7 @@ KEEP_MANUAL_PNGS = {
     ("bot2", 572335799),  # 95 Tesla revenue by year (Python render)
     ("bot2", 818663135),  # 96 SpaceX revenue by year (Python render)
     ("bot3", 19854586),  # Options OI % of Market Cap (Python render)
+    ("bot3", 1231662205),  # BTC Quarterly Declines (Python render)
     ("bot3", 1642407363),  # Tesla Delivery Growth (Python render)
     ("bot3", 573914758),  # TSLA Quarterly Deliveries (Python renders)
     ("bot3", 514941984),  # TSLA CapEx (Python render)

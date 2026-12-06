@@ -233,6 +233,12 @@ EXCLUDED_TABS = retired_charts.library_pairs()
 # month (routine bitcoin-monthly-returns-monthly-update). The library PNG is a
 # Python render of the sheet's displayed values; Monday's exporter skips the
 # tab because it is chartless. Script: /workspace/btc_monthly_returns_table/render.py.
+# ("bot3", 1231662205) is "BTC Quarterly Declines" in My Bot's Sheets: no
+# native chart. A dark table of the top 15 of 38 non-overlapping 13-week
+# Bitcoin declines and their forward 3m/6m/1y/2y/3y returns (current episode
+# highlighted). The library PNG is Steve's Python render; KEEP_MANUAL_PNGS
+# blocks any later native export from overwriting it. Monday's exporter also
+# skips the tab because it is chartless. Script: /workspace/btc_13w_declines/build.py.
 # ("bot3", 1088933824) is "SPCX Largest Shareholders" in My Bot's Sheets: no
 # native chart. A top-10 13F institutional holders table (Q3 2026 vs Q2 2026,
 # valued at the latest close). The sheet is refreshed on the same quarterly
@@ -395,6 +401,7 @@ PINNED_TABS = {
     ("bot3", 1284634184): "TSLA Energy Gross Margin",
     ("bot3", 1898460187): "TSLA Energy Revenue",
     ("bot3", 1146551181): "Bitcoin Monthly returns",
+    ("bot3", 1231662205): "BTC Quarterly Declines",
     ("bot3", 1088933824): "SPCX Largest Shareholders",
     ("bot3", 9000000005): "Bitcoin treasury companies: monthly net BTC flows",
     ("bot3", 9000000006): "November Firearm Background Checks (NSSF-Adjusted NICS)",
@@ -1253,6 +1260,7 @@ def self_test():
     assert ("bot3", 797114604) in live  # NASDAQ Returns by Year
     assert ("bot3", 819961031) in live  # BTC Returns by Year
     assert ("bot3", 1146551181) in live  # Bitcoin Monthly returns
+    assert ("bot3", 1231662205) in live  # BTC Quarterly Declines
     assert ("bot3", 1088933824) in live  # SPCX Largest Shareholders
     assert ("bot3", 573914758) in live  # TSLA Quarterly Deliveries
     assert ("bot3", 514941984) in live  # TSLA CapEx
@@ -1265,10 +1273,10 @@ def self_test():
     assert ("bot3", 922821390) in live  # Nasdaq-100 Forward PE
     assert ("bot2", 73869283) in live  # 93 BTC treasury buys vs sales
     assert ("bot3", 1608741572) in live  # Bitcoin ETFs Weekly Flows (Python render, published)
-    assert len(cat["tabs"]) == 360, len(cat["tabs"])
+    assert len(cat["tabs"]) == 361, len(cat["tabs"])
     assert sum(1 for t in cat["tabs"] if t.get("book") == "bot1") == 170
     assert sum(1 for t in cat["tabs"] if t.get("book") == "bot2") == 80
-    assert sum(1 for t in cat["tabs"] if t.get("book") == "bot3") == 110
+    assert sum(1 for t in cat["tabs"] if t.get("book") == "bot3") == 111
     assert ("bot1", 1538787023) not in live  # 238 Health care job gains (retired 2026-11-30)
     assert ("bot1", 1358538622) not in live  # 208 Depreciation vs revenue (retired 2026-11-30)
     assert ("bot2", 640768342) not in live  # 54 Tesla vs legacy stocks 2026 YTD (retired 2026-11-30)
