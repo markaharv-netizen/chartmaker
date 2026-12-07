@@ -537,7 +537,7 @@ def _parse_category_date(label):
     text = " ".join(str(label or "").split())
     if not text:
         return None
-    for fmt in ("%Y-%m-%d", "%m/%d/%Y", "%m/%d/%y", "%Y-%m", "%b %Y", "%b %d, %Y"):
+    for fmt in ("%Y-%m-%d", "%m/%d/%Y", "%m/%d/%y", "%Y-%m", "%b %Y", "%b %d, %Y", "%b '%y"):
         try:
             return datetime.datetime.strptime(text, fmt)
         except ValueError:
