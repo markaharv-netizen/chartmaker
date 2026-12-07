@@ -1,23 +1,31 @@
 {
  "version": 1,
- "generated": "2026-12-07T16:11:17Z",
+ "generated": "2026-12-07T19:08:51Z",
  "supported": true,
  "book": "bot3",
  "gid": 1770358701,
  "n": 1,
  "chartId": 1597027652,
- "title": "STRC 30-day average trading volume",
+ "title": "STRC 30-day average trading volume (month over month change)",
  "subtitle": "",
  "type": "column",
  "horizontal": false,
  "stacked": null,
  "connectNulls": false,
- "legend": true,
+ "legend": false,
  "categories": [
-  "2025-11-28",
-  "2025-12-31",
-  "2026-02-27",
-  "2026-05-29"
+  "12/31/2025",
+  "01/30/2026",
+  "02/27/2026",
+  "03/31/2026",
+  "04/30/2026",
+  "05/29/2026",
+  "06/30/2026",
+  "07/31/2026",
+  "08/31/2026",
+  "09/30/2026",
+  "10/30/2026",
+  "11/30/2026"
  ],
  "x": {
   "title": ""
@@ -36,12 +44,20 @@
    "axis": "left",
    "color": "#F7931A",
    "data": [
-    null,
-    null,
-    null,
-    162.555
+    -38.1237,
+    31.6941,
+    27.4289,
+    70.2087,
+    56.3279,
+    -1.3262,
+    16.4487,
+    -38.8388,
+    -41.3414,
+    15.8789,
+    6.4517,
+    29.0174
    ],
-   "labels": false,
+   "labels": true,
    "smooth": false,
    "step": false
   }
