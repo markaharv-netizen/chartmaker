@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-04T00:37:23Z",
+ "generated": "2026-12-07T16:11:17Z",
  "supported": true,
  "book": "bot3",
  "gid": 1096550447,
@@ -12,7 +12,7 @@
  "horizontal": false,
  "stacked": null,
  "connectNulls": false,
- "legend": false,
+ "legend": true,
  "categories": [
   "SATA",
   "STRC",
@@ -38,14 +38,14 @@
    "axis": "left",
    "color": "#F7931A",
    "data": [
-    0.412,
-    0.5591,
-    -0.1224,
-    0.0414,
-    -0.385,
-    -0.9616
+    0.4116,
+    0.5586,
+    -0.1228,
+    0.041,
+    -0.3852,
+    -0.9619
    ],
-   "labels": true,
+   "labels": false,
    "smooth": false,
    "step": false
   }

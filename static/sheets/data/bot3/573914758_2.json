@@ -1,0 +1,63 @@
+{
+ "version": 1,
+ "generated": "2026-12-07T16:11:17Z",
+ "supported": true,
+ "book": "bot3",
+ "gid": 573914758,
+ "n": 2,
+ "chartId": 316680809,
+ "title": "Tesla Deliveries by Year",
+ "subtitle": "",
+ "type": "column",
+ "horizontal": false,
+ "stacked": null,
+ "connectNulls": false,
+ "legend": true,
+ "categories": [
+  "2018",
+  "2019",
+  "2020",
+  "2021",
+  "2022",
+  "2023",
+  "2024",
+  "2025",
+  "2026 YTD (Q1-Q3)"
+ ],
+ "x": {
+  "title": ""
+ },
+ "y": [
+  {
+   "title": "",
+   "format": "integer",
+   "log": false,
+   "min": 0.0
+  }
+ ],
+ "series": [
+  {
+   "name": "Annual deliveries",
+   "type": "column",
+   "axis": "left",
+   "color": "#FF1E1E",
+   "data": [
+    245506,
+    367656,
+    499647,
+    936222,
+    1313851,
+    1808581,
+    1789226,
+    1636129,
+    1324681
+   ],
+   "labels": false,
+   "smooth": false,
+   "step": false
+  }
+ ],
+ "source": "My Bot's Sheets · TSLA Quarterly Deliveries",
+ "tab": "TSLA Quarterly Deliveries",
+ "workbook": "My Bot's Sheets"
+}

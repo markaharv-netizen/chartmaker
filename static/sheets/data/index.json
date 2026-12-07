@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T00:37:23Z",
+ "generated": "2026-12-07T16:13:24Z",
  "note": "Interactive chart data for the Sheets library. Built by scripts/sheets_data.py from a spreadsheets.get plus values.batchGet dump. The browser draws these files. View PNG still uses static/sheets/full/. Retired tabs in config/retired_charts.json are omitted.",
  "charts": [
   {
@@ -2524,6 +2524,16 @@
   },
   {
    "book": "bot3",
+   "gid": 1284634184,
+   "n": 1,
+   "type": "column",
+   "title": "Tesla Energy Gross Margin",
+   "tab": "TSLA Energy Gross Margin",
+   "supported": true,
+   "file": "sheets/data/bot3/1284634184.json"
+  },
+  {
+   "book": "bot3",
    "gid": 1310881550,
    "n": 1,
    "type": "bar",
@@ -2834,6 +2844,16 @@
   },
   {
    "book": "bot3",
+   "gid": 1898460187,
+   "n": 1,
+   "type": "column",
+   "title": "Tesla Energy Revenue, millions",
+   "tab": "TSLA Energy Revenue",
+   "supported": true,
+   "file": "sheets/data/bot3/1898460187.json"
+  },
+  {
+   "book": "bot3",
    "gid": 1898876351,
    "n": 1,
    "type": "column",
@@ -2961,6 +2981,16 @@
    "tab": "BTC and NASDAQ Correlation",
    "supported": true,
    "file": "sheets/data/bot3/2017231620.json"
+  },
+  {
+   "book": "bot3",
+   "gid": 2036086117,
+   "n": 1,
+   "type": "line",
+   "title": "Tesla active FSD subscriptions",
+   "tab": "TSLA FSD Subscriptions",
+   "supported": true,
+   "file": "sheets/data/bot3/2036086117.json"
   },
   {
    "book": "bot3",
@@ -3154,6 +3184,16 @@
   },
   {
    "book": "bot3",
+   "gid": 514941984,
+   "n": 1,
+   "type": "column",
+   "title": "Tesla's CapEx (millions)",
+   "tab": "TSLA CapEx",
+   "supported": true,
+   "file": "sheets/data/bot3/514941984.json"
+  },
+  {
+   "book": "bot3",
    "gid": 564681563,
    "n": 1,
    "type": "line",
@@ -3161,6 +3201,26 @@
    "tab": "GPU Rental Prices",
    "supported": true,
    "file": "sheets/data/bot3/564681563.json"
+  },
+  {
+   "book": "bot3",
+   "gid": 573914758,
+   "n": 1,
+   "type": "column",
+   "title": "Tesla Deliveries by Quarter",
+   "tab": "TSLA Quarterly Deliveries",
+   "supported": true,
+   "file": "sheets/data/bot3/573914758.json"
+  },
+  {
+   "book": "bot3",
+   "gid": 573914758,
+   "n": 2,
+   "type": "column",
+   "title": "Tesla Deliveries by Year",
+   "tab": "TSLA Quarterly Deliveries",
+   "supported": true,
+   "file": "sheets/data/bot3/573914758_2.json"
   },
   {
    "book": "bot3",
