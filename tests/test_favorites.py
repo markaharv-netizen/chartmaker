@@ -169,7 +169,7 @@ class FavoritesTest(unittest.TestCase):
         self.cdp.evaluate("document.getElementById('mSheets').click()")
         self.wait(
             "document.querySelectorAll('#shlist .row').length",
-            lambda n: isinstance(n, int) and n == 363)
+            lambda n: isinstance(n, int) and n == 356)
         self.wait(
             "(document.getElementById('favlocal')||{}).textContent||''",
             lambda t: "this browser" in t and "not stored on the server" in t)
@@ -212,7 +212,7 @@ class FavoritesTest(unittest.TestCase):
         self.assertIn("No favorites yet", empty)
         self.assertIn("this browser", self.cdp.evaluate("document.getElementById('favlocal').textContent"))
         self.cdp.evaluate("document.getElementById('shfav').click()")
-        self.wait("document.querySelectorAll('#shlist .row').length", lambda n: isinstance(n, int) and n == 363)
+        self.wait("document.querySelectorAll('#shlist .row').length", lambda n: isinstance(n, int) and n == 356)
         rows = self.search("10 MSTR convertibles table")
         self.assertEqual(rows, [{"tab": "10 MSTR convertibles table", "keys": [TABLE + "/1"]}])
         label = self.cdp.evaluate("document.querySelector('button.fav').getAttribute('aria-label')")
@@ -285,7 +285,7 @@ class FavoritesTest(unittest.TestCase):
             missOnSingle: cotdChart({title:'editorial title',chart_n:9,sheet_url:url(bot1,1892662496)}, SHEETS),
             exact: n(cotdChart({title:'Average acquisition cost: treasury companies vs. miners',sheet_url:multi}, SHEETS)),
             exactOverridden: n(cotdChart({title:'Average acquisition cost: treasury companies vs. miners',chart_n:1,sheet_url:multi}, SHEETS)),
-            missing: n(cotdChart({title:'Anthropic',sheet_url:url(bot3,978356289)}, SHEETS)),
+            missing: n(cotdChart({title:'SpaceX',sheet_url:url(bot3,1027111563)}, SHEETS)),
             retired: cotdChart({title:'retired',sheet_url:url(bot1,1547332232)}, SHEETS),
             dup: cotdChart({title:'Strive denominated in BTC (ASST/BTC)',sheet_url:url(bot3,1045685066)}, SHEETS),
             tableN: table&&table.ch.n,
@@ -306,7 +306,7 @@ class FavoritesTest(unittest.TestCase):
         self.assertIsNone(ident["missOnSingle"])
         self.assertEqual(ident["exact"], 2)
         self.assertEqual(ident["exactOverridden"], 1)
-        # 978356289 is one chart and stays in the library, so a card on that tab maps to chart 1.
+        # 1027111563 is one chart and stays in the library, so a card on that tab maps to chart 1.
         self.assertEqual(ident["missing"], 1)
         self.assertIsNone(ident["retired"])
         self.assertIsNone(ident["dup"])

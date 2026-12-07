@@ -119,6 +119,13 @@ LIBRARY = {
     ("bot1", 1081306527),  # 116 REITs vs S&P vs 10Y (retired 2026-12-04)
     ("bot1", 1864361152),  # 200 Stablecoins vs T-bills (retired 2026-12-04)
     ("bot1", 364521704),  # 72 Corporate debt % GDP (retired 2026-12-04)
+    ("bot1", 762190162),  # 82 TSLA vs Mag 7 (retired 2026-12-07)
+    ("bot1", 854627153),  # 102 SpaceX valuation path (retired 2026-12-07)
+    ("bot1", 1927664203),  # 59 Inflation expectations (retired 2026-12-07)
+    ("bot3", 978356289),  # Anthropic Revenue vs Compute (retired 2026-12-07)
+    ("bot1", 1659539939),  # 134 Platinum vs gold (retired 2026-12-07)
+    ("bot1", 1983689450),  # 230 Hyperscaler capex by co (retired 2026-12-07)
+    ("bot1", 1224590616),  # 47 USDCAD vs oil (retired 2026-12-07)
 }
 DATED_2026_11_17 = {
     ("bot1", 909478550), ("bot1", 1828414017), ("bot1", 902803117),

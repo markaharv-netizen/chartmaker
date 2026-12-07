@@ -928,7 +928,6 @@ def self_test():
     assert not pick_excluded({"spreadsheetId": bot1, "gid": 1798867607})  # 08 Real home prices (kept)
     assert not pick_excluded({"spreadsheetId": bot1, "gid": 639374194})  # 13 Real oil price (kept)
     assert not pick_excluded({"spreadsheetId": bot1, "gid": 1220281045})  # 192 S&P 10-yr real returns (kept)
-    assert not pick_excluded({"spreadsheetId": bot1, "gid": 762190162})  # 82 TSLA vs Mag 7 (kept)
     assert not pick_excluded({"spreadsheetId": bot1, "gid": 450495048})  # 83 TSLA drawdown (kept)
     assert not pick_excluded({"spreadsheetId": bot1, "gid": 477052168})  # 195 BTC vs NVDA vs TSLA vol (kept)
     assert not pick_excluded({"spreadsheetId": bot1, "gid": 62435828})  # 310 Tesla price-to-sales (kept)
@@ -1002,6 +1001,13 @@ def self_test():
     assert pick_excluded({"spreadsheetId": bot1, "gid": 1081306527})  # 116 REITs vs S&P vs 10Y (retired 2026-12-04)
     assert pick_excluded({"spreadsheetId": bot1, "gid": 1864361152})  # 200 Stablecoins vs T-bills (retired 2026-12-04)
     assert pick_excluded({"spreadsheetId": bot1, "gid": 364521704})  # 72 Corporate debt % GDP (retired 2026-12-04)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 762190162})  # 82 TSLA vs Mag 7 (retired 2026-12-07)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 854627153})  # 102 SpaceX valuation path (retired 2026-12-07)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 1927664203})  # 59 Inflation expectations (retired 2026-12-07)
+    assert pick_excluded({"spreadsheetId": bot3, "gid": 978356289})  # Anthropic Revenue vs Compute (retired 2026-12-07)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 1659539939})  # 134 Platinum vs gold (retired 2026-12-07)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 1983689450})  # 230 Hyperscaler capex by co (retired 2026-12-07)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 1224590616})  # 47 USDCAD vs oil (retired 2026-12-07)
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 530554790})  # 75 CoreWeave backlog vs revenue
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 817552047})  # 73 US ETF BTC holdings
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 1793142140})  # 76 Neocloud capex vs revenue
@@ -1042,7 +1048,7 @@ def self_test():
         today_blob = json.dumps(today_doc)
     assert "645072508" in catalog_blob
     assert "645072508" not in today_blob
-    for gid in (530554790, 397488583, 1892662496, 978356289, 1713824403, 82966268, 1546024641, 134436208):
+    for gid in (530554790, 397488583, 1892662496, 1027111563, 1713824403, 82966268, 1546024641, 134436208):
         assert str(gid) in catalog_blob, gid
     # The published edition moves every day. Check its shape against that date,
     # not against the edition that happened to be current when this test was written.
@@ -1082,8 +1088,8 @@ def self_test():
     assert resolved(gid=1078237833, title="Average acquisition cost: spot ETFs vs. companies", chart_n=2) == 2
     # 1892662496 is "68 Trade balance % GDP", a single chart that stays in the catalog.
     assert resolved(spreadsheetId=bot1, gid=1892662496, title="editorial title") == 1
-    # 978356289 is one chart ("Anthropic Revenue vs Compute") and stays in the library.
-    assert resolved(spreadsheetId=bot3, gid=978356289, title="Anthropic") == 1
+    # 1027111563 is one chart ("SpaceX Capex") and stays in the library.
+    assert resolved(spreadsheetId=bot3, gid=1027111563, title="SpaceX") == 1
     assert resolved(spreadsheetId=bot3, gid=1045685066, title="Strive denominated in BTC (ASST/BTC)") is None
     assert resolved(spreadsheetId=bot3, gid=1045685066, title="Chart 2") == 2
     assert resolve_chart_n({"spreadsheetId": bot2, "gid": 1078237833, "title": "editorial"}, None) is None
