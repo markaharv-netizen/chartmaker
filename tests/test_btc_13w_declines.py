@@ -72,7 +72,7 @@ class Btc13wDeclinesTest(unittest.TestCase):
         self.assertFalse(hit.get("sheetless"))
         self.assertFalse(hit.get("tableOnly"))
         self.assertEqual(hit.get("thumb"), "sheets/thumbs/bot3/%d.jpg" % GID)
-        self.assertEqual(len(cat["tabs"]), 362)
+        self.assertEqual(len(cat["tabs"]), 363)
         full = os.path.join(ROOT, "static", "sheets", "full", "bot3", "%d.png" % GID)
         thumb = os.path.join(ROOT, "static", "sheets", "thumbs", "bot3", "%d.jpg" % GID)
         sources = os.path.join(ROOT, "static", "sheets", "full", "bot3", "%d.SOURCES.md" % GID)

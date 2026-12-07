@@ -1,7 +1,7 @@
 {
- "generated": "2026-11-30T15:31:09Z",
+ "generated": "2026-12-07T15:07:27Z",
  "note": "Offline tab list. Regenerate tabs with scripts/sheets_catalog.py. Search previews are compressed thumbnails under static/sheets/thumbs/, built by scripts/sheets_thumbs.py. The Sheets tab shows a thumbnail only while the search box has a query. View PNG and Download PNG open static/sheets/full/<book>/<gid>.png when that file is committed, and the thumbnail otherwise. Import full PNGs with scripts/import_full_pngs.py.",
- "thumbsGenerated": "2026-12-05T16:46:28Z",
+ "thumbsGenerated": "2026-12-07T15:10:36Z",
  "books": [
   {
    "id": "bot1",
@@ -1438,12 +1438,12 @@
    "tab": "195 BTC vs NVDA vs TSLA vol",
    "gid": 477052168,
    "charts": [
-    "Is Bitcoin now calmer than Nvidia and Tesla? 90-day realized volatility"
+    "Bitcoin 90-day realized volatility"
    ],
    "chartList": [
     {
      "n": 1,
-     "title": "Is Bitcoin now calmer than Nvidia and Tesla? 90-day realized volatility"
+     "title": "Bitcoin 90-day realized volatility"
     }
    ],
    "thumb": "sheets/thumbs/bot1/477052168.jpg"
@@ -2155,21 +2155,6 @@
   },
   {
    "book": "bot1",
-   "tab": "320 SpaceX R&D by segment",
-   "gid": 1214530761,
-   "charts": [
-    "SpaceX R&D spending by segment (USD bn): Starship vs Starlink vs AI"
-   ],
-   "chartList": [
-    {
-     "n": 1,
-     "title": "SpaceX R&D spending by segment (USD bn): Starship vs Starlink vs AI"
-    }
-   ],
-   "thumb": "sheets/thumbs/bot1/1214530761.jpg"
-  },
-  {
-   "book": "bot1",
    "tab": "287 DeFi market share by chain",
    "gid": 757588511,
    "charts": [
@@ -2482,6 +2467,21 @@
     }
    ],
    "thumb": "sheets/thumbs/bot1/467293370.jpg"
+  },
+  {
+   "book": "bot1",
+   "tab": "320 SpaceX R&D by segment",
+   "gid": 1214530761,
+   "charts": [
+    "SpaceX R&D spending by segment (USD bn): Starship vs Starlink vs AI"
+   ],
+   "chartList": [
+    {
+     "n": 1,
+     "title": "SpaceX R&D spending by segment (USD bn): Starship vs Starlink vs AI"
+    }
+   ],
+   "thumb": "sheets/thumbs/bot1/1214530761.jpg"
   },
   {
    "book": "bot1",
@@ -3654,6 +3654,38 @@
    "thumb": "sheets/thumbs/bot2/855902063.jpg"
   },
   {
+   "book": "bot2",
+   "tab": "95 Tesla revenue by year",
+   "gid": 572335799,
+   "charts": [
+    "Tesla revenue by year"
+   ],
+   "chartList": [
+    {
+     "n": 1,
+     "title": "Tesla revenue by year"
+    }
+   ],
+   "pin": true,
+   "thumb": "sheets/thumbs/bot2/572335799.jpg"
+  },
+  {
+   "book": "bot2",
+   "tab": "96 SpaceX revenue by year",
+   "gid": 818663135,
+   "charts": [
+    "SpaceX revenue by year"
+   ],
+   "chartList": [
+    {
+     "n": 1,
+     "title": "SpaceX revenue by year"
+    }
+   ],
+   "pin": true,
+   "thumb": "sheets/thumbs/bot2/818663135.jpg"
+  },
+  {
    "book": "bot3",
    "tab": "10 Year comparisons",
    "gid": 133433935,
@@ -3754,6 +3786,15 @@
     }
    ],
    "thumb": "sheets/thumbs/bot3/194766241.jpg"
+  },
+  {
+   "book": "bot3",
+   "tab": "Bitcoin Monthly returns",
+   "gid": 1146551181,
+   "charts": [],
+   "chartList": [],
+   "pin": true,
+   "thumb": "sheets/thumbs/bot3/1146551181.jpg"
   },
   {
    "book": "bot3",
@@ -5057,38 +5098,6 @@
    "thumb": "sheets/thumbs/bot3/564681563.jpg"
   },
   {
-   "book": "bot2",
-   "tab": "95 Tesla revenue by year",
-   "gid": 572335799,
-   "charts": [
-    "Tesla revenue by year"
-   ],
-   "chartList": [
-    {
-     "n": 1,
-     "title": "Tesla revenue by year"
-    }
-   ],
-   "pin": true,
-   "thumb": "sheets/thumbs/bot2/572335799.jpg"
-  },
-  {
-   "book": "bot2",
-   "tab": "96 SpaceX revenue by year",
-   "gid": 818663135,
-   "charts": [
-    "SpaceX revenue by year"
-   ],
-   "chartList": [
-    {
-     "n": 1,
-     "title": "SpaceX revenue by year"
-    }
-   ],
-   "pin": true,
-   "thumb": "sheets/thumbs/bot2/818663135.jpg"
-  },
-  {
    "book": "bot3",
    "tab": "Options OI % of Market Cap",
    "gid": 19854586,
@@ -5143,6 +5152,21 @@
   },
   {
    "book": "bot3",
+   "tab": "TSLA FSD Subscriptions",
+   "gid": 2036086117,
+   "charts": [
+    "Tesla active FSD subscriptions"
+   ],
+   "chartList": [
+    {
+     "n": 1,
+     "title": "Tesla active FSD subscriptions"
+    }
+   ],
+   "thumb": "sheets/thumbs/bot3/2036086117.jpg"
+  },
+  {
+   "book": "bot3",
    "tab": "TSLA CapEx",
    "gid": 514941984,
    "charts": [
@@ -5191,15 +5215,6 @@
   },
   {
    "book": "bot3",
-   "tab": "Bitcoin Monthly returns",
-   "gid": 1146551181,
-   "charts": [],
-   "chartList": [],
-   "pin": true,
-   "thumb": "sheets/thumbs/bot3/1146551181.jpg"
-  },
-  {
-   "book": "bot3",
    "tab": "BTC Quarterly Declines",
    "gid": 1231662205,
    "charts": [],
@@ -5223,57 +5238,6 @@
    "pin": true,
    "sheetless": true,
    "thumb": "sheets/thumbs/bot3/9000000001.jpg"
-  },
-  {
-   "book": "bot3",
-   "tab": "Tesla Robotaxi service area vs the 50 states",
-   "gid": 9000000008,
-   "charts": [
-    "Tesla Robotaxi service area vs the 50 states"
-   ],
-   "chartList": [
-    {
-     "n": 1,
-     "title": "Tesla Robotaxi service area vs the 50 states"
-    }
-   ],
-   "pin": true,
-   "sheetless": true,
-   "thumb": "sheets/thumbs/bot3/9000000008.jpg"
-  },
-  {
-   "book": "bot3",
-   "tab": "Tesla Robotaxi service area vs countries",
-   "gid": 9000000009,
-   "charts": [
-    "Tesla Robotaxi service area vs countries"
-   ],
-   "chartList": [
-    {
-     "n": 1,
-     "title": "Tesla Robotaxi service area vs countries"
-    }
-   ],
-   "pin": true,
-   "sheetless": true,
-   "thumb": "sheets/thumbs/bot3/9000000009.jpg"
-  },
-  {
-   "book": "bot3",
-   "tab": "Tesla Robotaxi miles driven autonomously",
-   "gid": 9000000010,
-   "charts": [
-    "Tesla Robotaxi miles driven autonomously"
-   ],
-   "chartList": [
-    {
-     "n": 1,
-     "title": "Tesla Robotaxi miles driven autonomously"
-    }
-   ],
-   "pin": true,
-   "sheetless": true,
-   "thumb": "sheets/thumbs/bot3/9000000010.jpg"
   },
   {
    "book": "bot3",
@@ -5378,6 +5342,57 @@
    "pin": true,
    "sheetless": true,
    "thumb": "sheets/thumbs/bot3/9000000007.jpg"
+  },
+  {
+   "book": "bot3",
+   "tab": "Tesla Robotaxi service area vs the 50 states",
+   "gid": 9000000008,
+   "charts": [
+    "Tesla Robotaxi service area vs the 50 states"
+   ],
+   "chartList": [
+    {
+     "n": 1,
+     "title": "Tesla Robotaxi service area vs the 50 states"
+    }
+   ],
+   "pin": true,
+   "sheetless": true,
+   "thumb": "sheets/thumbs/bot3/9000000008.jpg"
+  },
+  {
+   "book": "bot3",
+   "tab": "Tesla Robotaxi service area vs countries",
+   "gid": 9000000009,
+   "charts": [
+    "Tesla Robotaxi service area vs countries"
+   ],
+   "chartList": [
+    {
+     "n": 1,
+     "title": "Tesla Robotaxi service area vs countries"
+    }
+   ],
+   "pin": true,
+   "sheetless": true,
+   "thumb": "sheets/thumbs/bot3/9000000009.jpg"
+  },
+  {
+   "book": "bot3",
+   "tab": "Tesla Robotaxi miles driven autonomously",
+   "gid": 9000000010,
+   "charts": [
+    "Tesla Robotaxi miles driven autonomously"
+   ],
+   "chartList": [
+    {
+     "n": 1,
+     "title": "Tesla Robotaxi miles driven autonomously"
+    }
+   ],
+   "pin": true,
+   "sheetless": true,
+   "thumb": "sheets/thumbs/bot3/9000000010.jpg"
   }
  ]
 }
