@@ -1,6 +1,6 @@
 {
  "date": "2026-12-07",
- "theme": "1 pick, plus 17 items drawn at random from the sheet library.",
+ "theme": "5 picks, plus 20 items drawn at random from the sheet library.",
  "items": [
   {
    "sheet": "My Bot's Sheets",
@@ -133,6 +133,36 @@
    "section": "random"
   },
   {
+   "sheet": "Bot experiments",
+   "tab": "340 Data center vs power build",
+   "title": "Building for AI: US construction spending on data centers vs electric power",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=571274868",
+   "image": "cotd/2026-12-07/19.png",
+   "kind": "chart",
+   "chart_n": 1,
+   "section": "random"
+  },
+  {
+   "sheet": "Bot experiments",
+   "tab": "268 Gas storage vs 5-yr avg",
+   "title": "US natural gas in storage vs the 5-year average (Lower 48, weekly)",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=1424667465",
+   "image": "cotd/2026-12-07/20.png",
+   "kind": "chart",
+   "chart_n": 1,
+   "section": "random"
+  },
+  {
+   "sheet": "My Bot's Sheets",
+   "tab": "MSTR Debt recording",
+   "title": "mNAV = MSTR market price / Net BTC per share ($)",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1BiV5QZti6uHTK1xBFDrTxcY9pimy0tR9o5YZb2fIqNU/edit#gid=729377719",
+   "image": "cotd/2026-12-07/21.png",
+   "kind": "chart",
+   "chart_n": 3,
+   "section": "random"
+  },
+  {
    "sheet": "My Bot's Sheets",
    "tab": "Tesla Delivery Growth",
    "title": "Tesla Delivery Growth (YoY %)",
@@ -175,16 +205,64 @@
  ],
  "picks": [
   {
-   "sheet": "bot experiments 2",
-   "tab": "7 MSTR preferred yields",
-   "title": "Strategy's preferreds yield 9.7–13.7% vs 8.1% for US junk bonds (Feb 2025–Oct 2026)",
-   "sheet_url": "https://docs.google.com/spreadsheets/d/1wlWT_RRprgy3KrvWuBR49xr_LVxZAZCxSLZ_bBolbdQ/edit#gid=1268488619",
+   "sheet": "Bot experiments",
+   "tab": "139 BTC MVRV",
+   "title": "Bitcoin MVRV: market value ÷ realized value (on-chain cost basis)",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=1810990664",
+   "image": "cotd/2026-12-07/01.png",
+   "kind": "chart",
+   "chart_n": 1,
+   "section": "picks",
+   "description": "Bitcoin's MVRV (market value ÷ realized value, the on-chain cost basis) weekly since 2019 with the BTC price. The last point (Nov 6, 2026) is 1.41x at $75,827, putting the implied realized price near $53,950.",
+   "reason": "Bitcoin fell below its realized price (about $52,850) on Dec 3 and traded near $47,000 this morning, so MVRV is now below 1 for the first time since early 2023. Every earlier sub-1 stretch on this chart was a cycle low."
+  },
+  {
+   "sheet": "My Bot's Sheets",
+   "tab": "Strategy's accretive swaps, week by week",
+   "title": "Strategy's accretive swaps, week by week",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1BiV5QZti6uHTK1xBFDrTxcY9pimy0tR9o5YZb2fIqNU/edit#gid=9000000002",
+   "image": "cotd/2026-12-07/02.png",
+   "kind": "chart",
+   "chart_n": 1,
+   "section": "picks",
+   "description": "Net BTC per MSTR share added by Strategy's weekly swaps (selling MSTR above its Net BTC value and buying STRC below $100): +605.5 sats across 14 weekly 8-K updates through Nov 30, 2026.",
+   "reason": "This morning's 8-K showed Strategy bought only 500 BTC but spent $292.7M buying back STRC, and Saylor said the week added 289 sats of Net BPS. That's a fresh bar for this chart."
+  },
+  {
+   "sheet": "Bot experiments",
+   "tab": "310 Tesla price-to-sales",
+   "title": "Tesla price-to-sales (market cap ÷ trailing 4-quarter revenue), weekly since 2019",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=62435828",
    "image": "cotd/2026-12-07/03.png",
    "kind": "chart",
    "chart_n": 1,
    "section": "picks",
-   "description": "Current yields on Strategy's four preferreds (STRF, STRC, STRK, STRD) against the US high-yield bond effective yield, February 2025 to October 2026: 9.7–13.7% vs 8.1% for junk bonds.",
-   "reason": "STRC hit a four-month low as bitcoin's weekend plunge left Strategy with a reported $23B unrealized loss."
+   "description": "Tesla's price-to-sales ratio (market cap ÷ trailing four-quarter revenue), weekly since 2019. It was 13.65x on Nov 6, 2026 ($1.41tn market cap on $103.6bn of revenue), against a 2021 peak near 30x and lows near 5x in 2023.",
+   "reason": "Tesla fell about 10% today after the SpaceX merger talks ended, and Baird downgraded it, saying the Street will go back to fundamentals. This is the valuation multiple on those fundamentals."
+  },
+  {
+   "sheet": "bot experiments 2",
+   "tab": "96 SpaceX revenue by year",
+   "title": "SpaceX revenue by year",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1wlWT_RRprgy3KrvWuBR49xr_LVxZAZCxSLZ_bBolbdQ/edit#gid=818663135",
+   "image": "cotd/2026-12-07/04.png",
+   "kind": "chart",
+   "chart_n": 1,
+   "section": "picks",
+   "description": "SpaceX revenue by year: $10.4bn in 2023, $14.0bn in 2024 and $18.7bn in 2025 (from the 424B4 IPO prospectus), then consensus estimates of $49.1bn for 2026, $181.9bn for 2027 and $335.8bn for 2028.",
+   "reason": "SpaceX ended its evaluation of a Tesla combination this morning and said it will focus on its stand-alone strategy. This chart shows the revenue ramp that stand-alone valuation has to deliver."
+  },
+  {
+   "sheet": "Bot experiments",
+   "tab": "221 CoreWeave rev capex debt",
+   "title": "CoreWeave, the AI neocloud: quarterly revenue vs capex, and debt outstanding",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=770432496",
+   "image": "cotd/2026-12-07/05.png",
+   "kind": "chart",
+   "chart_n": 1,
+   "section": "picks",
+   "description": "CoreWeave's quarterly revenue against capex, with total debt outstanding: Q2 2026 revenue of $2.58bn against $6.42bn of capex, and debt up to $35.6bn from $8.0bn at end-2024.",
+   "reason": "CoreWeave fell about 3% today after filing a mixed shelf to sell stock and bonds, as Nvidia's 6% drop led another AI selloff. This chart shows why the neocloud keeps going back to capital markets."
   }
  ],
  "random": true
