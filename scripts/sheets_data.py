@@ -78,6 +78,7 @@ if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
 import sheets_catalog
 import retired_charts
+import chart_dates
 
 ROOT = os.path.dirname(SCRIPT_DIR)
 DATA_DIRNAME = os.path.join("static", "sheets", "data")
@@ -1750,6 +1751,7 @@ def main(argv=None):
         return 0
     if args.write_samples:
         paths, result = write_samples(args.repo)
+        chart_dates.refresh(args.repo)
         for path in paths:
             print("wrote " + path)
         print("exported %s charts" % len(result["written"]))
@@ -1758,6 +1760,7 @@ def main(argv=None):
         return 0
     bundles = pair_inputs(args.dumps, args.values, args.formatted)
     result = export_bundles(bundles, args.repo)
+    chart_dates.refresh(args.repo)
     print("exported %s charts, skipped %s, index %s" % (
         len(result["written"]), len(result["skipped"]), len(result["index"]["charts"])))
     for warning in result["warnings"]:

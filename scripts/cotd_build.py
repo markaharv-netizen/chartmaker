@@ -34,6 +34,7 @@ import argparse, datetime, hashlib, json, os, random, re, shutil, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sheets_catalog
+import chart_dates
 
 W, H = 1600, 900
 # Draw this many random items. Publish fewer when the eligible pool is smaller.
@@ -1486,5 +1487,6 @@ def main():
     date = a.date or today_et()
     picks = load_picks(a.picks, a.repo, date) if a.picks else None
     publish_random(a.repo, date, a.keep_old, seed=a.seed, picks=picks)
+    chart_dates.refresh(a.repo)  # stamps any library chart changed since the last commit
 
 if __name__ == "__main__": main()

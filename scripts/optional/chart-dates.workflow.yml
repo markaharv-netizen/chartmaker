@@ -1,0 +1,53 @@
+name: Chart dates
+
+# Optional safety net (copy to .github/workflows/ to enable) for the "Updated <date>" line on every chart. The import scripts already
+# refresh static/sheets/updated.json. This catches a chart image committed straight to
+# main by hand: it re-runs scripts/chart_dates.py and commits the file when it changed.
+# A push made with the default token does not start another workflow run.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "static/sheets/full/**"
+      - "static/sheets/data/**"
+      - "static/sheets/thumbs/**"
+
+concurrency:
+  group: chart-dates
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  dates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Update static/sheets/updated.json
+        run: |
+          set -eu
+          python3 scripts/chart_dates.py update
+          if git diff --quiet -- static/sheets/updated.json; then
+            echo "chart dates already current"
+            exit 0
+          fi
+          git config user.name "chartmaker-chart-dates"
+          git config user.email "chart-dates@users.noreply.github.com"
+          git add static/sheets/updated.json
+          git commit -m "Chart dates update [skip ci]"
+          for i in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git pull --rebase origin main
+            python3 scripts/chart_dates.py update
+            git add static/sheets/updated.json
+            git diff --cached --quiet || git commit -m "Chart dates update [skip ci]"
+          done
+          exit 1

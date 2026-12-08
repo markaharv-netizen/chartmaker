@@ -55,6 +55,7 @@ button{background:#F7931A;color:#fff;border:0;border-radius:4px;cursor:pointer}
 #sheets .lvtitle,#cotd .lvtitle{font-size:16px;font-weight:650;margin:2px 8px 0;line-height:1.35;color:#111}
 #sheets .livebox .lv,#cotd .livebox .lv{width:100%;height:440px}
 #sheets .lvnote,#cotd .lvnote{font-size:12px;color:#6B7280;margin:4px 8px 6px;line-height:1.45}
+em.upd{font-style:normal;font-size:12px;color:#6B7280;white-space:nowrap}em.upd.old{color:#B45309}#cotd .updline{margin:-4px 0 8px;line-height:1.3}
 #cotd .acts{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0 0}
 @media (max-width:640px){
   #sheets .row{flex-direction:column}
@@ -1175,6 +1176,21 @@ async function sheetsCatalog(){
   }
   return SHEETS_P;
 }
+// ---------- "Updated <date>" per chart: static/sheets/updated.json (scripts/chart_dates.py) ----------
+// Key is book/gid/chartNumber. The date is when that chart's image last changed, not the deploy date.
+let CDATES=null,CDATES_P=null;
+async function chartDates(){
+  if(CDATES)return CDATES;
+  if(!CDATES_P){CDATES_P=fetch('sheets/updated.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{CDATES=(j&&j.charts)||{};return CDATES}).catch(()=>{CDATES_P=null;return {}})}
+  return CDATES_P;
+}
+function chartUpdated(book,gid,n,lead){
+  const e=(CDATES||{})[String(book)+'/'+Number(gid)+'/'+(Number(n)||1)];
+  if(!e||!/^\d{4}-\d{2}-\d{2}$/.test(e.u||''))return '';
+  const d=new Date(e.u+'T12:00:00');if(isNaN(d))return '';
+  const old=(Date.now()-d.getTime())/864e5>30;
+  return '<em class="upd'+(old?' old':'')+'" title="The day this chart\'s image last changed">'+(lead||'')+'Updated '+escHtml(d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}))+'</em>';
+}
 // ---------- Interactive Sheets charts: static/sheets/data/<book>/<gid>[_n].json ----------
 // Drawn with the vendored ECharts build (same library as the rest of Chartmaker).
 // A chart with no snapshot, or a type this page does not draw, keeps View PNG.
@@ -1354,7 +1370,7 @@ function cotdCard(x,i,cat,pick){
   const bare=!img?`<div class="tablepreview"><span class="kind">${table?'Table':'Chart'}</span><p>${E(x.tab||x.title||'')}</p>${url?`<a href="${E(url)}" target="_blank" rel="noopener">${table?'Open this table':'open in sheet'}</a>`:''}</div>`:'';
   const about=pick?`${x.description?`<p class="desc">${E(x.description)}</p>`:''}${x.reason?`<p class="why"><b>Why it was picked</b>${E(x.reason)}</p>`:''}`:'';
   const live=cotdLiveBtn(x,cat);
-  return `<div class="card${pick?' pick':''}" data-kind="${kind}"><div class="cardtop"><h3>${i+1}. ${E(x.title||'')}</h3>${cotdFavBtn(x,cat)}</div>${badge}${img}${live?`<div class="acts">${live}</div>`:''}${bare}
+  return `<div class="card${pick?' pick':''}" data-kind="${kind}"><div class="cardtop"><h3>${i+1}. ${E(x.title||'')}</h3>${cotdFavBtn(x,cat)}</div>${hit?`<div class="updline">${chartUpdated(hit.tab.book,hit.tab.gid,hit.ch.n)}</div>`:''}${badge}${img}${live?`<div class="acts">${live}</div>`:''}${bare}
 ${about}<div class="src">${E(x.sheet||'')} · ${E(x.tab||'')}${sheetLink?` · ${sheetLink}`:''}</div></div>`;
 }
 function cotdSplit(j){
@@ -1371,6 +1387,7 @@ async function cotdenter(){const el=$('cotd'),E=escHtml;
   try{const r=await fetch('cotd/today.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();if(MODE!=='cotd')return;
     let cat=null;try{cat=await sheetsCatalog()}catch(e){cat=null}
     try{await sheetLivePrepare()}catch(e){}
+    try{await chartDates()}catch(e){}
     if(MODE!=='cotd')return;
     const d=j.date?new Date(j.date+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}):'';
     const parts=cotdSplit(j);
@@ -1412,6 +1429,7 @@ async function sheetsEnter(){const el=$('sheets'),E=escHtml;
     const bookBy=Object.fromEntries(books.map(b=>[b.id,b]));
     const when=cat.generated?new Date(cat.generated).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';
     try{await sheetLivePrepare()}catch(e){}
+    try{await chartDates()}catch(e){}
     el.innerHTML=`<h2>Sheets library</h2><p class="theme">Search ${tabs.length} tabs across ${books.map(b=>E(b.name)).join(', ')}. Opens the Google Sheet. Type a search to see a chart preview beside each result that has one. View PNG and Download PNG open the full-size chart when it is in the library, and the thumbnail when it is not. The preview stays the small thumbnail. Charts with interactive data have an Interactive button beside View PNG, and on the text list. Hover shows the value. Scroll zooms and drag pans. The PNG buttons stay for posting on X. The full list stays text-only aside from that button, and a tab with no thumbnail is still listed. Star a chart to keep it under Favorites. Each chart on a tab has its own star. A tab with no chart, such as a table, has one star, labeled with the tab name.${when?' Catalog '+E(when)+'.':''}</p>
 <div class="bar"><input id="shq" type="search" size="28" placeholder="Search tabs or chart titles" aria-label="Search tabs or chart titles" autocomplete="off">
 <select id="shbook" aria-label="Workbook"><option value="">All workbooks</option>${books.map(b=>`<option value="${E(b.id)}">${E(b.name)}</option>`).join('')}</select>
@@ -1442,7 +1460,7 @@ async function sheetsEnter(){const el=$('sheets'),E=escHtml;
           const preview=h.ch.n===1?sheetThumb(h.tab):'';
           const href=file?file.href:(preview||'');
           const img=preview?`<a href="${E(href||preview)}" target="_blank" rel="noopener"><img src="${E(preview)}" alt="${E(h.ch.label)}" loading="lazy" onerror="var a=this.closest('a');if(a)a.remove()"></a>`:'';
-          return `<div class="row" data-favrow="${E(h.item.k)}"><div class="meta"><div class="book">${E(h.book.name||'')}</div><h3>${E(h.tab.tab)}</h3><div class="chartline">${favButton(h.tab.book,h.tab.gid,h.ch)}<span>${E(h.ch.label)}</span></div>${notes}${nofile}${open||png||credit?`<div class="acts">${open}${png}${credit}</div>`:''}</div>${img}</div>`}).join('')||(q||book?'<div class="empty"><b>No favorites match.</b><p>None of the starred charts match this search or workbook.</p></div>':(FAV_DROPPED&&!FAV.length?'<div class="empty"><b>No favorites in the library.</b><p>The charts you starred are no longer in the library. They were removed and are not shown.</p></div>':'<div class="empty"><b>No favorites yet.</b><p>Turn Favorites off and star a chart or a table, or star one on Charts of the day when that card is one chart or a table in the library. A tab with several charts is starred here, one star per chart. On Charts of the day a multi-chart tab is starred only when the card records that chart or its title matches one chart.</p></div>'));
+          return `<div class="row" data-favrow="${E(h.item.k)}"><div class="meta"><div class="book">${E(h.book.name||'')}</div><h3>${E(h.tab.tab)}</h3><div class="chartline">${favButton(h.tab.book,h.tab.gid,h.ch)}<span>${E(h.ch.label)}${chartUpdated(h.tab.book,h.tab.gid,h.ch.n,' · ')}</span></div>${notes}${nofile}${open||png||credit?`<div class="acts">${open}${png}${credit}</div>`:''}</div>${img}</div>`}).join('')||(q||book?'<div class="empty"><b>No favorites match.</b><p>None of the starred charts match this search or workbook.</p></div>':(FAV_DROPPED&&!FAV.length?'<div class="empty"><b>No favorites in the library.</b><p>The charts you starred are no longer in the library. They were removed and are not shown.</p></div>':'<div class="empty"><b>No favorites yet.</b><p>Turn Favorites off and star a chart or a table, or star one on Charts of the day when that card is one chart or a table in the library. A tab with several charts is starred here, one star per chart. On Charts of the day a multi-chart tab is starred only when the card records that chart or its title matches one chart.</p></div>'));
         favPaint();return;
       }
       const rows=tabs.filter(t=>{if(book&&t.book!==book)return false;if(need&&!sheetCharts(t).some(c=>!c.synthetic)&&!sheetListedWithCharts(t))return false;
@@ -1461,7 +1479,7 @@ async function sheetsEnter(){const el=$('sheets'),E=escHtml;
         const credit=creditUrl?`<a class="open" href="${E(creditUrl)}" target="_blank" rel="noopener">Photo credits</a>`:'';
         const notes=t.notes?`<p class="local">${E(t.notes)}</p>`:'';
         const lines=sheetCharts(t);
-        const charts=lines.length?`<div class="charts">${lines.map(ch=>`<div class="chartline">${favButton(t.book,t.gid,ch)}<span>${E(ch.label)}</span></div>`).join('')}</div>`:'';
+        const charts=lines.length?`<div class="charts">${lines.map(ch=>`<div class="chartline">${favButton(t.book,t.gid,ch)}<span>${E(ch.label)}${chartUpdated(t.book,t.gid,ch.n,' · ')}</span></div>`).join('')}</div>`:'';
         const liveOnPng=n=>{const ch=lines.find(c=>c.n===n);return ch?sheetLiveBtn(t,ch):''};
         const png=!im?'':pairs.length>1?`<span data-png data-multi>${pairs.map(c=>`<div class="pngline">${E(c.label)}: <a class="open" href="${E(c.href)}" target="_blank" rel="noopener">View PNG</a> <a class="open" href="${E(c.href)}" download="${E(sheetFile(t.tab+(c.n>1?' '+c.n:''),c.ext))}">Download PNG</a> ${liveOnPng(c.n)}</div>`).join('')}</span>`:`<span data-png><a class="open" href="${E(href)}" target="_blank" rel="noopener">View PNG</a> <a class="open" href="${E(href)}" download="${E(sheetFile(t.tab,ext))}">Download PNG</a> ${liveOnPng((lines.find(c=>!c.synthetic)||lines[0]||{}).n||1)}</span>`;
         const covered=im?(pairs.length>1?new Set(pairs.map(c=>c.n)):new Set([(lines.find(c=>!c.synthetic)||lines[0]||{}).n||1])):new Set();

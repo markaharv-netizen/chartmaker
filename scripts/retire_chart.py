@@ -23,6 +23,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
 import retired_charts
+import chart_dates
 
 BOOKS = retired_charts.BOOKS
 DATA_FILE = re.compile(r"^(\d+)(?:_([2-9]|[1-9]\d))?\.json$")
@@ -435,6 +436,8 @@ def main(argv=None):
     repo = os.path.abspath(args.repo)
     info = plan(repo, record)
     applied = apply(repo, record) if args.apply else None
+    if args.apply:
+        chart_dates.refresh(repo)
     print(format_plan(info, applied))
     if not args.apply:
         print("dry-run only; pass --apply to write")

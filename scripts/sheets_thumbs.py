@@ -47,6 +47,7 @@ import argparse, datetime, io, json, os, re, shutil, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sheets_catalog
+import chart_dates
 
 MAX_W, MAX_H = 480, 270
 MAX_FILE = 20_000
@@ -781,5 +782,7 @@ def main():
         sys.exit("pass --from-dir and/or --from-cotd")
     chosen = collect(a.repo, a.from_dir, a.from_cotd)
     publish(a.repo, chosen, a.dry_run)
+    if not a.dry_run:
+        chart_dates.refresh(a.repo)
 
 if __name__ == "__main__": main()

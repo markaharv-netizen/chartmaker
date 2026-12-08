@@ -43,6 +43,7 @@ import argparse, io, os, re, shutil, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sheets_catalog
 import sheets_thumbs
+import chart_dates
 
 PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
 FULL_REL = re.compile(r"^sheets/full/([A-Za-z0-9][A-Za-z0-9_-]{0,24})/(\d+)(?:_([2-9]|[1-9]\d))?\.png$")
@@ -772,6 +773,8 @@ def main():
     if not a.from_dir:
         ap.error("pass --from-dir")
     n, _u, _a = run(a.repo, a.from_dir, optimize_png=not a.no_optimize, dry=a.dry_run)
+    if not a.dry_run:
+        chart_dates.refresh(a.repo)
     if n == 0:
         sys.exit(1)
 
