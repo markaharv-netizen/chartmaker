@@ -159,7 +159,8 @@ class RepoStateTest(unittest.TestCase):
         c = lambda b, g, n=1: cadence.resolve(self.doc, b, g, n)[0]
         self.assertEqual(c("bot1", 779854179), "updates weekly")        # 94 MSTR BTC holdings & cost
         self.assertEqual(c("bot1", 1902100886), "updates weekly")       # 21 BTC in gold
-        self.assertEqual(c("bot1", 1546024641), "not on a schedule")    # 01 BTC vol vs VIX: hardcoded
+        self.assertEqual(c("bot1", 1546024641), "updates weekly")       # 01 BTC vol vs VIX: bot1-refresh weekly group (inventory.csv)
+        self.assertEqual(c("bot1", 1788831373), "not on a schedule")    # 03 BTC by month: snapshot table
         self.assertEqual(c("bot3", 73825060), "updates weekdays")       # BTCTC Top 100
         self.assertEqual(c("bot3", 874288811), "updates twice a month") # Central Bank Ranking
         self.assertEqual(c("bot2", 855902063), "updates monthly")       # 94 BTC treasury monthly flows
