@@ -169,6 +169,7 @@ KEEP_MANUAL_PNGS = {
     ("bot2", 572335799),  # 95 Tesla revenue by year (Python render)
     ("bot2", 818663135),  # 96 SpaceX revenue by year (Python render)
     ("bot2", 2038679142),  # 98 ETF buyers paper losses ("Spot Bitcoin ETF Buyers Are Underwater", light Python render)
+    ("bot2", 8440843),  # 99 TSLA per SPCX ratio ("TSLA/SPCX price ratio", violet Python render)
     ("bot3", 19854586),  # Options OI % of Market Cap (Python render)
     ("bot3", 1231662205),  # BTC Quarterly Declines (Python render)
     ("bot3", 1642407363),  # Tesla Delivery Growth (Python render)
