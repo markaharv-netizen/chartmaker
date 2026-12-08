@@ -1,0 +1,399 @@
+{
+ "note": "Curated cadence rules for scripts/cadence.py. Labels are fixed. Anything not matched here, or by a bot1 inventory.csv row, is 'not on a schedule'. Weekdays/Wed-Fri/Tue-Fri jobs use the closest allowed label. Steve's late-month stale-tab run (26th, first run Dec 26) and Sunday run for bot1 weekly tabs 30/146/149/150 are not counted: nothing has run yet.",
+ "labels": [
+  "updates daily",
+  "updates weekdays",
+  "updates weekly",
+  "updates twice a month",
+  "updates monthly",
+  "updates quarterly",
+  "not on a schedule"
+ ],
+ "rules": [
+  {
+   "book": "bot3",
+   "gids": [
+    222613956,
+    1898876351
+   ],
+   "cadence": "updates daily",
+   "source": "Steve daily A3 run 8:15 AM ET (A3 Bitcoin Return Data and Bitcoin ETF Inflows); manifest: daily"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    1863510679,
+    996995418,
+    247561209
+   ],
+   "cadence": "updates weekdays",
+   "source": "Steve weekday evening combined run ~8:20 PM ET (S&P 500 caps, STRC ATM, SATA Volume Over 100)"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    73825060
+   ],
+   "cadence": "updates weekdays",
+   "source": "BTCTC Top 100 + Treasury sync, weekdays 11:00 ET (Chief; manifest)"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    1358850029
+   ],
+   "cadence": "updates weekly",
+   "source": "SATA ATM: Steve weekday evening run, Wed and Fri only (closest label: weekly)"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    1757954198
+   ],
+   "cadence": "updates weekly",
+   "source": "Mag7 Plus: Steve weekday evening run, Tue and Fri only (closest label: weekly)"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    885856590,
+    394809130
+   ],
+   "cadence": "updates weekly",
+   "source": "Steve Thursday run ~5 PM ET (Fed Balance Sheet, 30 Fixed Mortgage Rate)"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    161117315
+   ],
+   "cadence": "updates weekly",
+   "source": "Steve Friday BTC Market Cap job ~3:03 PM ET"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    401131720,
+    1770358701,
+    644674451,
+    1390662132,
+    1738538915,
+    133433935,
+    1491835473,
+    1536200109,
+    922821390
+   ],
+   "cadence": "updates weekly",
+   "source": "Steve Saturday 10:17 AM ET combined run (STRC price buckets, STRC Volume, MSTR and ETH priced in BTC, A25 S&P 500, 10 Year comparisons, SPCX/TSLA correlation, Gold priced in BTC, Nasdaq-100 forward P/E)"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    1310881550,
+    1187650332,
+    1831652715,
+    564771202
+   ],
+   "cadence": "updates weekly",
+   "source": "Steve Monday run ~1:55 PM ET after Strategy's 8-K (BTC Flippening, MSTR Volume, BTC Rating, mNAV Comparisons)"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    1832638460,
+    1396309136,
+    771002940,
+    1469908655,
+    1638568075
+   ],
+   "cadence": "updates weekly",
+   "source": "Steve Sunday run ~2:17 PM ET (Global 10-Year Bonds, MSTR vs IBIT, SATA BTC purchase estimates, M0 by country, US Bond Yields)"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    564681563
+   ],
+   "cadence": "updates weekly",
+   "source": "GPU Rental Prices: added to Steve's Sunday run Nov 22"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    9000000010
+   ],
+   "cadence": "updates weekly",
+   "source": "Tesla Robotaxi miles: weekly reading in Steve's Sunday run (Dec 2); manifest"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    197035552,
+    9000000001,
+    9000000008,
+    9000000009
+   ],
+   "cadence": "updates weekly",
+   "source": "Waymo vs Tesla fleets + Robotaxi service area sync, Saturday 11:15 AM ET (Chief) from Steve's Saturday robotaxi refresh"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    1099402183
+   ],
+   "cadence": "updates weekly",
+   "source": "Monday Power Law table sync (Chief)"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    9000000002
+   ],
+   "cadence": "updates weekly",
+   "source": "Strategy accretive swaps sync, Monday 2:30 PM ET (Chief)"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    819961031,
+    797114604
+   ],
+   "cadence": "updates weekly",
+   "source": "Returns tables sync, Sunday 3 PM ET (Chief); manifest"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    1608741572,
+    37354382
+   ],
+   "cadence": "updates weekly",
+   "source": "Chief's Monday Chartmaker sweep (weekly Bot experiments refresh 1/3 names these tabs)"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    1145735379,
+    729377719
+   ],
+   "cadence": "updates weekly",
+   "source": "Monday MSTR Debt routine (set up Dec 7); PNG changed on each of the last four Mondays"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    200127853,
+    349949205,
+    1210324154,
+    1608508815,
+    1618426207,
+    1913107481,
+    731953139,
+    2017072406,
+    1835154494,
+    2017231620
+   ],
+   "cadence": "updates weekly",
+   "source": "Observed: the PNG changed in at least 3 of the 4 weeks Nov 16 to Dec 7 (Monday sweep over live-formula tabs). Steve confirms he has no routine for these."
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    874288811
+   ],
+   "cadence": "updates twice a month",
+   "source": "Central Bank Ranking: 2nd and 17th (Chief; Steve manifest says 3rd and 17th)"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    1096550447,
+    110478647
+   ],
+   "cadence": "updates twice a month",
+   "source": "Pref sharpes / Prev vol: Steve twice-monthly run, 3rd and 17th; manifest"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    1223238712,
+    595234181,
+    194766241,
+    375370705,
+    1802341250,
+    248451829
+   ],
+   "cadence": "updates twice a month",
+   "source": "Steve twice-monthly run, 3rd and 17th (hash rate, BTC miners, Mag 7, Bitcoin Holdings, US Trade Balance, Cycle Comparisons)"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    2081496397
+   ],
+   "cadence": "updates monthly",
+   "source": "Tether Reserves: monthly, on the 17th in Steve's twice-monthly run (Steve, 11/18)"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    628026316
+   ],
+   "cadence": "updates monthly",
+   "source": "Foreign Holders of US Treasuries: Treasury check on the 20th, monthly (Steve, 12/1)"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    1535698560,
+    454282423,
+    1843894178
+   ],
+   "cadence": "updates monthly",
+   "source": "Steve late-month run, 26th (M2 money supply, BTC vs Global M2, US Rents)"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    1146551181
+   ],
+   "cadence": "updates monthly",
+   "source": "Bitcoin Monthly returns: Steve routine on the 1st of each month"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    9000000005
+   ],
+   "cadence": "updates monthly",
+   "source": "Steve monthly treasury net-flow render, early each month"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    9000000006,
+    9000000007
+   ],
+   "cadence": "updates monthly",
+   "source": "NICS charts: Steve, 3rd of each month"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    19854586
+   ],
+   "cadence": "updates monthly",
+   "source": "Options OI % of Market Cap: monthly on the 5th (Steve; manifest)"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    1088933824,
+    55678636,
+    723768963,
+    1496030446
+   ],
+   "cadence": "updates quarterly",
+   "source": "Holder cards: Feb/May/Aug/Nov 17 (Steve; manifest)"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    943655962,
+    9000000003,
+    1027111563,
+    318084443
+   ],
+   "cadence": "updates quarterly",
+   "source": "Hyperscaler FCF routine, 20th of Feb/May/Aug/Nov (Steve); quarterly renders"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    1828716508
+   ],
+   "cadence": "updates quarterly",
+   "source": "Meta Active Users: quarterly DAP, owned by Chief's Monday sweep"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    514941984,
+    1284634184,
+    1898460187,
+    2036086117,
+    573914758,
+    481801781,
+    1642407363
+   ],
+   "cadence": "updates quarterly",
+   "source": "Steve's tesla-deliveries-earnings-chart-updates routine, re-renders after each Tesla deliveries/earnings 8-K"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    1092720424
+   ],
+   "cadence": "updates quarterly",
+   "source": "M1 by country: quarterly job on the 1st of Jan/Apr/Jul/Oct (Steve's Sept schedule; kept in the 11/18 merge)"
+  },
+  {
+   "book": "bot2",
+   "gids": [
+    1285597519,
+    1078237833
+   ],
+   "cadence": "updates weekly",
+   "source": "Weekly BTC cost basis refresh, Monday 6:30 AM ET"
+  },
+  {
+   "book": "bot2",
+   "gids": [
+    1254733482,
+    1333746591,
+    645072508,
+    536596317
+   ],
+   "cadence": "updates weekly",
+   "source": "Chief Monday 6:15 AM weekly sweep; manifest"
+  },
+  {
+   "book": "bot2",
+   "gids": [
+    1397281632,
+    2117483213,
+    63526413,
+    73869283,
+    552939387,
+    35106055
+   ],
+   "cadence": "updates weekly",
+   "source": "Chief Monday sweep: PNG changed in each of the last four weeks (71 and 93 are named weekly items in the Monday prompt)"
+  },
+  {
+   "book": "bot2",
+   "gids": [
+    40739930
+   ],
+   "cadence": "updates weekly",
+   "source": "Weekly driverless Robotaxi fare check, Monday 6:35 AM ET (inferred: it re-renders the SF fares table)"
+  },
+  {
+   "book": "bot2",
+   "gids": [
+    855902063
+   ],
+   "cadence": "updates monthly",
+   "source": "BTC treasury monthly flows sync, 3rd of the month (Chief)"
+  },
+  {
+   "book": "bot1",
+   "gids": [
+    779854179,
+    1902100886
+   ],
+   "cadence": "updates weekly",
+   "source": "Strategy avg cost + BTC in gold routine, Saturday 9:00 AM ET (bot1 tabs 94 and 21)"
+  }
+ ]
+}

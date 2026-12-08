@@ -24,6 +24,7 @@ if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
 import retired_charts
 import chart_dates
+import cadence
 
 BOOKS = retired_charts.BOOKS
 DATA_FILE = re.compile(r"^(\d+)(?:_([2-9]|[1-9]\d))?\.json$")
@@ -438,6 +439,7 @@ def main(argv=None):
     applied = apply(repo, record) if args.apply else None
     if args.apply:
         chart_dates.refresh(repo)
+        cadence.refresh(repo)
     print(format_plan(info, applied))
     if not args.apply:
         print("dry-run only; pass --apply to write")

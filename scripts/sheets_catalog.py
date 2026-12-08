@@ -53,6 +53,7 @@ BY_ID = {sid: (bid, name) for bid, name, sid in BOOKS}
 # A Charts-of-the-day-only row (scope "cotd") stays in the library and is not
 # in this set. Add a retirement with scripts/retire_chart.py.
 import retired_charts
+import cadence
 EXCLUDED_TABS = retired_charts.library_pairs()
 # Tabs that must stay in the library even when a workbook dump omits them
 # (a truncated spreadsheets.get, or a rebuild that never listed them).
@@ -1973,5 +1974,6 @@ def main():
     if not a.dumps:
         ap.error("pass one or more spreadsheet dumps")
     build_catalog(a.dumps, a.repo, a.allow_partial)
+    cadence.refresh(a.repo)  # a new tab gets a "not on a schedule" entry until a rule claims it
 
 if __name__ == "__main__": main()

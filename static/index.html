@@ -55,7 +55,7 @@ button{background:#F7931A;color:#fff;border:0;border-radius:4px;cursor:pointer}
 #sheets .lvtitle,#cotd .lvtitle{font-size:16px;font-weight:650;margin:2px 8px 0;line-height:1.35;color:#111}
 #sheets .livebox .lv,#cotd .livebox .lv{width:100%;height:440px}
 #sheets .lvnote,#cotd .lvnote{font-size:12px;color:#6B7280;margin:4px 8px 6px;line-height:1.45}
-em.upd{font-style:normal;font-size:12px;color:#6B7280;white-space:nowrap}em.upd.old{color:#B45309}#cotd .updline{margin:-4px 0 8px;line-height:1.3}
+em.upd{font-style:normal;font-size:12px;color:#6B7280;white-space:nowrap}em.upd.old{color:#B45309}em.upd .cad{color:#6B7280!important}em.upd .cad.none{color:#B45309!important}#cotd .updline{margin:-4px 0 8px;line-height:1.3}
 #cotd .acts{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0 0}
 @media (max-width:640px){
   #sheets .row{flex-direction:column}
@@ -1178,18 +1178,30 @@ async function sheetsCatalog(){
 }
 // ---------- "Updated <date>" per chart: static/sheets/updated.json (scripts/chart_dates.py) ----------
 // Key is book/gid/chartNumber. The date is when that chart's image last changed, not the deploy date.
-let CDATES=null,CDATES_P=null;
+let CDATES=null,CDATES_P=null,CCAD={};
 async function chartDates(){
   if(CDATES)return CDATES;
-  if(!CDATES_P){CDATES_P=fetch('sheets/updated.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{CDATES=(j&&j.charts)||{};return CDATES}).catch(()=>{CDATES_P=null;return {}})}
+  if(!CDATES_P){
+    const get=u=>fetch(u+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+    CDATES_P=Promise.all([get('sheets/updated.json'),get('sheets/cadence.json')]).then(([d,c])=>{
+      CCAD=c||{};CDATES=(d&&d.charts)||{};return CDATES});
+  }
   return CDATES_P;
 }
+// How often the chart's data gets new rows (static/sheets/cadence.json, scripts/cadence.py). A chart override wins over its tab.
+function chartCadence(book,gid,n){
+  const k=String(book)+'/'+Number(gid),e=(CCAD.charts||{})[k+'/'+(Number(n)||1)]||(CCAD.tabs||{})[k];
+  return e&&typeof e.c==='string'?e.c:'';
+}
 function chartUpdated(book,gid,n,lead){
-  const e=(CDATES||{})[String(book)+'/'+Number(gid)+'/'+(Number(n)||1)];
-  if(!e||!/^\d{4}-\d{2}-\d{2}$/.test(e.u||''))return '';
-  const d=new Date(e.u+'T12:00:00');if(isNaN(d))return '';
-  const old=(Date.now()-d.getTime())/864e5>30;
-  return '<em class="upd'+(old?' old':'')+'" title="The day this chart\'s image last changed">'+(lead||'')+'Updated '+escHtml(d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}))+'</em>';
+  const e=(CDATES||{})[String(book)+'/'+Number(gid)+'/'+(Number(n)||1)],cad=chartCadence(book,gid,n);
+  const ok=e&&/^\d{4}-\d{2}-\d{2}$/.test(e.u||''),d=ok?new Date(e.u+'T12:00:00'):null;
+  const parts=[];
+  if(d&&!isNaN(d))parts.push('Updated '+escHtml(d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})));
+  if(cad)parts.push('<span class="cad'+(cad==='not on a schedule'?' none':'')+'" title="'+(cad==='not on a schedule'?'No refresh job feeds this chart':'How often this chart\'s data gets new rows')+'">'+escHtml(cad)+'</span>');
+  if(!parts.length)return '';
+  const old=d&&!isNaN(d)&&(Date.now()-d.getTime())/864e5>30;
+  return '<em class="upd'+(old?' old':'')+'" title="Updated: the day this chart\'s image last changed">'+(lead||'')+parts.join(' · ')+'</em>';
 }
 // ---------- Interactive Sheets charts: static/sheets/data/<book>/<gid>[_n].json ----------
 // Drawn with the vendored ECharts build (same library as the rest of Chartmaker).
