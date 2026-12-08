@@ -409,6 +409,7 @@ PINNED_TABS = {
     ("bot2", 73869283): "93 BTC treasury buys vs sales",
     ("bot2", 572335799): "95 Tesla revenue by year",
     ("bot2", 818663135): "96 SpaceX revenue by year",
+    ("bot2", 2038679142): "98 ETF buyers paper losses",
     ("bot3", 19854586): "Options OI % of Market Cap",
     ("bot3", 1642407363): "Tesla Delivery Growth",
     ("bot3", 573914758): "TSLA Quarterly Deliveries",
@@ -1311,9 +1312,9 @@ def self_test():
     assert ("bot3", 922821390) in live  # Nasdaq-100 Forward PE
     assert ("bot2", 73869283) in live  # 93 BTC treasury buys vs sales
     assert ("bot3", 1608741572) in live  # Bitcoin ETFs Weekly Flows (Python render, published)
-    assert len(cat["tabs"]) == 351, len(cat["tabs"])
+    assert len(cat["tabs"]) == 352, len(cat["tabs"])
     assert sum(1 for t in cat["tabs"] if t.get("book") == "bot1") == 159
-    assert sum(1 for t in cat["tabs"] if t.get("book") == "bot2") == 80
+    assert sum(1 for t in cat["tabs"] if t.get("book") == "bot2") == 81
     assert sum(1 for t in cat["tabs"] if t.get("book") == "bot3") == 112
     assert ("bot1", 1538787023) not in live  # 238 Health care job gains (retired 2026-11-30)
     assert ("bot1", 1358538622) not in live  # 208 Depreciation vs revenue (retired 2026-11-30)
