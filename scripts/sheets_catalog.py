@@ -596,6 +596,18 @@ def chart_anchor(chart):
         return None
     return (row, col)
 
+# Charts still on their tab but superseded by a newer chart (never exported, never built).
+# bot1 148 BTC-Nasdaq correlation: old blank chart 1553413518 -> new chart 1980260704 (2026-12-08).
+SUPERSEDED_CHART_IDS = {("bot1", 1553413518)}
+
+
+def _superseded_chart(ch):
+    try:
+        return ("bot1", int(ch.get("chartId"))) in SUPERSEDED_CHART_IDS
+    except (TypeError, ValueError, AttributeError):
+        return False
+
+
 def charts_sorted(sheet):
     """Charts in pngChartsSorted_ order, or None when a multi-chart tab lacks an anchor.
 
@@ -603,7 +615,7 @@ def charts_sorted(sheet):
     original index in sheets[].charts[]. A tab with one chart, or none, does not
     need position and is returned as given.
     """
-    charts = list(sheet.get("charts") or [])
+    charts = [c for c in (sheet.get("charts") or []) if not _superseded_chart(c)]
     if len(charts) <= 1:
         return charts
     keyed = []
