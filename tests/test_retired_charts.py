@@ -126,6 +126,11 @@ LIBRARY = {
     ("bot1", 1659539939),  # 134 Platinum vs gold (retired 2026-12-07)
     ("bot1", 1983689450),  # 230 Hyperscaler capex by co (retired 2026-12-07)
     ("bot1", 1224590616),  # 47 USDCAD vs oil (retired 2026-12-07)
+    ("bot1", 1943923593),  # 81 TSLA vs Nasdaq (retired 2026-12-08)
+    ("bot1", 1144375750),  # 146 USDT vs USDC share (retired 2026-12-08)
+    ("bot1", 2007650510),  # 241 Real income ex transfers (retired 2026-12-08)
+    ("bot1", 505091898),  # 297 Stock-bond correlation (retired 2026-12-08)
+    ("bot1", 1284986570),  # 95 MSTR beta to BTC (retired 2026-12-08)
 }
 DATED_2026_11_17 = {
     ("bot1", 909478550), ("bot1", 1828414017), ("bot1", 902803117),
