@@ -2,48 +2,77 @@
  "date": "2026-12-08",
  "items": [
   {
-   "book": "bot1",
-   "gid": 779854179,
+   "book": "bot2",
+   "gid": 8440843,
    "chart_n": 1,
-   "tab": "94 MSTR BTC holdings & cost",
-   "title": "Strategy: bitcoin held vs its average purchase cost",
+   "tab": "99 TSLA per SPCX ratio",
+   "title": "TSLA/SPCX price ratio: SPCX shares per 1 TSLA share",
    "kind": "chart",
    "section": "picks",
-   "description": "Strategy's bitcoin holdings (thousands of BTC) against its average purchase cost per BTC and the bitcoin price, 2020 to date.",
-   "reason": "Strategy's Dec 7 8-K put holdings at 853,000 BTC at a $75,409 average cost, with bitcoin trading near $47,000, well below that line."
+   "description": "How many SpaceX (SPCX) shares one Tesla share buys, daily since SpaceX's June 2026 IPO. The ratio was 2.87x on Dec 7, down from 3.11x on Dec 4.",
+   "reason": "Tesla and SpaceX called off their merger talks over valuation, and Tesla fell another 4.3% on Tuesday as SpaceX's final 180-day lockup expires today. This ratio is the market's live vote on which company is worth more."
+  },
+  {
+   "book": "bot1",
+   "gid": 358971003,
+   "chart_n": 1,
+   "tab": "155 Software vs semis",
+   "title": "Does AI eat software? Software (IGV) vs chips (SOXX) since ChatGPT",
+   "kind": "chart",
+   "section": "picks",
+   "description": "Software (IGV) vs chip stocks (SOXX) since ChatGPT's launch, with the software-to-semis ratio (Dec 2, 2022 = 100). The ratio sank to about 32 and was back near 56 in the week of Dec 4.",
+   "reason": "Chip stocks are dragging the indexes for a third straight session on AI worries, and this chart shows the chips-over-software trade already unwinding."
   },
   {
    "book": "bot2",
-   "gid": 1172553519,
+   "gid": 2038679142,
    "chart_n": 1,
-   "tab": "4 MSTR preferred stack",
-   "title": "Strategy's preferred stock, Feb 2025–Oct 2026: $15.5B peak, $13.9B after STRC buybacks",
+   "tab": "98 ETF buyers paper losses",
+   "title": "Spot Bitcoin ETF Buyers Are Underwater",
    "kind": "chart",
    "section": "picks",
-   "description": "Strategy's preferred stock outstanding by series (STRF, STRC, STRE, STRK, STRD), Feb 2025 to Oct 2026: a $15.5B peak, $13.9B after STRC buybacks.",
-   "reason": "Strategy put $292.7M into STRC buybacks last week versus just $24.1M of bitcoin, the biggest weekly repurchase so far."
-  },
-  {
-   "book": "bot1",
-   "gid": 719011886,
-   "chart_n": 1,
-   "tab": "181 Yield curve 10Y-2Y 10Y-3M",
-   "title": "The yield curve: 10Y minus 2Y and 10Y minus 3M Treasury spreads (month-end)",
-   "kind": "chart",
-   "section": "picks",
-   "description": "The 10Y minus 2Y and 10Y minus 3M Treasury spreads at month-end since the early 1990s; below zero means an inverted curve.",
-   "reason": "The Fed starts its two-day meeting today, with futures pricing about a 95% chance of a quarter-point hike on Dec 9 and the 10-year near 5%."
+   "description": "Bitcoin's price against the average price spot bitcoin ETF buyers paid. BTC was $47.2K on Dec 8 vs a $76.1K ETF cost basis, about 38% underwater.",
+   "reason": "Bitcoin is stuck below $47,000 at midday as the market braces for a Fed hike, which leaves the average ETF buyer deep in the red."
   },
   {
    "book": "bot3",
-   "gid": 318084443,
-   "chart_n": 1,
-   "tab": "SpaceX Free Cash Flow",
-   "title": "SpaceX free cash flow ($bn)",
+   "gid": 1770358701,
+   "chart_n": 3,
+   "tab": "STRC Volume",
+   "title": "STRC Market Cap (billions)",
    "kind": "chart",
    "section": "picks",
-   "description": "SpaceX free cash flow by year in $bn: actuals for 2023 to 2025 and estimates for 2026 to 2030, troughing at -$315bn in 2027.",
-   "reason": "With the Tesla merger off, SpaceX has to fund its AI build-out on its own balance sheet, and this is the cash-burn picture."
+   "description": "Market value of Strategy's STRC preferred stock in billions. It peaked above $10.4B in May 2026 and was $6.7B on Dec 7.",
+   "reason": "Strategy's latest 8-K says it bought 500 BTC and repurchased $293 million of STRC last week, so the stack keeps shrinking."
+  },
+  {
+   "book": "bot3",
+   "gid": 394809130,
+   "chart_n": 1,
+   "tab": "30 Fixed Mortgage Rate",
+   "title": "30-Year Fixed Mortgage Rate",
+   "kind": "chart",
+   "section": "picks",
+   "description": "The average 30-year fixed US mortgage rate (Freddie Mac weekly survey) since 1971. It was 7.21% on Dec 3, up from a 2026 low of 5.98% in February.",
+   "reason": "The Fed opens its final 2026 meeting today with a hike of at least 25 bp priced in, and mortgage rates are back above 7%."
+  },
+  {
+   "book": "bot2",
+   "gid": 757276361,
+   "chart_n": 1,
+   "tab": "16 Strategy vs other corp BTC",
+   "title": "Strategy owns 65% of all bitcoin held by public companies: 848,000 of 1.30M BTC (Oct 7 2026)",
+   "kind": "chart",
+   "section": "random"
+  },
+  {
+   "book": "bot1",
+   "gid": 792488210,
+   "chart_n": 1,
+   "tab": "165 Used vs new car prices",
+   "title": "Used vs new car prices vs overall inflation (CPI, Jan 2019 = 100)",
+   "kind": "chart",
+   "section": "random"
   },
   {
    "book": "bot1",
@@ -109,6 +138,15 @@
    "section": "random"
   },
   {
+   "book": "bot2",
+   "gid": 947227357,
+   "chart_n": 1,
+   "tab": "86 FDA novel drug approvals",
+   "title": "FDA novel drug approvals by year",
+   "kind": "chart",
+   "section": "random"
+  },
+  {
    "book": "bot3",
    "gid": 9000000008,
    "chart_n": 1,
@@ -132,6 +170,15 @@
    "chart_n": 1,
    "tab": "95 Tesla revenue by year",
    "title": "Tesla revenue by year",
+   "kind": "chart",
+   "section": "random"
+  },
+  {
+   "book": "bot1",
+   "gid": 860374575,
+   "chart_n": 1,
+   "tab": "274 Missing the best days",
+   "title": "The cost of missing the best days: $10,000 in the S&P 500, Oct 2006 – Oct 2026 (price only)",
    "kind": "chart",
    "section": "random"
   },
@@ -192,51 +239,80 @@
  ],
  "picks": [
   {
-   "book": "bot1",
-   "gid": 779854179,
+   "book": "bot2",
+   "gid": 8440843,
    "chart_n": 1,
-   "tab": "94 MSTR BTC holdings & cost",
-   "title": "Strategy: bitcoin held vs its average purchase cost",
+   "tab": "99 TSLA per SPCX ratio",
+   "title": "TSLA/SPCX price ratio: SPCX shares per 1 TSLA share",
    "kind": "chart",
    "section": "picks",
-   "description": "Strategy's bitcoin holdings (thousands of BTC) against its average purchase cost per BTC and the bitcoin price, 2020 to date.",
-   "reason": "Strategy's Dec 7 8-K put holdings at 853,000 BTC at a $75,409 average cost, with bitcoin trading near $47,000, well below that line."
+   "description": "How many SpaceX (SPCX) shares one Tesla share buys, daily since SpaceX's June 2026 IPO. The ratio was 2.87x on Dec 7, down from 3.11x on Dec 4.",
+   "reason": "Tesla and SpaceX called off their merger talks over valuation, and Tesla fell another 4.3% on Tuesday as SpaceX's final 180-day lockup expires today. This ratio is the market's live vote on which company is worth more."
+  },
+  {
+   "book": "bot1",
+   "gid": 358971003,
+   "chart_n": 1,
+   "tab": "155 Software vs semis",
+   "title": "Does AI eat software? Software (IGV) vs chips (SOXX) since ChatGPT",
+   "kind": "chart",
+   "section": "picks",
+   "description": "Software (IGV) vs chip stocks (SOXX) since ChatGPT's launch, with the software-to-semis ratio (Dec 2, 2022 = 100). The ratio sank to about 32 and was back near 56 in the week of Dec 4.",
+   "reason": "Chip stocks are dragging the indexes for a third straight session on AI worries, and this chart shows the chips-over-software trade already unwinding."
   },
   {
    "book": "bot2",
-   "gid": 1172553519,
+   "gid": 2038679142,
    "chart_n": 1,
-   "tab": "4 MSTR preferred stack",
-   "title": "Strategy's preferred stock, Feb 2025–Oct 2026: $15.5B peak, $13.9B after STRC buybacks",
+   "tab": "98 ETF buyers paper losses",
+   "title": "Spot Bitcoin ETF Buyers Are Underwater",
    "kind": "chart",
    "section": "picks",
-   "description": "Strategy's preferred stock outstanding by series (STRF, STRC, STRE, STRK, STRD), Feb 2025 to Oct 2026: a $15.5B peak, $13.9B after STRC buybacks.",
-   "reason": "Strategy put $292.7M into STRC buybacks last week versus just $24.1M of bitcoin, the biggest weekly repurchase so far."
-  },
-  {
-   "book": "bot1",
-   "gid": 719011886,
-   "chart_n": 1,
-   "tab": "181 Yield curve 10Y-2Y 10Y-3M",
-   "title": "The yield curve: 10Y minus 2Y and 10Y minus 3M Treasury spreads (month-end)",
-   "kind": "chart",
-   "section": "picks",
-   "description": "The 10Y minus 2Y and 10Y minus 3M Treasury spreads at month-end since the early 1990s; below zero means an inverted curve.",
-   "reason": "The Fed starts its two-day meeting today, with futures pricing about a 95% chance of a quarter-point hike on Dec 9 and the 10-year near 5%."
+   "description": "Bitcoin's price against the average price spot bitcoin ETF buyers paid. BTC was $47.2K on Dec 8 vs a $76.1K ETF cost basis, about 38% underwater.",
+   "reason": "Bitcoin is stuck below $47,000 at midday as the market braces for a Fed hike, which leaves the average ETF buyer deep in the red."
   },
   {
    "book": "bot3",
-   "gid": 318084443,
-   "chart_n": 1,
-   "tab": "SpaceX Free Cash Flow",
-   "title": "SpaceX free cash flow ($bn)",
+   "gid": 1770358701,
+   "chart_n": 3,
+   "tab": "STRC Volume",
+   "title": "STRC Market Cap (billions)",
    "kind": "chart",
    "section": "picks",
-   "description": "SpaceX free cash flow by year in $bn: actuals for 2023 to 2025 and estimates for 2026 to 2030, troughing at -$315bn in 2027.",
-   "reason": "With the Tesla merger off, SpaceX has to fund its AI build-out on its own balance sheet, and this is the cash-burn picture."
+   "description": "Market value of Strategy's STRC preferred stock in billions. It peaked above $10.4B in May 2026 and was $6.7B on Dec 7.",
+   "reason": "Strategy's latest 8-K says it bought 500 BTC and repurchased $293 million of STRC last week, so the stack keeps shrinking."
+  },
+  {
+   "book": "bot3",
+   "gid": 394809130,
+   "chart_n": 1,
+   "tab": "30 Fixed Mortgage Rate",
+   "title": "30-Year Fixed Mortgage Rate",
+   "kind": "chart",
+   "section": "picks",
+   "description": "The average 30-year fixed US mortgage rate (Freddie Mac weekly survey) since 1971. It was 7.21% on Dec 3, up from a 2026 low of 5.98% in February.",
+   "reason": "The Fed opens its final 2026 meeting today with a hike of at least 25 bp priced in, and mortgage rates are back above 7%."
   }
  ],
  "random": [
+  {
+   "book": "bot2",
+   "gid": 757276361,
+   "chart_n": 1,
+   "tab": "16 Strategy vs other corp BTC",
+   "title": "Strategy owns 65% of all bitcoin held by public companies: 848,000 of 1.30M BTC (Oct 7 2026)",
+   "kind": "chart",
+   "section": "random"
+  },
+  {
+   "book": "bot1",
+   "gid": 792488210,
+   "chart_n": 1,
+   "tab": "165 Used vs new car prices",
+   "title": "Used vs new car prices vs overall inflation (CPI, Jan 2019 = 100)",
+   "kind": "chart",
+   "section": "random"
+  },
   {
    "book": "bot1",
    "gid": 406126240,
@@ -301,6 +377,15 @@
    "section": "random"
   },
   {
+   "book": "bot2",
+   "gid": 947227357,
+   "chart_n": 1,
+   "tab": "86 FDA novel drug approvals",
+   "title": "FDA novel drug approvals by year",
+   "kind": "chart",
+   "section": "random"
+  },
+  {
    "book": "bot3",
    "gid": 9000000008,
    "chart_n": 1,
@@ -324,6 +409,15 @@
    "chart_n": 1,
    "tab": "95 Tesla revenue by year",
    "title": "Tesla revenue by year",
+   "kind": "chart",
+   "section": "random"
+  },
+  {
+   "book": "bot1",
+   "gid": 860374575,
+   "chart_n": 1,
+   "tab": "274 Missing the best days",
+   "title": "The cost of missing the best days: $10,000 in the S&P 500, Oct 2006 – Oct 2026 (price only)",
    "kind": "chart",
    "section": "random"
   },
