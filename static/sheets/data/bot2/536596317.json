@@ -2559,7 +2559,12 @@
  },
  "y": [
   {
-   "title": "",
+   "title": "S&P 500",
+   "format": "number",
+   "log": false
+  },
+  {
+   "title": "VIX",
    "format": "number",
    "log": false
   }
@@ -5118,7 +5123,7 @@
   {
    "name": "VIX Close",
    "type": "line",
-   "axis": "left",
+   "axis": "right",
    "color": "#EA4335",
    "data": [
     16.19,
