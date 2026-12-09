@@ -487,7 +487,22 @@ def _category_label(raw, formatted, axis):
     return text or None
 
 
+# Charts whose Sheets value axis and data labels are General, so the PNG shows the sheet's raw
+# fractions (e.g. -0.0627), not percent points. Some of their source cells are percent-formatted,
+# which made the "saw % text" rule below rescale the whole series x100. Keep the raw values and
+# a plain number axis for these chartIds.
+#   981062164 = bot2 gid 35106055 "83 Neocloud stocks 2026 return YTD" (Negative series, fixed 2026-12-08)
+KEEP_SHEET_FRACTIONS = {981062164}
+
+
+RAW_FRACTIONS = [False]
+
+
 def _series_number(raw, formatted, percent_axis):
+    if RAW_FRACTIONS[0]:
+        if raw not in (None, ""):
+            return parse_number(raw)[0]
+        return None
     if percent_axis and isinstance(raw, (int, float)) and not isinstance(raw, bool):
         if abs(float(raw)) <= 10:
             return clean_num(float(raw) * 100)
@@ -568,6 +583,7 @@ def _categories_are_descending(categories):
 
 
 def convert_chart(chart, cells, formatted_cells, sheet_title):
+    RAW_FRACTIONS[0] = chart.get("chartId") in KEEP_SHEET_FRACTIONS
     spec = (chart or {}).get("spec") or {}
     chart_id = chart.get("chartId") if isinstance(chart, dict) else None
     if spec.get("threeDimensional") or ((spec.get("basicChart") or {}).get("threeDimensional")):
@@ -689,7 +705,7 @@ def convert_chart(chart, cells, formatted_cells, sheet_title):
                 data.append(_series_number(raw, fmt, percent))
         if not any(v is not None for v in data):
             continue
-        if saw_percent_text and not percent:
+        if saw_percent_text and not percent and not RAW_FRACTIONS[0]:
             percent = True
             data = []
             if orient == "row":
@@ -756,7 +772,7 @@ def convert_chart(chart, cells, formatted_cells, sheet_title):
         title = "" if pos == cat_pos else " ".join(str(axis.get("title") or "").split())
         if pos == cat_pos:
             title = ""
-        percent = any(s.get("_percent") for s in members)
+        percent = any(s.get("_percent") for s in members) and not RAW_FRACTIONS[0]
         numbers = [v for s in members for v in s["data"]]
         entry = {
             "title": title,
