@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T19:33:44Z",
+ "generated": "2026-12-09T00:56:47Z",
  "note": "Interactive chart data for the Sheets library. Built by scripts/sheets_data.py from a spreadsheets.get plus values.batchGet dump. The browser draws these files. View PNG still uses static/sheets/full/. Retired tabs in config/retired_charts.json are omitted.",
  "charts": [
   {
@@ -1914,6 +1914,16 @@
   },
   {
    "book": "bot2",
+   "gid": 2038679142,
+   "n": 1,
+   "type": "line",
+   "title": "Spot Bitcoin ETF Buyers Are Underwater",
+   "tab": "98 ETF buyers paper losses",
+   "supported": true,
+   "file": "sheets/data/bot2/2038679142.json"
+  },
+  {
+   "book": "bot2",
    "gid": 2055282175,
    "n": 1,
    "type": "column",
@@ -2214,6 +2224,16 @@
   },
   {
    "book": "bot2",
+   "gid": 8440843,
+   "n": 1,
+   "type": "line",
+   "title": "TSLA/SPCX price ratio: SPCX shares per 1 TSLA share",
+   "tab": "99 TSLA per SPCX ratio",
+   "supported": true,
+   "file": "sheets/data/bot2/8440843.json"
+  },
+  {
+   "book": "bot2",
    "gid": 847213730,
    "n": 1,
    "type": "combo",
@@ -2271,26 +2291,6 @@
    "tab": "35 Robotaxi cost per mile",
    "supported": true,
    "file": "sheets/data/bot2/983027961.json"
-  },
-  {
-   "book": "bot2",
-   "gid": 2038679142,
-   "n": 1,
-   "type": "line",
-   "title": "Spot Bitcoin ETF Buyers Are Underwater",
-   "tab": "98 ETF buyers paper losses",
-   "supported": true,
-   "file": "sheets/data/bot2/2038679142.json"
-  },
-  {
-   "book": "bot2",
-   "gid": 8440843,
-   "n": 1,
-   "type": "line",
-   "title": "TSLA/SPCX price ratio: SPCX shares per 1 TSLA share",
-   "tab": "99 TSLA per SPCX ratio",
-   "supported": true,
-   "file": "sheets/data/bot2/8440843.json"
   },
   {
    "book": "bot3",
