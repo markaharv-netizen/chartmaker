@@ -131,6 +131,11 @@ LIBRARY = {
     ("bot1", 2007650510),  # 241 Real income ex transfers (retired 2026-12-08)
     ("bot1", 505091898),  # 297 Stock-bond correlation (retired 2026-12-08)
     ("bot1", 1284986570),  # 95 MSTR beta to BTC (retired 2026-12-08)
+    ("bot1", 1628691761),  # 108 SPCX vs space stocks (retired 2026-12-10)
+    ("bot2", 2055282175),  # 22 Big Tech unbooked leases by co (retired 2026-12-10)
+    ("bot1", 1636664411),  # 272 Midterm-year S&P path (retired 2026-12-10)
+    ("bot1", 509379210),  # 90 TSLA gross margin vs price (retired 2026-12-10)
+    ("bot1", 1617027486),  # 189 Real wage growth (retired 2026-12-10)
 }
 DATED_2026_11_17 = {
     ("bot1", 909478550), ("bot1", 1828414017), ("bot1", 902803117),

@@ -1201,10 +1201,14 @@ def self_test():
     assert tab_excluded("bot1", 2007650510)  # 241 Real income ex transfers (retired 2026-12-08)
     assert tab_excluded("bot1", 505091898)  # 297 Stock-bond correlation (retired 2026-12-08)
     assert tab_excluded("bot1", 1284986570)  # 95 MSTR beta to BTC (retired 2026-12-08)
+    assert tab_excluded("bot1", 1628691761)  # 108 SPCX vs space stocks (retired 2026-12-10)
+    assert tab_excluded("bot2", 2055282175)  # 22 Big Tech unbooked leases by co (retired 2026-12-10)
+    assert tab_excluded("bot1", 1636664411)  # 272 Midterm-year S&P path (retired 2026-12-10)
+    assert tab_excluded("bot1", 509379210)  # 90 TSLA gross margin vs price (retired 2026-12-10)
+    assert tab_excluded("bot1", 1617027486)  # 189 Real wage growth (retired 2026-12-10)
     assert not tab_excluded("bot3", 1828716508)  # Meta Active Users (kept)
     assert not tab_excluded("bot1", 868062827)  # 172 Job openings per jobless (kept)
     assert not tab_excluded("bot1", 1597166284)  # 249 Youth unemployment (kept)
-    assert not tab_excluded("bot2", 2055282175)  # 22 Big Tech unbooked leases by co (kept)
     assert not tab_excluded("bot1", 171599627)
     assert tab_excluded("bot1", 1027143376)  # 97 MSTR vol vs BTC vol (retired 2026-11-25)
     assert tab_excluded("bot1", 1718545259)  # 54 Trimmed vs core PCE (retired 2026-11-28)
@@ -1265,6 +1269,11 @@ def self_test():
     assert tab_excluded("bot1", 2007650510)  # 241 Real income ex transfers (retired 2026-12-08)
     assert tab_excluded("bot1", 505091898)  # 297 Stock-bond correlation (retired 2026-12-08)
     assert tab_excluded("bot1", 1284986570)  # 95 MSTR beta to BTC (retired 2026-12-08)
+    assert tab_excluded("bot1", 1628691761)  # 108 SPCX vs space stocks (retired 2026-12-10)
+    assert tab_excluded("bot2", 2055282175)  # 22 Big Tech unbooked leases by co (retired 2026-12-10)
+    assert tab_excluded("bot1", 1636664411)  # 272 Midterm-year S&P path (retired 2026-12-10)
+    assert tab_excluded("bot1", 509379210)  # 90 TSLA gross margin vs price (retired 2026-12-10)
+    assert tab_excluded("bot1", 1617027486)  # 189 Real wage growth (retired 2026-12-10)
     assert tab_excluded("bot1", 1538787023)  # 238 Health care job gains (retired 2026-11-30)
     assert tab_excluded("bot1", 1358538622)  # 208 Depreciation vs revenue (retired 2026-11-30)
     assert tab_excluded("bot2", 640768342)   # 54 Tesla vs legacy stocks 2026 YTD (retired 2026-11-30)
@@ -1325,9 +1334,9 @@ def self_test():
     assert ("bot3", 922821390) in live  # Nasdaq-100 Forward PE
     assert ("bot2", 73869283) in live  # 93 BTC treasury buys vs sales
     assert ("bot3", 1608741572) in live  # Bitcoin ETFs Weekly Flows (Python render, published)
-    assert len(cat["tabs"]) == 353, len(cat["tabs"])
-    assert sum(1 for t in cat["tabs"] if t.get("book") == "bot1") == 159
-    assert sum(1 for t in cat["tabs"] if t.get("book") == "bot2") == 82
+    assert len(cat["tabs"]) == 348, len(cat["tabs"])
+    assert sum(1 for t in cat["tabs"] if t.get("book") == "bot1") == 155
+    assert sum(1 for t in cat["tabs"] if t.get("book") == "bot2") == 81
     assert sum(1 for t in cat["tabs"] if t.get("book") == "bot3") == 112
     assert ("bot1", 1538787023) not in live  # 238 Health care job gains (retired 2026-11-30)
     assert ("bot1", 1358538622) not in live  # 208 Depreciation vs revenue (retired 2026-11-30)
@@ -1368,6 +1377,11 @@ def self_test():
     assert ("bot1", 2007650510) not in live  # 241 Real income ex transfers (retired 2026-12-08)
     assert ("bot1", 505091898) not in live  # 297 Stock-bond correlation (retired 2026-12-08)
     assert ("bot1", 1284986570) not in live  # 95 MSTR beta to BTC (retired 2026-12-08)
+    assert ("bot1", 1628691761) not in live  # 108 SPCX vs space stocks (retired 2026-12-10)
+    assert ("bot2", 2055282175) not in live  # 22 Big Tech unbooked leases by co (retired 2026-12-10)
+    assert ("bot1", 1636664411) not in live  # 272 Midterm-year S&P path (retired 2026-12-10)
+    assert ("bot1", 509379210) not in live  # 90 TSLA gross margin vs price (retired 2026-12-10)
+    assert ("bot1", 1617027486) not in live  # 189 Real wage growth (retired 2026-12-10)
     blob = json.dumps(cat)
     assert "09 Real S&P 500" not in blob
     assert "41 VIX term structure" not in blob

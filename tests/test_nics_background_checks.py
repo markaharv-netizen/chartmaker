@@ -96,7 +96,7 @@ class NicsBackgroundChecksTest(unittest.TestCase):
 
     def test_committed_catalog_includes_both_tabs(self):
         cat = _catalog()
-        self.assertEqual(len(cat["tabs"]), 353)
+        self.assertEqual(len(cat["tabs"]), 348)
         keys = {(t.get("book"), t.get("gid")) for t in cat["tabs"]}
         self.assertEqual(len(keys), len(cat["tabs"]))
         for c in CHARTS:
