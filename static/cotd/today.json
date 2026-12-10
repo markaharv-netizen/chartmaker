@@ -205,64 +205,64 @@
  ],
  "picks": [
   {
-   "sheet": "My Bot's Sheets",
-   "tab": "Bitcoin ETF Inflows and Outflows",
-   "title": "US Spot Bitcoin ETF Daily Net Flows ($ millions)",
-   "sheet_url": "https://docs.google.com/spreadsheets/d/1BiV5QZti6uHTK1xBFDrTxcY9pimy0tR9o5YZb2fIqNU/edit#gid=1898876351",
+   "sheet": "Bot experiments",
+   "tab": "93 MSTR mNAV premium",
+   "title": "Strategy premium to its bitcoin: market cap ÷ value of BTC held (mNAV)",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=1701983428",
    "image": "cotd/2026-12-10/01.png",
    "kind": "chart",
    "chart_n": 1,
    "section": "picks",
-   "description": "Daily net flows into US spot Bitcoin ETFs since Nov 2, in $ millions. After a month of almost unbroken outflows, Dec 7 printed a +$214M inflow, only the third green day on the chart.",
-   "reason": "Spot Bitcoin ETFs just logged their first back-to-back inflow days since late October, even as bitcoin slipped back under $48,000 after the Fed's hike. This shows how rare the green bars have been."
+   "description": "Strategy's mNAV: its diluted market cap divided by the value of the bitcoin it holds, since early 2025. The premium went from above 2x in 2025 to below 1x for much of 2026.",
+   "reason": "MSTR jumped to the top of the Nasdaq-100 early this week as bitcoin got back above $50,000, then gave it back today after the Fed hike. Mizuho kept its Outperform and $165 target. This chart shows whether the stock is paying a premium or a discount to its own bitcoin."
   },
   {
    "sheet": "My Bot's Sheets",
-   "tab": "US Bond Yields",
-   "title": "10-Year U.S. Treasury Yield",
-   "sheet_url": "https://docs.google.com/spreadsheets/d/1BiV5QZti6uHTK1xBFDrTxcY9pimy0tR9o5YZb2fIqNU/edit#gid=1638568075",
+   "tab": "Major Bitcoin Cycles",
+   "title": "Bitcoin Cycle Drawdowns: Peak-to-Trough Recovery Patterns",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1BiV5QZti6uHTK1xBFDrTxcY9pimy0tR9o5YZb2fIqNU/edit#gid=2017072406",
    "image": "cotd/2026-12-10/02.png",
-   "kind": "chart",
-   "chart_n": 2,
-   "section": "picks",
-   "description": "The 10-year US Treasury yield since 2000, from FRED. It was 5.08% on Dec 3, near its 2026 high of 5.31% (Oct 5) and up from a 2026 low of 3.97% in February.",
-   "reason": "The Fed raised rates a quarter point to 4.00%-4.25% on Wednesday and penciled in two more hikes for 2027, with November CPI out this morning. The 10-year is hovering near 5% again."
-  },
-  {
-   "sheet": "bot experiments 2",
-   "tab": "87 Neocloud debt vs market cap",
-   "title": "Neocloud debt as % of market cap",
-   "sheet_url": "https://docs.google.com/spreadsheets/d/1wlWT_RRprgy3KrvWuBR49xr_LVxZAZCxSLZ_bBolbdQ/edit#gid=185222515",
-   "image": "cotd/2026-12-10/03.png",
    "kind": "chart",
    "chart_n": 1,
    "section": "picks",
-   "description": "Debt as a share of market cap for six neocloud and AI-hosting stocks: Cipher 187.5%, CoreWeave 130.5%, Applied Digital 119.2%, TeraWulf 89%, IREN 83.1%, Nebius 30.4%.",
-   "reason": "Nvidia's delayed 10-Q warned that AI data-center partners are struggling to raise capital, and Nscale paused its West Virginia build to seek financing. CoreWeave, Nebius and IREN fell premarket. This shows who carries the most debt."
+   "description": "Every bitcoin bear market since 2011, plotted as the drawdown from the cycle peak against days since that peak, with the current cycle (from Oct 6, 2025) in orange.",
+   "reason": "Bitcoin touched about $51,000 on Dec 9 and slid back to about $47,500 today. This puts the current drawdown, now more than 400 days old, next to the four earlier cycles and how long their recoveries took."
+  },
+  {
+   "sheet": "bot experiments 2",
+   "tab": "47 EV market cap per car",
+   "title": "47 EV market cap per car",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1wlWT_RRprgy3KrvWuBR49xr_LVxZAZCxSLZ_bBolbdQ/edit#gid=749256220",
+   "image": "cotd/2026-12-10/03.png",
+   "kind": "table",
+   "chart_n": 1,
+   "section": "picks",
+   "description": "Market cap per car sold per year (market cap on Oct 9, 2026 ÷ annualized Q3 deliveries): Tesla $776K, Rivian $262K, Chinese EV makers $20K–28K.",
+   "reason": "The Tesla-SpaceX merger talks fell apart over valuation, and TSLA has slid for days since. This table shows how much of Tesla's price rests on things other than selling cars."
   },
   {
    "sheet": "Bot experiments",
-   "tab": "108 SPCX vs space stocks",
-   "title": "SpaceX vs other listed space stocks since the SPCX IPO (rebased to 100)",
-   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=1628691761",
+   "tab": "316 SpaceX capex by segment",
+   "title": "SpaceX capex by segment (USD bn): the AI build-out dwarfs rockets and Starlink",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=501922147",
    "image": "cotd/2026-12-10/04.png",
    "kind": "chart",
    "chart_n": 1,
    "section": "picks",
-   "description": "SpaceX (SPCX) vs Rocket Lab and AST SpaceMobile since the June 11 SPCX IPO, rebased to 100. As of Dec 7, SPCX is at 95 while RKLB is at 47 and ASTS is at 28.",
-   "reason": "SpaceX rose 2.1% on Wednesday while Tesla fell 4.3%. SPCX is still near its IPO price while the other listed space names have lost half or more."
+   "description": "SpaceX capital spending by segment, 2023 to the 12 months through Sep 30, 2026. AI (xAI and X) is most of the roughly $55bn trailing total, far more than space or Starlink.",
+   "reason": "SpaceX was cleared this morning to use land in Arizona for a 6 GW Colossus 3 AI campus. This chart shows how much of SpaceX's spending already goes to AI."
   },
   {
-   "sheet": "bot experiments 2",
-   "tab": "13 BTC cost basis by holder",
-   "title": "Average acquisition cost: spot ETFs vs. companies",
-   "sheet_url": "https://docs.google.com/spreadsheets/d/1wlWT_RRprgy3KrvWuBR49xr_LVxZAZCxSLZ_bBolbdQ/edit#gid=1078237833",
+   "sheet": "Bot experiments",
+   "tab": "62 Credit card APR vs delinq",
+   "title": "Credit cards: interest rates vs delinquencies",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=543385142",
    "image": "cotd/2026-12-10/05.png",
    "kind": "chart",
    "chart_n": 1,
    "section": "picks",
-   "description": "Average bitcoin acquisition cost for US spot ETFs, public companies, Strategy and IBIT against the BTC price. As of Dec 2, Strategy is at $75,424, all spot ETFs at $76,376, public companies at $78,380 and IBIT at $81,003, with BTC at $58,868.",
-   "reason": "Strategy bought 500 BTC at $48,270 this week, its cheapest buy since 2024, and bitcoin is trading near $48,000. Every major holder group is now well below its cost basis."
+   "description": "Average credit card APR on all accounts against the credit card delinquency rate, 1995 to 2026. APRs are above 20%, well over any level before 2022.",
+   "reason": "The Fed raised rates by a quarter point yesterday and signaled more hikes, which sends card APRs, already near record highs, higher still. This is where households feel the hike first."
   }
  ],
  "random": true
