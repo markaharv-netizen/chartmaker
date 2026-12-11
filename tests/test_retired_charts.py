@@ -137,6 +137,14 @@ LIBRARY = {
     ("bot1", 509379210),  # 90 TSLA gross margin vs price (retired 2026-12-10)
     ("bot1", 1617027486),  # 189 Real wage growth (retired 2026-12-10)
     ("bot1", 1701983428),  # 93 MSTR mNAV premium (retired 2026-12-11)
+    ("bot1", 78031299),  # 05 BTC vs dollar corr (retired 2026-12-11)
+    ("bot1", 391793469),  # 117 Homebuilders vs S&P (retired 2026-12-11)
+    ("bot1", 187474099),  # 92 MSTR priced in BTC (retired 2026-12-11)
+    ("bot1", 2017265191),  # 75 Freight vs industry (retired 2026-12-11)
+    ("bot1", 123795134),  # 50 Nikkei in USD (retired 2026-12-11)
+    ("bot1", 2092406374),  # 231 Prime-age employment rate (retired 2026-12-11)
+    ("bot1", 1011438506),  # 302 Tesla profit ex credits (retired 2026-12-11)
+    ("bot1", 735148827),  # 19 Semis vs industry (retired 2026-12-11)
 }
 DATED_2026_11_17 = {
     ("bot1", 909478550), ("bot1", 1828414017), ("bot1", 902803117),

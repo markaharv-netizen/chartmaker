@@ -1019,6 +1019,14 @@ def self_test():
     assert pick_excluded({"spreadsheetId": bot1, "gid": 509379210})  # 90 TSLA gross margin vs price (retired 2026-12-10)
     assert pick_excluded({"spreadsheetId": bot1, "gid": 1617027486})  # 189 Real wage growth (retired 2026-12-10)
     assert pick_excluded({"spreadsheetId": bot1, "gid": 1701983428})  # 93 MSTR mNAV premium (retired 2026-12-11)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 78031299})  # 05 BTC vs dollar corr (retired 2026-12-11)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 391793469})  # 117 Homebuilders vs S&P (retired 2026-12-11)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 187474099})  # 92 MSTR priced in BTC (retired 2026-12-11)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 2017265191})  # 75 Freight vs industry (retired 2026-12-11)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 123795134})  # 50 Nikkei in USD (retired 2026-12-11)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 2092406374})  # 231 Prime-age employment rate (retired 2026-12-11)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 1011438506})  # 302 Tesla profit ex credits (retired 2026-12-11)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 735148827})  # 19 Semis vs industry (retired 2026-12-11)
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 530554790})  # 75 CoreWeave backlog vs revenue
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 817552047})  # 73 US ETF BTC holdings
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 1793142140})  # 76 Neocloud capex vs revenue
