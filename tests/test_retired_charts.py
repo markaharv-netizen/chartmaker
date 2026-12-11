@@ -136,6 +136,7 @@ LIBRARY = {
     ("bot1", 1636664411),  # 272 Midterm-year S&P path (retired 2026-12-10)
     ("bot1", 509379210),  # 90 TSLA gross margin vs price (retired 2026-12-10)
     ("bot1", 1617027486),  # 189 Real wage growth (retired 2026-12-10)
+    ("bot1", 1701983428),  # 93 MSTR mNAV premium (retired 2026-12-11)
 }
 DATED_2026_11_17 = {
     ("bot1", 909478550), ("bot1", 1828414017), ("bot1", 902803117),

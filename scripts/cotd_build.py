@@ -1018,6 +1018,7 @@ def self_test():
     assert pick_excluded({"spreadsheetId": bot1, "gid": 1636664411})  # 272 Midterm-year S&P path (retired 2026-12-10)
     assert pick_excluded({"spreadsheetId": bot1, "gid": 509379210})  # 90 TSLA gross margin vs price (retired 2026-12-10)
     assert pick_excluded({"spreadsheetId": bot1, "gid": 1617027486})  # 189 Real wage growth (retired 2026-12-10)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 1701983428})  # 93 MSTR mNAV premium (retired 2026-12-11)
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 530554790})  # 75 CoreWeave backlog vs revenue
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 817552047})  # 73 US ETF BTC holdings
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 1793142140})  # 76 Neocloud capex vs revenue
