@@ -231,7 +231,7 @@ def main():
     digest = sha256(new)
     if new == old:
         log("unchanged: %s has the same bytes as origin/main (%s); no commit" % (a.source, digest[:12]))
-        if not a.dry_run:
+        if not a.dry_run and os.path.abspath(a.source) == os.path.abspath(SOURCE):
             head = run(["git", "rev-parse", "origin/main"], cwd=CLONE, capture=True).stdout.strip()
             save_state(state, mtime_ns, digest, state.get("commit") or head)
         return 0
@@ -266,7 +266,8 @@ def main():
             run([sys.executable, "scripts/check_deploy.py", "--expect-sha", sha, "--timeout", "1200",
                  "--service-id", SERVICE_ID], cwd=wt)
             verify_live(wt, new)
-        save_state(state, mtime_ns, digest, sha)
+        if os.path.abspath(a.source) == os.path.abspath(SOURCE):
+            save_state(state, mtime_ns, digest, sha)
         log("done: %s" % sha)
         return 0
     finally:
