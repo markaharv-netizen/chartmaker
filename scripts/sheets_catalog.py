@@ -337,6 +337,18 @@ EXCLUDED_TABS = retired_charts.library_pairs()
 # never replace these with a native Sheets table export or a generic table
 # render: the Monday importer (KEEP_MANUAL_PNGS also lists them), the thumbs
 # script, and Charts of the day all honor this set.
+# ("bot3", 1831652715) is "BTC Rating" in My Bot's Sheets: no native chart.
+# The library PNG is Steve's static HTML-rendered table "Bitcoin-Backed
+# Preferreds: BTC Rating" (cream background, one row per preferred, BTC
+# Rating column highlighted), copied from the fixed path
+# /workspace/btc_rating_x/btc_rating_latest.png, which Steve re-renders and
+# overwrites every Monday around 2 PM ET. Mark asked on 2026-12-11 (via
+# Steve) to put it in Chartmaker. Never replace it with a native Sheets
+# export or a plain sheet-table render. STYLE_LOCKED_PNGS and
+# KEEP_MANUAL_PNGS block the importer, thumbs, and Charts of the day from
+# swapping in another image. The weekly refresh is
+# scripts/sync_btc_rating.py. The tab is real, so the catalog row is not
+# sheetless and Open in Sheets stays on.
 # ("bot3", 1088933824) is Steve's dark "Who Owns SpaceX (SPCX)?" card
 # (/workspace/spcx_holders/png_x.py). Mark asked that Chartmaker keep this
 # format when the chart or the site is updated.
@@ -351,6 +363,7 @@ STYLE_LOCKED_PNGS = {
     ("bot3", 55678636),  # TSLA Largest Shareholders (Steve's Who Owns Tesla card)
     ("bot3", 723768963),  # BTC ETF Largest Holders (Steve's Who Owns Bitcoin card)
     ("bot3", 1496030446),  # MSTR Largest Shareholders (Steve's Who Owns Strategy card)
+    ("bot3", 1831652715),  # BTC Rating (Steve's HTML-rendered "Bitcoin-Backed Preferreds: BTC Rating" table)
 }
 
 def style_locked(book, gid):
@@ -419,6 +432,7 @@ PINNED_TABS = {
     ("bot3", 1898460187): "TSLA Energy Revenue",
     ("bot3", 1146551181): "Bitcoin Monthly returns",
     ("bot3", 1231662205): "BTC Quarterly Declines",
+    ("bot3", 1831652715): "BTC Rating",
     ("bot3", 1088933824): "SPCX Largest Shareholders",
     ("bot3", 9000000005): "Bitcoin treasury companies: monthly net BTC flows",
     ("bot3", 9000000006): "November Firearm Background Checks (NSSF-Adjusted NICS)",
@@ -1338,6 +1352,7 @@ def self_test():
     assert ("bot3", 819961031) in live  # BTC Returns by Year
     assert ("bot3", 1146551181) in live  # Bitcoin Monthly returns
     assert ("bot3", 1231662205) in live  # BTC Quarterly Declines
+    assert ("bot3", 1831652715) in live  # BTC Rating (Steve's HTML table render)
     assert ("bot3", 1088933824) in live  # SPCX Largest Shareholders
     assert ("bot3", 573914758) in live  # TSLA Quarterly Deliveries
     assert ("bot3", 514941984) in live  # TSLA CapEx

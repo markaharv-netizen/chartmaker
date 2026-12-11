@@ -181,6 +181,7 @@ KEEP_MANUAL_PNGS = {
     ("bot3", 55678636),  # TSLA Largest Shareholders (Steve's Who Owns Tesla card; style-locked)
     ("bot3", 723768963),  # BTC ETF Largest Holders (Steve's Who Owns Bitcoin card; style-locked)
     ("bot3", 1496030446),  # MSTR Largest Shareholders (Steve's Who Owns Strategy card; style-locked)
+    ("bot3", 1831652715),  # BTC Rating (Steve's HTML-rendered table; style-locked)
 }
 
 
