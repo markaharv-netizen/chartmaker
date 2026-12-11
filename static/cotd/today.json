@@ -125,64 +125,64 @@
  ],
  "picks": [
   {
-   "sheet": "Bot experiments",
-   "tab": "211 Big Tech debt for AI",
-   "title": "Borrowing for AI: total debt at each fiscal year end vs the latest quarter",
-   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=1307998812",
+   "sheet": "My Bot's Sheets",
+   "tab": "Cost to insure AI borrowers' debt: 5-year CDS (bps)",
+   "title": "Cost to insure AI borrowers' debt: 5-year CDS (bps)",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1BiV5QZti6uHTK1xBFDrTxcY9pimy0tR9o5YZb2fIqNU/edit#gid=9000000011",
    "image": "cotd/2026-12-11/01.png",
    "kind": "chart",
    "chart_n": 1,
    "section": "picks",
-   "description": "Total debt at Oracle, Meta, Amazon, Microsoft, Alphabet and CoreWeave by fiscal year vs June 2026. Alphabet went from $12B (FY2024) to $101B, Amazon to $133B, Oracle to $130B, CoreWeave to $36B.",
-   "reason": "Nscale paused a data-center build to seek financing, Nvidia warned partners struggle to raise money, and Musk said an AI debt crisis is already here; Nasdaq fell 3% Thursday."
+   "description": "Five-year credit default swap spreads on AI borrowers since April, in basis points. Oracle is the outlier at 406 bps, SpaceX trades at 272 and Broadcom at 176, against 60 for the US investment-grade CDS index and 46 for Microsoft.",
+   "reason": "AI stocks sank Friday on fresh Broadcom and Oracle worries after Nscale paused a data-center build to seek financing. This shows which AI borrowers the credit market is already pricing as risky."
   },
   {
-   "sheet": "My Bot's Sheets",
-   "tab": "Hyperscaler Net Cash",
-   "title": "Hyperscaler Net Cash ($B, latest quarter)",
-   "sheet_url": "https://docs.google.com/spreadsheets/d/1BiV5QZti6uHTK1xBFDrTxcY9pimy0tR9o5YZb2fIqNU/edit#gid=1120646409",
+   "sheet": "Bot experiments",
+   "tab": "04 BTC vs 200-week MA",
+   "title": "Bitcoin vs its 200-week moving average",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=1810821762",
    "image": "cotd/2026-12-11/02.png",
    "kind": "chart",
    "chart_n": 1,
    "section": "picks",
-   "description": "Net cash in the latest quarter: Alphabet +$139B, SpaceX +$52B, Microsoft +$29B, Meta about -$1B, Amazon -$66B, Oracle -$88B.",
-   "reason": "With AI financing in focus after the Nscale pause, this shows which hyperscalers can fund the build-out from cash and which are borrowing."
+   "description": "Bitcoin's weekly price against its 200-week moving average on a log scale. On Dec 4 BTC closed at $43,878, about 36% below the 200-week average of $68,337, the deepest break below the line on this chart (the late-2022 low was about 32% below).",
+   "reason": "Bitcoin is still near $46,700 on Friday after falling from about $50,400 on Wednesday, so it remains far below the 200-week average many holders treat as the cycle floor."
   },
   {
-   "sheet": "Bot experiments",
-   "tab": "255 2Y yield minus fed funds",
-   "title": "What the bond market expects from the Fed: 2-year Treasury yield minus the effective fed funds rate (month-end)",
-   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=1934181206",
+   "sheet": "My Bot's Sheets",
+   "tab": "YTD Performance of Bitcoin treasury companies",
+   "title": "Bitcoin Treasury Companies: 2026 Return YTD",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1BiV5QZti6uHTK1xBFDrTxcY9pimy0tR9o5YZb2fIqNU/edit#gid=37354382",
    "image": "cotd/2026-12-11/03.png",
    "kind": "chart",
    "chart_n": 1,
    "section": "picks",
-   "description": "2-year Treasury yield minus the effective fed funds rate, month-end since 2000. At +0.9 pp on Dec 4, the bond market is pricing more hikes, not cuts.",
-   "reason": "The Fed hiked 25 bp Wednesday and projected two more hikes in 2027; November CPI showed 3.7% inflation and markets now price a January hike."
+   "description": "2026 year-to-date returns for 14 bitcoin treasury stocks. Every one is down: Strategy -57.6%, Metaplanet -65.4%, Trump Media -70.2%, Nakamoto -79.4% and DDC Enterprise -93.2%, with The Smarter Web Company the least bad at -9.7%.",
+   "reason": "MSTR fell 8.2% Thursday to about $64 and Strategy's 852,500 BTC are now about $24B under cost, so this is the scoreboard for the whole treasury-company trade."
   },
   {
    "sheet": "bot experiments 2",
-   "tab": "93 BTC treasury buys vs sales",
-   "title": "Bitcoin treasury companies: weekly net BTC flows (last 3 months)",
-   "sheet_url": "https://docs.google.com/spreadsheets/d/1wlWT_RRprgy3KrvWuBR49xr_LVxZAZCxSLZ_bBolbdQ/edit#gid=73869283",
+   "tab": "35 Robotaxi cost per mile",
+   "title": "Analyst estimates: a Tesla Robotaxi costs ~$0.81 a mile to run vs Waymo $1.43 and human rideshare $1.71 (Morgan Stanley)",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1wlWT_RRprgy3KrvWuBR49xr_LVxZAZCxSLZ_bBolbdQ/edit#gid=983027961",
    "image": "cotd/2026-12-11/04.png",
    "kind": "chart",
    "chart_n": 1,
    "section": "picks",
-   "description": "Weekly net BTC flows of public bitcoin treasury companies over the last 3 months: net selling of 9,255 BTC (Nov 8), 13,863 (Nov 15) and 4,828 (Nov 29), back to +850 in the week of Dec 6.",
-   "reason": "Treasury companies are diverging: Strategy and Strive keep buying while GameStop, Ionic Digital and MARA have sold, with BTC near $47K."
+   "description": "Analyst estimates of operating cost per mile: human-driven rideshare $1.71, Waymo 5th gen $1.43, Waymo 6th gen about $1.04, Tesla Robotaxi (Model Y) $0.81, and Morgan Stanley's 2035 Cybercab forecast $0.37.",
+   "reason": "Tesla is down about 18% in five sessions after the SpaceX merger talks ended, while Cybercab rides started in Miami and Wells Fargo put a $555B value on the robotaxi business. Cost per mile is the bull case in one chart."
   },
   {
    "sheet": "bot experiments 2",
-   "tab": "84 STRC buybacks share of volume",
-   "title": "Strategy's STRC buybacks as a share of weekly STRC volume",
-   "sheet_url": "https://docs.google.com/spreadsheets/d/1wlWT_RRprgy3KrvWuBR49xr_LVxZAZCxSLZ_bBolbdQ/edit#gid=978808662",
+   "tab": "39 Cost per kg to LEO",
+   "title": "Cost to launch 1 kg to low Earth orbit: Shuttle $61,700, Falcon 9 $2,700, Falcon Heavy $1,400; Starship target ~$100",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1wlWT_RRprgy3KrvWuBR49xr_LVxZAZCxSLZ_bBolbdQ/edit#gid=445573214",
    "image": "cotd/2026-12-11/05.png",
    "kind": "chart",
    "chart_n": 1,
    "section": "picks",
-   "description": "Strategy's STRC buybacks as a share of weekly STRC trading volume, July to November 2026: mostly 18-30% of volume, 12% in the week of Nov 16.",
-   "reason": "Strategy put $292.7M into STRC buybacks last week vs $24.1M on bitcoin, so preferred buybacks are now its main use of new capital."
+   "description": "Cost to launch 1 kg to low Earth orbit: Space Shuttle $61,700, Titan IV $24,700, Soyuz $7,600, Falcon 9 $2,700, Falcon Heavy $1,400, and a Starship target of about $100.",
+   "reason": "SpaceX is pitching up to 10,000 Starship launches a year, and Starlink is moving off Falcon 9. That only works at the cost per kilogram this chart shows."
   }
  ],
  "random": true
