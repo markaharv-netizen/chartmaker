@@ -6,7 +6,7 @@
   "sheet": "BTCTC Top 100",
   "gid": 73825060,
   "description": "Top 100 corporate bitcoin holdings from the BTCTC Top 100 tab of My Bot's Sheets. USD value is BTC times a live BTC price and is not part of this file.",
-  "fetchedAt": "2026-12-10T16:23:49Z",
+  "fetchedAt": "2026-12-11T16:23:51Z",
   "supply": 21000000,
   "companies": [
     {
@@ -404,13 +404,13 @@
       "name": "The Smarter Web Company PLC",
       "ticker": "SWC.L",
       "country": "UK",
-      "change": null,
-      "btc": 2100,
-      "asOf": "2026-12-07",
-      "source": "Company RNS 'Repayment of Coinbase Facility and Bitcoin Sale' (2026-12-07)",
+      "change": "+9",
+      "btc": 2109,
+      "asOf": "2026-12-10",
+      "source": "Company RNS 'Bitcoin Purchase and MORE Treasury Shares Update' (2026-12-11)",
       "sourceLabel": "RNS",
-      "sourceUrl": "https://www.investegate.co.uk/announcement/rns/the-smarter-web-company-plc--swc/repayment-of-coinbase-facility-and-bitcoin-sale/9910974",
-      "notes": "Sold 805 BTC (~US$44,400 avg) to repay its Coinbase credit facility in full; no collateralised debt remaining."
+      "sourceUrl": "https://www.investegate.co.uk/announcement/rns/the-smarter-web-company-plc--swc/bitcoin-purchase-and-more-treasury-shares-update/9920503",
+      "notes": "Company-stated: total Bitcoin holdings 2,109.30 BTC (bought 0.59 BTC; prior RNS 12-10 stated 2,108.72 after buying 8.72 BTC). Net avg purchase price GBP 99,003/BTC."
     },
     {
       "rank": 32,
@@ -1262,7 +1262,7 @@
       "name": "PowerCompute, Inc.",
       "ticker": "PWCM",
       "country": "US",
-      "change": "-19",
+      "change": null,
       "btc": 46,
       "asOf": "2026-11-30",
       "source": "SEC 8-K Ex.99.1 November 2026 production update (filed 2026-12-10)",
