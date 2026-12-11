@@ -350,6 +350,21 @@ EXCLUDED_TABS = retired_charts.library_pairs()
 # STYLE_LOCKED_PNGS and KEEP_MANUAL_PNGS block the importer, thumbs, and
 # Charts of the day from swapping in another image. The monthly refresh is
 # scripts/sync_ai_cds.py.
+# ("bot3", 9000000012) is "US interest expense on federal debt ($B, fiscal
+# year)": Steve's static matplotlib column chart of US gross interest expense,
+# FY18-FY26 actuals (U.S. Treasury Fiscal Data) plus OMB FY2027 budget
+# estimates for FY27-FY31. There is no Google Sheet tab in any of the three
+# workbooks, so the catalog row is sheetless and Open in Sheets is hidden.
+# The gid is the next reserved sheetless gid after 9000000011. The library
+# PNG is copied byte-for-byte from the fixed path
+# /workspace/us_interest/steve/us_interest_latest.png, which Steve overwrites
+# rarely (next, when OMB's FY2028 budget comes out in early 2027). Mark asked
+# on 2026-12-11 (via Steve) to put it in Chartmaker. The older bot experiments
+# 2 tab "89 US interest expense" (gid 1135406116) has the same title but shows
+# actuals only, FY2018-FY2026; it stays as it is. Never replace this PNG with
+# a native export or a table render. STYLE_LOCKED_PNGS and KEEP_MANUAL_PNGS
+# block the importer, thumbs, and Charts of the day from swapping in another
+# image. The refresh is scripts/sync_us_interest.py.
 # ("bot3", 1831652715) is "BTC Rating" in My Bot's Sheets: no native chart.
 # The library PNG is Steve's static HTML-rendered table "Bitcoin-Backed
 # Preferreds: BTC Rating" (cream background, one row per preferred, BTC
@@ -378,6 +393,7 @@ STYLE_LOCKED_PNGS = {
     ("bot3", 1496030446),  # MSTR Largest Shareholders (Steve's Who Owns Strategy card)
     ("bot3", 1831652715),  # BTC Rating (Steve's HTML-rendered "Bitcoin-Backed Preferreds: BTC Rating" table)
     ("bot3", 9000000011),  # Cost to insure AI borrowers' debt: 5-year CDS (bps) (Steve's matplotlib render; style-locked)
+    ("bot3", 9000000012),  # US interest expense on federal debt ($B, fiscal year) (Steve's matplotlib render; style-locked)
 }
 
 def style_locked(book, gid):
@@ -452,6 +468,7 @@ PINNED_TABS = {
     ("bot3", 9000000006): "November Firearm Background Checks (NSSF-Adjusted NICS)",
     ("bot3", 9000000007): "Monthly Firearm Background Checks (NSSF-Adjusted NICS)",
     ("bot3", 9000000011): "Cost to insure AI borrowers' debt: 5-year CDS (bps)",
+    ("bot3", 9000000012): "US interest expense on federal debt ($B, fiscal year)",
 }
 # Google Sheets sheetId is a non-negative int32 (max 2,147,483,647). A library
 # gid at or above this value is synthetic and can never collide with a real tab.
@@ -471,6 +488,7 @@ SHEETLESS_TABS = {
     ("bot3", 9000000006): "November Firearm Background Checks (NSSF-Adjusted NICS)",
     ("bot3", 9000000007): "Monthly Firearm Background Checks (NSSF-Adjusted NICS)",
     ("bot3", 9000000011): "Cost to insure AI borrowers' debt: 5-year CDS (bps)",
+    ("bot3", 9000000012): "US interest expense on federal debt ($B, fiscal year)",
 }
 # Optional library notes / credit file for sheetless rows. apply_pinned_flags
 # writes these onto the catalog row so a rebuild cannot drop the attribution.
@@ -1370,6 +1388,7 @@ def self_test():
     assert ("bot3", 1231662205) in live  # BTC Quarterly Declines
     assert ("bot3", 1831652715) in live  # BTC Rating (Steve's HTML table render)
     assert ("bot3", 9000000011) in live  # AI borrower 5-year CDS (sheetless matplotlib render)
+    assert ("bot3", 9000000012) in live  # US interest expense with OMB estimates (sheetless matplotlib render)
     assert ("bot3", 1088933824) in live  # SPCX Largest Shareholders
     assert ("bot3", 573914758) in live  # TSLA Quarterly Deliveries
     assert ("bot3", 514941984) in live  # TSLA CapEx
@@ -1382,10 +1401,10 @@ def self_test():
     assert ("bot3", 922821390) in live  # Nasdaq-100 Forward PE
     assert ("bot2", 73869283) in live  # 93 BTC treasury buys vs sales
     assert ("bot3", 1608741572) in live  # Bitcoin ETFs Weekly Flows (Python render, published)
-    assert len(cat["tabs"]) == 340, len(cat["tabs"])
+    assert len(cat["tabs"]) == 341, len(cat["tabs"])
     assert sum(1 for t in cat["tabs"] if t.get("book") == "bot1") == 146
     assert sum(1 for t in cat["tabs"] if t.get("book") == "bot2") == 81
-    assert sum(1 for t in cat["tabs"] if t.get("book") == "bot3") == 113
+    assert sum(1 for t in cat["tabs"] if t.get("book") == "bot3") == 114
     assert ("bot1", 1538787023) not in live  # 238 Health care job gains (retired 2026-11-30)
     assert ("bot1", 1358538622) not in live  # 208 Depreciation vs revenue (retired 2026-11-30)
     assert ("bot2", 640768342) not in live  # 54 Tesla vs legacy stocks 2026 YTD (retired 2026-11-30)

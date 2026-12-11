@@ -418,6 +418,14 @@
    ],
    "cadence": "updates monthly",
    "source": "AI borrower 5-year CDS chart: Steve re-renders /workspace/ai_cds/ai_cds_line_chart.png on the 12th of each month ~10:47 AM ET; Chartmaker sync scripts/sync_ai_cds.py"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    9000000012
+   ],
+   "cadence": "not on a schedule",
+   "source": "US interest expense chart (FY18-FY26 actuals + OMB FY27-FY31 estimates): Steve overwrites /workspace/us_interest/steve/us_interest_latest.png rarely, next when OMB's FY2028 budget comes out in early 2027; Chartmaker sync scripts/sync_us_interest.py"
   }
  ]
 }
