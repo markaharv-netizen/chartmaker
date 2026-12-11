@@ -182,6 +182,7 @@ KEEP_MANUAL_PNGS = {
     ("bot3", 723768963),  # BTC ETF Largest Holders (Steve's Who Owns Bitcoin card; style-locked)
     ("bot3", 1496030446),  # MSTR Largest Shareholders (Steve's Who Owns Strategy card; style-locked)
     ("bot3", 1831652715),  # BTC Rating (Steve's HTML-rendered table; style-locked)
+    ("bot3", 9000000011),  # AI borrower 5-year CDS (Steve's matplotlib render; sheetless, style-locked)
 }
 
 

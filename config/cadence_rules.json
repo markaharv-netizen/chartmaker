@@ -410,6 +410,14 @@
    ],
    "cadence": "updates weekly",
    "source": "Steve weekly refresh of 99 TSLA per SPCX ratio, Saturday ~8:45 AM ET (Yahoo Finance closes)"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    9000000011
+   ],
+   "cadence": "updates monthly",
+   "source": "AI borrower 5-year CDS chart: Steve re-renders /workspace/ai_cds/ai_cds_line_chart.png on the 12th of each month ~10:47 AM ET; Chartmaker sync scripts/sync_ai_cds.py"
   }
  ]
 }
