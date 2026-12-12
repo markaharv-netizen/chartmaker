@@ -8,6 +8,8 @@ cannot drop it, list it when "Has a chart" is on, keep Monday's importer from
 overwriting the PNG, hide Open in Sheets, keep it out of the retirement lists,
 and show Wikimedia photo credits on the catalog row.
 """
+import importlib.util
+import io
 import json
 import os
 import shutil
@@ -207,6 +209,72 @@ class FounderCeoTierListTest(unittest.TestCase):
         blob = (TAB + " " + CHART + " My Bot's Sheets " + NOTES).lower()
         for word in ("founder-ceo", "tier list", "wikimedia"):
             self.assertIn(word, blob)
+
+    def test_style_locked_and_sync_script(self):
+        key = ("bot3", GID)
+        self.assertIn(key, sheets_catalog.STYLE_LOCKED_PNGS)
+        self.assertTrue(sheets_catalog.style_locked("bot3", GID))
+        spec = importlib.util.spec_from_file_location(
+            "sync_ceo_tier", os.path.join(ROOT, "scripts", "sync_ceo_tier.py"))
+        sync = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(sync)
+        self.assertEqual(sync.GID, GID)
+        self.assertTrue(sync.SHEETLESS)
+        self.assertEqual(sync.SOURCE, "/workspace/ceo_tier/ceo_tier_card_tall_2026-12-12.png")
+        self.assertEqual(sync.STATE_DIR, "/workspace/ceo_tier_chartmaker_sync")
+        full = os.path.join(ROOT, "static", "sheets", "full", "bot3", "%d.png" % GID)
+        with open(full, "rb") as f:
+            data = f.read()
+        self.assertIsNone(sync.validate_png(data))
+        self.assertIsNotNone(sync.validate_png(b"not a png"))
+        from PIL import Image
+        buf = io.BytesIO()
+        Image.new("RGB", (3200, 1998), (30, 30, 30)).save(buf, "PNG")
+        self.assertIsNotNone(sync.validate_png(buf.getvalue()), "wide card must be refused")
+        with Image.open(full) as im:
+            self.assertGreater(im.size[1], im.size[0], "library card must be the tall layout")
+        text = open(os.path.join(ROOT, "static", "sheets", "full", "bot3", "%d.SOURCES.md" % GID),
+                    encoding="utf-8").read()
+        self.assertIn("Matthew Prince", text)
+        with open(os.path.join(ROOT, "static", "sheets", "cadence.json"), encoding="utf-8") as f:
+            cad = json.load(f)
+        self.assertEqual(cad["tabs"]["bot3/%d" % GID]["c"], "updates monthly")
+
+    def test_thumbs_ignores_another_image_and_uses_the_library_png(self):
+        import sheets_thumbs
+        from PIL import Image, ImageDraw
+        full = os.path.join(ROOT, "static", "sheets", "full", "bot3", "%d.png" % GID)
+        repo = tempfile.mkdtemp(prefix="ceo-tier-thumbs-")
+        try:
+            full_dir = os.path.join(repo, "static", "sheets", "full", "bot3")
+            thumb_dir = os.path.join(repo, "static", "sheets", "thumbs", "bot3")
+            os.makedirs(full_dir)
+            os.makedirs(thumb_dir)
+            shutil.copy2(full, os.path.join(full_dir, "%d.png" % GID))
+            export_dir = os.path.join(repo, "exports")
+            os.makedirs(export_dir)
+            export = os.path.join(export_dir, "%d.png" % GID)
+            im = Image.new("RGB", (800, 800), (20, 20, 20))
+            d = ImageDraw.Draw(im)
+            for i in range(0, 800, 40):
+                d.line((0, i, 800, 800 - i), fill=(200, 60, 60), width=6)
+            im.save(export, "PNG")
+            with open(os.path.join(repo, "static", "sheets", "catalog.json"), "w", encoding="utf-8") as f:
+                json.dump({
+                    "books": [{"id": "bot3", "name": "My Bot's Sheets", "spreadsheetId": BOT3}],
+                    "tabs": [{"book": "bot3", "tab": TAB, "gid": GID, "charts": [CHART],
+                              "chartList": [{"n": 1, "title": CHART}], "pin": True, "sheetless": True,
+                              "thumb": "sheets/thumbs/bot3/%d.jpg" % GID}],
+                }, f)
+            sheets_thumbs.publish(repo, {("bot3", GID): [{"path": export, "how": "gid"}]}, dry=False)
+            thumb = os.path.join(thumb_dir, "%d.jpg" % GID)
+            self.assertTrue(os.path.isfile(thumb))
+            expect = os.path.join(repo, "expect.jpg")
+            sheets_thumbs.compress(full, expect)
+            with open(thumb, "rb") as a, open(expect, "rb") as b:
+                self.assertEqual(a.read(), b.read(), "thumbnail must come from the library PNG")
+        finally:
+            shutil.rmtree(repo, ignore_errors=True)
 
 
 if __name__ == "__main__":

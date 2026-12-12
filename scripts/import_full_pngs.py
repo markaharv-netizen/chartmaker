@@ -85,8 +85,11 @@ CHART_SUFFIX = re.compile(r"\s+\((\d{1,2})\)(?=(?:\s+\d{4}-\d{2}-\d{2})?\.png$)"
 # no Sheet tab. Its library PNG is Steve's quarterly Python render at
 # static/sheets/full/bot3/9000000003.png.
 # bot3 9000000004 ("Founder-CEO Tier List") is PNG-only, with no Sheet tab.
-# Its library PNG is a static Python card at
-# static/sheets/full/bot3/9000000004.png. It is not part of Monday data refreshes.
+# Its library PNG is Steve's tall Python card at
+# static/sheets/full/bot3/9000000004.png, copied from
+# /workspace/ceo_tier/ceo_tier_card_tall_2026-12-12.png and synced monthly by
+# scripts/sync_ceo_tier.py. It is not part of Monday data refreshes, and it is
+# style-locked (sheets_catalog.STYLE_LOCKED_PNGS).
 # bot3 9000000005 ("Bitcoin treasury companies: monthly net BTC flows") is
 # PNG-only, with no Sheet tab. Its library PNG is Steve's monthly Python
 # render at static/sheets/full/bot3/9000000005.png. Distinct from bot2

@@ -142,6 +142,14 @@ EXCLUDED_TABS = retired_charts.library_pairs()
 # The catalog row is sheetless so Open in Sheets is hidden. Photo credits sit
 # beside the PNG at static/sheets/full/bot3/9000000004.SOURCES.md and on the
 # catalog row (notes + Photo credits link). Script: /workspace/ceo_tier/make_ceo_tier_card.py.
+# Since 2026-12-12 the library PNG is Steve's tall card (2252x3571: Matthew
+# Prince added in C with a red outline, bigger name labels, no Dario arrow),
+# copied byte-for-byte from /workspace/ceo_tier/ceo_tier_card_tall_2026-12-12.png.
+# Mark asked on 2026-12-12 (via Steve) to replace the Dec 7 card. Never replace
+# it with the wide card, a native export, or a table render. STYLE_LOCKED_PNGS
+# and KEEP_MANUAL_PNGS block the importer, thumbs, and Charts of the day from
+# swapping in another image. Later edits are synced monthly by
+# scripts/sync_ceo_tier.py.
 # ("bot3", 318084443) is "SpaceX Free Cash Flow" in My Bot's Sheets: it has a
 # native column chart, but the library PNG is Steve's quarterly Python render
 # (cream background, purple bars, shaded estimates band). KEEP_MANUAL_PNGS
@@ -394,6 +402,7 @@ STYLE_LOCKED_PNGS = {
     ("bot3", 1831652715),  # BTC Rating (Steve's HTML-rendered "Bitcoin-Backed Preferreds: BTC Rating" table)
     ("bot3", 9000000011),  # Cost to insure AI borrowers' debt: 5-year CDS (bps) (Steve's matplotlib render; style-locked)
     ("bot3", 9000000012),  # US interest expense on federal debt ($B, fiscal year) (Steve's matplotlib render; style-locked)
+    ("bot3", 9000000004),  # Founder-CEO Tier List (Steve's tall Python card; style-locked since 2026-12-12)
 }
 
 def style_locked(book, gid):

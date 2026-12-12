@@ -426,6 +426,14 @@
    ],
    "cadence": "not on a schedule",
    "source": "US interest expense chart (FY18-FY26 actuals + OMB FY27-FY31 estimates): Steve overwrites /workspace/us_interest/steve/us_interest_latest.png rarely, next when OMB's FY2028 budget comes out in early 2027; Chartmaker sync scripts/sync_us_interest.py"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    9000000004
+   ],
+   "cadence": "updates monthly",
+   "source": "Founder-CEO Tier List card: Steve edits /workspace/ceo_tier/ceo_tier_card_tall_2026-12-12.png (tall layout) when Mark asks; monthly Chartmaker sync scripts/sync_ceo_tier.py"
   }
  ]
 }
