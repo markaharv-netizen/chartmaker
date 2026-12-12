@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated": "2026-12-11T13:45:13Z",
+  "generated": "2026-12-12T13:40:08Z",
   "note": "Paper book sized by paperWeight on static/price_targets.json. paperWeight is a signed percent of NAV (10 = 10% long, -5 = 5% short, 0 or missing = cash), copied from the sheet column \"Paper weight %\". Gross exposure is capped at 100%. No leverage, no fees. After any price_targets.json update: python3 scripts/paper_trading.py",
   "config": {
     "startingCash": 100000.0,
@@ -86,7 +86,7 @@
     },
     {
       "ticker": "CRWV",
-      "rating": "SELL",
+      "rating": "HOLD",
       "side": "short",
       "status": "open",
       "shares": -38.38682448207968,
@@ -848,6 +848,11 @@
       "date": "2026-12-10",
       "nav": 84694.17,
       "spyClose": 703.5
+    },
+    {
+      "date": "2026-12-11",
+      "nav": 85279.69,
+      "spyClose": 705.2899780273438
     }
   ],
   "spyInceptionOpen": 734.8200073242188,
