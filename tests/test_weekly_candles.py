@@ -166,8 +166,11 @@ class BtcWeeklyCandlesTest(unittest.TestCase):
 
     def test_sync_script_targets_and_validation(self):
         sync = _sync_module()
-        self.assertEqual([c["gid"] for c in sync.CHARTS], [c[0] for c in CHARTS])
-        self.assertEqual([c["source"] for c in sync.CHARTS][1:], ["/workspace/btc_weekly_candles/%s_weekly_candles.png" % c[2] for c in CHARTS[1:]])
+        # The four weekly candles come first; Tesla Robotaxi miles (9000000010) was added 2026-12-13.
+        self.assertEqual([c["gid"] for c in sync.CHARTS][:4], [c[0] for c in CHARTS])
+        self.assertEqual([c["gid"] for c in sync.CHARTS][4:], [9000000010])
+        self.assertEqual([c["source"] for c in sync.CHARTS][1:4], ["/workspace/btc_weekly_candles/%s_weekly_candles.png" % c[2] for c in CHARTS[1:]])
+        self.assertEqual(sync.CHARTS[4]["source"], "/workspace/robotaxi_miles/robotaxi_miles.png")
         self.assertTrue(sync.SHEETLESS)
         self.assertEqual(sync.CHARTS[0]["source"], "/workspace/btc_weekly_candles/btc_weekly_candles.png")
         self.assertEqual(sync.STATE_DIR, "/workspace/btc_weekly_candles_chartmaker_sync")
