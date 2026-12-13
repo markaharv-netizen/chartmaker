@@ -434,6 +434,17 @@
    ],
    "cadence": "updates monthly",
    "source": "Founder-CEO Tier List card: Steve edits /workspace/ceo_tier/ceo_tier_card_tall_2026-12-12.png (tall layout) when Mark asks; monthly Chartmaker sync scripts/sync_ceo_tier.py"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    9000000013,
+    9000000014,
+    9000000015,
+    9000000016
+   ],
+   "cadence": "updates weekly",
+   "source": "Weekly candles charts (BTC Coinbase; MSTR/SPCX/TSLA Yahoo Finance): Steve's routine 'BTC weekly candlestick chart' overwrites /workspace/btc_weekly_candles/*_weekly_candles.png every Sunday ~8:15-8:35 PM ET; Chartmaker sync scripts/sync_weekly_candles.py"
   }
  ]
 }

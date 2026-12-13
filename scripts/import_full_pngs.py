@@ -187,6 +187,10 @@ KEEP_MANUAL_PNGS = {
     ("bot3", 1831652715),  # BTC Rating (Steve's HTML-rendered table; style-locked)
     ("bot3", 9000000011),  # AI borrower 5-year CDS (Steve's matplotlib render; sheetless, style-locked)
     ("bot3", 9000000012),  # US interest expense on federal debt (Steve's matplotlib render; sheetless, style-locked)
+    ("bot3", 9000000013),  # Bitcoin Weekly Candles (Steve's Python render; sheetless, style-locked)
+    ("bot3", 9000000014),  # MSTR Weekly Candles (Steve's Python render; sheetless, style-locked)
+    ("bot3", 9000000015),  # SPCX Weekly Candles (Steve's Python render; sheetless, style-locked)
+    ("bot3", 9000000016),  # TSLA Weekly Candles (Steve's Python render; sheetless, style-locked)
 }
 
 

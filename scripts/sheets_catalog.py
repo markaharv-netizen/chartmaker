@@ -392,6 +392,24 @@ EXCLUDED_TABS = retired_charts.library_pairs()
 # (/workspace/tsla_holders/png_x.py). Same rule.
 # ("bot3", 723768963) is Steve's dark "Who Owns Bitcoin on Wall Street?"
 # card (/workspace/btc_etf_holders/png_x.py). Same rule.
+# ("bot3", 9000000014/15/16) are "MSTR/SPCX/TSLA Weekly Candles": the same
+# style of chart for MSTR, SPCX and TSLA (Yahoo Finance weekly OHLC), from
+# /workspace/btc_weekly_candles/{mstr,spcx,tsla}_weekly_candles.png, added
+# 2026-12-13 (Mark via Steve). All four are synced together by
+# scripts/sync_weekly_candles.py.
+# ("bot3", 9000000013) is "Bitcoin Weekly Candles": Steve's static Python
+# candlestick chart of the last 12 completed weekly BTC-USD candles from
+# Coinbase (black background, native 16:9 landscape, 2400x1350). There is no
+# Google Sheet tab in any of the three workbooks, so the catalog row is
+# sheetless and Open in Sheets is hidden. The gid is the next reserved
+# sheetless gid after 9000000012. The library PNG is copied byte-for-byte
+# from the fixed path /workspace/btc_weekly_candles/btc_weekly_candles.png,
+# which Steve's routine "BTC weekly candlestick chart" overwrites in place
+# every Sunday around 8:15-8:35 PM ET. Mark asked on 2026-12-13 (via Steve)
+# to put it in Chartmaker. Never replace this PNG with a native export or a
+# table render. STYLE_LOCKED_PNGS and KEEP_MANUAL_PNGS block the importer,
+# thumbs, and Charts of the day from swapping in another image. The weekly
+# refresh is scripts/sync_btc_weekly_candles.py.
 # ("bot3", 1496030446) is Steve's dark "Who Owns Strategy (MSTR)?" card
 # (/workspace/mstr_holders/png_x_v3.py). Same rule.
 STYLE_LOCKED_PNGS = {
@@ -403,6 +421,10 @@ STYLE_LOCKED_PNGS = {
     ("bot3", 9000000011),  # Cost to insure AI borrowers' debt: 5-year CDS (bps) (Steve's matplotlib render; style-locked)
     ("bot3", 9000000012),  # US interest expense on federal debt ($B, fiscal year) (Steve's matplotlib render; style-locked)
     ("bot3", 9000000004),  # Founder-CEO Tier List (Steve's tall Python card; style-locked since 2026-12-12)
+    ("bot3", 9000000013),  # Bitcoin Weekly Candles (Steve's Python render; sheetless, style-locked)
+    ("bot3", 9000000014),  # MSTR Weekly Candles (Steve's Python render; sheetless, style-locked)
+    ("bot3", 9000000015),  # SPCX Weekly Candles (Steve's Python render; sheetless, style-locked)
+    ("bot3", 9000000016),  # TSLA Weekly Candles (Steve's Python render; sheetless, style-locked)
 }
 
 def style_locked(book, gid):
@@ -478,6 +500,10 @@ PINNED_TABS = {
     ("bot3", 9000000007): "Monthly Firearm Background Checks (NSSF-Adjusted NICS)",
     ("bot3", 9000000011): "Cost to insure AI borrowers' debt: 5-year CDS (bps)",
     ("bot3", 9000000012): "US interest expense on federal debt ($B, fiscal year)",
+    ("bot3", 9000000013): "Bitcoin Weekly Candles",
+    ("bot3", 9000000014): "MSTR Weekly Candles",
+    ("bot3", 9000000015): "SPCX Weekly Candles",
+    ("bot3", 9000000016): "TSLA Weekly Candles",
 }
 # Google Sheets sheetId is a non-negative int32 (max 2,147,483,647). A library
 # gid at or above this value is synthetic and can never collide with a real tab.
@@ -498,6 +524,10 @@ SHEETLESS_TABS = {
     ("bot3", 9000000007): "Monthly Firearm Background Checks (NSSF-Adjusted NICS)",
     ("bot3", 9000000011): "Cost to insure AI borrowers' debt: 5-year CDS (bps)",
     ("bot3", 9000000012): "US interest expense on federal debt ($B, fiscal year)",
+    ("bot3", 9000000013): "Bitcoin Weekly Candles",
+    ("bot3", 9000000014): "MSTR Weekly Candles",
+    ("bot3", 9000000015): "SPCX Weekly Candles",
+    ("bot3", 9000000016): "TSLA Weekly Candles",
 }
 # Optional library notes / credit file for sheetless rows. apply_pinned_flags
 # writes these onto the catalog row so a rebuild cannot drop the attribution.
@@ -1404,6 +1434,10 @@ def self_test():
     assert ("bot3", 1831652715) in live  # BTC Rating (Steve's HTML table render)
     assert ("bot3", 9000000011) in live  # AI borrower 5-year CDS (sheetless matplotlib render)
     assert ("bot3", 9000000012) in live  # US interest expense with OMB estimates (sheetless matplotlib render)
+    assert ("bot3", 9000000013) in live  # Bitcoin Weekly Candles (sheetless Python render)
+    assert ("bot3", 9000000014) in live  # MSTR Weekly Candles (sheetless Python render)
+    assert ("bot3", 9000000015) in live  # SPCX Weekly Candles (sheetless Python render)
+    assert ("bot3", 9000000016) in live  # TSLA Weekly Candles (sheetless Python render)
     assert ("bot3", 1088933824) in live  # SPCX Largest Shareholders
     assert ("bot3", 573914758) in live  # TSLA Quarterly Deliveries
     assert ("bot3", 514941984) in live  # TSLA CapEx
@@ -1416,10 +1450,10 @@ def self_test():
     assert ("bot3", 922821390) in live  # Nasdaq-100 Forward PE
     assert ("bot2", 73869283) in live  # 93 BTC treasury buys vs sales
     assert ("bot3", 1608741572) in live  # Bitcoin ETFs Weekly Flows (Python render, published)
-    assert len(cat["tabs"]) == 338, len(cat["tabs"])
+    assert len(cat["tabs"]) == 342, len(cat["tabs"])
     assert sum(1 for t in cat["tabs"] if t.get("book") == "bot1") == 143
     assert sum(1 for t in cat["tabs"] if t.get("book") == "bot2") == 81
-    assert sum(1 for t in cat["tabs"] if t.get("book") == "bot3") == 114
+    assert sum(1 for t in cat["tabs"] if t.get("book") == "bot3") == 118
     assert ("bot1", 1538787023) not in live  # 238 Health care job gains (retired 2026-11-30)
     assert ("bot1", 1358538622) not in live  # 208 Depreciation vs revenue (retired 2026-11-30)
     assert ("bot2", 640768342) not in live  # 54 Tesla vs legacy stocks 2026 YTD (retired 2026-11-30)
