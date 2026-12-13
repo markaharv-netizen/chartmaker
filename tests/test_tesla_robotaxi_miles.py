@@ -37,9 +37,9 @@ CAPTION = (
     "safety-report/prior live counter kept separate from the 2 Dec 2026 "
     "re-base (10,175,060 that afternoon, then 11,093,574 on December 6)."
 )
-PNG_SHA256 = "2fe271ac9fa3a365b6bea2ef75c7b08f28e37ee985c57b14f715bff5c2b81b0d"
-PNG_SIZE = 162613
-THUMB_SIZE = 8202
+PNG_SHA256 = "589386ad0a99fb1943a77f09403478c9afad866d235d22d9a7a5af3ba9b2798f"
+PNG_SIZE = 163876
+THUMB_SIZE = 8268
 
 
 def _dump(path, sheets, spreadsheet_id=BOT3, title="My Bot's Sheets"):
@@ -130,6 +130,7 @@ class TeslaRobotaxiMilesTest(unittest.TestCase):
         self.assertIn("tesla.com/robotaxi/safety", src)
         self.assertIn("10,175,060", src)
         self.assertIn("11,093,574", src)
+        self.assertIn("12,717,809", src)
         self.assertIn("3,112,541", src)
         self.assertIn("1 Jan 2026", src)
         self.assertIn("18 Oct", src)
