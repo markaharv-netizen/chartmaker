@@ -13,6 +13,15 @@ Sunday around 8:15-8:35 PM ET:
   bot3 9000000015  SPCX Weekly Candles     spcx_weekly_candles.png  (Yahoo Finance)
   bot3 9000000016  TSLA Weekly Candles     tsla_weekly_candles.png  (Yahoo Finance)
 
+Also covered since 2026-12-13 (key "robotaxi_miles"):
+
+  bot3 9000000010  Tesla Robotaxi miles driven autonomously
+                   /workspace/robotaxi_miles/robotaxi_miles.png (2240x1344),
+                   which Steve's Sunday combined update (~2:30 PM ET) rewrites
+                   in place. Its test pins the PNG sha256/size and thumbnail
+                   size, so a refresh also updates those in
+                   tests/test_tesla_robotaxi_miles.py.
+
 Run it Sunday evening, after about 9 PM ET:
 
   python3 scripts/sync_weekly_candles.py
@@ -61,6 +70,7 @@ STATE_DIR = "/workspace/btc_weekly_candles_chartmaker_sync"
 STATE = os.path.join(STATE_DIR, "state.json")
 BOOK = "bot3"
 SHEETLESS = True
+ROBOTAXI_SRC = "/workspace/robotaxi_miles/robotaxi_miles.png"
 CHARTS = [
     {"key": "btc", "gid": 9000000013, "title": "Bitcoin Weekly Candles",
      "source": os.path.join(SRC_DIR, "btc_weekly_candles.png")},
@@ -70,6 +80,10 @@ CHARTS = [
      "source": os.path.join(SRC_DIR, "spcx_weekly_candles.png")},
     {"key": "tsla", "gid": 9000000016, "title": "TSLA Weekly Candles",
      "source": os.path.join(SRC_DIR, "tsla_weekly_candles.png")},
+    {"key": "robotaxi_miles", "gid": 9000000010,
+     "title": "Tesla Robotaxi miles driven autonomously",
+     "source": ROBOTAXI_SRC, "size": (2240, 1344),
+     "pin_test": "tests/test_tesla_robotaxi_miles.py"},
 ]
 CATALOG_REL = "static/sheets/catalog.json"
 UPDATED_REL = "static/sheets/updated.json"
@@ -134,7 +148,7 @@ def record(st, c, mtime_ns, digest, commit):
     }
 
 
-def validate_png(data):
+def validate_png(data, expect=None):
     """Return None when the image looks usable, else a reason string."""
     if not data.startswith(PNG_MAGIC):
         return "not a PNG"
@@ -156,6 +170,11 @@ def validate_png(data):
         return "too small (%dx%d)" % (w, h)
     if sd < 5 or colors < 12:
         return "blank or near-blank (stddev %.1f, %d colors)" % (sd, colors)
+    if expect:
+        ew, eh = expect
+        if abs(w - ew) > SIZE_TOL * ew or abs(h - eh) > SIZE_TOL * eh:
+            return "wrong size (%dx%d); expected about %dx%d" % (w, h, ew, eh)
+        return None
     near_size = abs(w - EXPECT_W) <= SIZE_TOL * EXPECT_W and abs(h - EXPECT_H) <= SIZE_TOL * EXPECT_H
     ratio = w / float(h)
     near_169 = w > h and abs(ratio - ASPECT) <= ASPECT_TOL * ASPECT
@@ -197,6 +216,25 @@ def ensure_catalog_rows(wt, charts):
             f.write(out)
 
 
+def update_pin_test(wt, c, data, thumb_path):
+    """Update the pinned PNG sha256/size and thumbnail size in the chart's test."""
+    import re
+    path = os.path.join(wt, c["pin_test"])
+    with open(path, encoding="utf-8") as f:
+        s = f.read()
+    subs = [
+        (r'^(PNG_SHA256 = ")[0-9a-f]{64}(")', r"\g<1>%s\g<2>" % sha256(data)),
+        (r'^(PNG_SIZE = )\d+', r"\g<1>%d" % len(data)),
+        (r'^(THUMB_SIZE = )\d+', r"\g<1>%d" % os.path.getsize(thumb_path)),
+    ]
+    for pat, repl in subs:
+        s, n = re.subn(pat, repl, s, count=1, flags=re.M)
+        if n != 1:
+            raise SystemExit("could not update %s in %s; fix by hand" % (pat, c["pin_test"]))
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(s)
+
+
 def push_ff(wt, tries=4):
     for i in range(tries):
         run(["git", "fetch", "-q", "origin", "main"], cwd=wt)
@@ -225,7 +263,7 @@ def verify_live(wt, items):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Sync Steve's weekly candlestick chart PNGs into Chartmaker.")
+    ap = argparse.ArgumentParser(description="Sync Steve's weekly candlestick and Tesla Robotaxi miles chart PNGs into Chartmaker.")
     ap.add_argument("--only", action="append", choices=[c["key"] for c in CHARTS],
                     help="limit to these charts (repeatable)")
     ap.add_argument("--dry-run", action="store_true", help="report what would change; no commit, no state write")
@@ -254,7 +292,7 @@ def main(argv=None):
             if r0.get("mtime_ns") != mtime_ns and not a.dry_run:
                 record(state, c, mtime_ns, digest, r0.get("commit")); state_dirty = True
             continue
-        why = validate_png(data)
+        why = validate_png(data, c.get("size"))
         if why:
             raise SystemExit("refusing to publish %s: %s" % (c["source"], why))
         if data == old:
@@ -287,17 +325,30 @@ def main(argv=None):
                 f.write(data)
             sheets_thumbs.compress(fp, os.path.join(wt, thumb_rel(c["gid"])))
             paths += [full_rel(c["gid"]), thumb_rel(c["gid"])]
+            if c.get("pin_test"):
+                update_pin_test(wt, c, data, os.path.join(wt, thumb_rel(c["gid"])))
+                paths.append(c["pin_test"])
         ensure_catalog_rows(wt, [t[0] for t in todo])
         run([sys.executable, "scripts/chart_dates.py", "update"], cwd=wt)
         run([sys.executable, "scripts/check_retired.py"], cwd=wt)
         if os.path.isfile(os.path.join(wt, "tests/test_weekly_candles.py")):
             run([sys.executable, "-m", "unittest", "tests.test_weekly_candles"], cwd=wt)
+        if any(t[0].get("pin_test") for t in todo) and os.path.isfile(
+                os.path.join(wt, "tests/test_tesla_robotaxi_miles.py")):
+            run([sys.executable, "-m", "unittest", "tests.test_tesla_robotaxi_miles"], cwd=wt)
         run(["git", "add", "--"] + paths, cwd=wt)
         if run(["git", "diff", "--cached", "--quiet"], cwd=wt, check=False).returncode == 0:
             log("nothing to commit")
             return 0
-        msg = "Weekly candles chart refresh %s (%s)" % (
-            datetime.date.today().isoformat(), ", ".join(t[0]["key"].upper() for t in todo))
+        keys = [t[0]["key"] for t in todo]
+        label = ", ".join(k.upper() for k in keys)
+        if keys == ["robotaxi_miles"]:
+            msg = "Tesla Robotaxi miles chart refresh %s" % datetime.date.today().isoformat()
+        elif "robotaxi_miles" in keys:
+            msg = "Weekly candles and Tesla Robotaxi miles chart refresh %s (%s)" % (
+                datetime.date.today().isoformat(), label)
+        else:
+            msg = "Weekly candles chart refresh %s (%s)" % (datetime.date.today().isoformat(), label)
         run(["git"] + GIT_ID + ["commit", "-q", "-m", msg], cwd=wt)
         push_ff(wt)
         sha = run(["git", "rev-parse", "HEAD"], cwd=wt, capture=True).stdout.strip()
