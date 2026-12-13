@@ -1272,6 +1272,9 @@ def self_test():
     assert tab_excluded("bot1", 2092406374)  # 231 Prime-age employment rate (retired 2026-12-11)
     assert tab_excluded("bot1", 1011438506)  # 302 Tesla profit ex credits (retired 2026-12-11)
     assert tab_excluded("bot1", 735148827)  # 19 Semis vs industry (retired 2026-12-11)
+    assert tab_excluded("bot1", 1424667465)  # 268 Gas storage vs 5-yr avg (retired 2026-12-13)
+    assert tab_excluded("bot1", 1435363732)  # 250 Homeownership vs vacancy (retired 2026-12-13)
+    assert tab_excluded("bot1", 448314317)  # 71 Net worth to income (retired 2026-12-13)
     assert not tab_excluded("bot3", 1828716508)  # Meta Active Users (kept)
     assert not tab_excluded("bot1", 868062827)  # 172 Job openings per jobless (kept)
     assert not tab_excluded("bot1", 1597166284)  # 249 Youth unemployment (kept)
@@ -1348,6 +1351,9 @@ def self_test():
     assert tab_excluded("bot1", 2092406374)  # 231 Prime-age employment rate (retired 2026-12-11)
     assert tab_excluded("bot1", 1011438506)  # 302 Tesla profit ex credits (retired 2026-12-11)
     assert tab_excluded("bot1", 735148827)  # 19 Semis vs industry (retired 2026-12-11)
+    assert tab_excluded("bot1", 1424667465)  # 268 Gas storage vs 5-yr avg (retired 2026-12-13)
+    assert tab_excluded("bot1", 1435363732)  # 250 Homeownership vs vacancy (retired 2026-12-13)
+    assert tab_excluded("bot1", 448314317)  # 71 Net worth to income (retired 2026-12-13)
     assert tab_excluded("bot1", 1538787023)  # 238 Health care job gains (retired 2026-11-30)
     assert tab_excluded("bot1", 1358538622)  # 208 Depreciation vs revenue (retired 2026-11-30)
     assert tab_excluded("bot2", 640768342)   # 54 Tesla vs legacy stocks 2026 YTD (retired 2026-11-30)
@@ -1410,8 +1416,8 @@ def self_test():
     assert ("bot3", 922821390) in live  # Nasdaq-100 Forward PE
     assert ("bot2", 73869283) in live  # 93 BTC treasury buys vs sales
     assert ("bot3", 1608741572) in live  # Bitcoin ETFs Weekly Flows (Python render, published)
-    assert len(cat["tabs"]) == 341, len(cat["tabs"])
-    assert sum(1 for t in cat["tabs"] if t.get("book") == "bot1") == 146
+    assert len(cat["tabs"]) == 338, len(cat["tabs"])
+    assert sum(1 for t in cat["tabs"] if t.get("book") == "bot1") == 143
     assert sum(1 for t in cat["tabs"] if t.get("book") == "bot2") == 81
     assert sum(1 for t in cat["tabs"] if t.get("book") == "bot3") == 114
     assert ("bot1", 1538787023) not in live  # 238 Health care job gains (retired 2026-11-30)
@@ -1467,6 +1473,9 @@ def self_test():
     assert ("bot1", 2092406374) not in live  # 231 Prime-age employment rate (retired 2026-12-11)
     assert ("bot1", 1011438506) not in live  # 302 Tesla profit ex credits (retired 2026-12-11)
     assert ("bot1", 735148827) not in live  # 19 Semis vs industry (retired 2026-12-11)
+    assert ("bot1", 1424667465) not in live  # 268 Gas storage vs 5-yr avg (retired 2026-12-13)
+    assert ("bot1", 1435363732) not in live  # 250 Homeownership vs vacancy (retired 2026-12-13)
+    assert ("bot1", 448314317) not in live  # 71 Net worth to income (retired 2026-12-13)
     blob = json.dumps(cat)
     assert "09 Real S&P 500" not in blob
     assert "41 VIX term structure" not in blob

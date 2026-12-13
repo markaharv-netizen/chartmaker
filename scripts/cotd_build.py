@@ -1027,6 +1027,9 @@ def self_test():
     assert pick_excluded({"spreadsheetId": bot1, "gid": 2092406374})  # 231 Prime-age employment rate (retired 2026-12-11)
     assert pick_excluded({"spreadsheetId": bot1, "gid": 1011438506})  # 302 Tesla profit ex credits (retired 2026-12-11)
     assert pick_excluded({"spreadsheetId": bot1, "gid": 735148827})  # 19 Semis vs industry (retired 2026-12-11)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 1424667465})  # 268 Gas storage vs 5-yr avg (retired 2026-12-13)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 1435363732})  # 250 Homeownership vs vacancy (retired 2026-12-13)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 448314317})  # 71 Net worth to income (retired 2026-12-13)
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 530554790})  # 75 CoreWeave backlog vs revenue
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 817552047})  # 73 US ETF BTC holdings
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 1793142140})  # 76 Neocloud capex vs revenue

@@ -145,6 +145,9 @@ LIBRARY = {
     ("bot1", 2092406374),  # 231 Prime-age employment rate (retired 2026-12-11)
     ("bot1", 1011438506),  # 302 Tesla profit ex credits (retired 2026-12-11)
     ("bot1", 735148827),  # 19 Semis vs industry (retired 2026-12-11)
+    ("bot1", 1424667465),  # 268 Gas storage vs 5-yr avg (retired 2026-12-13)
+    ("bot1", 1435363732),  # 250 Homeownership vs vacancy (retired 2026-12-13)
+    ("bot1", 448314317),  # 71 Net worth to income (retired 2026-12-13)
 }
 DATED_2026_11_17 = {
     ("bot1", 909478550), ("bot1", 1828414017), ("bot1", 902803117),
