@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-07T19:08:51Z",
+ "generated": "2026-12-14T16:05:20Z",
  "supported": true,
  "book": "bot3",
  "gid": 1770358701,
@@ -12,20 +12,20 @@
  "horizontal": false,
  "stacked": "stacked",
  "connectNulls": false,
- "legend": false,
+ "legend": true,
  "categories": [
-  "Dec '25",
-  "Jan '26",
-  "Feb '26",
-  "Mar '26",
-  "Apr '26",
-  "May '26",
-  "Jun '26",
-  "Jul '26",
-  "Aug '26",
-  "Sep '26",
-  "Oct '26",
-  "Nov '26"
+  "2025-12-31",
+  "2026-01-30",
+  "2026-02-27",
+  "2026-03-31",
+  "2026-04-30",
+  "2026-05-29",
+  "2026-06-30",
+  "2026-07-31",
+  "2026-08-31",
+  "2026-09-30",
+  "2026-10-30",
+  "2026-11-30"
  ],
  "x": {
   "title": ""
@@ -57,7 +57,7 @@
     6.4517,
     29.0174
    ],
-   "labels": true,
+   "labels": false,
    "smooth": false,
    "step": false
   },
@@ -80,7 +80,7 @@
     null,
     null
    ],
-   "labels": true,
+   "labels": false,
    "smooth": false,
    "step": false
   }

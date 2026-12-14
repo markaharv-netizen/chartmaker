@@ -1,0 +1,69 @@
+{
+ "version": 1,
+ "generated": "2026-12-14T16:05:20Z",
+ "supported": true,
+ "book": "bot2",
+ "gid": 711535746,
+ "n": 1,
+ "chartId": 2127922506,
+ "title": "Strategy balance sheet ($B): May 31 (gray) vs Nov 22, 2026 (orange)",
+ "subtitle": "",
+ "type": "column",
+ "horizontal": false,
+ "stacked": null,
+ "connectNulls": false,
+ "legend": true,
+ "categories": [
+  "BTC market value",
+  "Preferred notional",
+  "Convertible notes",
+  "USD Reserve + Cash"
+ ],
+ "x": {
+  "title": "Source: Strategy 8-Ks (Jun 1 and Nov 23, 2026), Coinbase"
+ },
+ "y": [
+  {
+   "title": "",
+   "format": "number",
+   "log": false,
+   "min": 0.0,
+   "max": 75.0
+  }
+ ],
+ "series": [
+  {
+   "name": "May 31, 2026",
+   "type": "column",
+   "axis": "left",
+   "color": "#999999",
+   "data": [
+    61.9662,
+    15.4803,
+    6.7137,
+    0.9
+   ],
+   "labels": false,
+   "smooth": false,
+   "step": false
+  },
+  {
+   "name": "Nov 22, 2026",
+   "type": "column",
+   "axis": "left",
+   "color": "#F49E0A",
+   "data": [
+    51.7783,
+    12.487,
+    6.7137,
+    4.82
+   ],
+   "labels": false,
+   "smooth": false,
+   "step": false
+  }
+ ],
+ "source": "bot experiments 2 · 97 MSTR position Jun 1 vs now",
+ "tab": "97 MSTR position Jun 1 vs now",
+ "workbook": "bot experiments 2"
+}

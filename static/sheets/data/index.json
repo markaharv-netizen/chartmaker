@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T00:56:47Z",
+ "generated": "2026-12-14T16:05:20Z",
  "note": "Interactive chart data for the Sheets library. Built by scripts/sheets_data.py from a spreadsheets.get plus values.batchGet dump. The browser draws these files. View PNG still uses static/sheets/full/. Retired tabs in config/retired_charts.json are omitted.",
  "charts": [
   {
@@ -1747,7 +1747,7 @@
    "gid": 2038679142,
    "n": 1,
    "type": "line",
-   "title": "Spot Bitcoin ETF Buyers Are Underwater",
+   "title": "US spot Bitcoin ETFs: BTC price vs average purchase price",
    "tab": "98 ETF buyers paper losses",
    "supported": true,
    "file": "sheets/data/bot2/2038679142.json"
@@ -1931,6 +1931,16 @@
    "tab": "69 Mark MSTR red dot tracker",
    "supported": true,
    "file": "sheets/data/bot2/645072508.json"
+  },
+  {
+   "book": "bot2",
+   "gid": 711535746,
+   "n": 1,
+   "type": "column",
+   "title": "Strategy balance sheet ($B): May 31 (gray) vs Nov 22, 2026 (orange)",
+   "tab": "97 MSTR position Jun 1 vs now",
+   "supported": true,
+   "file": "sheets/data/bot2/711535746.json"
   },
   {
    "book": "bot2",
@@ -2806,8 +2816,8 @@
    "book": "bot3",
    "gid": 222613956,
    "n": 1,
-   "type": "line",
-   "title": "Bitcoin vs 200-Week Moving Average",
+   "type": "bar",
+   "title": "The number of days Bitcoin was between...",
    "tab": "A3. Bitcoin Return Data",
    "supported": true,
    "file": "sheets/data/bot3/222613956.json"
@@ -2817,7 +2827,7 @@
    "gid": 222613956,
    "n": 2,
    "type": "line",
-   "title": "Bitcoin: Rolling 4-Year compound annual growth rate (CAGR)",
+   "title": "Bitcoin vs 200-Week Moving Average",
    "tab": "A3. Bitcoin Return Data",
    "supported": true,
    "file": "sheets/data/bot3/222613956_2.json"
@@ -2827,10 +2837,20 @@
    "gid": 222613956,
    "n": 3,
    "type": "line",
-   "title": "Bitcoin: Rolling 5-Year compound annual growth rate (CAGR)",
+   "title": "Bitcoin: Rolling 4-Year compound annual growth rate (CAGR)",
    "tab": "A3. Bitcoin Return Data",
    "supported": true,
    "file": "sheets/data/bot3/222613956_3.json"
+  },
+  {
+   "book": "bot3",
+   "gid": 222613956,
+   "n": 4,
+   "type": "line",
+   "title": "Bitcoin: Rolling 5-Year compound annual growth rate (CAGR)",
+   "tab": "A3. Bitcoin Return Data",
+   "supported": true,
+   "file": "sheets/data/bot3/222613956_4.json"
   },
   {
    "book": "bot3",
@@ -3081,6 +3101,16 @@
    "tab": "Fed Balance Sheet",
    "supported": true,
    "file": "sheets/data/bot3/885856590.json"
+  },
+  {
+   "book": "bot3",
+   "gid": 898949742,
+   "n": 1,
+   "type": "column",
+   "title": "Strategy annual interest + preferred dividends ($M), by 8-K week | @thepowerfulHRV",
+   "tab": "MSTR Dividend Obligations",
+   "supported": true,
+   "file": "sheets/data/bot3/898949742.json"
   },
   {
    "book": "bot3",
