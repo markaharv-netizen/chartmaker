@@ -1030,6 +1030,9 @@ def self_test():
     assert pick_excluded({"spreadsheetId": bot1, "gid": 1424667465})  # 268 Gas storage vs 5-yr avg (retired 2026-12-13)
     assert pick_excluded({"spreadsheetId": bot1, "gid": 1435363732})  # 250 Homeownership vs vacancy (retired 2026-12-13)
     assert pick_excluded({"spreadsheetId": bot1, "gid": 448314317})  # 71 Net worth to income (retired 2026-12-13)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 727384462})  # 176 Misery index vs sentiment (retired 2026-12-14)
+    assert pick_excluded({"spreadsheetId": bot2, "gid": 552939387})  # 80 Neocloud stocks 2026 YTD (retired 2026-12-14)
+    assert pick_excluded({"spreadsheetId": bot2, "gid": 2073270825})  # 44 EV deliveries Q3 2026 (retired 2026-12-14)
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 530554790})  # 75 CoreWeave backlog vs revenue
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 817552047})  # 73 US ETF BTC holdings
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 1793142140})  # 76 Neocloud capex vs revenue

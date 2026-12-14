@@ -395,7 +395,7 @@ Price targets and BTC Treasury live in the Views dropdown; Charts of the day sta
 
 ## Sentiment tab (retired)
 
-The Sentiment tab (bull-vs-bear board and history) was removed on 2026-11-21 at Mark's request. It is no longer in the app, and the Wednesday refresh is stopped. The Sheets library chart "176 Misery index vs sentiment" is unrelated and stays in the library.
+The Sentiment tab (bull-vs-bear board and history) was removed on 2026-11-21 at Mark's request. It is no longer in the app, and the Wednesday refresh is stopped. The Sheets library chart "176 Misery index vs sentiment" was unrelated; Mark retired it on 2026-12-14.
 
 ## X Bookmarks tab
 

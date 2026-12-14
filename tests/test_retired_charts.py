@@ -148,6 +148,9 @@ LIBRARY = {
     ("bot1", 1424667465),  # 268 Gas storage vs 5-yr avg (retired 2026-12-13)
     ("bot1", 1435363732),  # 250 Homeownership vs vacancy (retired 2026-12-13)
     ("bot1", 448314317),  # 71 Net worth to income (retired 2026-12-13)
+    ("bot1", 727384462),  # 176 Misery index vs sentiment (retired 2026-12-14)
+    ("bot2", 552939387),  # 80 Neocloud stocks 2026 YTD (retired 2026-12-14)
+    ("bot2", 2073270825),  # 44 EV deliveries Q3 2026 (retired 2026-12-14)
 }
 DATED_2026_11_17 = {
     ("bot1", 909478550), ("bot1", 1828414017), ("bot1", 902803117),
