@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-07T15:07:27Z",
+ "generated": "2026-12-14T13:35:33Z",
  "note": "Offline tab list. Regenerate tabs with scripts/sheets_catalog.py. Search previews are compressed thumbnails under static/sheets/thumbs/, built by scripts/sheets_thumbs.py. The Sheets tab shows a thumbnail only while the search box has a query. View PNG and Download PNG open static/sheets/full/<book>/<gid>.png when that file is committed, and the thumbnail otherwise. Import full PNGs with scripts/import_full_pngs.py.",
- "thumbsGenerated": "2026-12-14T12:30:03Z",
+ "thumbsGenerated": "2026-12-14T13:37:23Z",
  "books": [
   {
    "id": "bot1",
@@ -3267,6 +3267,21 @@
   },
   {
    "book": "bot2",
+   "tab": "97 MSTR position Jun 1 vs now",
+   "gid": 711535746,
+   "charts": [
+    "Strategy balance sheet ($B): May 31 (gray) vs Nov 22, 2026 (orange)"
+   ],
+   "chartList": [
+    {
+     "n": 1,
+     "title": "Strategy balance sheet ($B): May 31 (gray) vs Nov 22, 2026 (orange)"
+    }
+   ],
+   "thumb": "sheets/thumbs/bot2/711535746.jpg"
+  },
+  {
+   "book": "bot2",
    "tab": "98 ETF buyers paper losses",
    "gid": 2038679142,
    "charts": [
@@ -4290,6 +4305,7 @@
    "tab": "A3. Bitcoin Return Data",
    "gid": 222613956,
    "charts": [
+    "The number of days Bitcoin was between...",
     "Bitcoin vs 200-Week Moving Average",
     "Bitcoin: Rolling 4-Year compound annual growth rate (CAGR)",
     "Bitcoin: Rolling 5-Year compound annual growth rate (CAGR)"
@@ -4297,14 +4313,18 @@
    "chartList": [
     {
      "n": 1,
-     "title": "Bitcoin vs 200-Week Moving Average"
+     "title": "The number of days Bitcoin was between..."
     },
     {
      "n": 2,
-     "title": "Bitcoin: Rolling 4-Year compound annual growth rate (CAGR)"
+     "title": "Bitcoin vs 200-Week Moving Average"
     },
     {
      "n": 3,
+     "title": "Bitcoin: Rolling 4-Year compound annual growth rate (CAGR)"
+    },
+    {
+     "n": 4,
      "title": "Bitcoin: Rolling 5-Year compound annual growth rate (CAGR)"
     }
    ],
@@ -4695,6 +4715,21 @@
     }
    ],
    "thumb": "sheets/thumbs/bot3/564681563.jpg"
+  },
+  {
+   "book": "bot3",
+   "tab": "MSTR Dividend Obligations",
+   "gid": 898949742,
+   "charts": [
+    "Strategy annual interest + preferred dividends ($M), by 8-K week | @thepowerfulHRV"
+   ],
+   "chartList": [
+    {
+     "n": 1,
+     "title": "Strategy annual interest + preferred dividends ($M), by 8-K week | @thepowerfulHRV"
+    }
+   ],
+   "thumb": "sheets/thumbs/bot3/898949742.jpg"
   },
   {
    "book": "bot3",

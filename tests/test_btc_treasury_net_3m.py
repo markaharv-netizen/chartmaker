@@ -29,9 +29,9 @@ GID = 73869283
 CHART_ID = 1261407373
 TAB = "93 BTC treasury buys vs sales"
 CHART = "Bitcoin treasury companies: weekly net BTC flows (last 3 months)"
-FULL_SHA = "3da848f838341c169136434acf41c87e6c20eb0dec9d01a331252117b51222cf"
-FULL_SIZE = 94149
-THUMB_SIZE = 9174
+FULL_SHA = "59fcea8598e745ca79e2b34670279f6c45af9218bf369d476c99d77973a6b46c"
+FULL_SIZE = 94610
+THUMB_SIZE = 9160
 LAST_WEEK = "2026-11-22"
 
 
@@ -97,7 +97,7 @@ class BtcTreasuryNet3mTest(unittest.TestCase):
         keys = {(t.get("book"), t.get("gid")) for t in cat["tabs"]}
         self.assertEqual(len(keys), len(cat["tabs"]))
         self.assertIn(("bot2", GID), keys)
-        self.assertEqual(len(cat["tabs"]), 342)
+        self.assertEqual(len(cat["tabs"]), 344)
 
     def test_data_json_runs_through_nov_22(self):
         path = os.path.join(ROOT, "static", "sheets", "data", "bot2", "%d.json" % GID)
