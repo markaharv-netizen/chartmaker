@@ -1307,6 +1307,8 @@ def self_test():
     assert tab_excluded("bot1", 727384462)  # 176 Misery index vs sentiment (retired 2026-12-14)
     assert tab_excluded("bot2", 552939387)  # 80 Neocloud stocks 2026 YTD (retired 2026-12-14)
     assert tab_excluded("bot2", 2073270825)  # 44 EV deliveries Q3 2026 (retired 2026-12-14)
+    assert tab_excluded("bot1", 619315429)  # 210 AI backlog RPO (retired 2026-12-14)
+    assert tab_excluded("bot1", 1164178367)  # 132 Energy stocks vs oil (retired 2026-12-14)
     assert not tab_excluded("bot3", 1828716508)  # Meta Active Users (kept)
     assert not tab_excluded("bot1", 868062827)  # 172 Job openings per jobless (kept)
     assert not tab_excluded("bot1", 1597166284)  # 249 Youth unemployment (kept)
@@ -1331,7 +1333,6 @@ def self_test():
     assert tab_excluded("bot1", 364521704)  # 72 Corporate debt % GDP (retired 2026-12-04)
     assert tab_excluded("bot1", 378380409)  # 74 Real GDP vs GDI (retired 2026-11-18)
     assert not tab_excluded("bot1", 2090456245)  # 130 Brent-WTI spread
-    assert not tab_excluded("bot1", 1164178367)  # 132 Energy stocks vs oil
     assert not tab_excluded("bot1", 595180551)   # 183 Fed net liquidity vs S&P
     assert tab_excluded("bot1", 1828414017)  # 185 r minus g
     assert tab_excluded("bot1", 345236488)   # 197 BTC 4-year rolling return (retired 2026-11-30)
@@ -1389,6 +1390,8 @@ def self_test():
     assert tab_excluded("bot1", 727384462)  # 176 Misery index vs sentiment (retired 2026-12-14)
     assert tab_excluded("bot2", 552939387)  # 80 Neocloud stocks 2026 YTD (retired 2026-12-14)
     assert tab_excluded("bot2", 2073270825)  # 44 EV deliveries Q3 2026 (retired 2026-12-14)
+    assert tab_excluded("bot1", 619315429)  # 210 AI backlog RPO (retired 2026-12-14)
+    assert tab_excluded("bot1", 1164178367)  # 132 Energy stocks vs oil (retired 2026-12-14)
     assert tab_excluded("bot1", 1538787023)  # 238 Health care job gains (retired 2026-11-30)
     assert tab_excluded("bot1", 1358538622)  # 208 Depreciation vs revenue (retired 2026-11-30)
     assert tab_excluded("bot2", 640768342)   # 54 Tesla vs legacy stocks 2026 YTD (retired 2026-11-30)
@@ -1518,6 +1521,8 @@ def self_test():
     assert ("bot1", 727384462) not in live  # 176 Misery index vs sentiment (retired 2026-12-14)
     assert ("bot2", 552939387) not in live  # 80 Neocloud stocks 2026 YTD (retired 2026-12-14)
     assert ("bot2", 2073270825) not in live  # 44 EV deliveries Q3 2026 (retired 2026-12-14)
+    assert ("bot1", 619315429) not in live  # 210 AI backlog RPO (retired 2026-12-14)
+    assert ("bot1", 1164178367) not in live  # 132 Energy stocks vs oil (retired 2026-12-14)
     blob = json.dumps(cat)
     assert "09 Real S&P 500" not in blob
     assert "41 VIX term structure" not in blob
@@ -1685,7 +1690,6 @@ def self_test():
         "34 BTC supply inflation",
         "36 Gold vs real yield",
         "130 Brent-WTI spread",
-        "132 Energy stocks vs oil",
         "183 Fed net liquidity vs S&P",
         "207 Hyperscaler free cash flow",
         "255 2Y yield minus fed funds",

@@ -1033,6 +1033,8 @@ def self_test():
     assert pick_excluded({"spreadsheetId": bot1, "gid": 727384462})  # 176 Misery index vs sentiment (retired 2026-12-14)
     assert pick_excluded({"spreadsheetId": bot2, "gid": 552939387})  # 80 Neocloud stocks 2026 YTD (retired 2026-12-14)
     assert pick_excluded({"spreadsheetId": bot2, "gid": 2073270825})  # 44 EV deliveries Q3 2026 (retired 2026-12-14)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 619315429})  # 210 AI backlog RPO (retired 2026-12-14)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 1164178367})  # 132 Energy stocks vs oil (retired 2026-12-14)
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 530554790})  # 75 CoreWeave backlog vs revenue
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 817552047})  # 73 US ETF BTC holdings
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 1793142140})  # 76 Neocloud capex vs revenue
