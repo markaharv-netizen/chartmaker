@@ -6,7 +6,7 @@
   "sheet": "BTCTC Top 100",
   "gid": 73825060,
   "description": "Top 100 corporate bitcoin holdings from the BTCTC Top 100 tab of My Bot's Sheets. USD value is BTC times a live BTC price and is not part of this file.",
-  "fetchedAt": "2026-12-11T16:23:51Z",
+  "fetchedAt": "2026-12-15T00:41:09Z",
   "supply": 21000000,
   "companies": [
     {
@@ -14,26 +14,26 @@
       "name": "Strategy",
       "ticker": "MSTR",
       "country": "US",
-      "change": null,
-      "btc": 853000,
-      "asOf": "2026-12-06",
-      "source": "SEC Form 8-K (filed 2026-12-07)",
+      "change": "+500",
+      "btc": 853500,
+      "asOf": "2026-12-13",
+      "source": "SEC Form 8-K (filed 2026-12-14)",
       "sourceLabel": "SEC 8-K",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526488929/mstr-20261207.htm",
-      "notes": "Bought 500 BTC Nov 30-Dec 6, 2026 (avg ~$48,270)."
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526495265/mstr-20261214.htm",
+      "notes": "Bought 500 BTC Dec 7-13, 2026 (avg ~$47,590)."
     },
     {
       "rank": 2,
       "name": "Strive",
       "ticker": "ASST",
       "country": "US",
-      "change": null,
-      "btc": 44210,
-      "asOf": "2026-12-07",
-      "source": "SEC Form 8-K (filed 2026-12-07)",
+      "change": "+100",
+      "btc": 44310,
+      "asOf": "2026-12-11",
+      "source": "SEC Form 8-K (filed 2026-12-14)",
       "sourceLabel": "SEC 8-K",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1920406/000162828026077537/asst-20261207.htm",
-      "notes": "Company-stated: 43,542 BTC as of Dec 4 (+90 that week); bought 667.85 more after the close (avg ~$44,920), settling Dec 7, after which it holds 44,210.2 BTC."
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1920406/000162828026078732/asst-20261214.htm",
+      "notes": "Company-stated: 44,310 BTC as of Dec 11, 2026 (bought 768 BTC Dec 5-11, incl. 667.85 bought Dec 5; avg ~$45,620)."
     },
     {
       "rank": 3,
@@ -404,7 +404,7 @@
       "name": "The Smarter Web Company PLC",
       "ticker": "SWC.L",
       "country": "UK",
-      "change": "+9",
+      "change": null,
       "btc": 2109,
       "asOf": "2026-12-10",
       "source": "Company RNS 'Bitcoin Purchase and MORE Treasury Shares Update' (2026-12-11)",
