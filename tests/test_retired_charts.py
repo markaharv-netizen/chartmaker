@@ -153,6 +153,12 @@ LIBRARY = {
     ("bot2", 2073270825),  # 44 EV deliveries Q3 2026 (retired 2026-12-14)
     ("bot1", 619315429),  # 210 AI backlog RPO (retired 2026-12-14)
     ("bot1", 1164178367),  # 132 Energy stocks vs oil (retired 2026-12-14)
+    ("bot2", 503606624),  # 21 Oracle share count (retired 2026-12-15)
+    ("bot1", 1019005330),  # 246 Households all-in on stocks (retired 2026-12-15)
+    ("bot1", 97827248),  # 79 Chip capacity utilization (retired 2026-12-15)
+    ("bot1", 1340091746),  # 157 Real chip prices (retired 2026-12-15)
+    ("bot2", 1652743943),  # 11 MSTR since Jun 29 table (retired 2026-12-15)
+    ("bot1", 525849373),  # 174 Home listings vs pre-COVID (retired 2026-12-15)
 }
 DATED_2026_11_17 = {
     ("bot1", 909478550), ("bot1", 1828414017), ("bot1", 902803117),

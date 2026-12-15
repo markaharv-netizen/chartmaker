@@ -1309,6 +1309,12 @@ def self_test():
     assert tab_excluded("bot2", 2073270825)  # 44 EV deliveries Q3 2026 (retired 2026-12-14)
     assert tab_excluded("bot1", 619315429)  # 210 AI backlog RPO (retired 2026-12-14)
     assert tab_excluded("bot1", 1164178367)  # 132 Energy stocks vs oil (retired 2026-12-14)
+    assert tab_excluded("bot2", 503606624)  # 21 Oracle share count (retired 2026-12-15)
+    assert tab_excluded("bot1", 1019005330)  # 246 Households all-in on stocks (retired 2026-12-15)
+    assert tab_excluded("bot1", 97827248)  # 79 Chip capacity utilization (retired 2026-12-15)
+    assert tab_excluded("bot1", 1340091746)  # 157 Real chip prices (retired 2026-12-15)
+    assert tab_excluded("bot2", 1652743943)  # 11 MSTR since Jun 29 table (retired 2026-12-15)
+    assert tab_excluded("bot1", 525849373)  # 174 Home listings vs pre-COVID (retired 2026-12-15)
     assert not tab_excluded("bot3", 1828716508)  # Meta Active Users (kept)
     assert not tab_excluded("bot1", 868062827)  # 172 Job openings per jobless (kept)
     assert not tab_excluded("bot1", 1597166284)  # 249 Youth unemployment (kept)
@@ -1392,6 +1398,12 @@ def self_test():
     assert tab_excluded("bot2", 2073270825)  # 44 EV deliveries Q3 2026 (retired 2026-12-14)
     assert tab_excluded("bot1", 619315429)  # 210 AI backlog RPO (retired 2026-12-14)
     assert tab_excluded("bot1", 1164178367)  # 132 Energy stocks vs oil (retired 2026-12-14)
+    assert tab_excluded("bot2", 503606624)  # 21 Oracle share count (retired 2026-12-15)
+    assert tab_excluded("bot1", 1019005330)  # 246 Households all-in on stocks (retired 2026-12-15)
+    assert tab_excluded("bot1", 97827248)  # 79 Chip capacity utilization (retired 2026-12-15)
+    assert tab_excluded("bot1", 1340091746)  # 157 Real chip prices (retired 2026-12-15)
+    assert tab_excluded("bot2", 1652743943)  # 11 MSTR since Jun 29 table (retired 2026-12-15)
+    assert tab_excluded("bot1", 525849373)  # 174 Home listings vs pre-COVID (retired 2026-12-15)
     assert tab_excluded("bot1", 1538787023)  # 238 Health care job gains (retired 2026-11-30)
     assert tab_excluded("bot1", 1358538622)  # 208 Depreciation vs revenue (retired 2026-11-30)
     assert tab_excluded("bot2", 640768342)   # 54 Tesla vs legacy stocks 2026 YTD (retired 2026-11-30)
@@ -1523,6 +1535,12 @@ def self_test():
     assert ("bot2", 2073270825) not in live  # 44 EV deliveries Q3 2026 (retired 2026-12-14)
     assert ("bot1", 619315429) not in live  # 210 AI backlog RPO (retired 2026-12-14)
     assert ("bot1", 1164178367) not in live  # 132 Energy stocks vs oil (retired 2026-12-14)
+    assert ("bot2", 503606624) not in live  # 21 Oracle share count (retired 2026-12-15)
+    assert ("bot1", 1019005330) not in live  # 246 Households all-in on stocks (retired 2026-12-15)
+    assert ("bot1", 97827248) not in live  # 79 Chip capacity utilization (retired 2026-12-15)
+    assert ("bot1", 1340091746) not in live  # 157 Real chip prices (retired 2026-12-15)
+    assert ("bot2", 1652743943) not in live  # 11 MSTR since Jun 29 table (retired 2026-12-15)
+    assert ("bot1", 525849373) not in live  # 174 Home listings vs pre-COVID (retired 2026-12-15)
     blob = json.dumps(cat)
     assert "09 Real S&P 500" not in blob
     assert "41 VIX term structure" not in blob
@@ -1682,7 +1700,6 @@ def self_test():
         "192 S&P 10-yr real returns",
         "294 Median home in BTC & gold",
         "296 Stocks vs bonds, 10-yr",
-        "157 Real chip prices",
         "160 China vs Mexico vs Taiwan",
         "55 Capex intensity vs legacy",
         "57 EBITDA margin Tesla vs peers",

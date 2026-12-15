@@ -1,6 +1,6 @@
 {
  "date": "2026-12-15",
- "theme": "5 picks, plus 20 items drawn at random from the sheet library.",
+ "theme": "3 picks, plus 16 items drawn at random from the sheet library.",
  "items": [
   {
    "sheet": "My Bot's Sheets",
@@ -28,16 +28,6 @@
    "title": "VIX vs S&P 500 (10Y)",
    "sheet_url": "https://docs.google.com/spreadsheets/d/1wlWT_RRprgy3KrvWuBR49xr_LVxZAZCxSLZ_bBolbdQ/edit#gid=1373480110",
    "image": "cotd/2026-12-15/08.png",
-   "kind": "chart",
-   "chart_n": 1,
-   "section": "random"
-  },
-  {
-   "sheet": "Bot experiments",
-   "tab": "79 Chip capacity utilization",
-   "title": "Chip plants vs all industry: capacity utilization",
-   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=97827248",
-   "image": "cotd/2026-12-15/09.png",
    "kind": "chart",
    "chart_n": 1,
    "section": "random"
@@ -73,16 +63,6 @@
    "section": "random"
   },
   {
-   "sheet": "Bot experiments",
-   "tab": "157 Real chip prices",
-   "title": "Semiconductor producer prices relative to consumer prices (PPI ÷ CPI)",
-   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=1340091746",
-   "image": "cotd/2026-12-15/13.png",
-   "kind": "chart",
-   "chart_n": 1,
-   "section": "random"
-  },
-  {
    "sheet": "bot experiments 2",
    "tab": "29 BTC on exchanges",
    "title": "Bitcoin on exchanges: 13.3% of supply, down from 16.8% in Aug 2021 (Apr 2026 low was the lowest since May 2018)",
@@ -93,31 +73,11 @@
    "section": "random"
   },
   {
-   "sheet": "bot experiments 2",
-   "tab": "11 MSTR since Jun 29 table",
-   "title": "11 MSTR since Jun 29 table",
-   "sheet_url": "https://docs.google.com/spreadsheets/d/1wlWT_RRprgy3KrvWuBR49xr_LVxZAZCxSLZ_bBolbdQ/edit#gid=1652743943",
-   "image": "cotd/2026-12-15/15.png",
-   "kind": "table",
-   "chart_n": 1,
-   "section": "random"
-  },
-  {
    "sheet": "My Bot's Sheets",
    "tab": "November Firearm Background Checks (NSSF-Adjusted NICS)",
    "title": "November Firearm Background Checks (NSSF-Adjusted NICS)",
    "sheet_url": "https://docs.google.com/spreadsheets/d/1BiV5QZti6uHTK1xBFDrTxcY9pimy0tR9o5YZb2fIqNU/edit#gid=9000000006",
    "image": "cotd/2026-12-15/16.png",
-   "kind": "chart",
-   "chart_n": 1,
-   "section": "random"
-  },
-  {
-   "sheet": "Bot experiments",
-   "tab": "174 Home listings vs pre-COVID",
-   "title": "Housing inventory back above pre-pandemic? Active listings vs 2017–19 and price cuts",
-   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=525849373",
-   "image": "cotd/2026-12-15/17.png",
    "kind": "chart",
    "chart_n": 1,
    "section": "random"
@@ -230,18 +190,6 @@
   },
   {
    "sheet": "bot experiments 2",
-   "tab": "21 Oracle share count",
-   "title": "Oracle's share count jumped 5% in one quarter to 3.02B after a $20B stock sale (Sep 2026)",
-   "sheet_url": "https://docs.google.com/spreadsheets/d/1wlWT_RRprgy3KrvWuBR49xr_LVxZAZCxSLZ_bBolbdQ/edit#gid=503606624",
-   "image": "cotd/2026-12-15/03.png",
-   "kind": "chart",
-   "chart_n": 1,
-   "section": "picks",
-   "description": "Oracle shares outstanding by quarter since mid-2023: up 5% in one quarter to 3.02B after a $20B stock sale (Sep 2026).",
-   "reason": "Oracle reports earnings this week and is moving futures today; dilution to fund its AI buildout is the story under the headline numbers."
-  },
-  {
-   "sheet": "bot experiments 2",
    "tab": "26 Tesla FSD subscriptions",
    "title": "Tesla's active FSD subscriptions: 1.74M, up 67% in a year (Q3 2026)",
    "sheet_url": "https://docs.google.com/spreadsheets/d/1wlWT_RRprgy3KrvWuBR49xr_LVxZAZCxSLZ_bBolbdQ/edit#gid=1936535169",
@@ -251,18 +199,6 @@
    "section": "picks",
    "description": "Tesla's active FSD subscriptions by quarter: 1.74M in Q3 2026, up 67% in a year.",
    "reason": "Tesla is rallying on FSD v15.1.1, the China subscription news and EU approval of assisted driving, even as Stifel cut its target to $426."
-  },
-  {
-   "sheet": "Bot experiments",
-   "tab": "246 Households all-in on stocks",
-   "title": "Households are all-in on stocks: equities as % of household financial assets (Fed Z.1, quarterly)",
-   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=1019005330",
-   "image": "cotd/2026-12-15/05.png",
-   "kind": "chart",
-   "chart_n": 1,
-   "section": "picks",
-   "description": "Corporate equities and mutual funds as a share of US household financial assets (Fed Z.1, quarterly), now at a record high near 48%, above the 2000 dot-com peak.",
-   "reason": "With stocks selling off into year-end, this shows how much of household wealth is exposed to the drawdown."
   }
  ],
  "random": true
