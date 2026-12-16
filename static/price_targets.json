@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-12T13:39:54Z",
+  "generated": "2026-12-16T13:38:42Z",
   "seeded": false,
   "title": "Steve's DCF Base Case vs Street Consensus vs Price",
   "subtitleNote": "Base now includes probability-weighted future bets",
@@ -137,7 +137,7 @@
       "fromZero": false,
       "previousBase": 40.88,
       "previousDetail": "Prev Base $40.88 (Bear $0.00, Bull $278.64, SELL) at Nov 11, 2026 Q3 earnings refresh -> $38.34 (Bear $0.00, Bull $268.37, SELL) at Nov 13, 2026 Q3 10-Q refresh -> $44.55 (Bear $0.00, Bull $262.99, HOLD) at Dec 12, 2026 equity-raise update; rise from the lower price in the WACC weights (+$6.72) less the equity raise (-$0.55)",
-      "paperWeight": -2.0,
+      "paperWeight": 0.0,
       "why": "Debt still exceeds core EV"
     },
     {
@@ -161,7 +161,7 @@
       "fromZero": false,
       "previousBase": 842.81,
       "previousDetail": "Prev Base $842.81 -> $860.87 at Oct 22, 2026 future-bets update; unchanged in Oct 23, Oct 26, Oct 30, Nov 2 and Nov 4 scans; unchanged through the Nov 16, 2026 scan",
-      "paperWeight": 16.0,
+      "paperWeight": 12.0,
       "why": "HBM upside mostly priced in"
     },
     {
@@ -185,7 +185,7 @@
       "fromZero": false,
       "previousBase": 657.7,
       "previousDetail": "Prev Base $657.70 -> $687.36 at Oct 22, 2026 future-bets update; unchanged in Oct 23, Oct 26, Oct 30, Nov 2 and Nov 4 scans (Oct 30: $37.5B equity raise noted, not yet booked; est. -$1.93/sh; Nov 2: S&P 2027 capex forecast >$225B noted, capex not changed pending Q4 guide; Nov 4: $15.0B senior notes 5.85-7.53% priced Nov 3, cash/debt neutral); unchanged through the Nov 16, 2026 scan (Nov 12 8-K: EUR 9.0B senior notes closed, cash/debt neutral)",
-      "paperWeight": 3.0,
+      "paperWeight": 0.0,
       "why": "Bets priced in; near fair value"
     },
     {
@@ -281,7 +281,7 @@
       "fromZero": false,
       "previousBase": null,
       "previousDetail": "New model added Nov 3, 2026 (v1); no previous update; unchanged through the Nov 16, 2026 scan",
-      "paperWeight": 16.0,
+      "paperWeight": 20.0,
       "why": "Base 16% above price"
     },
     {
