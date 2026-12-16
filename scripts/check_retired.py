@@ -134,6 +134,17 @@ def problems(repo, path=None):
                     continue
                 if (book, gid) in pairs:
                     found.append("cotd %s/cards.json: %s gid %s" % (edition, book, gid))
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", edition):
+        pm_path = os.path.join(repo, "static", "cotd", edition, "cards-1pm.json")
+        if os.path.isfile(pm_path):
+            with open(pm_path, encoding="utf-8") as f:
+                cards = json.load(f)
+            for card in _cotd_cards(cards):
+                gid, book = _gid_of_card(card)
+                if gid is None:
+                    continue
+                if (book, gid) in pairs:
+                    found.append("cotd %s/cards-1pm.json: %s gid %s" % (edition, book, gid))
     return found
 
 

@@ -673,6 +673,167 @@ class CotdRandomTest(unittest.TestCase):
             self.assertTrue(doc["random"])
 
 
+def _run_build(repo, date, picks=None, edition=None):
+    cmd = [sys.executable, SCRIPT, "--repo", repo, "--date", date, "--keep-old", "0"]
+    if picks:
+        cmd += ["--picks", picks]
+    if edition:
+        cmd += ["--edition", edition]
+    return subprocess.run(cmd, capture_output=True, text=True)
+
+
+def _read_json(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+class CotdEditionHistoryTest(unittest.TestCase):
+    """Morning cards.json survives the 1 PM run, and both editions count for 3 days."""
+
+    def _repo(self, tmp, n=40):
+        tabs = [_chart(600000 + i, "Series %02d" % i) for i in range(1, n + 1)]
+        _write_catalog(tmp, tabs)
+        return tmp
+
+    def _picks(self, repo, gids, name="picks.json"):
+        path = os.path.join(repo, name)
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump([{"book": "bot1", "gid": g, "description": "Shows %s." % g,
+                        "reason": "Chosen for %s." % g} for g in gids], f)
+        return path
+
+    def test_1pm_build_keeps_the_morning_cards(self):
+        with tempfile.TemporaryDirectory(prefix="cotd-1pm-") as repo:
+            self._repo(repo)
+            morning_picks = self._picks(repo, [600001, 600002, 600003, 600004, 600005], "morning.json")
+            run = _run_build(repo, "2099-07-10", morning_picks)
+            self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+            folder = os.path.join(repo, "static", "cotd", "2099-07-10")
+            with open(os.path.join(folder, "cards.json"), "rb") as f:
+                morning_bytes = f.read()
+            self.assertFalse(os.path.exists(os.path.join(folder, "cards-1pm.json")))
+            morning_gids = {c["gid"] for c in json.loads(morning_bytes)["items"]}
+            fresh = [g for g in range(600001, 600041) if g not in morning_gids][:5]
+            pm_picks = self._picks(repo, fresh, "pm.json")
+            run = _run_build(repo, "2099-07-10", pm_picks, edition="1pm")
+            self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+            with open(os.path.join(folder, "cards.json"), "rb") as f:
+                self.assertEqual(f.read(), morning_bytes)
+            pm_cards = _read_json(os.path.join(folder, "cards-1pm.json"))
+            today = _read_json(os.path.join(repo, "static", "cotd", "today.json"))
+            self.assertEqual(pm_cards["items"], cotd_build.cards_from_published(today)["items"])
+            self.assertEqual([c["gid"] for c in pm_cards["picks"]], fresh)
+            # The 1 PM edition leaves out every morning card.
+            morning_keys = {(c["gid"], c.get("chart_n")) for c in json.loads(morning_bytes)["items"]}
+            pm_keys = {(c["gid"], c.get("chart_n")) for c in pm_cards["items"]}
+            self.assertTrue(morning_keys.isdisjoint(pm_keys), morning_keys & pm_keys)
+            # A rerun of the 1 PM edition without the flag still keeps the morning file.
+            run = _run_build(repo, "2099-07-10", pm_picks)
+            self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+            with open(os.path.join(folder, "cards.json"), "rb") as f:
+                self.assertEqual(f.read(), morning_bytes)
+            # The next morning counts both of D-1's editions.
+            recent = {(r["gid"], r["chart_n"]) for r in cotd_build.recent_charts(repo, "2099-07-11")}
+            self.assertTrue(morning_keys <= recent)
+            self.assertTrue(pm_keys <= recent)
+            drawn = {(it["gid"], it["chart_n"]) for it in cotd_build.select_edition(repo, "2099-07-11")}
+            self.assertTrue(drawn.isdisjoint(morning_keys | pm_keys))
+
+    def test_1pm_without_a_morning_file_writes_cards_json(self):
+        with tempfile.TemporaryDirectory(prefix="cotd-1pm-nomorning-") as repo:
+            self._repo(repo)
+            run = _run_build(repo, "2099-07-20", edition="1pm")
+            self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+            folder = os.path.join(repo, "static", "cotd", "2099-07-20")
+            self.assertTrue(os.path.isfile(os.path.join(folder, "cards.json")))
+            self.assertFalse(os.path.exists(os.path.join(folder, "cards-1pm.json")))
+
+    def test_pick_repeating_a_d1_morning_card_is_rejected(self):
+        with tempfile.TemporaryDirectory(prefix="cotd-d1-morning-") as repo:
+            self._repo(repo)
+            # D-1: the morning edition had 600021, the 1 PM edition replaced it with 600022.
+            _write_cards(repo, "2099-07-09", [
+                {"book": "bot1", "gid": 600021, "chart_n": 1, "tab": "Series 21", "title": "Series 21"}])
+            folder = os.path.join(repo, "static", "cotd", "2099-07-09")
+            with open(os.path.join(folder, "cards-1pm.json"), "w", encoding="utf-8") as f:
+                json.dump({"date": "2099-07-09", "items": [
+                    {"book": "bot1", "gid": 600022, "chart_n": 1, "tab": "Series 22", "title": "Series 22"}]}, f)
+            for gid in (600021, 600022):
+                path = self._picks(repo, [gid, 600031, 600032, 600033, 600034])
+                run = _run_build(repo, "2099-07-10", path)
+                self.assertNotEqual(run.returncode, 0)
+                self.assertIn("repeats a chart from 2099-07-09", run.stdout + run.stderr)
+            ok = self._picks(repo, [600030, 600031, 600032, 600033, 600034])
+            run = _run_build(repo, "2099-07-10", ok)
+            self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+
+    def test_1pm_pick_repeating_that_morning_card_is_rejected(self):
+        with tempfile.TemporaryDirectory(prefix="cotd-same-morning-") as repo:
+            self._repo(repo)
+            _write_cards(repo, "2099-07-10", [
+                {"book": "bot1", "gid": 600021, "chart_n": 1, "tab": "Series 21", "title": "Series 21"}])
+            path = self._picks(repo, [600021, 600031, 600032, 600033, 600034])
+            run = _run_build(repo, "2099-07-10", path, edition="1pm")
+            self.assertNotEqual(run.returncode, 0)
+            self.assertIn("repeats a chart from 2099-07-10", run.stdout + run.stderr)
+
+
+class CotdUntitledAndMetaTest(unittest.TestCase):
+    def _catalog(self, repo):
+        tabs = [_chart(700000 + i, "Series %02d" % i) for i in range(1, 31)]
+        tabs.append({"book": "bot1", "tab": "dup three", "gid": 700050,
+                     "charts": ["Same title", "Same title", "Same title"],
+                     "chartList": [{"n": 1, "title": "Same title"}, {"n": 2, "title": "Same title"},
+                                   {"n": 3, "title": "Same title"}]})
+        tabs.append({"book": "bot3", "tab": "Sources", "gid": 665200033, "charts": [], "chartList": []})
+        tabs.append({"book": "bot3", "tab": " sheet calendar ", "gid": 970854457, "charts": [], "chartList": []})
+        tabs.append({"book": "bot1", "tab": "SOURCES", "gid": 700060, "charts": [], "chartList": []})
+        doc = _write_catalog(repo, tabs)
+        doc["books"].append({"id": "bot3", "name": "My Bot's Sheets",
+                            "spreadsheetId": "1BiV5QZti6uHTK1xBFDrTxcY9pimy0tR9o5YZb2fIqNU"})
+        with open(os.path.join(repo, "static", "sheets", "catalog.json"), "w", encoding="utf-8") as f:
+            json.dump(doc, f)
+        # "Chart 3" has a library PNG of its own.
+        _color_png(os.path.join(repo, "static", "sheets", "full", "bot1", "700050_3.png"))
+        return doc
+
+    def test_chart_n_label_with_its_own_png_is_not_in_the_pool(self):
+        with tempfile.TemporaryDirectory(prefix="cotd-chartn-") as repo:
+            doc = self._catalog(repo)
+            rows = cotd_build.chart_rows(next(t for t in doc["tabs"] if t["gid"] == 700050))
+            self.assertEqual(rows[2]["label"], "Chart 3")
+            self.assertTrue(cotd_build.library_preview(repo, "bot1", 700050, 3))
+            pool = {(it["gid"], it["chart_n"]) for it in cotd_build.pool_items(doc, repo)}
+            for n in (1, 2, 3):
+                self.assertNotIn((700050, n), pool)
+            why = cotd_build.explain_ineligible("bot1", 700050, 3, doc, repo)
+            self.assertTrue(why and "cannot be picked" in why, why)
+
+    def test_sources_and_sheet_calendar_never_appear(self):
+        with tempfile.TemporaryDirectory(prefix="cotd-meta-") as repo:
+            doc = self._catalog(repo)
+            pool = cotd_build.pool_items(doc, repo)
+            names = {" ".join(it["tab"].split()).lower() for it in pool}
+            self.assertNotIn("sources", names)
+            self.assertNotIn("sheet calendar", names)
+            for book, gid in (("bot3", 665200033), ("bot3", 970854457), ("bot1", 700060)):
+                self.assertTrue(cotd_build.explain_ineligible(book, gid, None, doc, repo))
+            path = os.path.join(repo, "picks.json")
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump([{"book": "bot3", "gid": 665200033, "description": "d", "reason": "r"}] +
+                          [{"book": "bot1", "gid": 700000 + i, "description": "d", "reason": "r"} for i in range(1, 5)], f)
+            run = _run_build(repo, "2099-09-01", path)
+            self.assertNotEqual(run.returncode, 0)
+            self.assertIn("Sheet Calendar", run.stdout + run.stderr)
+            run = _run_build(repo, "2099-09-01")
+            self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+            today = json.dumps(_read_json(os.path.join(repo, "static", "cotd", "today.json")))
+            self.assertNotIn("665200033", today)
+            self.assertNotIn("970854457", today)
+            self.assertNotIn("700060", today)
+            self.assertNotIn("700050", today)
+
+
 class CotdPicksTest(unittest.TestCase):
     def test_picks_are_validated_and_kept_out_of_the_random_twenty(self):
         tabs = [_chart(500000 + i, "Series %02d" % i) for i in range(1, 31)]

@@ -62,6 +62,14 @@ Suggested `description` for charts whose library PNG is a Python render (the bui
 
 ```
 cd /workspace/chartmaker && python3 scripts/cotd_build.py --picks picks.json
+
+   **1 PM run:** add `--edition 1pm`:
+
+```
+cd /workspace/chartmaker && python3 scripts/cotd_build.py --picks picks.json --edition 1pm
+```
+
+   The 1 PM run keeps the morning `static/cotd/<date>/cards.json` unchanged and writes its own edition to `static/cotd/<date>/cards-1pm.json`. `today.json` still gets the 1 PM edition. The 1 PM draw and picks also leave out that morning's cards. Without the flag, a build is treated as the 1 PM run only once that day's `cards-1pm.json` already exists, so a morning rerun still rewrites `cards.json`. For D-1, D-2, and D-3, both `cards.json` and `cards-1pm.json` count toward the 3-day no-repeat rule. A card shown as `Chart N` (untitled, or a duplicate title labeled `Chart N`) is never drawn or picked, even when it has its own PNG, and the `Sources` and `Sheet Calendar` tabs are never drawn or picked.
 ```
 
    With no picks that day, omit the flag. That publishes the random section only:

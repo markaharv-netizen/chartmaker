@@ -185,6 +185,15 @@ def cotd_plan(repo, book, gid):
             for key in ("items", "picks", "random"):
                 _kept, gone = _drop_cards(cards.get(key) if isinstance(cards.get(key), list) else [], book, gid)
                 removed.extend(gone)
+    # The 1 PM edition is recorded in cards-1pm.json beside the morning cards.json.
+    pm_path = os.path.join(repo, "static", "cotd", date, "cards-1pm.json") if re.fullmatch(r"\d{4}-\d{2}-\d{2}", date) else None
+    if pm_path and os.path.isfile(pm_path):
+        with open(pm_path, encoding="utf-8") as f:
+            cards = json.load(f)
+        if isinstance(cards, dict):
+            for key in ("items", "picks", "random"):
+                _kept, gone = _drop_cards(cards.get(key) if isinstance(cards.get(key), list) else [], book, gid)
+                removed.extend(gone)
     seen = set()
     for card in removed:
         image = str(card.get("image") or "")
@@ -325,6 +334,23 @@ def _apply_cotd(repo, book, gid):
                     changed = True
             if changed:
                 _write_json(cards_path, cards)
+    pm_path = os.path.join(repo, "static", "cotd", date, "cards-1pm.json") if re.fullmatch(r"\d{4}-\d{2}-\d{2}", date) else ""
+    if pm_path and os.path.isfile(pm_path):
+        with open(pm_path, encoding="utf-8") as f:
+            cards = json.load(f)
+        if isinstance(cards, dict):
+            changed = False
+            for key in ("items", "picks", "random"):
+                rows = cards.get(key)
+                if not isinstance(rows, list):
+                    continue
+                kept, gone = _drop_cards(rows, book, gid)
+                if gone:
+                    cards[key] = kept
+                    removed_cards.extend(gone)
+                    changed = True
+            if changed:
+                _write_json(pm_path, cards)
     images = []
     seen = set()
     for card in removed_cards:

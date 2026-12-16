@@ -130,6 +130,29 @@ def pick_chart_key(item):
 def cards_path(repo, date):
     return os.path.join(repo, "static", "cotd", date, "cards.json")
 
+def cards_1pm_path(repo, date):
+    """The 1 PM edition of a day whose morning cards.json was kept."""
+    return os.path.join(repo, "static", "cotd", date, "cards-1pm.json")
+
+def afternoon_run(repo, date, edition=None):
+    """True when this build is the day's 1 PM edition.
+
+    The 1 PM run passes --edition 1pm. Without the flag, a build counts as the 1 PM
+    run only once that day's cards-1pm.json exists (a rerun of the 1 PM edition).
+    A rerun of the morning edition, before any 1 PM run, stays a morning run.
+    """
+    if edition == "1pm":
+        return True
+    if edition == "morning":
+        return False
+    return os.path.isfile(cards_1pm_path(repo, date))
+
+# Meta tabs that are never a Charts of the day card, in every workbook.
+META_TABS = {"sources", "sheet calendar"}
+
+def meta_tab(name):
+    return " ".join(str(name or "").split()).lower() in META_TABS
+
 def edition_card_rows(doc):
     """Cards in one edition file.
 
@@ -149,9 +172,9 @@ def edition_card_rows(doc):
             rows.extend(block)
     return rows
 
-def load_cards(repo, date):
+def load_cards(repo, date, path=None):
     """Cards recorded for one edition. A missing or unreadable file excludes nothing."""
-    path = cards_path(repo, date)
+    path = path or cards_path(repo, date)
     if not os.path.isfile(path):
         return []
     try:
@@ -175,12 +198,21 @@ def load_cards(repo, date):
                      "tab": it.get("tab") or ""})
     return out
 
-def recent_charts(repo, date):
-    """Charts published on D-1, D-2, and D-3. A day with no cards.json contributes nothing."""
+def recent_charts(repo, date, afternoon=False):
+    """Charts published on D-1, D-2, and D-3. A day with no cards.json contributes nothing.
+
+    Each of those days counts both its morning cards.json and its 1 PM cards-1pm.json.
+    With afternoon=True (the 1 PM run), that same day's morning cards.json counts too,
+    so the 1 PM edition does not repeat a morning card.
+    """
     day = datetime.date.fromisoformat(date)
     found = []
     for delta in (1, 2, 3):
-        found.extend(load_cards(repo, (day - datetime.timedelta(days=delta)).isoformat()))
+        prev = (day - datetime.timedelta(days=delta)).isoformat()
+        found.extend(load_cards(repo, prev))
+        found.extend(load_cards(repo, prev, cards_1pm_path(repo, prev)))
+    if afternoon:
+        found.extend(load_cards(repo, date))
     return found
 
 def repeated_recent(item, recent):
@@ -432,8 +464,8 @@ def pool_items(catalog, repo=None):
     Order is (book, gid, chart_n) so the dated draw does not depend on catalog order.
     EXCLUDED_TABS and COTD_EXCLUDED are not in the pool. A tab with several charts
     contributes one item per chart, each with its own chart_n. A chart titled
-    "Chart N" (or with no title) is left out. So is a chart whose own PNG is blank,
-    and a chart the card would title "Chart N" when that chart has no image of its own.
+    "Chart N" (or with no title) is left out, whether or not it has an image of its own.
+    So is a chart whose own PNG is blank, and the meta tabs "Sources" and "Sheet Calendar".
     """
     if not catalog:
         return []
@@ -452,6 +484,8 @@ def pool_items(catalog, repo=None):
             continue
         if not book or sheets_catalog.tab_excluded(book, gid) or (book, gid) in COTD_EXCLUDED:
             continue
+        if meta_tab(tab.get("tab")):
+            continue
         meta = books.get(book) or {}
         charts = chart_rows(tab)
         if not charts:
@@ -461,14 +495,14 @@ def pool_items(catalog, repo=None):
             title = norm_title(tab.get("tab")) if kind == "table" else c["label"]
             if not title:
                 continue
+            # A card shown as "Chart N" (untitled, or a duplicate title labeled "Chart N")
+            # is never drawn, even when that chart has a library PNG of its own.
+            if sheets_catalog.untitled_chart_title(title):
+                continue
             if kind == "chart" and sheets_catalog.untitled_chart_title(c.get("title")):
                 continue
             src = library_preview(repo, book, gid, c["n"]) if repo and kind == "chart" else None
             if kind == "chart" and src and file_is_blank(src):
-                continue
-            # Duplicate real titles are labeled "Chart N". With no image of its own,
-            # that card is the blank or untitled chart and is not drawn.
-            if kind == "chart" and repo and sheets_catalog.untitled_chart_title(c.get("label")) and not src:
                 continue
             out.append({
                 "book": book,
@@ -523,6 +557,8 @@ def explain_ineligible(book, gid, chart_n, catalog, repo):
     name = tab.get("tab") or book
     if sheets_catalog.tab_excluded(book, gid) or (book, gid) in COTD_EXCLUDED:
         return "excluded tab (%s gid %s) and cannot be picked" % (name, gid)
+    if meta_tab(tab.get("tab")):
+        return "%s (gid %s) is a Sources or Sheet Calendar tab and cannot be picked" % (name, gid)
     charts = chart_rows(tab)
     chosen = chart_n
     if chosen is None:
@@ -542,8 +578,9 @@ def explain_ineligible(book, gid, chart_n, catalog, repo):
     src = library_preview(repo, book, gid, chosen) if repo and kind == "chart" else None
     if kind == "chart" and src and file_is_blank(src):
         return "chart %s on %s (gid %s) is blank and cannot be picked" % (chosen, name, gid)
-    if kind == "chart" and repo and sheets_catalog.untitled_chart_title(match.get("label")) and not src:
-        return "chart %s on %s (gid %s) has no title of its own and cannot be picked" % (chosen, name, gid)
+    shown = norm_title(tab.get("tab")) if kind == "table" else match.get("label")
+    if sheets_catalog.untitled_chart_title(shown):
+        return "chart %s on %s (gid %s) is shown as Chart N or has no title and cannot be picked" % (chosen, name, gid)
     return None
 
 def parse_pick_gid(value):
@@ -599,7 +636,7 @@ def resolve_pick(raw, index, catalog, pool, repo):
     item["section"] = "picks"
     return item
 
-def load_picks(path, repo, date):
+def load_picks(path, repo, date, edition=None):
     """Read exactly 5 picks. Reject excluded, blank, unknown, and recent repeats.
 
     The file is a JSON array of {book, gid, chart, description, reason}. chart is
@@ -625,7 +662,7 @@ def load_picks(path, repo, date):
     if not catalog:
         sys.exit("missing static/sheets/catalog.json")
     pool = pool_items(catalog, repo)
-    recent = recent_charts(repo, date)
+    recent = recent_charts(repo, date, afternoon_run(repo, date, edition))
     resolved = []
     for i, raw in enumerate(rows, 1):
         item = resolve_pick(raw, i, catalog, pool, repo)
@@ -649,7 +686,7 @@ def theme_line(n, picks=0):
         return "%d %s, plus %d %s drawn at random from the sheet library." % (picks, pick_noun, n, noun)
     return "%d %s drawn at random from the sheet library." % (n, noun)
 
-def select_edition(repo, date, seed=None, size=None, block=None):
+def select_edition(repo, date, seed=None, size=None, block=None, edition=None):
     """Uniform sample of up to `size` eligible items. The list order is the draw order.
 
     block is today's picks. Those charts leave the random pool, on top of the
@@ -658,7 +695,7 @@ def select_edition(repo, date, seed=None, size=None, block=None):
     catalog = load_catalog_doc(repo)
     if not catalog:
         sys.exit("missing static/sheets/catalog.json")
-    recent = recent_charts(repo, date)
+    recent = recent_charts(repo, date, afternoon_run(repo, date, edition))
     for extra in block or []:
         row = as_recent(extra, date)
         if row:
@@ -689,7 +726,7 @@ def validate(items, recent=None):
             sys.exit("item %d repeats a chart from %s (%s gid %s%s) and cannot be published"
                      % (i, prev["date"], x.get("tab"), x.get("gid"), extra))
 
-def publish(P, repo, keep_old):
+def publish(P, repo, keep_old, edition=None):
     d = P["date"]
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", d): sys.exit("date must be YYYY-MM-DD")
     picks = [dict(x) for x in (P.get("picks") or [])]
@@ -698,7 +735,8 @@ def publish(P, repo, keep_old):
     catalog = load_catalog(repo)
     assign_chart_ns(picks, catalog)
     assign_chart_ns(items, catalog)
-    recent = recent_charts(repo, d)
+    afternoon = afternoon_run(repo, d, edition)
+    recent = recent_charts(repo, d, afternoon)
     if picks and len(picks) != PICKS_SIZE:
         sys.exit("need exactly %d picks, got %d" % (PICKS_SIZE, len(picks)))
     for i, pick in enumerate(picks, 1):
@@ -792,9 +830,18 @@ def publish(P, repo, keep_old):
     if picks:
         cards_doc["picks"] = [c for c in card_items if c.get("section") == "picks"]
         cards_doc["random"] = [c for c in card_items if c.get("section") == "random"]
-    with open(os.path.join(tmp, "cards.json"), "w", encoding="utf-8") as f:
+    # The 1 PM run keeps the morning cards.json and records its own edition beside it.
+    morning_cards = None
+    keep_morning = afternoon and os.path.isfile(cards_path(repo, d))
+    if keep_morning:
+        with open(cards_path(repo, d), "rb") as f:
+            morning_cards = f.read()
+    with open(os.path.join(tmp, "cards-1pm.json" if keep_morning else "cards.json"), "w", encoding="utf-8") as f:
         json.dump(cards_doc, f, indent=1, ensure_ascii=False)
         f.write("\n")
+    if keep_morning:
+        with open(os.path.join(tmp, "cards.json"), "wb") as f:
+            f.write(morning_cards)
     shutil.rmtree(out, ignore_errors=True); os.rename(tmp, out)
     # items stays the random list, or the whole edition when there are no picks.
     # Older editions have no picks array and the page renders items as one list.
@@ -815,7 +862,7 @@ def publish(P, repo, keep_old):
         print("wrote", t, "(%d items)" % len(rows))
     return doc
 
-def publish_random(repo, date, keep_old, seed=None, picks=None):
+def publish_random(repo, date, keep_old, seed=None, picks=None, edition=None):
     """Draw the edition and write it. This is the daily path.
 
     picks is the curator's 5 charts, already checked against the catalog. They
@@ -825,14 +872,14 @@ def publish_random(repo, date, keep_old, seed=None, picks=None):
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
         sys.exit("date must be YYYY-MM-DD")
     picks = list(picks or [])
-    items = select_edition(repo, date, seed, block=picks)
+    items = select_edition(repo, date, seed, block=picks, edition=edition)
     return publish({
         "date": date,
         "theme": theme_line(len(items), len(picks)),
         "random": True,
         "items": items,
         "picks": picks,
-    }, repo, keep_old)
+    }, repo, keep_old, edition=edition)
 
 def self_test():
     import tempfile
@@ -1100,7 +1147,11 @@ def self_test():
             continue
         assert str(image).startswith("cotd/%s/" % edition), image
         assert os.path.isfile(os.path.join(live, "static", image)), image
-    cards_live = json.load(open(os.path.join(live, "static", "cotd", edition, "cards.json"), encoding="utf-8"))
+    # After the 1 PM run, cards.json is the morning edition and cards-1pm.json is the live one.
+    live_cards_path = cards_1pm_path(live, edition)
+    if not os.path.isfile(live_cards_path):
+        live_cards_path = cards_path(live, edition)
+    cards_live = json.load(open(live_cards_path, encoding="utf-8"))
     assert cards_live == cards_from_published(today_doc)
     assert all(it.get("book") and it.get("gid") for it in cards_live["items"])
     bot3 = "1BiV5QZti6uHTK1xBFDrTxcY9pimy0tR9o5YZb2fIqNU"
@@ -1442,7 +1493,9 @@ def random_self_test():
         }
         got = {(it["gid"], it["chart_n"]) for it in pool_items(blank_cat, blank_repo)}
         assert (940004, 1) not in got and (940005, 1) in got, got
-        assert (940006, 1) in got and (940006, 2) not in got, got
+        # Both duplicate-title charts are labeled "Chart N", so neither is drawn,
+        # even though chart 1 has a library PNG of its own.
+        assert (940006, 1) not in got and (940006, 2) not in got, got
     finally:
         shutil.rmtree(blank_repo, ignore_errors=True)
     repo = tempfile.mkdtemp(prefix="cotd-random-")
@@ -1511,14 +1564,16 @@ def main():
     ap.add_argument("--picks", default=None, metavar="FILE",
                     help="JSON array of exactly 5 picks: [{book, gid, chart, description, reason}]. "
                          "Omit for a random-only edition.")
+    ap.add_argument("--edition", choices=("morning", "1pm"), default=None,
+                    help="Which run of the day this is. Pass 1pm on the 1 PM run: it keeps the morning cards.json and writes cards-1pm.json. Default: 1pm once the day's cards-1pm.json exists, else morning.")
     ap.add_argument("--keep-old", type=int, default=7, help="keep this many dated edition folders (0 = keep all)")
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args()
     if a.self_test:
         self_test(); return
     date = a.date or today_et()
-    picks = load_picks(a.picks, a.repo, date) if a.picks else None
-    publish_random(a.repo, date, a.keep_old, seed=a.seed, picks=picks)
+    picks = load_picks(a.picks, a.repo, date, edition=a.edition) if a.picks else None
+    publish_random(a.repo, date, a.keep_old, seed=a.seed, picks=picks, edition=a.edition)
     chart_dates.refresh(a.repo)  # stamps any library chart changed since the last commit
 
 if __name__ == "__main__": main()
