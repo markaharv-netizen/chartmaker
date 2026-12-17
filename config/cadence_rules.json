@@ -444,6 +444,14 @@
    ],
    "cadence": "updates weekly",
    "source": "Weekly candles charts (BTC Coinbase; MSTR/SPCX/TSLA Yahoo Finance): Steve's routine 'BTC weekly candlestick chart' overwrites /workspace/btc_weekly_candles/*_weekly_candles.png every Sunday ~8:15-8:35 PM ET; Chartmaker sync scripts/sync_weekly_candles.py"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    9000000017
+   ],
+   "cadence": "not on a schedule",
+   "source": "MSTR & ASST share count change chart: Steve's matplotlib render /workspace/share_count_mstr_asst/share_count_change_MSTR_ASST.png, data changes quarterly after 10-Q/10-K filings; no recurring sync set up"
   }
  ]
 }

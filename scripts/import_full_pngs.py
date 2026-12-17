@@ -191,6 +191,7 @@ KEEP_MANUAL_PNGS = {
     ("bot3", 9000000014),  # MSTR Weekly Candles (Steve's Python render; sheetless, style-locked)
     ("bot3", 9000000015),  # SPCX Weekly Candles (Steve's Python render; sheetless, style-locked)
     ("bot3", 9000000016),  # TSLA Weekly Candles (Steve's Python render; sheetless, style-locked)
+    ("bot3", 9000000017),  # Share count change since Q1 2021 (%) — MSTR & ASST (Steve's matplotlib render; sheetless, style-locked)
 }
 
 

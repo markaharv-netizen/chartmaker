@@ -410,6 +410,21 @@ EXCLUDED_TABS = retired_charts.library_pairs()
 # table render. STYLE_LOCKED_PNGS and KEEP_MANUAL_PNGS block the importer,
 # thumbs, and Charts of the day from swapping in another image. The weekly
 # refresh is scripts/sync_btc_weekly_candles.py.
+# ("bot3", 9000000017) is "Share count change since Q1 2021 (%) — MSTR & ASST":
+# Steve's static matplotlib two-panel chart of MSTR and ASST (Strive, formerly
+# Asset Entities) share count change, Q1 2021 to Q3 2026, from SEC 10-Q/10-K
+# cover pages (ASST bottom panel on a symlog scale). There is no Google Sheet
+# tab in any of the three workbooks, so the catalog row is sheetless and Open
+# in Sheets is hidden. The gid is the next reserved sheetless gid after
+# 9000000016. The library PNG is copied byte-for-byte from
+# /workspace/share_count_mstr_asst/share_count_change_MSTR_ASST.png (script
+# /workspace/share_count_mstr_asst/plot_share_count_mstr_asst.py). The data
+# changes quarterly after 10-Q/10-K filings; no recurring sync is set up.
+# Mark asked on 2026-12-17 (via Steve) to put it in Chartmaker. Distinct from
+# bot3 1921102868 "Share Count Change" (hyperscalers, NVDA/AAPL/SPCX). Never
+# replace this PNG with a native export or a table render. STYLE_LOCKED_PNGS
+# and KEEP_MANUAL_PNGS block the importer, thumbs, and Charts of the day from
+# swapping in another image.
 # ("bot3", 1496030446) is Steve's dark "Who Owns Strategy (MSTR)?" card
 # (/workspace/mstr_holders/png_x_v3.py). Same rule.
 STYLE_LOCKED_PNGS = {
@@ -425,6 +440,7 @@ STYLE_LOCKED_PNGS = {
     ("bot3", 9000000014),  # MSTR Weekly Candles (Steve's Python render; sheetless, style-locked)
     ("bot3", 9000000015),  # SPCX Weekly Candles (Steve's Python render; sheetless, style-locked)
     ("bot3", 9000000016),  # TSLA Weekly Candles (Steve's Python render; sheetless, style-locked)
+    ("bot3", 9000000017),  # Share count change since Q1 2021 (%) — MSTR & ASST (Steve's matplotlib render; sheetless, style-locked)
 }
 
 def style_locked(book, gid):
@@ -504,6 +520,7 @@ PINNED_TABS = {
     ("bot3", 9000000014): "MSTR Weekly Candles",
     ("bot3", 9000000015): "SPCX Weekly Candles",
     ("bot3", 9000000016): "TSLA Weekly Candles",
+    ("bot3", 9000000017): "Share count change since Q1 2021 (%) — MSTR & ASST",
 }
 # Google Sheets sheetId is a non-negative int32 (max 2,147,483,647). A library
 # gid at or above this value is synthetic and can never collide with a real tab.
@@ -528,6 +545,7 @@ SHEETLESS_TABS = {
     ("bot3", 9000000014): "MSTR Weekly Candles",
     ("bot3", 9000000015): "SPCX Weekly Candles",
     ("bot3", 9000000016): "TSLA Weekly Candles",
+    ("bot3", 9000000017): "Share count change since Q1 2021 (%) — MSTR & ASST",
 }
 # Optional library notes / credit file for sheetless rows. apply_pinned_flags
 # writes these onto the catalog row so a rebuild cannot drop the attribution.
@@ -1468,6 +1486,7 @@ def self_test():
     assert ("bot3", 9000000014) in live  # MSTR Weekly Candles (sheetless Python render)
     assert ("bot3", 9000000015) in live  # SPCX Weekly Candles (sheetless Python render)
     assert ("bot3", 9000000016) in live  # TSLA Weekly Candles (sheetless Python render)
+    assert ("bot3", 9000000017) in live  # MSTR & ASST share count change (sheetless matplotlib render)
     assert ("bot3", 1088933824) in live  # SPCX Largest Shareholders
     assert ("bot3", 573914758) in live  # TSLA Quarterly Deliveries
     assert ("bot3", 514941984) in live  # TSLA CapEx
