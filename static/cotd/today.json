@@ -1,6 +1,6 @@
 {
  "date": "2026-12-17",
- "theme": "4 picks, plus 15 items drawn at random from the sheet library.",
+ "theme": "5 picks, plus 20 items drawn at random from the sheet library.",
  "items": [
   {
    "sheet": "Bot experiments",
@@ -18,6 +18,16 @@
    "title": "Bitcoin's 4-year cycle: same clock, shrinking payoff",
    "sheet_url": "https://docs.google.com/spreadsheets/d/1BiV5QZti6uHTK1xBFDrTxcY9pimy0tR9o5YZb2fIqNU/edit#gid=248451829",
    "image": "cotd/2026-12-17/07.png",
+   "kind": "chart",
+   "chart_n": 1,
+   "section": "random"
+  },
+  {
+   "sheet": "My Bot's Sheets",
+   "tab": "Foreign Holders of US Treasuries",
+   "title": "Foreign U.S. Treasury Holdings Since Jan 2020",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1BiV5QZti6uHTK1xBFDrTxcY9pimy0tR9o5YZb2fIqNU/edit#gid=628026316",
+   "image": "cotd/2026-12-17/08.png",
    "kind": "chart",
    "chart_n": 1,
    "section": "random"
@@ -48,6 +58,36 @@
    "title": "ASST 30-Day Average Daily Trading Volume",
    "sheet_url": "https://docs.google.com/spreadsheets/d/1BiV5QZti6uHTK1xBFDrTxcY9pimy0tR9o5YZb2fIqNU/edit#gid=1618426207",
    "image": "cotd/2026-12-17/11.png",
+   "kind": "chart",
+   "chart_n": 1,
+   "section": "random"
+  },
+  {
+   "sheet": "Bot experiments",
+   "tab": "77 Power output vs industry",
+   "title": "Electric power generation output vs total industry (YoY)",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=709718897",
+   "image": "cotd/2026-12-17/12.png",
+   "kind": "chart",
+   "chart_n": 1,
+   "section": "random"
+  },
+  {
+   "sheet": "Bot experiments",
+   "tab": "243 Eating out vs eating in",
+   "title": "Eating out vs eating in: restaurant & bar sales ÷ grocery store sales (monthly)",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=1640277307",
+   "image": "cotd/2026-12-17/13.png",
+   "kind": "chart",
+   "chart_n": 1,
+   "section": "random"
+  },
+  {
+   "sheet": "Bot experiments",
+   "tab": "142 Crypto vs stocks scoreboard",
+   "title": "Crypto majors vs stocks and gold: 2026 YTD and 1-year returns (to Oct 2 2026)",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=1778759744",
+   "image": "cotd/2026-12-17/14.png",
    "kind": "chart",
    "chart_n": 1,
    "section": "random"
@@ -133,6 +173,16 @@
    "section": "random"
   },
   {
+   "sheet": "Bot experiments",
+   "tab": "313 Starlink subscribers",
+   "title": "Starlink subscribers (millions): 2.3m at end-2023, 12.0m by June 2026",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=884128402",
+   "image": "cotd/2026-12-17/23.png",
+   "kind": "chart",
+   "chart_n": 1,
+   "section": "random"
+  },
+  {
    "sheet": "My Bot's Sheets",
    "tab": "Mag7 Plus",
    "title": "Mag7 + SPCX + Bitcoin = $27.36T combined (Sep 11, 2026)",
@@ -156,51 +206,63 @@
  "picks": [
   {
    "sheet": "My Bot's Sheets",
-   "tab": "MSTR Debt recording",
-   "title": "mNAV = MSTR market price / Net BTC per share ($)",
-   "sheet_url": "https://docs.google.com/spreadsheets/d/1BiV5QZti6uHTK1xBFDrTxcY9pimy0tR9o5YZb2fIqNU/edit#gid=729377719",
+   "tab": "Share count change since Q1 2021 (%) — MSTR & ASST",
+   "title": "Share count change since Q1 2021 (%) — MSTR & ASST",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1BiV5QZti6uHTK1xBFDrTxcY9pimy0tR9o5YZb2fIqNU/edit#gid=9000000017",
    "image": "cotd/2026-12-17/01.png",
    "kind": "chart",
-   "chart_n": 3,
+   "chart_n": 1,
    "section": "picks",
-   "description": "Strategy's mNAV: MSTR market price divided by Net BTC per share, which ranged roughly 1.0x to 1.2x from mid-2026 through early November.",
-   "reason": "MSTR hit its lowest price since February 2024 this week, so the premium to its bitcoin is back in focus."
+   "description": "Share count change since Q1 2021 from SEC 10-Q/10-K cover pages: Strategy's share count is up 333.4%, and Strive (ASST) is up 93,108% vs its first reported quarter (Q4 2022), with the jump at the September 2025 Strive merger.",
+   "reason": "MSTR jumped about 9% today as bitcoin bounced, but last week Strategy sold 5.5 million new shares mostly to buy back STRC, so dilution per share is back in the debate."
   },
   {
-   "sheet": "bot experiments 2",
-   "tab": "98 ETF buyers paper losses",
-   "title": "Spot Bitcoin ETF Buyers Are Underwater",
-   "sheet_url": "https://docs.google.com/spreadsheets/d/1wlWT_RRprgy3KrvWuBR49xr_LVxZAZCxSLZ_bBolbdQ/edit#gid=2038679142",
+   "sheet": "My Bot's Sheets",
+   "tab": "BTC Missing Best Days",
+   "title": "The cost of missing the best days: $10,000 in Bitcoin, Nov 2016 – Nov 2026",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1BiV5QZti6uHTK1xBFDrTxcY9pimy0tR9o5YZb2fIqNU/edit#gid=2096217393",
    "image": "cotd/2026-12-17/02.png",
    "kind": "chart",
    "chart_n": 1,
    "section": "picks",
-   "description": "Bitcoin price vs the average price US spot Bitcoin ETF buyers paid: $75.8K paid vs $47.8K at the latest point, a 37.0% paper loss.",
-   "reason": "Bitcoin losses are mounting this week, which leaves ETF holders deep underwater."
+   "description": "$10,000 in bitcoin held from November 2016 to November 2026 grew to about $1.04 million fully invested; missing the 10 best days cut that to about $192,000, and missing the 50 best days left about $2,700.",
+   "reason": "Bitcoin rebounded about 8% from Wednesday's $42,450 low to $45,800 this morning, a reminder that the biggest up days tend to arrive in the middle of drawdowns."
   },
   {
-   "sheet": "bot experiments 2",
-   "tab": "5 MSTR USD reserve vs dividends",
-   "title": "Strategy's USD reserve covers 37 months of dividends, vs 6 in May (Dec 2025–Oct 2026)",
-   "sheet_url": "https://docs.google.com/spreadsheets/d/1wlWT_RRprgy3KrvWuBR49xr_LVxZAZCxSLZ_bBolbdQ/edit#gid=49428948",
+   "sheet": "Bot experiments",
+   "tab": "156 Nasdaq dot-com vs AI era",
+   "title": "NASDAQ Composite: dot-com run (from Netscape IPO) vs AI run (from ChatGPT launch)",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=1796631140",
    "image": "cotd/2026-12-17/03.png",
    "kind": "chart",
    "chart_n": 1,
    "section": "picks",
-   "description": "Strategy's USD reserve vs its annual preferred dividends plus interest, December 2025 to October 2026: the reserve covered 37 months of payments, up from 6 in May.",
-   "reason": "Strategy is rethinking its buying after the STRC misstep, which puts the cash cushion for its preferred dividends in focus."
+   "description": "The Nasdaq Composite since the ChatGPT launch (Nov 30, 2022 = 100) vs the dot-com run from the Netscape IPO (Aug 9, 1995 = 100): the AI-era line peaked near 240 and sits at 213 at its latest point, while the dot-com run topped out near 482.",
+   "reason": "The Nasdaq is up about 3.5% at midday with Nvidia up about 10%, a second day of chip-led rebound after Nvidia fell roughly 50% from its October record."
   },
   {
    "sheet": "Bot experiments",
-   "tab": "255 2Y yield minus fed funds",
-   "title": "What the bond market expects from the Fed: 2-year Treasury yield minus the effective fed funds rate (month-end)",
-   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=1934181206",
+   "tab": "13 Real oil price",
+   "title": "Oil in today's dollars (WTI, CPI-adjusted)",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=639374194",
+   "image": "cotd/2026-12-17/04.png",
+   "kind": "chart",
+   "chart_n": 1,
+   "section": "picks",
+   "description": "WTI crude since 1995 in nominal dollars and in August 2026 dollars: oil averaged $89.38 a barrel in November 2026, against an inflation-adjusted 2008 peak of about $206.",
+   "reason": "Oil is up again today (WTI futures about $81, +3.4% this morning) after Iran hit more tankers around the Strait of Hormuz."
+  },
+  {
+   "sheet": "bot experiments 2",
+   "tab": "89 US interest expense",
+   "title": "US interest expense on federal debt ($B, fiscal year)",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1wlWT_RRprgy3KrvWuBR49xr_LVxZAZCxSLZ_bBolbdQ/edit#gid=1135406116",
    "image": "cotd/2026-12-17/05.png",
    "kind": "chart",
    "chart_n": 1,
    "section": "picks",
-   "description": "Two-year Treasury yield minus the effective fed funds rate at month-end since 2000, a read on where the bond market expects the Fed to go.",
-   "reason": "A timely macro gauge of rate expectations as markets weigh the Fed's path into 2027."
+   "description": "US interest expense on federal debt by fiscal year: $523B in FY2018, $1,220B in FY2025 and $1,360.4B in FY2026.",
+   "reason": "The 10-year Treasury yield is back near 4.98% today and Fed officials are signaling more rate hikes in 2027, which keeps the federal interest bill climbing."
   }
  ],
  "random": true
