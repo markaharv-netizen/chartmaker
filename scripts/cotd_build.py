@@ -1088,6 +1088,12 @@ def self_test():
     assert pick_excluded({"spreadsheetId": bot1, "gid": 1340091746})  # 157 Real chip prices (retired 2026-12-15)
     assert pick_excluded({"spreadsheetId": bot2, "gid": 1652743943})  # 11 MSTR since Jun 29 table (retired 2026-12-15)
     assert pick_excluded({"spreadsheetId": bot1, "gid": 525849373})  # 174 Home listings vs pre-COVID (retired 2026-12-15)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 358971003})  # 155 Software vs semis (retired 2026-12-17)
+    assert pick_excluded({"spreadsheetId": bot2, "gid": 1713824403})  # 55 Capex intensity vs legacy (retired 2026-12-17)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 558277085})  # 332 Capex to depreciation (retired 2026-12-17)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 792488210})  # 165 Used vs new car prices (retired 2026-12-17)
+    assert pick_excluded({"spreadsheetId": bot2, "gid": 1452925484})  # 46 EV revenue mix Q2 2026 (retired 2026-12-17)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 1039927709})  # 188 Tech jobs since ChatGPT (retired 2026-12-17)
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 530554790})  # 75 CoreWeave backlog vs revenue
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 817552047})  # 73 US ETF BTC holdings
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 1793142140})  # 76 Neocloud capex vs revenue
@@ -1095,7 +1101,6 @@ def self_test():
     assert not pick_excluded({"spreadsheetId": bot1, "gid": 1672892616})  # 34 BTC supply inflation
     assert not pick_excluded({"spreadsheetId": bot1, "gid": 1415455632})  # 36 Gold vs real yield
     assert pick_excluded({"spreadsheetId": bot1, "gid": 378380409})  # 74 Real GDP vs GDI (retired 2026-11-18)
-    assert not pick_excluded({"spreadsheetId": bot2, "gid": 1713824403})  # 55 Capex intensity vs legacy
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 82966268})  # 57 EBITDA margin Tesla vs peers
     assert pick_excluded({"spreadsheetId": bot1, "gid": 727565635})  # 125 Junk vs IG spread ratio
     assert pick_excluded({"spreadsheetId": bot1, "gid": 557813776})  # 129 60-40 rolling returns (retired 2026-11-23)
@@ -1128,7 +1133,7 @@ def self_test():
         today_blob = json.dumps(today_doc)
     assert "645072508" in catalog_blob
     assert "645072508" not in today_blob
-    for gid in (530554790, 397488583, 1892662496, 1027111563, 1713824403, 82966268, 1546024641, 134436208):
+    for gid in (530554790, 397488583, 1892662496, 1027111563, 82966268, 1546024641, 134436208):
         assert str(gid) in catalog_blob, gid
     # The published edition moves every day. Check its shape against that date,
     # not against the edition that happened to be current when this test was written.

@@ -1315,6 +1315,12 @@ def self_test():
     assert tab_excluded("bot1", 1340091746)  # 157 Real chip prices (retired 2026-12-15)
     assert tab_excluded("bot2", 1652743943)  # 11 MSTR since Jun 29 table (retired 2026-12-15)
     assert tab_excluded("bot1", 525849373)  # 174 Home listings vs pre-COVID (retired 2026-12-15)
+    assert tab_excluded("bot1", 358971003)  # 155 Software vs semis (retired 2026-12-17)
+    assert tab_excluded("bot2", 1713824403)  # 55 Capex intensity vs legacy (retired 2026-12-17)
+    assert tab_excluded("bot1", 558277085)  # 332 Capex to depreciation (retired 2026-12-17)
+    assert tab_excluded("bot1", 792488210)  # 165 Used vs new car prices (retired 2026-12-17)
+    assert tab_excluded("bot2", 1452925484)  # 46 EV revenue mix Q2 2026 (retired 2026-12-17)
+    assert tab_excluded("bot1", 1039927709)  # 188 Tech jobs since ChatGPT (retired 2026-12-17)
     assert not tab_excluded("bot3", 1828716508)  # Meta Active Users (kept)
     assert not tab_excluded("bot1", 868062827)  # 172 Job openings per jobless (kept)
     assert not tab_excluded("bot1", 1597166284)  # 249 Youth unemployment (kept)
@@ -1404,6 +1410,12 @@ def self_test():
     assert tab_excluded("bot1", 1340091746)  # 157 Real chip prices (retired 2026-12-15)
     assert tab_excluded("bot2", 1652743943)  # 11 MSTR since Jun 29 table (retired 2026-12-15)
     assert tab_excluded("bot1", 525849373)  # 174 Home listings vs pre-COVID (retired 2026-12-15)
+    assert tab_excluded("bot1", 358971003)  # 155 Software vs semis (retired 2026-12-17)
+    assert tab_excluded("bot2", 1713824403)  # 55 Capex intensity vs legacy (retired 2026-12-17)
+    assert tab_excluded("bot1", 558277085)  # 332 Capex to depreciation (retired 2026-12-17)
+    assert tab_excluded("bot1", 792488210)  # 165 Used vs new car prices (retired 2026-12-17)
+    assert tab_excluded("bot2", 1452925484)  # 46 EV revenue mix Q2 2026 (retired 2026-12-17)
+    assert tab_excluded("bot1", 1039927709)  # 188 Tech jobs since ChatGPT (retired 2026-12-17)
     assert tab_excluded("bot1", 1538787023)  # 238 Health care job gains (retired 2026-11-30)
     assert tab_excluded("bot1", 1358538622)  # 208 Depreciation vs revenue (retired 2026-11-30)
     assert tab_excluded("bot2", 640768342)   # 54 Tesla vs legacy stocks 2026 YTD (retired 2026-11-30)
@@ -1415,7 +1427,6 @@ def self_test():
     assert tab_excluded("bot1", 1554167260)  # 335 Price-to-sales vs Cisco (retired 2026-11-24)
     assert not tab_excluded("bot1", 310431964)   # 338 Utility capex boom
     assert not tab_excluded("bot2", 1690294676)  # 6 MSTR vs ASST leverage (kept; CotD card refreshed)
-    assert not tab_excluded("bot2", 1713824403)  # 55 Capex intensity vs legacy
     assert not tab_excluded("bot2", 82966268)    # 57 EBITDA margin Tesla vs peers
     titles = [c for t in tabs for c in t["charts"]]
     assert not any("trailing P/E" in c or "billing location" in c for c in titles)
@@ -1427,7 +1438,6 @@ def self_test():
         assert (book, gid) not in live, (book, gid)
     for gid in (171599627, 397488583, 1892662496):
         assert ("bot1", gid) in live, gid
-    assert ("bot2", 1713824403) in live  # 55 Capex intensity vs legacy
     assert ("bot2", 645072508) in live
     assert ("bot2", 530554790) in live
     assert ("bot2", 817552047) in live  # 73 US ETF BTC holdings
@@ -1541,6 +1551,12 @@ def self_test():
     assert ("bot1", 1340091746) not in live  # 157 Real chip prices (retired 2026-12-15)
     assert ("bot2", 1652743943) not in live  # 11 MSTR since Jun 29 table (retired 2026-12-15)
     assert ("bot1", 525849373) not in live  # 174 Home listings vs pre-COVID (retired 2026-12-15)
+    assert ("bot1", 358971003) not in live  # 155 Software vs semis (retired 2026-12-17)
+    assert ("bot2", 1713824403) not in live  # 55 Capex intensity vs legacy (retired 2026-12-17)
+    assert ("bot1", 558277085) not in live  # 332 Capex to depreciation (retired 2026-12-17)
+    assert ("bot1", 792488210) not in live  # 165 Used vs new car prices (retired 2026-12-17)
+    assert ("bot2", 1452925484) not in live  # 46 EV revenue mix Q2 2026 (retired 2026-12-17)
+    assert ("bot1", 1039927709) not in live  # 188 Tech jobs since ChatGPT (retired 2026-12-17)
     blob = json.dumps(cat)
     assert "09 Real S&P 500" not in blob
     assert "41 VIX term structure" not in blob
@@ -1701,7 +1717,6 @@ def self_test():
         "294 Median home in BTC & gold",
         "296 Stocks vs bonds, 10-yr",
         "160 China vs Mexico vs Taiwan",
-        "55 Capex intensity vs legacy",
         "57 EBITDA margin Tesla vs peers",
         "203 Cloud growth race",
         "34 BTC supply inflation",

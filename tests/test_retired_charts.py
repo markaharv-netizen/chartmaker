@@ -159,6 +159,12 @@ LIBRARY = {
     ("bot1", 1340091746),  # 157 Real chip prices (retired 2026-12-15)
     ("bot2", 1652743943),  # 11 MSTR since Jun 29 table (retired 2026-12-15)
     ("bot1", 525849373),  # 174 Home listings vs pre-COVID (retired 2026-12-15)
+    ("bot1", 358971003),  # 155 Software vs semis (retired 2026-12-17)
+    ("bot2", 1713824403),  # 55 Capex intensity vs legacy (retired 2026-12-17)
+    ("bot1", 558277085),  # 332 Capex to depreciation (retired 2026-12-17)
+    ("bot1", 792488210),  # 165 Used vs new car prices (retired 2026-12-17)
+    ("bot2", 1452925484),  # 46 EV revenue mix Q2 2026 (retired 2026-12-17)
+    ("bot1", 1039927709),  # 188 Tech jobs since ChatGPT (retired 2026-12-17)
 }
 DATED_2026_11_17 = {
     ("bot1", 909478550), ("bot1", 1828414017), ("bot1", 902803117),
