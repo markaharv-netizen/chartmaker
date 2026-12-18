@@ -1094,6 +1094,7 @@ def self_test():
     assert pick_excluded({"spreadsheetId": bot1, "gid": 792488210})  # 165 Used vs new car prices (retired 2026-12-17)
     assert pick_excluded({"spreadsheetId": bot2, "gid": 1452925484})  # 46 EV revenue mix Q2 2026 (retired 2026-12-17)
     assert pick_excluded({"spreadsheetId": bot1, "gid": 1039927709})  # 188 Tech jobs since ChatGPT (retired 2026-12-17)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 131301263})  # 212 Big Tech capex vs buybacks (retired 2026-12-18)
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 530554790})  # 75 CoreWeave backlog vs revenue
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 817552047})  # 73 US ETF BTC holdings
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 1793142140})  # 76 Neocloud capex vs revenue
