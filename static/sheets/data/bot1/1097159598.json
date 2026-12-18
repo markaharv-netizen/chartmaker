@@ -6,7 +6,7 @@
  "gid": 1097159598,
  "n": 1,
  "chartId": 695076699,
- "title": "Real (after-inflation) annualized returns by decade: stocks vs bonds vs gold",
+ "title": "Real (after-inflation) annualized returns by decade: stocks, bonds, gold & Bitcoin",
  "subtitle": "",
  "type": "column",
  "horizontal": false,
@@ -26,7 +26,7 @@
   "2020–25"
  ],
  "x": {
-  "title": "Decade"
+  "title": ""
  },
  "y": [
   {
@@ -94,6 +94,27 @@
     11.27,
     1.63,
     14.58
+   ],
+   "labels": false,
+   "smooth": false,
+   "step": false
+  },
+  {
+   "name": "Bitcoin",
+   "type": "column",
+   "axis": "left",
+   "color": "#F7931A",
+   "data": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    201.16,
+    45.99
    ],
    "labels": false,
    "smooth": false,
