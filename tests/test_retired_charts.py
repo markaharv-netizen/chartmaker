@@ -165,6 +165,7 @@ LIBRARY = {
     ("bot1", 792488210),  # 165 Used vs new car prices (retired 2026-12-17)
     ("bot2", 1452925484),  # 46 EV revenue mix Q2 2026 (retired 2026-12-17)
     ("bot1", 1039927709),  # 188 Tech jobs since ChatGPT (retired 2026-12-17)
+    ("bot1", 602735567),  # 15 Profits share of GDP (retired 2026-12-18)
 }
 DATED_2026_11_17 = {
     ("bot1", 909478550), ("bot1", 1828414017), ("bot1", 902803117),
