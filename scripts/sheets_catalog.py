@@ -425,6 +425,19 @@ EXCLUDED_TABS = retired_charts.library_pairs()
 # replace this PNG with a native export or a table render. STYLE_LOCKED_PNGS
 # and KEEP_MANUAL_PNGS block the importer, thumbs, and Charts of the day from
 # swapping in another image.
+# ("bot3", 9000000018) is "Used Tesla average price (1Y) — CarGurus": Steve's static
+# matplotlib chart of the CarGurus Used Car Price Index daily Tesla series,
+# Dec 15, 2025 to Dec 16, 2026 (latest $33,316, +22.5% YoY vs $27,193 on
+# Dec 16, 2025). There is no Google Sheet tab in any of the three workbooks,
+# so the catalog row is sheetless and Open in Sheets is hidden. The gid is
+# the next reserved sheetless gid after 9000000017. The library PNG
+# (2240x1344) is copied byte-for-byte from
+# /workspace/used_tesla_cargurus/used_tesla_cargurus_yoy.png (script
+# /workspace/used_tesla_cargurus/plot_used_tesla_cargurus.py). No recurring
+# sync is set up. Mark asked on 2026-12-18 (via Steve) to put it in
+# Chartmaker. Never replace this PNG with a native export or a table render.
+# STYLE_LOCKED_PNGS and KEEP_MANUAL_PNGS block the importer, thumbs, and
+# Charts of the day from swapping in another image.
 # ("bot3", 1496030446) is Steve's dark "Who Owns Strategy (MSTR)?" card
 # (/workspace/mstr_holders/png_x_v3.py). Same rule.
 STYLE_LOCKED_PNGS = {
@@ -441,6 +454,7 @@ STYLE_LOCKED_PNGS = {
     ("bot3", 9000000015),  # SPCX Weekly Candles (Steve's Python render; sheetless, style-locked)
     ("bot3", 9000000016),  # TSLA Weekly Candles (Steve's Python render; sheetless, style-locked)
     ("bot3", 9000000017),  # Share count change since Q1 2021 (%) — MSTR & ASST (Steve's matplotlib render; sheetless, style-locked)
+    ("bot3", 9000000018),  # Used Tesla average price (1Y) — CarGurus (Steve's matplotlib render; sheetless, style-locked)
 }
 
 def style_locked(book, gid):
@@ -521,6 +535,7 @@ PINNED_TABS = {
     ("bot3", 9000000015): "SPCX Weekly Candles",
     ("bot3", 9000000016): "TSLA Weekly Candles",
     ("bot3", 9000000017): "Share count change since Q1 2021 (%) — MSTR & ASST",
+    ("bot3", 9000000018): "Used Tesla average price (1Y) — CarGurus",
 }
 # Google Sheets sheetId is a non-negative int32 (max 2,147,483,647). A library
 # gid at or above this value is synthetic and can never collide with a real tab.
@@ -546,6 +561,7 @@ SHEETLESS_TABS = {
     ("bot3", 9000000015): "SPCX Weekly Candles",
     ("bot3", 9000000016): "TSLA Weekly Candles",
     ("bot3", 9000000017): "Share count change since Q1 2021 (%) — MSTR & ASST",
+    ("bot3", 9000000018): "Used Tesla average price (1Y) — CarGurus",
 }
 # Optional library notes / credit file for sheetless rows. apply_pinned_flags
 # writes these onto the catalog row so a rebuild cannot drop the attribution.
@@ -1489,6 +1505,7 @@ def self_test():
     assert ("bot3", 9000000015) in live  # SPCX Weekly Candles (sheetless Python render)
     assert ("bot3", 9000000016) in live  # TSLA Weekly Candles (sheetless Python render)
     assert ("bot3", 9000000017) in live  # MSTR & ASST share count change (sheetless matplotlib render)
+    assert ("bot3", 9000000018) in live  # Used Tesla average price (1Y) CarGurus (sheetless matplotlib render)
     assert ("bot3", 1088933824) in live  # SPCX Largest Shareholders
     assert ("bot3", 573914758) in live  # TSLA Quarterly Deliveries
     assert ("bot3", 514941984) in live  # TSLA CapEx
