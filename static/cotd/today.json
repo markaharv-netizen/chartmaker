@@ -1,6 +1,6 @@
 {
  "date": "2026-12-18",
- "theme": "4 picks, plus 19 items drawn at random from the sheet library.",
+ "theme": "5 picks, plus 20 items drawn at random from the sheet library.",
  "items": [
   {
    "sheet": "Bot experiments",
@@ -163,6 +163,16 @@
    "section": "random"
   },
   {
+   "sheet": "Bot experiments",
+   "tab": "317 SpaceX segment profits",
+   "title": "SpaceX operating income by segment (USD bn): Starlink profits vs AI and rocket losses",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=906159148",
+   "image": "cotd/2026-12-18/22.png",
+   "kind": "chart",
+   "chart_n": 1,
+   "section": "random"
+  },
+  {
    "sheet": "My Bot's Sheets",
    "tab": "M0 by country and Bitcoin",
    "title": "M0 by country and Bitcoin",
@@ -195,52 +205,64 @@
  ],
  "picks": [
   {
-   "sheet": "bot experiments 2",
-   "tab": "84 STRC buybacks share of volume",
-   "title": "Strategy's STRC buybacks as a share of weekly STRC volume",
-   "sheet_url": "https://docs.google.com/spreadsheets/d/1wlWT_RRprgy3KrvWuBR49xr_LVxZAZCxSLZ_bBolbdQ/edit#gid=978808662",
+   "sheet": "Bot experiments",
+   "tab": "94 MSTR BTC holdings & cost",
+   "title": "Strategy: bitcoin held vs its average purchase cost",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=779854179",
    "image": "cotd/2026-12-18/01.png",
    "kind": "chart",
    "chart_n": 1,
    "section": "picks",
-   "description": "Shares Strategy bought back each week as a share of weekly STRC trading volume, Jul 20 to Nov 16, 2026, from Strategy 8-Ks and Nasdaq volume; buybacks ran between 6% and 30% of volume.",
-   "reason": "Strategy just expanded its preferred buyback program and admitted it overissued STRC this year, so the buyback pace is the story."
+   "description": "Strategy's bitcoin holdings (853,000 BTC) against its average purchase cost of about $75,400 per coin and the BTC price, weekly from Aug 2020 to Dec 11, 2026.",
+   "reason": "MSTR jumped 9.6% Thursday off its lowest close since Feb 2024, but with bitcoin near $45,700 the whole stack still sits far below Strategy's $75,400 cost basis."
   },
   {
-   "sheet": "bot experiments 2",
-   "tab": "25 Cybercab registrations",
-   "title": "Tesla Cybercabs on the Texas robotaxi registry: 45 → 319 in 38 days",
-   "sheet_url": "https://docs.google.com/spreadsheets/d/1wlWT_RRprgy3KrvWuBR49xr_LVxZAZCxSLZ_bBolbdQ/edit#gid=1601417155",
+   "sheet": "Bot experiments",
+   "tab": "139 BTC MVRV",
+   "title": "Bitcoin MVRV: market value ÷ realized value (on-chain cost basis)",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=1810990664",
+   "image": "cotd/2026-12-18/02.png",
+   "kind": "chart",
+   "chart_n": 1,
+   "section": "picks",
+   "description": "Bitcoin's MVRV, market cap divided by on-chain realized cap, with the BTC price, weekly since 2019. It read 0.92 on Dec 11 after 0.87 on Dec 4, the first readings below 1 since early 2023.",
+   "reason": "Bitcoin slipped back toward $44,000 this morning after Thursday's bounce, and MVRV under 1 means the average coin is held at a loss, a level last seen at the 2022–23 bottom."
+  },
+  {
+   "sheet": "My Bot's Sheets",
+   "tab": "Nasdaq-100 Forward PE",
+   "title": "Nasdaq-100 Forward P/E Ratio",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1BiV5QZti6uHTK1xBFDrTxcY9pimy0tR9o5YZb2fIqNU/edit#gid=922821390",
    "image": "cotd/2026-12-18/03.png",
    "kind": "chart",
    "chart_n": 1,
    "section": "picks",
-   "description": "Tesla Cybercabs on the Texas DMV robotaxi registry, Aug 31 to Dec 17, 2026, rising from about 45 to over 1,500.",
-   "reason": "Freshly updated through Dec 17, and Tesla led this week's tech rebound."
+   "description": "Nasdaq-100 forward price-to-earnings ratio since mid-2020, at 17.66x on Dec 11 after a low of 16.42x on Nov 20, down from roughly 27x to 28x in late 2025.",
+   "reason": "Nvidia jumped 12% and the Nasdaq-100 4.4% in Thursday's AI rebound rally; this shows how cheap big tech had gotten going into it."
   },
   {
-   "sheet": "Bot experiments",
-   "tab": "284 Bitcoin bear markets",
-   "title": "Bitcoin bear markets compared: decline from each cycle peak, by days since the peak",
-   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=88726790",
+   "sheet": "bot experiments 2",
+   "tab": "99 TSLA per SPCX ratio",
+   "title": "TSLA/SPCX price ratio: SPCX shares per 1 TSLA share",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1wlWT_RRprgy3KrvWuBR49xr_LVxZAZCxSLZ_bBolbdQ/edit#gid=8440843",
    "image": "cotd/2026-12-18/04.png",
    "kind": "chart",
    "chart_n": 1,
    "section": "picks",
-   "description": "Bitcoin's decline from each cycle peak by days since the peak: the 2017, 2021 and Oct 6 2025 ($124,753) peaks compared.",
-   "reason": "Bitcoin is bouncing off its lows this week, and this puts the current drawdown next to past bear markets."
+   "description": "How many SpaceX (SPCX) shares one Tesla share buys, daily since SPCX listed in June 2026, falling to 2.41x on Dec 11 from above 3x in early December.",
+   "reason": "Tesla and SpaceX have reportedly ended merger talks, and the ratio chart marks exactly when the gap between the two stocks started to move."
   },
   {
-   "sheet": "Bot experiments",
-   "tab": "342 S&P 500 P/E",
-   "title": "S&P 500 P/E: trailing vs Shiller CAPE",
-   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=917876394",
+   "sheet": "My Bot's Sheets",
+   "tab": "30 Fixed Mortgage Rate",
+   "title": "30-Year Fixed Mortgage Rate",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1BiV5QZti6uHTK1xBFDrTxcY9pimy0tR9o5YZb2fIqNU/edit#gid=394809130",
    "image": "cotd/2026-12-18/05.png",
    "kind": "chart",
    "chart_n": 1,
    "section": "picks",
-   "description": "S&P 500 trailing P/E vs the Shiller CAPE since 1950; CAPE sits near 40, close to dot-com highs.",
-   "reason": "The S&P 500 rose 3.2% on Thursday, so valuation is back in focus."
+   "description": "Freddie Mac's 30-year fixed mortgage rate, weekly since 1971: 7.15% on Dec 17, 2026, after a 2026 high of 7.40% in October and a low of 5.98% in February.",
+   "reason": "The 10-year Treasury is hovering just under 5% and the Fed is expected to hike again next year after this month's increase, so mortgage rates are stuck above 7%."
   }
  ],
  "random": true
