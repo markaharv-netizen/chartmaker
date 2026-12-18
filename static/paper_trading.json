@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated": "2026-12-17T13:45:47Z",
+  "generated": "2026-12-18T13:41:30Z",
   "note": "Paper book sized by paperWeight on static/price_targets.json. paperWeight is a signed percent of NAV (10 = 10% long, -5 = 5% short, 0 or missing = cash), copied from the sheet column \"Paper weight %\". Gross exposure is capped at 100%. No leverage, no fees. After any price_targets.json update: python3 scripts/paper_trading.py",
   "config": {
     "startingCash": 100000.0,
@@ -964,6 +964,11 @@
       "date": "2026-12-16",
       "nav": 83607.96,
       "spyClose": 696.1500244140625
+    },
+    {
+      "date": "2026-12-17",
+      "nav": 88786.77,
+      "spyClose": 719.1400146484375
     }
   ],
   "spyInceptionOpen": 734.8200073242188,
