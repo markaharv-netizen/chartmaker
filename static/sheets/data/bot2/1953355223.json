@@ -1,54 +1,52 @@
 {
- "version": 1,
- "generated": "2026-12-14T16:05:20Z",
- "supported": true,
- "book": "bot2",
- "gid": 1953355223,
- "n": 1,
- "chartId": 370871256,
- "title": "Bitcoin treasury amplification",
- "subtitle": "",
- "type": "column",
- "horizontal": false,
- "stacked": null,
- "connectNulls": false,
- "legend": true,
- "categories": [
-  "Strive (ASST)",
-  "Strategy (MSTR)",
-  "Metaplanet (3350)",
-  "Smarter Web (SWC)",
-  "Formula: (debt + preferred notional) / (BTC held x BTC price)."
- ],
- "x": {
-  "title": ""
- },
- "y": [
-  {
-   "title": "",
-   "format": "percent",
-   "log": false
-  }
- ],
- "series": [
-  {
-   "name": "Amplification %",
-   "type": "column",
-   "axis": "left",
-   "color": "#F7931A",
-   "data": [
-    100.4389,
-    45.7882,
-    43.3197,
-    13.7464,
-    null
-   ],
-   "labels": false,
-   "smooth": false,
-   "step": false
-  }
- ],
- "source": "bot experiments 2 · 88 BTC treasury amplification",
- "tab": "88 BTC treasury amplification",
- "workbook": "bot experiments 2"
+  "version": 1,
+  "generated": "2026-12-22T17:24:14Z",
+  "supported": true,
+  "book": "bot2",
+  "gid": 1953355223,
+  "n": 1,
+  "chartId": 370871256,
+  "title": "Bitcoin treasury amplification (Dec 22, 2026)",
+  "subtitle": "",
+  "type": "column",
+  "horizontal": false,
+  "stacked": null,
+  "connectNulls": false,
+  "legend": true,
+  "categories": [
+    "Strive (ASST)",
+    "Strategy (MSTR)",
+    "Metaplanet (3350)",
+    "Smarter Web (SWC)"
+  ],
+  "x": {
+    "title": ""
+  },
+  "y": [
+    {
+      "title": "",
+      "format": "percent",
+      "log": false
+    }
+  ],
+  "series": [
+    {
+      "name": "Amplification %",
+      "type": "column",
+      "axis": "left",
+      "color": "#F7931A",
+      "data": [
+        107.05,
+        47.78,
+        45.21,
+        14.34
+      ],
+      "labels": false,
+      "smooth": false,
+      "step": false
+    }
+  ],
+  "source": "Source: SEC/TSE/RNS filings, btctop100.json & Yahoo BTC-USD ($45,095); formula: (debt + pref) \u00f7 BTC value",
+  "tab": "88 BTC treasury amplification",
+  "workbook": "bot experiments 2"
 }
