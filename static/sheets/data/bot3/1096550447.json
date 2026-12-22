@@ -1,56 +1,56 @@
 {
- "version": 1,
- "generated": "2026-12-17T17:51:41Z",
- "supported": true,
- "book": "bot3",
- "gid": 1096550447,
- "n": 1,
- "chartId": 300494551,
- "title": "Sharpe Ratio (12/16/26)",
- "subtitle": "",
- "type": "column",
- "horizontal": false,
- "stacked": null,
- "connectNulls": false,
- "legend": true,
- "categories": [
-  "SATA",
-  "STRC",
-  "STRD",
-  "STRF",
-  "STRK",
-  "SATS"
- ],
- "x": {
-  "title": ""
- },
- "y": [
-  {
-   "title": "",
-   "format": "number",
-   "log": false
-  }
- ],
- "series": [
-  {
-   "name": "Sharpe",
-   "type": "column",
-   "axis": "left",
-   "color": "#F7931A",
-   "data": [
-    -0.5678,
-    0.0623,
-    -0.7206,
-    -0.5507,
-    -0.7784,
-    -3.8647
-   ],
-   "labels": false,
-   "smooth": false,
-   "step": false
-  }
- ],
- "source": "My Bot's Sheets · Pref sharpes",
- "tab": "Pref sharpes",
- "workbook": "My Bot's Sheets"
+  "version": 1,
+  "generated": "2026-12-22T13:42:43Z",
+  "supported": true,
+  "book": "bot3",
+  "gid": 1096550447,
+  "n": 1,
+  "chartId": 300494551,
+  "title": "Sharpe Ratio (12/21/26)",
+  "subtitle": "",
+  "type": "column",
+  "horizontal": false,
+  "stacked": null,
+  "connectNulls": false,
+  "legend": true,
+  "categories": [
+    "SATA",
+    "STRC",
+    "STRD",
+    "STRF",
+    "STRK",
+    "SATS"
+  ],
+  "x": {
+    "title": ""
+  },
+  "y": [
+    {
+      "title": "",
+      "format": "number",
+      "log": false
+    }
+  ],
+  "series": [
+    {
+      "name": "Sharpe",
+      "type": "column",
+      "axis": "left",
+      "color": "#F7931A",
+      "data": [
+        -0.1519,
+        0.3634,
+        -0.2957,
+        -0.2725,
+        -0.4829,
+        -1.7443
+      ],
+      "labels": false,
+      "smooth": false,
+      "step": false
+    }
+  ],
+  "source": "Yahoo Finance adjusted closes, FRED DGS3MO \u00b7 native Python pipeline",
+  "tab": "Pref sharpes",
+  "workbook": "My Bot's Sheets"
 }

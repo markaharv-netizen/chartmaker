@@ -1,68 +1,68 @@
 {
- "version": 1,
- "generated": "2026-12-17T17:51:41Z",
- "supported": true,
- "book": "bot3",
- "gid": 110478647,
- "n": 1,
- "chartId": 1920360918,
- "title": "Volatility by Timeframe",
- "subtitle": "",
- "type": "column",
- "horizontal": false,
- "stacked": null,
- "connectNulls": false,
- "legend": true,
- "categories": [
-  "90D",
-  "30D",
-  "7D",
-  "3D"
- ],
- "x": {
-  "title": ""
- },
- "y": [
-  {
-   "title": "",
-   "format": "percent",
-   "log": false,
-   "min": 0
-  }
- ],
- "series": [
-  {
-   "name": "STRC",
-   "type": "column",
-   "axis": "left",
-   "color": "#3B82F6",
-   "data": [
-    23.255,
-    38.2849,
-    40.5622,
-    38.4277
-   ],
-   "labels": false,
-   "smooth": false,
-   "step": false
+  "version": 1,
+  "generated": "2026-12-22T13:42:44Z",
+  "supported": true,
+  "book": "bot3",
+  "gid": 110478647,
+  "n": 1,
+  "chartId": 1920360918,
+  "title": "Volatility by Timeframe",
+  "subtitle": "",
+  "type": "column",
+  "horizontal": false,
+  "stacked": null,
+  "connectNulls": false,
+  "legend": true,
+  "categories": [
+    "90D",
+    "30D",
+    "7D",
+    "3D"
+  ],
+  "x": {
+    "title": ""
   },
-  {
-   "name": "SATA",
-   "type": "column",
-   "axis": "left",
-   "color": "#A855F7",
-   "data": [
-    29.6258,
-    48.5184,
-    38.4294,
-    31.6076
-   ],
-   "labels": false,
-   "smooth": false,
-   "step": false
-  }
- ],
- "source": "My Bot's Sheets · Prev vol by timeframe",
- "tab": "Prev vol by timeframe",
- "workbook": "My Bot's Sheets"
+  "y": [
+    {
+      "title": "",
+      "format": "percent",
+      "log": false,
+      "min": 0
+    }
+  ],
+  "series": [
+    {
+      "name": "STRC",
+      "type": "column",
+      "axis": "left",
+      "color": "#3B82F6",
+      "data": [
+        25.138,
+        42.1737,
+        42.5815,
+        39.8415
+      ],
+      "labels": false,
+      "smooth": false,
+      "step": false
+    },
+    {
+      "name": "SATA",
+      "type": "column",
+      "axis": "left",
+      "color": "#A855F7",
+      "data": [
+        35.2798,
+        59.1747,
+        72.3277,
+        87.8761
+      ],
+      "labels": false,
+      "smooth": false,
+      "step": false
+    }
+  ],
+  "source": "Yahoo Finance adjusted closes \u00b7 native Python pipeline",
+  "tab": "Prev vol by timeframe",
+  "workbook": "My Bot's Sheets"
 }

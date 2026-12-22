@@ -1,67 +1,67 @@
 {
- "version": 1,
- "generated": "2026-12-14T16:05:20Z",
- "supported": true,
- "book": "bot3",
- "gid": 595234181,
- "n": 1,
- "chartId": 73462098,
- "title": "BTC Holdings as a Percentage of Market Cap",
- "subtitle": "",
- "type": "column",
- "horizontal": false,
- "stacked": null,
- "connectNulls": false,
- "legend": true,
- "categories": [
-  "MARA",
-  "CAN",
-  "ABTC",
-  "FUFU",
-  "CLSK",
-  "RIOT",
-  "KEEL",
-  "HUT",
-  "HIVE",
-  "CORZ",
-  "CIFR"
- ],
- "x": {
-  "title": ""
- },
- "y": [
-  {
-   "title": "% Market Cap",
-   "format": "percent",
-   "log": false,
-   "max": 70
-  }
- ],
- "series": [
-  {
-   "name": "% Market Cap",
-   "type": "column",
-   "axis": "left",
-   "color": "#A78BFA",
-   "data": [
-    38.684,
-    97.9023,
-    92.0955,
-    40.1929,
-    42.1071,
-    1.4624,
-    0,
-    3.5775,
-    2.873,
-    0.0361,
-    0.4538
-   ],
-   "labels": false,
-   "smooth": false,
-   "step": false
-  }
- ],
- "source": "My Bot's Sheets · BTC Miner BTC/market cap",
- "tab": "BTC Miner BTC/market cap",
- "workbook": "My Bot's Sheets"
+  "version": 1,
+  "generated": "2026-12-22T13:42:26Z",
+  "supported": true,
+  "book": "bot3",
+  "gid": 595234181,
+  "n": 1,
+  "chartId": 73462098,
+  "title": "BTC Holdings as a Percentage of Market Cap",
+  "subtitle": "",
+  "type": "column",
+  "horizontal": false,
+  "stacked": null,
+  "connectNulls": false,
+  "legend": true,
+  "categories": [
+    "MARA",
+    "CAN",
+    "ABTC",
+    "FUFU",
+    "CLSK",
+    "RIOT",
+    "KEEL",
+    "HUT",
+    "HIVE",
+    "CORZ",
+    "CIFR"
+  ],
+  "x": {
+    "title": ""
+  },
+  "y": [
+    {
+      "title": "% Market Cap",
+      "format": "percent",
+      "log": false,
+      "max": 70
+    }
+  ],
+  "series": [
+    {
+      "name": "% Market Cap",
+      "type": "column",
+      "axis": "left",
+      "color": "#A78BFA",
+      "data": [
+        51.8713,
+        187.0742,
+        122.3566,
+        50.8549,
+        25.4894,
+        1.6519,
+        0.0,
+        3.8276,
+        2.9332,
+        0.0395,
+        0.4157
+      ],
+      "labels": false,
+      "smooth": false,
+      "step": false
+    }
+  ],
+  "source": "Company filings (BTC held, shares), Yahoo Finance \u00b7 native Python pipeline",
+  "tab": "BTC Miner BTC/market cap",
+  "workbook": "My Bot's Sheets"
 }

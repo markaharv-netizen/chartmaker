@@ -110,4 +110,15 @@ NATIVE_CHARTS = {
     ("bot2", 63526413),    # 71 BTC vs Gold ETF flows (Farside + SPDR GLD/GLDM)
     ("bot2", 35106055),    # 83 Neocloud stocks 2026 return YTD (Yahoo)
     ("bot2", 536596317),   # VIX vs S&P 500 Daily (Yahoo ^GSPC, ^VIX)
+    # Wave 2 Batch 4 — final 9 bot3 twice-monthly tabs (live Yahoo/FRED/BEA/blockchain.com + canonical CSV histories)
+    ("bot3", 194766241),  # Mag 7 (Yahoo adjusted closes, 2026 YTD)
+    ("bot3", 595234181),  # BTC Miner BTC/market cap (canonical BTC held + shares, Yahoo closes, BTC-USD)
+    ("bot3", 1223238712), # Bitcoin 30 Day Mean Hash Rate (canonical history + blockchain.com)
+    ("bot3", 375370705),  # Bitcoin in ETFs (canonical issuer holdings CSV)
+    ("bot3", 1096550447), # Pref sharpes (Yahoo adjusted closes, FRED DGS3MO)
+    ("bot3", 110478647),  # Prev vol by timeframe (Yahoo adjusted closes)
+    ("bot3", 1802341250), # US Trade Balance (canonical BEA history + live BEA FT-900)
+    ("bot3", 248451829),  # Cycle Comparisons (canonical weekly history + Yahoo BTC-USD)
+    ("bot3", 874288811),  # Central Bank Ranking (canonical ranking CSV + BTC-USD, table PNG)
 }
+

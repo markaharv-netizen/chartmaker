@@ -1,166 +1,160 @@
 {
- "version": 1,
- "generated": "2026-12-14T16:05:20Z",
- "supported": true,
- "book": "bot3",
- "gid": 375370705,
- "n": 1,
- "chartId": 811608385,
- "title": "BlackRock's IBIT Dominates Spot Bitcoin ETF Holdings",
- "subtitle": "",
- "type": "line",
- "horizontal": false,
- "stacked": null,
- "connectNulls": false,
- "legend": true,
- "categories": [
-  "2024-03-31",
-  "2024-06-30",
-  "2024-09-30",
-  "2024-12-31",
-  "2025-03-31",
-  "2025-06-30",
-  "2025-09-30",
-  "2025-12-31",
-  "2026-03-31",
-  "2026-06-30",
-  "2026-09-30",
-  "2026-11-17",
-  "Primary source (issuer)"
- ],
- "x": {
-  "title": ""
- },
- "y": [
-  {
-   "title": "",
-   "format": "integer",
-   "log": false
-  }
- ],
- "series": [
-  {
-   "name": "Series 1",
-   "type": "line",
-   "axis": "left",
-   "color": "#4285F4",
-   "data": [
-    252011,
-    306979,
-    366448,
-    551918,
-    576038,
-    696875,
-    770011,
-    770792,
-    783744,
-    734261,
-    801033,
-    783448,
-    null
-   ],
-   "labels": false,
-   "smooth": false,
-   "step": false
+  "version": 1,
+  "generated": "2026-12-22T13:42:42Z",
+  "supported": true,
+  "book": "bot3",
+  "gid": 375370705,
+  "n": 1,
+  "chartId": 811608385,
+  "title": "BlackRock's IBIT Dominates Spot Bitcoin ETF Holdings",
+  "subtitle": "",
+  "type": "line",
+  "horizontal": false,
+  "stacked": null,
+  "connectNulls": false,
+  "legend": true,
+  "categories": [
+    "2024-03-31",
+    "2024-06-30",
+    "2024-09-30",
+    "2024-12-31",
+    "2025-03-31",
+    "2025-06-30",
+    "2025-09-30",
+    "2025-12-31",
+    "2026-03-31",
+    "2026-06-30",
+    "2026-09-30",
+    "2026-12-16"
+  ],
+  "x": {
+    "title": ""
   },
-  {
-   "name": "Series 2",
-   "type": "line",
-   "axis": "left",
-   "color": "#EA4335",
-   "data": [
-    144704,
-    167463,
-    180345,
-    201556,
-    196933,
-    201347,
-    203794,
-    201684,
-    188144,
-    174383,
-    183167,
-    177542,
-    null
-   ],
-   "labels": false,
-   "smooth": false,
-   "step": false
-  },
-  {
-   "name": "Series 3",
-   "type": "line",
-   "axis": "left",
-   "color": "#FBBC04",
-   "data": [
-    335933,
-    275735,
-    221191,
-    205399,
-    193442,
-    185099,
-    176564,
-    165591,
-    154704,
-    138506,
-    126988,
-    123134,
-    null
-   ],
-   "labels": false,
-   "smooth": false,
-   "step": false
-  },
-  {
-   "name": "Series 4",
-   "type": "line",
-   "axis": "left",
-   "color": "#34A853",
-   "data": [
-    null,
-    null,
-    33752,
-    38013,
-    40595,
-    44025,
-    47736,
-    48475,
-    51673,
-    54280,
-    63087,
-    62258,
-    null
-   ],
-   "labels": false,
-   "smooth": false,
-   "step": false
-  },
-  {
-   "name": "Series 5",
-   "type": "line",
-   "axis": "left",
-   "color": "#FF6D01",
-   "data": [
-    104631,
-    115977,
-    129898,
-    128742,
-    117652,
-    119648,
-    122927,
-    111358,
-    111334,
-    108869,
-    116133,
-    108083,
-    null
-   ],
-   "labels": false,
-   "smooth": false,
-   "step": false
-  }
- ],
- "source": "My Bot's Sheets · Bitcoin in ETFs",
- "tab": "Bitcoin in ETFs",
- "workbook": "My Bot's Sheets"
+  "y": [
+    {
+      "title": "",
+      "format": "integer",
+      "log": false
+    }
+  ],
+  "series": [
+    {
+      "name": "BlackRock (IBIT)",
+      "type": "line",
+      "axis": "left",
+      "color": "#4285F4",
+      "data": [
+        252011.0,
+        306979.0,
+        366448.0,
+        551918.0,
+        576038.0,
+        696875.0,
+        770011.0,
+        770792.0,
+        783744.0,
+        734261.0,
+        801033.0,
+        701131.0
+      ],
+      "labels": false,
+      "smooth": false,
+      "step": false
+    },
+    {
+      "name": "Fidelity (FBTC)",
+      "type": "line",
+      "axis": "left",
+      "color": "#EA4335",
+      "data": [
+        144704.0,
+        167463.0,
+        180345.0,
+        201556.0,
+        196933.0,
+        201347.0,
+        203794.0,
+        201684.0,
+        188144.0,
+        174383.0,
+        183167.0,
+        169513.0
+      ],
+      "labels": false,
+      "smooth": false,
+      "step": false
+    },
+    {
+      "name": "Grayscale (GBTC)",
+      "type": "line",
+      "axis": "left",
+      "color": "#FBBC04",
+      "data": [
+        335933.0,
+        275735.0,
+        221191.0,
+        205399.0,
+        193442.0,
+        185099.0,
+        176564.0,
+        165591.0,
+        154704.0,
+        138506.0,
+        126988.0,
+        117852.0
+      ],
+      "labels": false,
+      "smooth": false,
+      "step": false
+    },
+    {
+      "name": "Grayscale Mini (BTC)",
+      "type": "line",
+      "axis": "left",
+      "color": "#34A853",
+      "data": [
+        null,
+        null,
+        33752.0,
+        38013.0,
+        40595.0,
+        44025.0,
+        47736.0,
+        48475.0,
+        51673.0,
+        54280.0,
+        63087.0,
+        60800.0
+      ],
+      "labels": false,
+      "smooth": false,
+      "step": false
+    },
+    {
+      "name": "Everyone Else",
+      "type": "line",
+      "axis": "left",
+      "color": "#FF6D01",
+      "data": [
+        104631.0,
+        115977.0,
+        129898.0,
+        128742.0,
+        117652.0,
+        119648.0,
+        122927.0,
+        111358.0,
+        111334.0,
+        108869.0,
+        116133.0,
+        104753.0
+      ],
+      "labels": false,
+      "smooth": false,
+      "step": false
+    }
+  ],
+  "source": "Spot Bitcoin ETF issuer holdings \u00b7 canonical CSV in git (native Python pipeline)",
+  "tab": "Bitcoin in ETFs",
+  "workbook": "My Bot's Sheets"
 }
