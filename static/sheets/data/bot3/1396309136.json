@@ -1,93 +1,92 @@
 {
- "version": 1,
- "generated": "2026-12-14T16:05:20Z",
- "supported": true,
- "book": "bot3",
- "gid": 1396309136,
- "n": 1,
- "chartId": 1854954100,
- "title": "MSTR vs IBIT Bitcoin holdings",
- "subtitle": "",
- "type": "line",
- "horizontal": false,
- "stacked": null,
- "connectNulls": false,
- "legend": true,
- "categories": [
-  "2024-03-31",
-  "2024-06-30",
-  "2024-09-30",
-  "2024-12-31",
-  "2025-03-31",
-  "2025-06-30",
-  "2025-09-30",
-  "2025-12-31",
-  "2026-03-31",
-  "2026-06-30",
-  "2026-09-30",
-  "2026-12-14"
- ],
- "x": {
-  "title": ""
- },
- "y": [
-  {
-   "title": "",
-   "format": "integer",
-   "log": false,
-   "min": 0.0,
-   "max": 1000000.0
-  }
- ],
- "series": [
-  {
-   "name": "IBIT",
-   "type": "line",
-   "axis": "left",
-   "color": "#4285F4",
-   "data": [
-    252011,
-    306979,
-    366448,
-    551918,
-    576038,
-    696875,
-    770011,
-    770792,
-    783744,
-    734261,
-    803033,
-    711925
-   ],
-   "labels": false,
-   "smooth": false,
-   "step": false
+  "version": 1,
+  "generated": "2026-12-22T12:25:24Z",
+  "supported": true,
+  "book": "bot3",
+  "gid": 1396309136,
+  "n": 1,
+  "chartId": 1854954100,
+  "title": "MSTR vs IBIT Bitcoin holdings",
+  "subtitle": "",
+  "type": "line",
+  "horizontal": false,
+  "stacked": null,
+  "connectNulls": false,
+  "legend": true,
+  "categories": [
+    "2024-03-31",
+    "2024-06-30",
+    "2024-09-30",
+    "2024-12-31",
+    "2025-03-31",
+    "2025-06-30",
+    "2025-09-30",
+    "2025-12-31",
+    "2026-03-31",
+    "2026-06-30",
+    "2026-09-30",
+    "2026-12-14"
+  ],
+  "x": {
+    "title": ""
   },
-  {
-   "name": "MSTR",
-   "type": "line",
-   "axis": "left",
-   "color": "#EA4335",
-   "data": [
-    214278,
-    226331,
-    252220,
-    447470,
-    528185,
-    597325,
-    640031,
-    672500,
-    762099,
-    846000,
-    847666,
-    853000
-   ],
-   "labels": false,
-   "smooth": false,
-   "step": false
-  }
- ],
- "source": "My Bot's Sheets · MSTR vs IBIT",
- "tab": "MSTR vs IBIT",
- "workbook": "My Bot's Sheets"
+  "y": [
+    {
+      "title": "BTC Holdings",
+      "format": "number",
+      "log": false,
+      "min": 0
+    }
+  ],
+  "series": [
+    {
+      "name": "IBIT",
+      "type": "line",
+      "axis": "left",
+      "color": "#2563EB",
+      "data": [
+        252011.0,
+        306979.0,
+        366448.0,
+        551918.0,
+        576038.0,
+        696875.0,
+        770011.0,
+        770792.0,
+        783744.0,
+        734261.0,
+        803033.0,
+        711925.0
+      ],
+      "labels": false,
+      "smooth": false,
+      "step": false
+    },
+    {
+      "name": "MSTR",
+      "type": "line",
+      "axis": "left",
+      "color": "#F7931A",
+      "data": [
+        214278.0,
+        226331.0,
+        252220.0,
+        447470.0,
+        528185.0,
+        597325.0,
+        640031.0,
+        672500.0,
+        762099.0,
+        846000.0,
+        847666.0,
+        853000.0
+      ],
+      "labels": false,
+      "smooth": false,
+      "step": false
+    }
+  ],
+  "source": "Strategy SEC filings & BlackRock IBIT disclosures",
+  "tab": "MSTR vs IBIT",
+  "workbook": "My Bot's Sheets"
 }
