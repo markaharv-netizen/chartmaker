@@ -140,8 +140,8 @@ class WaymoTeslaFleetsTest(unittest.TestCase):
         tabs = [{"book": "bot3", "gid": GID, "chartList": [{"n": 1, "title": CHART}]}]
         self.assertTrue(import_full_pngs.skip_chart_image(tabs, "bot3", GID, 1))
         # Other tabs are unchanged: a listed titled chart is still imported.
-        other = [{"book": "bot3", "gid": 1618426207, "chartList": [{"n": 1, "title": "ASST 30-Day Average Daily Trading Volume"}]}]
-        self.assertFalse(import_full_pngs.skip_chart_image(other, "bot3", 1618426207, 1))
+        other = [{"book": "bot3", "gid": 999999999, "chartList": [{"n": 1, "title": "ASST 30-Day Average Daily Trading Volume"}]}]
+        self.assertFalse(import_full_pngs.skip_chart_image(other, "bot3", 999999999, 1))
 
     def test_sheets_search_finds_the_tab_with_has_a_chart_on_or_off(self):
         with open(os.path.join(ROOT, "static", "index.html"), encoding="utf-8") as fh:

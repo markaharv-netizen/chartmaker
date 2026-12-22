@@ -12,7 +12,7 @@ REPO = os.path.dirname(SCRIPT_DIR)
 if REPO not in sys.path:
     sys.path.insert(0, REPO)
 
-from native_charts import strc_30d_avg_volume, wave1_batch1
+from native_charts import strc_30d_avg_volume, wave1_batch1, wave1_batch2
 
 
 def main() -> None:
@@ -20,6 +20,7 @@ def main() -> None:
     strc_info = strc_30d_avg_volume.run(REPO)
     results.append({"key": "bot2/1333746591", "latest": strc_info["latest_date"], "val": strc_info["latest_avg_30d"], "rows": strc_info["rows"]})
     results.extend(wave1_batch1.run_all(REPO))
+    results.extend(wave1_batch2.run_all(REPO))
     subprocess.run([sys.executable, os.path.join(REPO, "scripts", "chart_dates.py"), "update"], cwd=REPO, check=True)
     subprocess.run([sys.executable, os.path.join(REPO, "scripts", "sheets_data.py"), "--repo", REPO, "--check"], cwd=REPO, check=True)
     print(json.dumps(results, indent=2))
