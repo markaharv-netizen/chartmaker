@@ -1,70 +1,70 @@
 {
- "version": 1,
- "generated": "2026-12-14T16:05:20Z",
- "supported": true,
- "book": "bot3",
- "gid": 19854586,
- "n": 1,
- "chartId": 1562780836,
- "title": "Options open interest as a % of market cap (Dec 4, 2026 close)",
- "subtitle": "",
- "type": "column",
- "horizontal": false,
- "stacked": null,
- "connectNulls": false,
- "legend": true,
- "categories": [
-  "IREN",
-  "FSLR",
-  "WULF",
-  "CRWV",
-  "NBIS",
-  "MSTR",
-  "SNDK",
-  "MARA",
-  "CORZ",
-  "AAOI",
-  "RIOT",
-  "GME",
-  "CIFR"
- ],
- "x": {
-  "title": ""
- },
- "y": [
-  {
-   "title": "OI % of market cap",
-   "format": "percent",
-   "log": false
-  }
- ],
- "series": [
-  {
-   "name": "OI % of market cap",
-   "type": "column",
-   "axis": "left",
-   "color": "#6B707A",
-   "data": [
-    108.7944,
-    82.6894,
-    80.0145,
-    79.4458,
-    71.0078,
-    68.5374,
-    64.0943,
-    55.8969,
-    55.6453,
-    53.2437,
-    47.8766,
-    43.2957,
-    43.1032
-   ],
-   "labels": false,
-   "smooth": false,
-   "step": false
-  }
- ],
- "source": "My Bot's Sheets · Options OI % of Market Cap",
- "tab": "Options OI % of Market Cap",
- "workbook": "My Bot's Sheets"
+  "version": 1,
+  "generated": "2026-12-22T15:42:46Z",
+  "supported": true,
+  "book": "bot3",
+  "gid": 19854586,
+  "n": 1,
+  "chartId": 1562780836,
+  "title": "Options open interest as a % of market cap (Dec 4, 2026 close)",
+  "subtitle": "",
+  "type": "column",
+  "horizontal": false,
+  "stacked": null,
+  "connectNulls": false,
+  "legend": true,
+  "categories": [
+    "IREN",
+    "FSLR",
+    "WULF",
+    "CRWV",
+    "NBIS",
+    "MSTR",
+    "SNDK",
+    "MARA",
+    "CORZ",
+    "AAOI",
+    "RIOT",
+    "GME",
+    "CIFR"
+  ],
+  "x": {
+    "title": ""
+  },
+  "y": [
+    {
+      "title": "OI % of market cap",
+      "format": "percent",
+      "log": false
+    }
+  ],
+  "series": [
+    {
+      "name": "OI % of market cap",
+      "type": "column",
+      "axis": "left",
+      "color": "#6B707A",
+      "data": [
+        108.7944,
+        82.6894,
+        80.0145,
+        79.4458,
+        71.0078,
+        68.5374,
+        64.0943,
+        55.8969,
+        55.6453,
+        53.2437,
+        47.8766,
+        43.2957,
+        43.1032
+      ],
+      "labels": false,
+      "smooth": false,
+      "step": false
+    }
+  ],
+  "source": "Nasdaq option chains + Yahoo Finance market caps \u00b7 native Python pipeline",
+  "tab": "Options OI % of Market Cap",
+  "workbook": "My Bot's Sheets"
 }
