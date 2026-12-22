@@ -196,6 +196,15 @@ KEEP_MANUAL_PNGS = {
     ("bot1", 1097159598),  # 300 Real returns by decade with Bitcoin (capped-bar Python render, 2026-12-18)
 }
 
+try:
+    _REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if _REPO_ROOT not in sys.path:
+        sys.path.insert(0, _REPO_ROOT)
+    from native_charts.registry import NATIVE_CHARTS as _NATIVE_CHARTS
+    KEEP_MANUAL_PNGS = KEEP_MANUAL_PNGS | set(_NATIVE_CHARTS)
+except ImportError:
+    pass
+
 
 # Python-rendered extra items on a tab with native charts (a table next to
 # the charts). sheets_catalog.TAB_EXTRA_ITEMS owns the list; the PNG at

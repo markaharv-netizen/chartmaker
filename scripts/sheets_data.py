@@ -126,6 +126,21 @@ RETIRED_2026_11_18 = retired_charts.pairs_on("2026-11-18")
 def _dated_retired():
     return set(RETIRED_2026_11_17) | set(RETIRED_2026_11_18)
 
+try:
+    if ROOT not in sys.path:
+        sys.path.insert(0, ROOT)
+    from native_charts.registry import NATIVE_CHARTS as _NATIVE_CHARTS
+except ImportError:
+    _NATIVE_CHARTS = set()
+
+
+def tab_native(book, gid):
+    try:
+        return (str(book), int(gid)) in _NATIVE_CHARTS
+    except (TypeError, ValueError):
+        return False
+
+
 def tab_skipped(book, gid):
     """True for a library retirement in config/retired_charts.json."""
     try:
@@ -864,6 +879,9 @@ def convert_bundle(bundle):
                 "supported": False, "book": book, "gid": gid, "excluded": True,
                 "reason": "retired tab", "tab": tab,
             })
+            continue
+        if tab_native(book, gid):
+            warnings.append("native %s %s (%s): left to native_charts pipeline" % (book, gid, tab))
             continue
         ordered = sheets_catalog.charts_sorted(sheet)
         if ordered is None:
