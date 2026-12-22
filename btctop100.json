@@ -6,7 +6,7 @@
   "sheet": "BTCTC Top 100",
   "gid": 73825060,
   "description": "Top 100 corporate bitcoin holdings from the BTCTC Top 100 tab of My Bot's Sheets. USD value is BTC times a live BTC price and is not part of this file.",
-  "fetchedAt": "2026-12-15T00:41:09Z",
+  "fetchedAt": "2026-12-22T16:45:12Z",
   "supply": 21000000,
   "companies": [
     {
@@ -14,26 +14,26 @@
       "name": "Strategy",
       "ticker": "MSTR",
       "country": "US",
-      "change": "+500",
-      "btc": 853500,
-      "asOf": "2026-12-13",
-      "source": "SEC Form 8-K (filed 2026-12-14)",
+      "change": "+1,500",
+      "btc": 855000,
+      "asOf": "2026-12-20",
+      "source": "SEC Form 8-K (filed 2026-12-21)",
       "sourceLabel": "SEC 8-K",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526495265/mstr-20261214.htm",
-      "notes": "Bought 500 BTC Dec 7-13, 2026 (avg ~$47,590)."
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526504333/mstr-20261221.htm",
+      "notes": "Bought 1,500 BTC Dec 14-20, 2026 (avg ~$45,551)."
     },
     {
       "rank": 2,
       "name": "Strive",
       "ticker": "ASST",
       "country": "US",
-      "change": "+100",
-      "btc": 44310,
-      "asOf": "2026-12-11",
-      "source": "SEC Form 8-K (filed 2026-12-14)",
+      "change": "+40",
+      "btc": 44350,
+      "asOf": "2026-12-18",
+      "source": "SEC Form 8-K (filed 2026-12-21)",
       "sourceLabel": "SEC 8-K",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1920406/000162828026078732/asst-20261214.htm",
-      "notes": "Company-stated: 44,310 BTC as of Dec 11, 2026 (bought 768 BTC Dec 5-11, incl. 667.85 bought Dec 5; avg ~$45,620)."
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1920406/000162828026080533/asst-20261221.htm",
+      "notes": "Company-stated: 44,350 BTC as of Dec 18, 2026 (bought 40 BTC Dec 12-18; avg ~$45,541)."
     },
     {
       "rank": 3,
@@ -287,26 +287,26 @@
       "name": "OranjeBTC",
       "ticker": "OBTC3.SA",
       "country": "BR",
-      "change": null,
-      "btc": 3950,
-      "asOf": "2026-09-20",
-      "source": "CVM/B3 Comunicado ao Mercado 'Negociações de Tesouraria' (period 13-20 Sep 2026)",
+      "change": "+2",
+      "btc": 3952,
+      "asOf": "2026-12-06",
+      "source": "CVM/B3 Comunicado ao Mercado 'Negociações de Tesouraria e Outros Assuntos' (period 30 Nov-6 Dec 2026, dated 2026-12-06)",
       "sourceLabel": "CVM filing",
-      "sourceUrl": "https://www.rad.cvm.gov.br/ENETWeb/frmDownloadDocumento.aspx?CodigoInstituicao=1&Tela=ext&descTipo=IPE&numProtocolo=1569751",
-      "notes": null
+      "sourceUrl": "https://www.rad.cvm.gov.br/ENETWeb/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1597311&numSequencia=1122017&numVersao=1",
+      "notes": "Company-stated: total BTC in reserves 3,952.0 BTC (bought 2.0 BTC Nov 30-Dec 6, 2026). Company dashboard purchase history also shows 3,952 after the Dec 6 purchase."
     },
     {
       "rank": 23,
       "name": "Capital B",
       "ticker": "ALCPB.PA",
       "country": "FR",
-      "change": null,
-      "btc": 3561,
-      "asOf": "2026-11-30",
-      "source": "Company press release (cptlb.com), 2026-11-30",
+      "change": "+10",
+      "btc": 3571,
+      "asOf": "2026-12-21",
+      "source": "Company press release (cptlb.com), 2026-12-21",
       "sourceLabel": "Press release",
-      "sourceUrl": "https://cptlb.com/wp-content/uploads/2026/11/RQcR03MBcr/20261130-Capital-B-CP-30-novembre-2026-EN-FINAL.pdf",
-      "notes": "Acquired 7 BTC (EUR 0.43M) via ATM capital increases with TOBAM; group total 3,561 BTC (incl. Capital B Luxembourg SA). Earlier Nov PRs: 3,550 (Nov 10), 3,554 (Nov 17). Missed by earlier runs."
+      "sourceUrl": "https://cptlb.com/wp-content/uploads/2026/12/d6X58nW4Ke/20261221-Capital-B-CP-21-decembre-2026-EN-FINAL.pdf",
+      "notes": "Acquired 3 BTC (EUR 0.18M) via ATM capital increase with TOBAM; group total 3,571 BTC (incl. Capital B Luxembourg SA). Prior PR 12-14: 3,567 BTC (acquired 5 BTC)."
     },
     {
       "rank": 24,
