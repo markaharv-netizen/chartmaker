@@ -1,91 +1,91 @@
 {
- "version": 1,
- "generated": "2026-12-14T16:05:20Z",
- "supported": true,
- "book": "bot1",
- "gid": 1788831373,
- "n": 1,
- "chartId": 619271448,
- "title": "Bitcoin's average return by calendar month (2015–Sep 2026)",
- "subtitle": "",
- "type": "column",
- "horizontal": false,
- "stacked": null,
- "connectNulls": false,
- "legend": true,
- "categories": [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec"
- ],
- "x": {
-  "title": ""
- },
- "y": [
-  {
-   "title": "%",
-   "format": "number",
-   "log": false
-  }
- ],
- "series": [
-  {
-   "name": "Avg monthly return (%)",
-   "type": "column",
-   "axis": "left",
-   "color": "#F7931A",
-   "data": [
-    -1.73,
-    10.59,
-    0.71,
-    10.3,
-    7.66,
-    -0.26,
-    8.85,
-    2.3,
-    -1.19,
-    19.07,
-    6.73,
-    9.72
-   ],
-   "labels": false,
-   "smooth": false,
-   "step": false
+  "version": 1,
+  "generated": "2026-12-22T16:43:38Z",
+  "supported": true,
+  "book": "bot1",
+  "gid": 1788831373,
+  "n": 1,
+  "chartId": 619271448,
+  "title": "Bitcoin's average return by calendar month (2015\u2013Dec 2026)",
+  "subtitle": "",
+  "type": "column",
+  "horizontal": false,
+  "stacked": null,
+  "connectNulls": false,
+  "legend": true,
+  "categories": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec"
+  ],
+  "x": {
+    "title": ""
   },
-  {
-   "name": "Median monthly return (%)",
-   "type": "column",
-   "axis": "left",
-   "color": "#666666",
-   "data": [
-    -3.97,
-    11.79,
-    0.6,
-    10.66,
-    3.13,
-    -1.62,
-    7.72,
-    -6.81,
-    -0.14,
-    14.44,
-    6.57,
-    0.28
-   ],
-   "labels": false,
-   "smooth": false,
-   "step": false
-  }
- ],
- "source": "Bot experiments · 03 BTC by month",
- "tab": "03 BTC by month",
- "workbook": "Bot experiments"
+  "y": [
+    {
+      "title": "%",
+      "format": "number",
+      "log": false
+    }
+  ],
+  "series": [
+    {
+      "name": "Avg monthly return (%)",
+      "type": "column",
+      "axis": "left",
+      "color": "#F7931A",
+      "data": [
+        -1.15,
+        10.19,
+        0.48,
+        10.16,
+        8.08,
+        0.05,
+        8.88,
+        1.95,
+        -1.14,
+        17.07,
+        4.6,
+        6.44
+      ],
+      "labels": false,
+      "smooth": false,
+      "step": false
+    },
+    {
+      "name": "Median monthly return (%)",
+      "type": "column",
+      "axis": "left",
+      "color": "#666666",
+      "data": [
+        -3.46,
+        11.86,
+        -0.16,
+        9.7,
+        3.37,
+        -0.51,
+        8.13,
+        -7.19,
+        -0.24,
+        12.94,
+        -0.33,
+        -3.16
+      ],
+      "labels": false,
+      "smooth": false,
+      "step": false
+    }
+  ],
+  "source": "Source: Yahoo Finance BTC-USD (through 2026-12-22)",
+  "tab": "03 BTC by month",
+  "workbook": "Bot experiments"
 }
