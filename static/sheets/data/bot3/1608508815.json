@@ -1,66 +1,64 @@
 {
- "version": 1,
- "generated": "2026-12-14T16:05:20Z",
- "supported": true,
- "book": "bot3",
- "gid": 1608508815,
- "n": 1,
- "chartId": 355737460,
- "title": "SATA 30-Day Average Volume: Month-over-Month % Change",
- "subtitle": "",
- "type": "column",
- "horizontal": false,
- "stacked": null,
- "connectNulls": false,
- "legend": true,
- "categories": [
-  "November",
-  "October",
-  "September",
-  "August",
-  "July",
-  "June",
-  "May",
-  "April",
-  "March",
-  "February",
-  "January"
- ],
- "x": {
-  "title": ""
- },
- "y": [
-  {
-   "title": "",
-   "format": "percent",
-   "log": false
-  }
- ],
- "series": [
-  {
-   "name": "Series 1",
-   "type": "column",
-   "axis": "left",
-   "color": "#00FFFF",
-   "data": [
-    -34.0078,
-    7.4463,
-    146.3137,
-    -31.7617,
-    -54.9858,
-    97.7781,
-    95.1856,
-    19.015,
-    -7.5186,
-    39.092,
-    91.2057
-   ],
-   "labels": false,
-   "smooth": false,
-   "step": false
-  }
- ],
- "source": "My Bot's Sheets · SATA Volume",
- "tab": "SATA Volume",
- "workbook": "My Bot's Sheets"
+  "version": 1,
+  "generated": "2026-12-22T12:39:50Z",
+  "supported": true,
+  "book": "bot3",
+  "gid": 1608508815,
+  "n": 1,
+  "chartId": 355737460,
+  "title": "SATA 30-Day Average Volume: Month-over-Month % Change",
+  "subtitle": "",
+  "type": "column",
+  "horizontal": false,
+  "stacked": null,
+  "connectNulls": false,
+  "legend": true,
+  "categories": [
+    "Jan '26",
+    "Feb '26",
+    "Mar '26",
+    "Apr '26",
+    "May '26",
+    "Jun '26",
+    "Jul '26",
+    "Aug '26",
+    "Sep '26",
+    "Oct '26",
+    "Nov '26",
+    "Dec '26"
+  ],
+  "x": {
+    "title": ""
+  },
+  "y": [
+    {
+      "title": "MoM Change (%)",
+      "format": "percent",
+      "log": false
+    }
+  ],
+  "series": [
+    {
+      "name": "MoM % Change",
+      "type": "column",
+      "color": "#1D9D59",
+      "data": [
+        88.73,
+        38.14,
+        -8.73,
+        17.93,
+        92.71,
+        97.23,
+        -55.02,
+        -31.81,
+        145.58,
+        7.36,
+        -33.79,
+        -7.24
+      ]
+    }
+  ],
+  "source": "My Bot's Sheets \u00b7 SATA Volume",
+  "tab": "SATA Volume",
+  "workbook": "My Bot's Sheets"
 }

@@ -1,91 +1,83 @@
 {
- "version": 1,
- "generated": "2026-12-14T16:05:20Z",
- "supported": true,
- "book": "bot3",
- "gid": 1770358701,
- "n": 1,
- "chartId": 1597027652,
- "title": "STRC 30-day average trading volume, month over month",
- "subtitle": "",
- "type": "column",
- "horizontal": false,
- "stacked": "stacked",
- "connectNulls": false,
- "legend": true,
- "categories": [
-  "2025-12-31",
-  "2026-01-30",
-  "2026-02-27",
-  "2026-03-31",
-  "2026-04-30",
-  "2026-05-29",
-  "2026-06-30",
-  "2026-07-31",
-  "2026-08-31",
-  "2026-09-30",
-  "2026-10-30",
-  "2026-11-30"
- ],
- "x": {
-  "title": ""
- },
- "y": [
-  {
-   "title": "",
-   "format": "percent",
-   "log": false
-  }
- ],
- "series": [
-  {
-   "name": "Series 1",
-   "type": "column",
-   "axis": "left",
-   "color": "#1D9D59",
-   "data": [
-    null,
-    31.6941,
-    27.4289,
-    70.2087,
-    56.3279,
-    null,
-    16.4487,
-    null,
-    null,
-    15.8789,
-    6.4517,
-    29.0174
-   ],
-   "labels": false,
-   "smooth": false,
-   "step": false
+  "version": 1,
+  "generated": "2026-12-22T12:39:49Z",
+  "supported": true,
+  "book": "bot3",
+  "gid": 1770358701,
+  "n": 1,
+  "chartId": 1597027652,
+  "title": "STRC 30-day average trading volume, month over month",
+  "subtitle": "",
+  "type": "column",
+  "horizontal": false,
+  "stacked": "stacked",
+  "connectNulls": false,
+  "legend": true,
+  "categories": [
+    "2026-01-30",
+    "2026-02-27",
+    "2026-03-31",
+    "2026-04-30",
+    "2026-05-29",
+    "2026-06-30",
+    "2026-07-31",
+    "2026-08-31",
+    "2026-09-30",
+    "2026-10-30",
+    "2026-11-30",
+    "2026-12-21"
+  ],
+  "x": {
+    "title": ""
   },
-  {
-   "name": "Series 2",
-   "type": "column",
-   "axis": "left",
-   "color": "#D54540",
-   "data": [
-    -38.1237,
-    null,
-    null,
-    null,
-    null,
-    -1.3262,
-    null,
-    -38.8388,
-    -41.3414,
-    null,
-    null,
-    null
-   ],
-   "labels": false,
-   "smooth": false,
-   "step": false
-  }
- ],
- "source": "My Bot's Sheets · STRC Volume",
- "tab": "STRC Volume",
- "workbook": "My Bot's Sheets"
+  "y": [
+    {
+      "title": "MoM Change (%)",
+      "format": "percent",
+      "log": false
+    }
+  ],
+  "series": [
+    {
+      "name": "Positive",
+      "type": "column",
+      "color": "#1D9D59",
+      "data": [
+        30.82,
+        27.48,
+        72.18,
+        55.45,
+        null,
+        16.44,
+        null,
+        null,
+        15.73,
+        6.48,
+        29.15,
+        11.94
+      ]
+    },
+    {
+      "name": "Negative",
+      "type": "column",
+      "color": "#D54540",
+      "data": [
+        null,
+        null,
+        null,
+        null,
+        -1.97,
+        null,
+        -38.84,
+        -41.4,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "source": "My Bot's Sheets \u00b7 STRC Volume",
+  "tab": "STRC Volume",
+  "workbook": "My Bot's Sheets"
 }

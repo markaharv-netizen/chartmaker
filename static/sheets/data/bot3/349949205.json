@@ -1,97 +1,89 @@
 {
- "version": 1,
- "generated": "2026-12-14T16:05:20Z",
- "supported": true,
- "book": "bot3",
- "gid": 349949205,
- "n": 1,
- "chartId": 1009526295,
- "title": "Cash and BTC Holdings (billions)",
- "subtitle": "",
- "type": "bar",
- "horizontal": true,
- "stacked": "stacked",
- "connectNulls": false,
- "legend": true,
- "categories": [
-  "Berkshire Hathaway",
-  "Alphabet",
-  "Anthropic",
-  "TSMC",
-  "Amazon",
-  "SpaceX",
-  "Meta",
-  "Microsoft",
-  "Apple",
-  "Nvidia",
-  "Tesla",
-  "Strategy",
-  "American Express",
-  "Oracle"
- ],
- "x": {
-  "title": ""
- },
- "y": [
-  {
-   "title": "",
-   "format": "number",
-   "log": false
-  }
- ],
- "series": [
-  {
-   "name": "Cash",
-   "type": "bar",
-   "axis": "left",
-   "color": "#999999",
-   "data": [
-    372.769,
-    265.098,
-    244.6,
-    126.121,
-    114.226,
-    89.855,
-    82.449,
-    64.509,
-    56.722,
-    53.512,
-    45.447,
-    4.5135,
-    43.203,
-    37.077
-   ],
-   "labels": false,
-   "smooth": false,
-   "step": false
+  "version": 1,
+  "generated": "2026-12-22T12:39:51Z",
+  "supported": true,
+  "book": "bot3",
+  "gid": 349949205,
+  "n": 1,
+  "chartId": 1009526295,
+  "title": "Cash and BTC Holdings (billions)",
+  "subtitle": "",
+  "type": "bar",
+  "horizontal": true,
+  "stacked": "stacked",
+  "connectNulls": false,
+  "legend": true,
+  "categories": [
+    "Berkshire Hathaway",
+    "Alphabet",
+    "Anthropic",
+    "TSMC",
+    "Amazon",
+    "SpaceX",
+    "Meta",
+    "Microsoft",
+    "Apple",
+    "Nvidia",
+    "Tesla",
+    "Strategy",
+    "American Express",
+    "Oracle"
+  ],
+  "x": {
+    "title": ""
   },
-  {
-   "name": "Bitcoin",
-   "type": "bar",
-   "axis": "left",
-   "color": "#FF9900",
-   "data": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0.8793,
-    0,
-    0,
-    0,
-    0,
-    0.5408,
-    40.0851,
-    0,
-    0
-   ],
-   "labels": false,
-   "smooth": false,
-   "step": false
-  }
- ],
- "source": "My Bot's Sheets · Cash on Balance Sheets",
- "tab": "Cash on Balance Sheets",
- "workbook": "My Bot's Sheets"
+  "y": [
+    {
+      "title": "USD Billions",
+      "format": "number",
+      "log": false
+    }
+  ],
+  "series": [
+    {
+      "name": "Cash",
+      "type": "bar",
+      "color": "#94A3B8",
+      "data": [
+        372.769,
+        265.098,
+        244.6,
+        126.121,
+        114.226,
+        89.855,
+        82.449,
+        64.509,
+        56.722,
+        53.512,
+        45.447,
+        4.527,
+        43.203,
+        34.738
+      ]
+    },
+    {
+      "name": "Bitcoin",
+      "type": "bar",
+      "color": "#F7931A",
+      "data": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.849,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.522,
+        38.706,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "source": "My Bot's Sheets \u00b7 Cash on Balance Sheets",
+  "tab": "Cash on Balance Sheets",
+  "workbook": "My Bot's Sheets"
 }

@@ -880,7 +880,7 @@ def convert_bundle(bundle):
                 "reason": "retired tab", "tab": tab,
             })
             continue
-        if tab_native(book, gid):
+        if not sample and tab_native(book, gid):
             warnings.append("native %s %s (%s): left to native_charts pipeline" % (book, gid, tab))
             continue
         ordered = sheets_catalog.charts_sorted(sheet)

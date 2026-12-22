@@ -1,62 +1,58 @@
 {
- "version": 1,
- "generated": "2026-12-14T16:05:20Z",
- "supported": true,
- "book": "bot3",
- "gid": 1757954198,
- "n": 1,
- "chartId": 1259478665,
- "title": "Mag7 + SPCX + Bitcoin = $27.36T combined (Sep 11, 2026)",
- "subtitle": "",
- "type": "bar",
- "horizontal": true,
- "stacked": null,
- "connectNulls": false,
- "legend": true,
- "categories": [
-  "AAPL",
-  "MSFT",
-  "GOOG",
-  "NVDA",
-  "AMZN",
-  "SPCX",
-  "META",
-  "TSLA",
-  "BTC"
- ],
- "x": {
-  "title": "Market Cap ($T)"
- },
- "y": [
-  {
-   "title": "",
-   "format": "number",
-   "log": false
-  }
- ],
- "series": [
-  {
-   "name": "Market Cap ($T)",
-   "type": "bar",
-   "axis": "left",
-   "color": "#F7931A",
-   "data": [
-    5.15,
-    3.54,
-    3.46,
-    3.13,
-    2.81,
-    1.84,
-    1.69,
-    1.44,
-    0.95
-   ],
-   "labels": false,
-   "smooth": false,
-   "step": false
-  }
- ],
- "source": "My Bot's Sheets · Mag7 Plus",
- "tab": "Mag7 Plus",
- "workbook": "My Bot's Sheets"
+  "version": 1,
+  "generated": "2026-12-22T12:39:53Z",
+  "supported": true,
+  "book": "bot3",
+  "gid": 1757954198,
+  "n": 1,
+  "chartId": 1259478665,
+  "title": "Mag7 + SPCX + Bitcoin = $22.98T combined (Dec 22, 2026)",
+  "subtitle": "",
+  "type": "bar",
+  "horizontal": true,
+  "stacked": null,
+  "connectNulls": false,
+  "legend": true,
+  "categories": [
+    "AAPL",
+    "GOOG",
+    "MSFT",
+    "NVDA",
+    "AMZN",
+    "SPCX",
+    "META",
+    "TSLA",
+    "BTC"
+  ],
+  "x": {
+    "title": "Market Cap ($T)"
+  },
+  "y": [
+    {
+      "title": "Market Cap ($T)",
+      "format": "number",
+      "log": false
+    }
+  ],
+  "series": [
+    {
+      "name": "Market Cap ($T)",
+      "type": "bar",
+      "color": "#F7931A",
+      "data": [
+        4.82,
+        3.263,
+        3.186,
+        2.864,
+        2.764,
+        2.03,
+        1.704,
+        1.443,
+        0.905
+      ]
+    }
+  ],
+  "source": "My Bot's Sheets \u00b7 Mag7 Plus",
+  "tab": "Mag7 Plus",
+  "workbook": "My Bot's Sheets"
 }
