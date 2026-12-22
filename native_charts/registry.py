@@ -137,5 +137,22 @@ NATIVE_CHARTS = {
     ("bot1", 2090456245),  # 130 Brent-WTI spread (DCOILBRENTEU, DCOILWTICO)
     ("bot1", 1918411046),  # 137 Real ground beef price (APU0000703112, CPIAUCSL)
     ("bot1", 171599627),   # 160 China vs Mexico vs Taiwan (IMPCH, IMPMX, IMP5830, IMP0004)
+    # Wave 3 Batch 2 — 16 bot1 monthly/quarterly macro tabs (Bot experiments), live FRED
+    ("bot1", 29052839),    # 167 Interest vs defense (A091RC1Q027SBEA, FDEFX)
+    ("bot1", 1226066028),  # 169 Non-mortgage interest (B069RC1, DSPI)
+    ("bot1", 1470936556),  # 171 Money funds vs deposits (MMMFFAQ027S, DPSACBW027SBOG)
+    ("bot1", 868062827),   # 172 Job openings per jobless (JTSJOL, UNEMPLOY)
+    ("bot1", 1133267954),  # 178 Real home prices by country (BIS QUSR/QCAR/QDER628BIS)
+    ("bot1", 719011886),   # 181 Yield curve 10Y-2Y 10Y-3M (DGS10, DGS2, DGS3MO)
+    ("bot1", 714704640),   # 190 Work minutes gas & eggs (GASREGW, APU0000708111, AHETPI)
+    ("bot1", 1324885807),  # 234 Part-time & second jobs (LNS12032194, LNS12026619, CE16OV)
+    ("bot1", 1923977933),  # 235 Long-term unemployment (LNS13025703, UEMPMED)
+    ("bot1", 1212802436),  # 236 Temp jobs lead payrolls (TEMPHELPS, PAYEMS)
+    ("bot1", 1527784059),  # 237 Federal job cuts (CES9091000001, CES9092000001+CES9093000001, USPRIV)
+    ("bot1", 1640277307),  # 243 Eating out vs eating in (RSFSDP, RSGCS)
+    ("bot1", 881312954),   # 244 E-commerce share of retail (ECOMPCTSA)
+    ("bot1", 1597166284),  # 249 Youth unemployment (LNS14024887, UNRATE)
+    ("bot1", 701983699),   # 252 Bank reserves % of GDP (WRESBAL, GDP)
+    ("bot1", 473417358),   # 253 Fed Treasuries vs MBS (TREAST, WSHOMCB)
 }
 
