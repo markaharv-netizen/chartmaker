@@ -1,66 +1,66 @@
 {
- "version": 1,
- "generated": "2026-12-14T16:05:20Z",
- "supported": true,
- "book": "bot1",
- "gid": 370876757,
- "n": 1,
- "chartId": 127391892,
- "title": "How often stocks return X% in a year: S&P 500 annual total returns, 1928–2025",
- "subtitle": "",
- "type": "column",
- "horizontal": false,
- "stacked": null,
- "connectNulls": false,
- "legend": true,
- "categories": [
-  "−60 to −40%",
-  "−40 to −30%",
-  "−30 to −20%",
-  "−20 to −10%",
-  "−10 to 0%",
-  "0 to 10%",
-  "10 to 20%",
-  "20 to 30%",
-  "30 to 40%",
-  "40 to 50%",
-  "50%+"
- ],
- "x": {
-  "title": "Annual total return"
- },
- "y": [
-  {
-   "title": "Number of years",
-   "format": "number",
-   "log": false
-  }
- ],
- "series": [
-  {
-   "name": "Number of years, 1928–2025",
-   "type": "column",
-   "axis": "left",
-   "color": "#1F77B4",
-   "data": [
-    1,
-    2,
-    3,
-    6,
-    14,
-    15,
-    21,
-    18,
-    13,
-    4,
-    1
-   ],
-   "labels": false,
-   "smooth": false,
-   "step": false
-  }
- ],
- "source": "Bot experiments · 282 S&P annual returns spread",
- "tab": "282 S&P annual returns spread",
- "workbook": "Bot experiments"
+  "version": 1,
+  "generated": "2026-12-22T16:54:08Z",
+  "supported": true,
+  "book": "bot1",
+  "gid": 370876757,
+  "n": 1,
+  "chartId": 127391892,
+  "title": "How often stocks return X% in a year: S&P 500 annual total returns, 1928\u20132025",
+  "subtitle": "",
+  "type": "column",
+  "horizontal": false,
+  "stacked": null,
+  "connectNulls": false,
+  "legend": true,
+  "categories": [
+    "\u221260 to \u221240%",
+    "\u221240 to \u221230%",
+    "\u221230 to \u221220%",
+    "\u221220 to \u221210%",
+    "\u221210 to 0%",
+    "0 to 10%",
+    "10 to 20%",
+    "20 to 30%",
+    "30 to 40%",
+    "40 to 50%",
+    "50%+"
+  ],
+  "x": {
+    "title": "Annual total return"
+  },
+  "y": [
+    {
+      "title": "Number of years",
+      "format": "number",
+      "log": false
+    }
+  ],
+  "series": [
+    {
+      "name": "Number of years, 1928\u20132025",
+      "type": "column",
+      "axis": "left",
+      "color": "#1F77B4",
+      "data": [
+        1.0,
+        2.0,
+        3.0,
+        6.0,
+        14.0,
+        15.0,
+        21.0,
+        18.0,
+        13.0,
+        4.0,
+        1.0
+      ],
+      "labels": false,
+      "smooth": false,
+      "step": false
+    }
+  ],
+  "source": "Source: Aswath Damodaran (NYU Stern) S&P 500 annual total returns (1928\u20132025)",
+  "tab": "282 S&P annual returns spread",
+  "workbook": "Bot experiments"
 }

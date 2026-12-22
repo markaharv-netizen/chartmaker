@@ -1,54 +1,54 @@
 {
- "version": 1,
- "generated": "2026-12-14T16:05:20Z",
- "supported": true,
- "book": "bot1",
- "gid": 860374575,
- "n": 1,
- "chartId": 498933446,
- "title": "The cost of missing the best days: $10,000 in the S&P 500, Oct 2006 – Oct 2026 (price only)",
- "subtitle": "",
- "type": "column",
- "horizontal": false,
- "stacked": null,
- "connectNulls": false,
- "legend": true,
- "categories": [
-  "Fully invested",
-  "Missed 10 best days",
-  "Missed 20 best days",
-  "Missed 30 best days",
-  "Missed 50 best days"
- ],
- "x": {
-  "title": "Scenario"
- },
- "y": [
-  {
-   "title": "Ending value (USD)",
-   "format": "integer",
-   "log": false
-  }
- ],
- "series": [
-  {
-   "name": "Value of $10,000 (USD)",
-   "type": "column",
-   "axis": "left",
-   "color": "#1F77B4",
-   "data": [
-    58008,
-    25828,
-    15257,
-    9973,
-    4887
-   ],
-   "labels": false,
-   "smooth": false,
-   "step": false
-  }
- ],
- "source": "Bot experiments · 274 Missing the best days",
- "tab": "274 Missing the best days",
- "workbook": "Bot experiments"
+  "version": 1,
+  "generated": "2026-12-22T16:54:08Z",
+  "supported": true,
+  "book": "bot1",
+  "gid": 860374575,
+  "n": 1,
+  "chartId": 498933446,
+  "title": "The cost of missing the best days: $10,000 in the S&P 500, Dec 2006 \u2013 Dec 2026 (price only)",
+  "subtitle": "",
+  "type": "column",
+  "horizontal": false,
+  "stacked": null,
+  "connectNulls": false,
+  "legend": true,
+  "categories": [
+    "Fully invested",
+    "Missed 10 best days",
+    "Missed 20 best days",
+    "Missed 30 best days",
+    "Missed 50 best days"
+  ],
+  "x": {
+    "title": "Scenario"
+  },
+  "y": [
+    {
+      "title": "Ending value (USD)",
+      "format": "integer",
+      "log": false
+    }
+  ],
+  "series": [
+    {
+      "name": "Value of $10,000 (USD)",
+      "type": "column",
+      "axis": "left",
+      "color": "#1F77B4",
+      "data": [
+        51758.0,
+        23046.0,
+        13614.0,
+        8843.0,
+        4300.0
+      ],
+      "labels": false,
+      "smooth": false,
+      "step": false
+    }
+  ],
+  "source": "Source: Yahoo Finance ^GSPC daily closes (2006-12-22 to 2026-12-22)",
+  "tab": "274 Missing the best days",
+  "workbook": "Bot experiments"
 }
