@@ -1,73 +1,73 @@
 {
- "version": 1,
- "generated": "2026-12-14T16:05:20Z",
- "supported": true,
- "book": "bot2",
- "gid": 35106055,
- "n": 1,
- "chartId": 981062164,
- "title": "Neocloud Stocks: 2026 Return YTD",
- "subtitle": "",
- "type": "column",
- "horizontal": false,
- "stacked": "stacked",
- "connectNulls": false,
- "legend": true,
- "categories": [
-  "Nebius",
-  "TeraWulf",
-  "CoreWeave",
-  "Cipher Mining",
-  "Applied Digital",
-  "IREN"
- ],
- "x": {
-  "title": ""
- },
- "y": [
-  {
-   "title": "",
-   "format": "number",
-   "log": false
-  }
- ],
- "series": [
-  {
-   "name": "Positive",
-   "type": "column",
-   "axis": "left",
-   "color": "#22C55E",
-   "data": [
-    0.0688,
-    null,
-    null,
-    null,
-    null,
-    null
-   ],
-   "labels": false,
-   "smooth": false,
-   "step": false
+  "version": 1,
+  "generated": "2026-12-22T13:31:07Z",
+  "supported": true,
+  "book": "bot2",
+  "gid": 35106055,
+  "n": 1,
+  "chartId": 981062164,
+  "title": "Neocloud Stocks: 2026 Return YTD",
+  "subtitle": "",
+  "type": "column",
+  "horizontal": false,
+  "stacked": "stacked",
+  "connectNulls": false,
+  "legend": true,
+  "categories": [
+    "Nebius",
+    "TeraWulf",
+    "CoreWeave",
+    "Cipher Mining",
+    "Applied Digital",
+    "IREN"
+  ],
+  "x": {
+    "title": ""
   },
-  {
-   "name": "Negative",
-   "type": "column",
-   "axis": "left",
-   "color": "#EF4444",
-   "data": [
-    null,
-    -0.0627,
-    -0.3835,
-    -0.4702,
-    -0.6152,
-    -0.6397
-   ],
-   "labels": false,
-   "smooth": false,
-   "step": false
-  }
- ],
- "source": "bot experiments 2 · 83 Neocloud stocks 2026 return YTD",
- "tab": "83 Neocloud stocks 2026 return YTD",
- "workbook": "bot experiments 2"
+  "y": [
+    {
+      "title": "",
+      "format": "number",
+      "log": false
+    }
+  ],
+  "series": [
+    {
+      "name": "Positive",
+      "type": "column",
+      "axis": "left",
+      "color": "#22C55E",
+      "data": [
+        0.1871,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "labels": false,
+      "smooth": false,
+      "step": false
+    },
+    {
+      "name": "Negative",
+      "type": "column",
+      "axis": "left",
+      "color": "#EF4444",
+      "data": [
+        null,
+        -0.0966,
+        -0.2339,
+        -0.502,
+        -0.5359,
+        -0.6426
+      ],
+      "labels": false,
+      "smooth": false,
+      "step": false
+    }
+  ],
+  "source": "Yahoo Finance daily closes \u00b7 native Python pipeline",
+  "tab": "83 Neocloud stocks 2026 return YTD",
+  "workbook": "bot experiments 2"
 }

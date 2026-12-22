@@ -1,71 +1,63 @@
 {
- "version": 1,
- "generated": "2026-12-14T16:05:20Z",
- "supported": true,
- "book": "bot2",
- "gid": 2117483213,
- "n": 1,
- "chartId": 1123805039,
- "title": "Every EV stock is down in 2026: Tesla −15% is among the best; XPeng −51%, Lucid −64%, Polestar −75% (to Oct 9)",
- "subtitle": "",
- "type": "column",
- "horizontal": false,
- "stacked": null,
- "connectNulls": false,
- "legend": true,
- "categories": [
-  "VinFast",
-  "Tesla",
-  "Li Auto",
-  "Rivian",
-  "BYD (HK)",
-  "NIO",
-  "XPeng",
-  "Lucid",
-  "Polestar",
-  "Chart title: Every EV stock is down in 2026: VinFast −11% is the best; XPeng −56%, Lucid −72%, Polestar −90% (to Dec 11)",
-  "Sources:",
-  "- Yahoo Finance daily closes, Dec 31 2025 vs Dec 11 2026 (split-adjusted; Lucid and Polestar reverse splits are reflected). US listings in USD (TSLA, RIVN, LCID, NIO, XPEV, LI, PSNY, VFS); BYD = 1211.HK in HKD. Price return only",
-  "Built Oct 9 2026 ET, refreshed Dec 14 2026 ET by Grok Bot from the sources above."
- ],
- "x": {
-  "title": ""
- },
- "y": [
-  {
-   "title": "Share price change, 2026 YTD (%)",
-   "format": "number",
-   "log": false,
-   "min": -85.0
-  }
- ],
- "series": [
-  {
-   "name": "Share price change, 2026 YTD (%)",
-   "type": "column",
-   "axis": "left",
-   "color": "#F7931A",
-   "data": [
-    -10.8,
-    -22.4,
-    -32.1,
-    -39.2,
-    -41,
-    -48.4,
-    -56.1,
-    -71.8,
-    -89.7,
-    null,
-    null,
-    null,
-    null
-   ],
-   "labels": false,
-   "smooth": false,
-   "step": false
-  }
- ],
- "source": "bot experiments 2 · 49 EV stocks 2026 YTD",
- "tab": "49 EV stocks 2026 YTD",
- "workbook": "bot experiments 2"
+  "version": 1,
+  "generated": "2026-12-22T13:31:02Z",
+  "supported": true,
+  "book": "bot2",
+  "gid": 2117483213,
+  "n": 1,
+  "chartId": 1123805039,
+  "title": "Every EV stock is down in 2026: VinFast \u22126% is the best; XPeng \u221250%, Lucid \u221270%, Polestar \u221288% (to Dec 21)",
+  "subtitle": "",
+  "type": "column",
+  "horizontal": false,
+  "stacked": null,
+  "connectNulls": false,
+  "legend": true,
+  "categories": [
+    "VinFast",
+    "Tesla",
+    "Li Auto",
+    "Rivian",
+    "BYD (HK)",
+    "NIO",
+    "XPeng",
+    "Lucid",
+    "Polestar"
+  ],
+  "x": {
+    "title": ""
+  },
+  "y": [
+    {
+      "title": "Share price change, 2026 YTD (%)",
+      "format": "number",
+      "log": false,
+      "min": -85.0
+    }
+  ],
+  "series": [
+    {
+      "name": "Share price change, 2026 YTD (%)",
+      "type": "column",
+      "axis": "left",
+      "color": "#F7931A",
+      "data": [
+        -6.3,
+        -12.9,
+        -27.7,
+        -29.7,
+        -40.8,
+        -46.1,
+        -50.3,
+        -70.5,
+        -88.3
+      ],
+      "labels": false,
+      "smooth": false,
+      "step": false
+    }
+  ],
+  "source": "Yahoo Finance daily closes \u00b7 native Python pipeline",
+  "tab": "49 EV stocks 2026 YTD",
+  "workbook": "bot experiments 2"
 }
