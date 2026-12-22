@@ -1,60 +1,60 @@
 {
- "version": 1,
- "generated": "2026-12-14T16:05:20Z",
- "supported": true,
- "book": "bot3",
- "gid": 970035917,
- "n": 1,
- "chartId": 40339378,
- "title": "Buybacks, trailing 12 months ($bn)",
- "subtitle": "",
- "type": "column",
- "horizontal": false,
- "stacked": null,
- "connectNulls": false,
- "legend": true,
- "categories": [
-  "AAPL",
-  "NVDA",
-  "MSFT",
-  "GOOGL",
-  "SPCX",
-  "META",
-  "ORCL",
-  "AMZN"
- ],
- "x": {
-  "title": ""
- },
- "y": [
-  {
-   "title": "",
-   "format": "number",
-   "log": false
-  }
- ],
- "series": [
-  {
-   "name": "TTM buybacks ($B)",
-   "type": "column",
-   "axis": "left",
-   "color": "#F7931A",
-   "data": [
-    86.39,
-    64.981,
-    21,
-    5.899,
-    5.026,
-    0,
-    0,
-    0
-   ],
-   "labels": false,
-   "smooth": false,
-   "step": false
-  }
- ],
- "source": "My Bot's Sheets · Buybacks TTM",
- "tab": "Buybacks TTM",
- "workbook": "My Bot's Sheets"
+  "version": 1,
+  "generated": "2026-12-22T16:31:15Z",
+  "supported": true,
+  "book": "bot3",
+  "gid": 970035917,
+  "n": 1,
+  "chartId": 40339378,
+  "title": "Buybacks, trailing 12 months ($bn)",
+  "subtitle": "",
+  "type": "column",
+  "horizontal": false,
+  "stacked": null,
+  "connectNulls": false,
+  "legend": true,
+  "categories": [
+    "AAPL",
+    "NVDA",
+    "MSFT",
+    "GOOGL",
+    "SPCX",
+    "ORCL",
+    "META",
+    "AMZN"
+  ],
+  "x": {
+    "title": ""
+  },
+  "y": [
+    {
+      "title": "",
+      "format": "number",
+      "log": false
+    }
+  ],
+  "series": [
+    {
+      "name": "TTM buybacks ($B)",
+      "type": "column",
+      "axis": "left",
+      "color": "#F7931A",
+      "data": [
+        86.39,
+        64.98,
+        21.0,
+        5.5,
+        5.03,
+        0.1,
+        0.0,
+        0.0
+      ],
+      "labels": false,
+      "smooth": false,
+      "step": false
+    }
+  ],
+  "source": "Source: SEC EDGAR XBRL 10-K/10-Q filings \u00b7 Updated 2026-12-22",
+  "tab": "Buybacks TTM",
+  "workbook": "My Bot's Sheets"
 }
