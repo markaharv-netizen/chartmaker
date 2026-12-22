@@ -120,5 +120,22 @@ NATIVE_CHARTS = {
     ("bot3", 1802341250), # US Trade Balance (canonical BEA history + live BEA FT-900)
     ("bot3", 248451829),  # Cycle Comparisons (canonical weekly history + Yahoo BTC-USD)
     ("bot3", 874288811),  # Central Bank Ranking (canonical ranking CSV + BTC-USD, table PNG)
+    # Wave 3 Batch 1 — 16 bot1 monthly/quarterly macro tabs (Bot experiments), live FRED
+    ("bot1", 108643996),  # 07 Mortgage payment (MSPUS, MORTGAGE30US; columns + rate line)
+    ("bot1", 1798867607),  # 08 Real home prices (CSUSHPINSA, CPIAUCSL)
+    ("bot1", 639374194),   # 13 Real oil price (DCOILWTICO monthly avg, CPIAUCSL)
+    ("bot1", 347162127),   # 14 Federal interest burden (A091RC1Q027SBEA, W006RC1Q027SBEA, GDP)
+    ("bot1", 868237201),   # 49 CRE loans vs office build (CREACBW027SBOG, TLOFCONS)
+    ("bot1", 1697134713),  # 60 Real retail sales (RSAFS, CPIAUCSL)
+    ("bot1", 543385142),   # 62 Credit card APR vs delinq (TERMCBCCALLNS, DRCCLACBS)
+    ("bot1", 603612019),   # 66 New-home supply vs starts (MSACSR, HOUST1F)
+    ("bot1", 1892662496),  # 68 Trade balance % GDP (BOPGSTB, GDP)
+    ("bot1", 539321674),   # 69 Federal deficit % GDP (MTSDS133FMS, GDP)
+    ("bot1", 1973681990),  # 70 Foreign share of US debt (FDHBFIN, GFDEBTN)
+    ("bot1", 709718897),   # 77 Power output vs industry (IPG2211S, INDPRO)
+    ("bot1", 733691549),   # 80 Productivity vs labor costs (OPHNFB, ULCNFB)
+    ("bot1", 2090456245),  # 130 Brent-WTI spread (DCOILBRENTEU, DCOILWTICO)
+    ("bot1", 1918411046),  # 137 Real ground beef price (APU0000703112, CPIAUCSL)
+    ("bot1", 171599627),   # 160 China vs Mexico vs Taiwan (IMPCH, IMPMX, IMP5830, IMP0004)
 }
 
