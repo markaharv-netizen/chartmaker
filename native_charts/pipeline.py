@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shared minimalist chart renderer, CSV writer, thumbnail builder, and interactive JSON exporter.
+"""Shared minimalist chart renderer, data fetchers, CSV writer, thumbnail builder, and interactive JSON exporter.
 
 Follows Mark Harvey's Chartmaker style rules:
 - Minimalist: title, lines, end labels, tiny source line, NO subtitle.
@@ -14,8 +14,10 @@ import datetime as dt
 import io
 import json
 import os
+import subprocess
+import urllib.request
 from dataclasses import dataclass
-from typing import Callable, Iterable, List, Optional, Sequence
+from typing import Callable, Dict, Iterable, List, Optional, Sequence, Tuple
 
 import matplotlib
 matplotlib.use("Agg")
@@ -36,6 +38,49 @@ class LineSeries:
     color: str = "#8B5CF6"
     end_label_fmt: Optional[Callable[[float], str]] = None
     linewidth: float = 2.8
+    linestyle: str = "-"
+
+
+def fetch_yahoo_daily(symbol: str, range_str: str = "10y") -> Dict[str, dict]:
+    """Fetch daily OHLCV from Yahoo Finance v8 chart API. Returns {YYYY-MM-DD: {c, h, l, v}}."""
+    sym_enc = urllib.parse.quote(symbol, safe="") if hasattr(urllib, "parse") else symbol.replace("^", "%5E").replace("=", "%3D")
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{sym_enc}?range={range_str}&interval=1d"
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        payload = json.load(resp)
+    res = payload["chart"]["result"][0]
+    ts = res["timestamp"]
+    q = res["indicators"]["quote"][0]
+    out: Dict[str, dict] = {}
+    for i, t in enumerate(ts):
+        d = dt.datetime.fromtimestamp(t, tz=dt.timezone.utc).strftime("%Y-%m-%d")
+        c, h, l, v = q["close"][i], q["high"][i], q["low"][i], q["volume"][i]
+        if c is None:
+            continue
+        cf = float(c)
+        out[d] = {
+            "c": cf,
+            "h": float(h) if h is not None else cf,
+            "l": float(l) if l is not None else cf,
+            "v": float(v or 0),
+        }
+    return out
+
+
+def fetch_fred_csv(series_id: str) -> Dict[str, float]:
+    """Fetch a FRED series CSV over IPv4 (avoids IPv6 stalls on fred.stlouisfed.org)."""
+    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
+    r = subprocess.run(
+        ["curl", "-4", "-fsSL", "--max-time", "30", url],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    out: Dict[str, float] = {}
+    for row in csv.reader(io.StringIO(r.stdout)):
+        if len(row) >= 2 and row[0] != "observation_date" and row[1] not in ("", "."):
+            out[row[0]] = float(row[1])
+    return out
 
 
 def write_csv(path: str, headers: Sequence[str], rows: Iterable[Sequence[object]]) -> None:
@@ -57,6 +102,10 @@ def render_minimalist_line_chart(
     y_min: Optional[float] = 0.0,
     y_max: Optional[float] = None,
     x_title: str = "",
+    bg_color: str = "#FFFFFF",
+    hline: Optional[float] = None,
+    annotation: Optional[Tuple[str, str]] = None,  # (YYYY-MM-DD, text)
+    right_pad_frac: float = 0.15,
     figsize: tuple[float, float] = (12.8, 7.2),
     dpi: int = 150,
 ) -> None:
@@ -72,12 +121,13 @@ def render_minimalist_line_chart(
         "axes.linewidth": 1.0,
     })
 
-    fig, ax = plt.subplots(figsize=figsize, dpi=dpi, facecolor="#FFFFFF")
-    ax.set_facecolor("#FFFFFF")
+    fig, ax = plt.subplots(figsize=figsize, dpi=dpi, facecolor=bg_color)
+    ax.set_facecolor(bg_color)
 
     all_dates = []
     all_vals = []
     end_points = []
+    date_to_val = {}
 
     for s in series:
         xs = []
@@ -88,14 +138,19 @@ def render_minimalist_line_chart(
             d_obj = dt.datetime.strptime(d_str, "%Y-%m-%d")
             xs.append(d_obj)
             ys.append(float(v))
+            if not date_to_val or s is series[0]:
+                date_to_val[d_str] = (d_obj, float(v))
         if not xs:
             continue
         all_dates.extend(xs)
         all_vals.extend(ys)
-        ax.plot(xs, ys, color=s.color, linewidth=s.linewidth, solid_capstyle="round", zorder=3)
+        ax.plot(xs, ys, color=s.color, linewidth=s.linewidth, linestyle=s.linestyle, solid_capstyle="round", zorder=3)
         ax.scatter([xs[-1]], [ys[-1]], color=s.color, s=56, zorder=4)
-        label_txt = s.end_label_fmt(ys[-1]) if s.end_label_fmt else f"{ys[-1]:,.0f}"
-        end_points.append((xs[-1], ys[-1], label_txt, s.color))
+        label_txt = s.end_label_fmt(ys[-1]) if s.end_label_fmt else f"{ys[-1]:,.2f}"
+        end_points.append([xs[-1], ys[-1], label_txt, s.color])
+
+    if hline is not None:
+        ax.axhline(hline, color="#9CA3AF", linewidth=1.2, linestyle="--", zorder=2)
 
     # Spines & minimalist horizontal gridlines only
     ax.spines["top"].set_visible(False)
@@ -107,15 +162,17 @@ def render_minimalist_line_chart(
     ax.set_axisbelow(True)
 
     # Title (bold, left-aligned, >= 20pt, NO subtitle)
-    ax.set_title(title, loc="left", fontsize=22, fontweight="bold", color="#111827", pad=22)
+    ax.set_title(title, loc="left", fontsize=21, fontweight="bold", color="#111827", pad=22)
 
     # Y axis
     ax.set_ylabel(y_title, fontsize=16, fontweight="normal", color="#374151", labelpad=14)
     if y_tick_formatter is not None:
         ax.yaxis.set_major_formatter(mticker.FuncFormatter(y_tick_formatter))
-    if y_min is not None or y_max is not None:
-        lo = y_min if y_min is not None else min(all_vals) * 0.95
-        hi = y_max if y_max is not None else max(all_vals) * 1.15
+    if all_vals:
+        lo = y_min if y_min is not None else min(all_vals) - (max(all_vals) - min(all_vals)) * 0.1
+        hi = y_max if y_max is not None else max(all_vals) + (max(all_vals) - min(all_vals)) * 0.14
+        if lo == hi:
+            hi = lo + 1.0
         ax.set_ylim(lo, hi)
 
     # X axis (no time-label title)
@@ -124,36 +181,77 @@ def render_minimalist_line_chart(
     if all_dates:
         min_d, max_d = min(all_dates), max(all_dates)
         span_days = max(1, (max_d - min_d).days)
-        pad_right = dt.timedelta(days=max(14, int(span_days * 0.14)))
-        pad_left = dt.timedelta(days=max(5, int(span_days * 0.02)))
+        pad_right = dt.timedelta(days=max(14, int(span_days * right_pad_frac)))
+        pad_left = dt.timedelta(days=max(3, int(span_days * 0.02)))
         ax.set_xlim(min_d - pad_left, max_d + pad_right)
-        ax.xaxis.set_major_locator(mdates.MonthLocator(interval=3))
-        ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
+        if span_days > 365 * 15:
+            ax.xaxis.set_major_locator(mdates.YearLocator(10))
+            ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
+        elif span_days > 365 * 5:
+            ax.xaxis.set_major_locator(mdates.YearLocator(2))
+            ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
+        elif span_days > 365 * 2:
+            ax.xaxis.set_major_locator(mdates.YearLocator(1))
+            ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
+        elif span_days > 240:
+            ax.xaxis.set_major_locator(mdates.MonthLocator(interval=3))
+            ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
+        else:
+            ax.xaxis.set_major_locator(mdates.MonthLocator(interval=1))
+            ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
 
     # All tick labels >= 15pt
     ax.tick_params(axis="both", labelsize=15, colors="#374151", length=0, pad=8)
     ax.tick_params(axis="x", length=4, color="#9CA3AF")
 
-    # End labels (>= 15pt, bold, right of last point)
-    for x_end, y_end, txt, col in end_points:
+    # Optional annotation on primary series
+    if annotation and annotation[0] in date_to_val:
+        ax_d, ax_v = date_to_val[annotation[0]]
+        ax.axvline(ax_d, color="#6B7280", linewidth=1.2, linestyle=":", zorder=2)
+        ylo, yhi = ax.get_ylim()
         ax.annotate(
-            txt,
-            xy=(x_end, y_end),
-            xytext=(10, 0),
+            annotation[1],
+            xy=(ax_d, ax_v),
+            xytext=(-12, 28 if ax_v < (ylo + yhi) * 0.7 else -32),
             textcoords="offset points",
+            ha="right",
             va="center",
-            ha="left",
-            fontsize=16,
+            fontsize=15,
             fontweight="bold",
-            color=col,
-            zorder=5,
+            color="#374151",
+            arrowprops={"arrowstyle": "->", "color": "#6B7280", "lw": 1.2},
+            zorder=6,
         )
 
-    # Source line (bottom-left, understated gray, still >= 15pt per Mark's font-size floor)
+    # End labels (>= 15pt, bold, right of last point, de-overlapped vertically if multi-series)
+    if end_points:
+        ylo, yhi = ax.get_ylim()
+        min_gap = (yhi - ylo) * 0.065
+        end_points.sort(key=lambda p: p[1])
+        placed_y = []
+        for idx, (x_end, y_end, txt, col) in enumerate(end_points):
+            y_pos = y_end
+            if placed_y and y_pos - placed_y[-1] < min_gap:
+                y_pos = placed_y[-1] + min_gap
+            placed_y.append(y_pos)
+            ax.annotate(
+                txt,
+                xy=(x_end, y_pos),
+                xytext=(10, 0),
+                textcoords="offset points",
+                va="center",
+                ha="left",
+                fontsize=15,
+                fontweight="bold",
+                color=col,
+                zorder=5,
+            )
+
+    # Source line (bottom-left, understated gray, >= 15pt per Mark's font-size floor)
     fig.text(0.06, 0.03, source_line, fontsize=15, color="#6B7280", ha="left", va="bottom")
 
     fig.subplots_adjust(left=0.11, right=0.96, top=0.88, bottom=0.15)
-    fig.savefig(out_png, dpi=dpi, facecolor="#FFFFFF")
+    fig.savefig(out_png, dpi=dpi, facecolor=bg_color)
     plt.close(fig)
 
 
@@ -231,7 +329,6 @@ def write_interactive_json(
         json.dump(doc, f, indent=2)
         f.write("\n")
 
-    # Ensure index.json contains/updates this entry
     index_path = os.path.join(repo, "static", "sheets", "data", "index.json")
     if os.path.isfile(index_path):
         with open(index_path, encoding="utf-8") as f:

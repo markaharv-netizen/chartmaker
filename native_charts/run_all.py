@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+"""Unified runner for all migrated native Python charts in Chartmaker."""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(SCRIPT_DIR)
+if REPO not in sys.path:
+    sys.path.insert(0, REPO)
+
+from native_charts import strc_30d_avg_volume, wave1_batch1
+
+
+def main() -> None:
+    results = []
+    strc_info = strc_30d_avg_volume.run(REPO)
+    results.append({"key": "bot2/1333746591", "latest": strc_info["latest_date"], "val": strc_info["latest_avg_30d"], "rows": strc_info["rows"]})
+    results.extend(wave1_batch1.run_all(REPO))
+    subprocess.run([sys.executable, os.path.join(REPO, "scripts", "chart_dates.py"), "update"], cwd=REPO, check=True)
+    subprocess.run([sys.executable, os.path.join(REPO, "scripts", "sheets_data.py"), "--repo", REPO, "--check"], cwd=REPO, check=True)
+    print(json.dumps(results, indent=2))
+
+
+if __name__ == "__main__":
+    main()
