@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated": "2026-12-22T13:43:58Z",
+  "generated": "2026-12-23T13:40:56Z",
   "note": "Paper book sized by paperWeight on static/price_targets.json. paperWeight is a signed percent of NAV (10 = 10% long, -5 = 5% short, 0 or missing = cash), copied from the sheet column \"Paper weight %\". Gross exposure is capped at 100%. No leverage, no fees. After any price_targets.json update: python3 scripts/paper_trading.py",
   "config": {
     "startingCash": 100000.0,
@@ -105,8 +105,8 @@
       "entryPrice": 679.0455469171454,
       "entryDate": "2026-11-06",
       "realized": 1426.81,
-      "weight": 12.0,
-      "weightRequested": 12.0
+      "weight": 16.0,
+      "weightRequested": 16.0
     },
     {
       "ticker": "META",
@@ -221,7 +221,28 @@
     "AGLT": 0.0,
     "ANT": 0.0
   },
-  "pending": null,
+  "pending": {
+    "executeOn": "2026-12-23",
+    "detected": "2026-12-23",
+    "detectedAt": "2026-12-23T08:40:55-05:00",
+    "weights": {
+      "SPCX": 0.0,
+      "TSLA": 0.0,
+      "MSTR": 16.0,
+      "NVDA": 20.0,
+      "CRWV": 0.0,
+      "MU": 16.0,
+      "META": 0.0,
+      "RKLB": -7.0,
+      "ASTS": 0.0,
+      "ASST": 0.0,
+      "MSFT": 20.0,
+      "GOOG": 20.0,
+      "AGLT": 0.0,
+      "ANT": 0.0
+    },
+    "reason": "weight"
+  },
   "trades": [
     {
       "id": 1,
@@ -979,12 +1000,17 @@
       "date": "2026-12-21",
       "nav": 89329.5,
       "spyClose": 731.47998046875
+    },
+    {
+      "date": "2026-12-22",
+      "nav": 89478.4,
+      "spyClose": 728.7
     }
   ],
   "spyInceptionOpen": 734.8200073242188,
   "gross": {
-    "requested": 95.0,
-    "effective": 95.0,
+    "requested": 99.0,
+    "effective": 99.0,
     "scaled": false,
     "scale": 1.0,
     "cap": 100.0,
