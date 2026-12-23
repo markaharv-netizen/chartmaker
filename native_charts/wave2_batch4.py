@@ -604,15 +604,13 @@ def run_bot3_248451829(repo: str, cache: dict) -> dict:
     cur_last = max(d for d, v in zip(days, cyc["2024"]) if v is not None)
     cur_date = HALVINGS["2024"] + dt.timedelta(days=cur_last)
     _title(ax, fig, "Bitcoin's 4-year cycle")
-    fig.text(0.06, 0.025,
-             f"Source: Bitcoin daily closes (Yahoo Finance), price ÷ halving-day price, weekly; 2024 cycle through {_short_day(cur_date.isoformat())}",
-             fontsize=15, color="#6B7280", ha="left", va="bottom")
-    fig.subplots_adjust(left=0.10, right=0.97, top=0.88, bottom=0.17)
+    # Bottom source line removed at Mark's request (2026-12-23); bottom margin tightened to match.
+    fig.subplots_adjust(left=0.10, right=0.97, top=0.88, bottom=0.12)
     fig.savefig(_full_png(repo, gid), dpi=150, facecolor="#FFFFFF")
     plt.close(fig)
     _thumb(repo, gid)
     _update_json(repo, gid, [str(d) for d in days], [_r(cyc[k], 4) for k in HALVINGS],
-                 "Bitcoin daily closes, halving-day base · native Python pipeline")
+                 "")  # no source footer, matching the PNG (Mark, 2026-12-23)
     i_last = days.index(cur_last)
     return {"key": f"{BOOK}/{gid}", "tab": "Cycle Comparisons", "latest": cur_date.isoformat(),
             "val": f"day {cur_last}: 2024 cycle {cyc['2024'][i_last]:.3f}x; 2020 cycle {cyc['2020'][i_last]:.3f}x; 2016 cycle {cyc['2016'][i_last]:.3f}x",
