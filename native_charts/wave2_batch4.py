@@ -603,7 +603,7 @@ def run_bot3_248451829(repo: str, cache: dict) -> dict:
                     ha="left", fontsize=15, fontweight="bold", color=e[3])
     cur_last = max(d for d, v in zip(days, cyc["2024"]) if v is not None)
     cur_date = HALVINGS["2024"] + dt.timedelta(days=cur_last)
-    _title(ax, fig, "Bitcoin's 4-year cycle: same clock, shrinking payoff")
+    _title(ax, fig, "Bitcoin's 4-year cycle")
     fig.text(0.06, 0.025,
              f"Source: Bitcoin daily closes (Yahoo Finance), price ÷ halving-day price, weekly; 2024 cycle through {_short_day(cur_date.isoformat())}",
              fontsize=15, color="#6B7280", ha="left", va="bottom")
