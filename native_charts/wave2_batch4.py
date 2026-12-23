@@ -573,6 +573,24 @@ def run_bot3_248451829(repo: str, cache: dict) -> dict:
         nd += 7
     if added:
         mode = f"canonical weekly history CSV + live Yahoo BTC-USD ({added} new weekly points)"
+    # Append the latest live point (Mark, 2026-12-23: chart must reach today's BTC-USD price,
+    # not stop at the last completed weekly day). Today's in-progress UTC daily bar carries
+    # Yahoo's latest price; fall back to the last completed UTC day if it is missing.
+    today_utc = dt.datetime.now(dt.timezone.utc).date()
+    live_day = today_utc if px.get(today_utc.isoformat()) else last_done
+    live_nd = (live_day - HALVINGS["2024"]).days
+    if live_nd > days[-1]:
+        live_vals = {}
+        for k, h in HALVINGS.items():
+            d = h + dt.timedelta(days=live_nd)
+            base = px.get(h.isoformat())
+            p = px.get(live_day.isoformat()) if k == "2024" else px.get(d.isoformat())
+            live_vals[k] = p / base if (p and base) else None
+        if live_vals["2024"] is not None:
+            days.append(live_nd)
+            for k in HALVINGS:
+                cyc[k].append(live_vals[k])
+            mode += f" + latest live BTC-USD point (day {live_nd}, {live_day.isoformat()})"
     write_csv(_csv_path(repo, f"{gid}.csv"), ["days_since_halving", "cycle_2016_x", "cycle_2020_x", "cycle_2024_x"],
               [[d] + [_f(cyc[k][i], 4) for k in HALVINGS] for i, d in enumerate(days)])
     fig, ax = plt.subplots(figsize=(12.8, 7.2), dpi=150, facecolor="#FFFFFF")
