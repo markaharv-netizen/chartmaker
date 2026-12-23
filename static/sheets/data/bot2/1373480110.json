@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generated": "2026-12-22T17:24:16Z",
+  "generated": "2026-12-23T12:14:13Z",
   "supported": true,
   "book": "bot2",
   "gid": 1373480110,
   "n": 1,
   "chartId": 1863416123,
-  "title": "VIX (17.9) vs S&P 500 (7,285), trailing 10 years",
+  "title": "VIX (17.0) vs S&P 500 (7,349), trailing 10 years",
   "subtitle": "",
   "type": "line",
   "horizontal": false,
@@ -536,7 +536,7 @@
     "2026-12-04",
     "2026-12-11",
     "2026-12-18",
-    "2026-12-22"
+    "2026-12-21"
   ],
   "x": {
     "title": ""
@@ -1082,7 +1082,7 @@
         7297.07,
         7066.17,
         7301.33,
-        7284.63
+        7349.16
       ],
       "labels": false,
       "smooth": false,
@@ -1616,14 +1616,14 @@
         21.67,
         23.25,
         17.39,
-        17.85
+        17.0
       ],
       "labels": false,
       "smooth": false,
       "step": false
     }
   ],
-  "source": "Source: Yahoo Finance (^GSPC & ^VIX weekly closes, through 2026-12-22)",
+  "source": "Source: Yahoo Finance (^GSPC & ^VIX weekly closes, through 2026-12-21)",
   "tab": "VIX vs S&P 500",
   "workbook": "bot experiments 2"
 }
