@@ -972,7 +972,7 @@ def self_test():
     assert pick_excluded({"spreadsheetId": bot1, "gid": 1708270675})  # 218 AI stocks price-to-sales (retired 2026-11-21)
     assert pick_excluded({"spreadsheetId": bot1, "gid": 995219650})  # 248 Low-hire, low-fire (retired 2026-11-21)
     assert pick_excluded({"spreadsheetId": bot1, "gid": 1173797512})  # 333 Big Tech net PP&E (retired 2026-11-21)
-    assert not pick_excluded({"spreadsheetId": bot1, "gid": 733691549})  # 80 Productivity vs labor costs (kept)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 733691549})  # 80 Productivity vs labor costs (retired 2026-12-23)
     assert not pick_excluded({"spreadsheetId": bot1, "gid": 1798867607})  # 08 Real home prices (kept)
     assert not pick_excluded({"spreadsheetId": bot1, "gid": 639374194})  # 13 Real oil price (kept)
     assert not pick_excluded({"spreadsheetId": bot1, "gid": 1220281045})  # 192 S&P 10-yr real returns (kept)
@@ -1095,6 +1095,10 @@ def self_test():
     assert pick_excluded({"spreadsheetId": bot2, "gid": 1452925484})  # 46 EV revenue mix Q2 2026 (retired 2026-12-17)
     assert pick_excluded({"spreadsheetId": bot1, "gid": 1039927709})  # 188 Tech jobs since ChatGPT (retired 2026-12-17)
     assert pick_excluded({"spreadsheetId": bot1, "gid": 131301263})  # 212 Big Tech capex vs buybacks (retired 2026-12-18)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 1697134713})  # 60 Real retail sales (retired 2026-12-23)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 792345439})  # 267 LNG export boom (retired 2026-12-23)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 868237201})  # 49 CRE loans vs office build (retired 2026-12-23)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 733691549})  # 80 Productivity vs labor costs (retired 2026-12-23)
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 530554790})  # 75 CoreWeave backlog vs revenue
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 817552047})  # 73 US ETF BTC holdings
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 1793142140})  # 76 Neocloud capex vs revenue

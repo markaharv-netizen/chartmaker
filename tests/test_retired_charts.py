@@ -167,6 +167,10 @@ LIBRARY = {
     ("bot1", 1039927709),  # 188 Tech jobs since ChatGPT (retired 2026-12-17)
     ("bot1", 602735567),  # 15 Profits share of GDP (retired 2026-12-18)
     ("bot1", 131301263),  # 212 Big Tech capex vs buybacks (retired 2026-12-18)
+    ("bot1", 1697134713),  # 60 Real retail sales (retired 2026-12-23)
+    ("bot1", 792345439),  # 267 LNG export boom (retired 2026-12-23)
+    ("bot1", 868237201),  # 49 CRE loans vs office build (retired 2026-12-23)
+    ("bot1", 733691549),  # 80 Productivity vs labor costs (retired 2026-12-23)
 }
 DATED_2026_11_17 = {
     ("bot1", 909478550), ("bot1", 1828414017), ("bot1", 902803117),

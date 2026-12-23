@@ -8,9 +8,9 @@ minimalist full PNG (static/sheets/full/bot1/<gid>.png) + thumbnail, and refresh
 JSON (static/sheets/data/bot1/<gid>.json) keeping chartId / series names / colours / axes.
 
 Tabs: 07 Mortgage payment, 08 Real home prices, 13 Real oil price, 14 Federal interest burden,
-49 CRE loans vs office build, 60 Real retail sales, 62 Credit card APR vs delinq,
+62 Credit card APR vs delinq,
 66 New-home supply vs starts, 68 Trade balance % GDP, 69 Federal deficit % GDP,
-70 Foreign share of US debt, 77 Power output vs industry, 80 Productivity vs labor costs,
+70 Foreign share of US debt, 77 Power output vs industry,
 130 Brent-WTI spread, 137 Real ground beef price, 160 China vs Mexico vs Taiwan.
 
 Month/quarter keys are the first day of the period (YYYY-MM-01), as on the original tabs.
@@ -370,50 +370,6 @@ def run_bot1_347162127(repo: str, cache: dict) -> dict:
             "val": "%.1f%% of receipts / %.2f%% of GDP" % (a[-1], b[-1]), "rows": len(dates), "mode": "live FRED"}
 
 
-def run_bot1_868237201(repo: str, cache: dict) -> dict:
-    """49 CRE loans vs office build: monthly avg of weekly H.8 CRE loans YoY; office construction YoY."""
-    gid = 868237201
-    cre = _monthly_avg(_fred(cache, "CREACBW027SBOG"))
-    off = _fred(cache, "TLOFCONS")
-    end = min(max(m for m in cre if _yoy(cre, m) is not None), max(m for m in off if _yoy(off, m) is not None))
-    dates = [d for d in _span("2005-06-01", end) if _yoy(cre, d) is not None and _yoy(off, d) is not None]
-    a = [_yoy(cre, d) for d in dates]
-    b = [_yoy(off, d) for d in dates]
-    csvp, png = _paths(repo, gid)
-    write_csv(csvp, ["month", "bank_cre_loans_monthly_avg_bn", "office_construction_musd_saar",
-                     "bank_cre_loans_yoy_pct", "office_construction_yoy_pct"],
-              [[d, "%.4f" % cre[d], "%.0f" % off[d], "%.2f" % x, "%.2f" % y] for d, x, y in zip(dates, a, b)])
-    render_chart(png, "Commercial real estate: bank CRE lending vs office construction (YoY)", "% YoY",
-                 [_S("Bank CRE loans YoY (%)", dates, a, "#1F77B4", lambda v: "CRE loans %+.1f%%" % v),
-                  _S("Office construction spending YoY (%)", dates, b, "#D62728", lambda v: "Office %+.1f%%" % v)],
-                 "Source: FRED (CREACBW027SBOG monthly avg of weekly, TLOFCONS), YoY, through %s" % _mlabel(dates[-1]),
-                 left_fmt=lambda v: "%.0f%%" % v, hline=0.0)
-    _save_outputs(repo, gid, png, "FRED CREACBW027SBOG, TLOFCONS · native Python pipeline", dates, [_r(a, 2), _r(b, 2)])
-    return {"key": "bot1/%d" % gid, "tab": "49 CRE loans vs office build", "latest": dates[-1],
-            "val": "CRE loans %+.1f%% / office %+.1f%%" % (a[-1], b[-1]), "rows": len(dates), "mode": "live FRED"}
-
-
-def run_bot1_1697134713(repo: str, cache: dict) -> dict:
-    """60 Real retail sales: RSAFS YoY nominal and CPI-deflated real."""
-    gid = 1697134713
-    rs = _fred(cache, "RSAFS"); cpi = _fred(cache, "CPIAUCSL")
-    real_s = {d: rs[d] / cpi[d] for d in rs if d in cpi}
-    dates = [d for d in _span("1995-01-01", max(rs)) if _yoy(rs, d) is not None and _yoy(real_s, d) is not None]
-    a = [_yoy(real_s, d) for d in dates]
-    b = [_yoy(rs, d) for d in dates]
-    csvp, png = _paths(repo, gid)
-    write_csv(csvp, ["month", "retail_sales_musd", "cpi", "real_retail_sales_yoy_pct", "nominal_retail_sales_yoy_pct"],
-              [[d, "%.0f" % rs[d], "%.3f" % cpi[d], "%.2f" % x, "%.2f" % y] for d, x, y in zip(dates, a, b)])
-    render_chart(png, "Retail sales: nominal vs inflation-adjusted growth", "% YoY",
-                 [_S("Real retail sales YoY (%)", dates, a, "#1F77B4", lambda v: "Real %+.1f%%" % v),
-                  _S("Nominal retail sales YoY (%)", dates, b, "#7F7F7F", lambda v: "Nominal %+.1f%%" % v)],
-                 "Source: FRED (Census RSAFS, CPIAUCSL), YoY, through %s" % _mlabel(dates[-1]),
-                 left_fmt=lambda v: "%.0f%%" % v, hline=0.0)
-    _save_outputs(repo, gid, png, "FRED RSAFS, CPIAUCSL · native Python pipeline", dates, [_r(a, 2), _r(b, 2)])
-    return {"key": "bot1/%d" % gid, "tab": "60 Real retail sales", "latest": dates[-1],
-            "val": "real %+.2f%% / nominal %+.2f%%" % (a[-1], b[-1]), "rows": len(dates), "mode": "live FRED"}
-
-
 def run_bot1_543385142(repo: str, cache: dict) -> dict:
     """62 Credit card APR vs delinq: TERMCBCCALLNS (mid-quarter month, plotted on quarter start) and DRCCLACBS."""
     gid = 543385142
@@ -539,27 +495,6 @@ def run_bot1_709718897(repo: str, cache: dict) -> dict:
             "val": "power %+.2f%% / industry %+.2f%%" % (a[-1], b[-1]), "rows": len(dates), "mode": "live FRED"}
 
 
-def run_bot1_733691549(repo: str, cache: dict) -> dict:
-    """80 Productivity vs labor costs: OPHNFB and ULCNFB YoY (quarterly)."""
-    gid = 733691549
-    pr = _fred(cache, "OPHNFB"); ul = _fred(cache, "ULCNFB")
-    dates = [q for q in _span("1990-01-01", max(pr), 3) if _yoy(pr, q) is not None and _yoy(ul, q) is not None]
-    a = [_yoy(pr, q) for q in dates]
-    b = [_yoy(ul, q) for q in dates]
-    csvp, png = _paths(repo, gid)
-    write_csv(csvp, ["quarter", "labor_productivity_index", "unit_labor_costs_index",
-                     "labor_productivity_yoy_pct", "unit_labor_costs_yoy_pct"],
-              [[q, "%.3f" % pr[q], "%.3f" % ul[q], "%.2f" % x, "%.2f" % y] for q, x, y in zip(dates, a, b)])
-    render_chart(png, "AI productivity boom? Nonfarm productivity vs unit labor costs (YoY)", "% YoY",
-                 [_S("Labor productivity YoY (%)", dates, a, "#2CA02C", lambda v: "Productivity %+.1f%%" % v),
-                  _S("Unit labor costs YoY (%)", dates, b, "#D62728", lambda v: "Labor costs %+.1f%%" % v)],
-                 "Source: FRED (BLS OPHNFB, ULCNFB), YoY, through %s" % _qlabel(dates[-1]),
-                 left_fmt=lambda v: "%.0f%%" % v, hline=0.0)
-    _save_outputs(repo, gid, png, "FRED OPHNFB, ULCNFB · native Python pipeline", dates, [_r(a, 2), _r(b, 2)])
-    return {"key": "bot1/%d" % gid, "tab": "80 Productivity vs labor costs", "latest": dates[-1],
-            "val": "productivity %+.2f%% / ULC %+.2f%%" % (a[-1], b[-1]), "rows": len(dates), "mode": "live FRED"}
-
-
 def run_bot1_2090456245(repo: str, cache: dict) -> dict:
     """130 Brent-WTI spread: monthly average over days both DCOILBRENTEU and DCOILWTICO published."""
     gid = 2090456245
@@ -620,15 +555,12 @@ RUNNERS = [
     run_bot1_1798867607,
     run_bot1_639374194,
     run_bot1_347162127,
-    run_bot1_868237201,
-    run_bot1_1697134713,
     run_bot1_543385142,
     run_bot1_603612019,
     run_bot1_1892662496,
     run_bot1_539321674,
     run_bot1_1973681990,
     run_bot1_709718897,
-    run_bot1_733691549,
     run_bot1_2090456245,
     run_bot1_1918411046,
     run_bot1_171599627,

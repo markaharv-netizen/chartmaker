@@ -702,26 +702,6 @@ def run_bot1_324128550(repo: str, cache: dict) -> dict:
             "val": "%.2f mn b/d" % a[-1], "rows": len(dates), "mode": "canonical EIA CSV snapshot"}
 
 
-def run_bot1_792345439(repo: str, cache: dict) -> dict:
-    """267 LNG export boom: EIA N9133US2 per day (columns) and share of N9070US2 dry production (line)."""
-    gid = 792345439
-    rows = _seed(repo, gid)
-    dates = [r[0] for r in rows]
-    a = [float(r[1]) for r in rows]
-    b = [float(r[2]) for r in rows]
-    csvp, png = _paths(repo, gid)
-    write_csv(csvp, ["month", "lng_exports_bcf_per_day", "lng_exports_pct_dry_gas_production"],
-              [[d, "%.2f" % x, "%.2f" % y] for d, x, y in zip(dates, a, b)])
-    render_columns_line_inside(png, _meta_title(repo, gid), "Bcf per day", dates, a, "#17BECF",
-                        lambda v: "LNG %.1f Bcf/d" % v, b, "#000000", lambda v: "%.1f%% of output" % v,
-                        "% of dry gas production",
-                        "Source: EIA (N9133US2 LNG exports, N9070US2 dry gas production), monthly, through %s" % _mlabel(dates[-1]),
-                        left_fmt=lambda v: "%.0f" % v, right_fmt=lambda v: "%.0f%%" % v)
-    _save_outputs(repo, gid, png, "EIA N9133US2, N9070US2 (canonical CSV snapshot) · native Python pipeline", dates, [_r(a, 2), _r(b, 2)])
-    return {"key": "bot1/%d" % gid, "tab": "267 LNG export boom", "latest": dates[-1],
-            "val": "%.2f Bcf/d / %.2f%%" % (a[-1], b[-1]), "rows": len(dates), "mode": "canonical EIA CSV snapshot"}
-
-
 RUNNERS = [
     run_bot1_745450763,
     run_bot1_1672892616,
@@ -733,7 +713,6 @@ RUNNERS = [
     run_bot1_1958436869,
     run_bot1_1049400644,
     run_bot1_324128550,
-    run_bot1_792345439,
     run_bot1_1070970002,
     run_bot1_1166817037,
     run_bot1_827857247,
