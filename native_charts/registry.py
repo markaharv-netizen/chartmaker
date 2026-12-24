@@ -320,4 +320,7 @@ NATIVE_CHARTS = {
     # Strategy MCP charts (2026-12-24, Mark) - sheetless bot3, live mcp.strategy.com
     ("bot3", 9000000019),    # Strategy (MSTR) mNAV - Daily Close (4:00 PM ET)
     ("bot3", 9000000020),    # Strategy (MSTR) Short Interest (% of Shares Outstanding)
+    ("bot3", 9000000021),    # Strategy (MSTR) Amplification
+    ("bot3", 9000000022),    # Strategy (MSTR) BTC Yield & BTC Gain (Year to Date)
+    ("bot3", 9000000023),    # Strategy (MSTR) BTC Hurdle, Breakeven & Floor ARR
 }

@@ -476,6 +476,30 @@
    ],
    "cadence": "updates twice a month",
    "source": "Strategy (MSTR) short interest: FINRA twice-monthly settlement data via Strategy MCP get_short_interest_history; re-checked daily by native_charts/strategy_mcp_charts.py in the 7:15 AM ET native refresh"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    9000000021
+   ],
+   "cadence": "updates daily",
+   "source": "Strategy (MSTR) Amplification: native Python native_charts/strategy_mcp_charts.py from Strategy MCP get_history treasury (daily), daily native refresh 7:15 AM ET"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    9000000022
+   ],
+   "cadence": "updates daily",
+   "source": "Strategy (MSTR) BTC Yield & BTC Gain YTD: native Python native_charts/strategy_mcp_charts.py from Strategy MCP get_history treasury (daily; KPIs update with each 8-K), daily native refresh 7:15 AM ET"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    9000000023
+   ],
+   "cadence": "updates daily",
+   "source": "Strategy (MSTR) BTC Hurdle, Breakeven & Floor ARR: native Python native_charts/strategy_mcp_charts.py from Strategy MCP get_history treasury (daily), daily native refresh 7:15 AM ET"
   }
  ]
 }

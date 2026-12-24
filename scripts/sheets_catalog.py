@@ -457,6 +457,9 @@ STYLE_LOCKED_PNGS = {
     ("bot3", 9000000018),  # Used Tesla average price (1Y) — CarGurus (Steve's matplotlib render; sheetless, style-locked)
     ("bot3", 9000000019),  # Strategy (MSTR) mNAV daily close (Strategy MCP; native Python, sheetless)
     ("bot3", 9000000020),  # Strategy (MSTR) short interest % (FINRA via Strategy MCP; native Python, sheetless)
+    ("bot3", 9000000021),  # Strategy (MSTR) Amplification (Strategy MCP; native Python, sheetless)
+    ("bot3", 9000000022),  # Strategy (MSTR) BTC Yield & BTC Gain (Year to Date) (Strategy MCP; native Python, sheetless)
+    ("bot3", 9000000023),  # Strategy (MSTR) BTC Hurdle, Breakeven & Floor ARR (Strategy MCP; native Python, sheetless)
 }
 
 def style_locked(book, gid):
@@ -540,6 +543,9 @@ PINNED_TABS = {
     ("bot3", 9000000018): "Used Tesla average price (1Y) — CarGurus",
     ("bot3", 9000000019): "Strategy (MSTR) mNAV — Daily Close (4:00 PM ET)",
     ("bot3", 9000000020): "Strategy (MSTR) Short Interest (% of Shares Outstanding)",
+    ("bot3", 9000000021): "Strategy (MSTR) Amplification",
+    ("bot3", 9000000022): "Strategy (MSTR) BTC Yield & BTC Gain (Year to Date)",
+    ("bot3", 9000000023): "Strategy (MSTR) BTC Hurdle, Breakeven & Floor ARR",
 }
 # Google Sheets sheetId is a non-negative int32 (max 2,147,483,647). A library
 # gid at or above this value is synthetic and can never collide with a real tab.
@@ -568,6 +574,9 @@ SHEETLESS_TABS = {
     ("bot3", 9000000018): "Used Tesla average price (1Y) — CarGurus",
     ("bot3", 9000000019): "Strategy (MSTR) mNAV — Daily Close (4:00 PM ET)",
     ("bot3", 9000000020): "Strategy (MSTR) Short Interest (% of Shares Outstanding)",
+    ("bot3", 9000000021): "Strategy (MSTR) Amplification",
+    ("bot3", 9000000022): "Strategy (MSTR) BTC Yield & BTC Gain (Year to Date)",
+    ("bot3", 9000000023): "Strategy (MSTR) BTC Hurdle, Breakeven & Floor ARR",
 }
 # Optional library notes / credit file for sheetless rows. apply_pinned_flags
 # writes these onto the catalog row so a rebuild cannot drop the attribution.
@@ -1522,6 +1531,9 @@ def self_test():
     assert ("bot3", 9000000018) in live  # Used Tesla average price (1Y) CarGurus (sheetless matplotlib render)
     assert ("bot3", 9000000019) in live  # Strategy mNAV daily close (Strategy MCP)
     assert ("bot3", 9000000020) in live  # Strategy MSTR short interest (Strategy MCP)
+    assert ("bot3", 9000000021) in live  # Strategy (MSTR) Amplification (Strategy MCP)
+    assert ("bot3", 9000000022) in live  # Strategy (MSTR) BTC Yield & BTC Gain (Year to Date) (Strategy MCP)
+    assert ("bot3", 9000000023) in live  # Strategy (MSTR) BTC Hurdle, Breakeven & Floor ARR (Strategy MCP)
     assert ("bot3", 1088933824) in live  # SPCX Largest Shareholders
     assert ("bot3", 573914758) in live  # TSLA Quarterly Deliveries
     assert ("bot3", 514941984) in live  # TSLA CapEx
