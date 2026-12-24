@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generated": "2026-12-23T12:13:50Z",
+  "generated": "2026-12-24T12:21:14Z",
   "supported": true,
   "book": "bot2",
   "gid": 1690294676,
   "n": 1,
   "chartId": 270391990,
-  "title": "Strategy (46%) vs Strive (102%) BTC leverage",
+  "title": "Strategy (45%) vs Strive (100%) BTC leverage",
   "subtitle": "",
   "type": "line",
   "horizontal": false,
@@ -119,7 +119,7 @@
     "2026-12-04",
     "2026-12-11",
     "2026-12-18",
-    "2026-12-23"
+    "2026-12-24"
   ],
   "x": {
     "title": ""
@@ -245,7 +245,7 @@
         50.0,
         45.99,
         47.14,
-        45.58
+        44.68
       ],
       "labels": false,
       "smooth": false,
@@ -362,14 +362,14 @@
         99.96,
         102.97,
         105.63,
-        102.13
+        100.1
       ],
       "labels": false,
       "smooth": false,
       "step": false
     }
   ],
-  "source": "Source: SEC 8-K/10-Q filings, btctop100.json & Yahoo Finance BTC-USD (through 2026-12-23)",
+  "source": "Source: SEC 8-K/10-Q filings, btctop100.json & Yahoo Finance BTC-USD (through 2026-12-24)",
   "tab": "6 MSTR vs ASST leverage",
   "workbook": "bot experiments 2"
 }
