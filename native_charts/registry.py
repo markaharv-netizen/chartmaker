@@ -317,4 +317,7 @@ NATIVE_CHARTS = {
     ("bot2", 572335799),     # 95 Tesla revenue by year (canonical SEC 10-K actuals + estimates CSV)
     ("bot2", 818663135),     # 96 SpaceX revenue by year (canonical SpaceX actuals + estimates CSV)
     ("bot2", 711535746),     # 97 MSTR position Jun 1 vs now (canonical May 31 & 8-K + btctop100.json & Yahoo BTC-USD)
+    # Strategy MCP charts (2026-12-24, Mark) - sheetless bot3, live mcp.strategy.com
+    ("bot3", 9000000019),    # Strategy (MSTR) mNAV - Daily Close (4:00 PM ET)
+    ("bot3", 9000000020),    # Strategy (MSTR) Short Interest (% of Shares Outstanding)
 }

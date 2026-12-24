@@ -460,6 +460,22 @@
    ],
    "cadence": "not on a schedule",
    "source": "Used Tesla average price (1Y) chart: Steve's matplotlib render /workspace/used_tesla_cargurus/used_tesla_cargurus_yoy.png from CarGurus Used Car Price Index daily Tesla series (Dec 15, 2025 - Dec 16, 2026); no recurring sync set up"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    9000000019
+   ],
+   "cadence": "updates daily",
+   "source": "Strategy (MSTR) mNAV daily close: native Python native_charts/strategy_mcp_charts.py from Strategy MCP get_history treasury, daily native refresh 7:15 AM ET"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    9000000020
+   ],
+   "cadence": "updates twice a month",
+   "source": "Strategy (MSTR) short interest: FINRA twice-monthly settlement data via Strategy MCP get_short_interest_history; re-checked daily by native_charts/strategy_mcp_charts.py in the 7:15 AM ET native refresh"
   }
  ]
 }
