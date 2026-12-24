@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated": "2026-12-23T13:40:56Z",
+  "generated": "2026-12-24T13:43:10Z",
   "note": "Paper book sized by paperWeight on static/price_targets.json. paperWeight is a signed percent of NAV (10 = 10% long, -5 = 5% short, 0 or missing = cash), copied from the sheet column \"Paper weight %\". Gross exposure is capped at 100%. No leverage, no fees. After any price_targets.json update: python3 scripts/paper_trading.py",
   "config": {
     "startingCash": 100000.0,
@@ -14,7 +14,7 @@
     "minTrade": 1.0,
     "summary": "Virtual $100,000. Each name is sized by its paper weight, a signed percent of NAV (10 = 10% long, -5 = 5% short, 0 = cash). Gross exposure is capped at 100%. No leverage, no fees. Weight changes trade at the next session open (09:30 America/New_York). Compared with S&P 500 (SPY). Not investment advice."
   },
-  "cash": 15810.88,
+  "cash": 13353.92,
   "started": true,
   "seenWeights": true,
   "waiting": false,
@@ -65,10 +65,10 @@
       "rating": "BUY",
       "side": "long",
       "status": "open",
-      "shares": 241.24685212078128,
+      "shares": 233.8946704958,
       "entryPrice": 98.52668278823198,
       "entryDate": "2026-11-06",
-      "realized": -211.7,
+      "realized": -488.34,
       "weight": 16.0,
       "weightRequested": 16.0
     },
@@ -77,10 +77,10 @@
       "rating": "BUY",
       "side": "long",
       "status": "open",
-      "shares": 136.90068963011848,
+      "shares": 132.96416810307016,
       "entryPrice": 152.27903654237525,
       "entryDate": "2026-11-18",
-      "realized": 0,
+      "realized": -72.31,
       "weight": 20.0,
       "weightRequested": 20.0
     },
@@ -101,8 +101,8 @@
       "rating": "BUY",
       "side": "long",
       "status": "open",
-      "shares": 12.665275793987817,
-      "entryPrice": 679.0455469171454,
+      "shares": 18.71845977959912,
+      "entryPrice": 705.5383041167629,
       "entryDate": "2026-11-06",
       "realized": 1426.81,
       "weight": 16.0,
@@ -125,8 +125,8 @@
       "rating": "SELL",
       "side": "short",
       "status": "open",
-      "shares": -103.1531034686531,
-      "entryPrice": 48.20702384492453,
+      "shares": -111.24297094325274,
+      "entryPrice": 48.77520307318568,
       "entryDate": "2026-11-06",
       "realized": -921.49,
       "weight": -7.0,
@@ -161,10 +161,10 @@
       "rating": "BUY",
       "side": "long",
       "status": "open",
-      "shares": 39.30802323210171,
+      "shares": 38.8268846416515,
       "entryPrice": 492.44652046453655,
       "entryDate": "2026-11-06",
-      "realized": -24.58,
+      "realized": -40.87,
       "weight": 20.0,
       "weightRequested": 20.0
     },
@@ -173,10 +173,10 @@
       "rating": "BUY",
       "side": "long",
       "status": "open",
-      "shares": 64.04115931912328,
+      "shares": 62.28981497515815,
       "entryPrice": 283.61126551834246,
       "entryDate": "2026-11-06",
-      "realized": 11.13,
+      "realized": 15.04,
       "weight": 20.0,
       "weightRequested": 20.0
     },
@@ -211,7 +211,7 @@
     "MSTR": 16.0,
     "NVDA": 20.0,
     "CRWV": 0.0,
-    "MU": 12.0,
+    "MU": 16.0,
     "META": 0.0,
     "RKLB": -7.0,
     "ASTS": 0.0,
@@ -221,28 +221,7 @@
     "AGLT": 0.0,
     "ANT": 0.0
   },
-  "pending": {
-    "executeOn": "2026-12-23",
-    "detected": "2026-12-23",
-    "detectedAt": "2026-12-23T08:40:55-05:00",
-    "weights": {
-      "SPCX": 0.0,
-      "TSLA": 0.0,
-      "MSTR": 16.0,
-      "NVDA": 20.0,
-      "CRWV": 0.0,
-      "MU": 16.0,
-      "META": 0.0,
-      "RKLB": -7.0,
-      "ASTS": 0.0,
-      "ASST": 0.0,
-      "MSFT": 20.0,
-      "GOOG": 20.0,
-      "AGLT": 0.0,
-      "ANT": 0.0
-    },
-    "reason": "weight"
-  },
+  "pending": null,
   "trades": [
     {
       "id": 1,
@@ -843,6 +822,78 @@
       "notional": 62.01,
       "realized": null,
       "reason": "weight"
+    },
+    {
+      "id": 51,
+      "date": "2026-12-23",
+      "ticker": "MSTR",
+      "action": "sell",
+      "rating": "BUY",
+      "price": 60.900001525878906,
+      "shares": 7.352181624981284,
+      "notional": 447.75,
+      "realized": -276.64,
+      "reason": "weight"
+    },
+    {
+      "id": 52,
+      "date": "2026-12-23",
+      "ticker": "NVDA",
+      "action": "sell",
+      "rating": "BUY",
+      "price": 133.91000366210938,
+      "shares": 3.9365215270483134,
+      "notional": 527.14,
+      "realized": -72.31,
+      "reason": "weight"
+    },
+    {
+      "id": 53,
+      "date": "2026-12-23",
+      "ticker": "MU",
+      "action": "buy",
+      "rating": "BUY",
+      "price": 760.969970703125,
+      "shares": 6.053183985611302,
+      "notional": 4606.29,
+      "realized": null,
+      "reason": "weight"
+    },
+    {
+      "id": 54,
+      "date": "2026-12-23",
+      "ticker": "RKLB",
+      "action": "short",
+      "rating": "SELL",
+      "price": 56.02000045776367,
+      "shares": 8.089867474599643,
+      "notional": 453.19,
+      "realized": null,
+      "reason": "weight"
+    },
+    {
+      "id": 55,
+      "date": "2026-12-23",
+      "ticker": "MSFT",
+      "action": "sell",
+      "rating": "BUY",
+      "price": 458.5799865722656,
+      "shares": 0.48113859045020746,
+      "notional": 220.64,
+      "realized": -16.29,
+      "reason": "weight"
+    },
+    {
+      "id": 56,
+      "date": "2026-12-23",
+      "ticker": "GOOG",
+      "action": "sell",
+      "rating": "BUY",
+      "price": 285.8450012207031,
+      "shares": 1.7513443439651297,
+      "notional": 500.61,
+      "realized": 3.91,
+      "reason": "weight"
     }
   ],
   "marks": [
@@ -1005,6 +1056,11 @@
       "date": "2026-12-22",
       "nav": 89478.4,
       "spyClose": 728.7
+    },
+    {
+      "date": "2026-12-23",
+      "nav": 90140.04,
+      "spyClose": 734.4400024414062
     }
   ],
   "spyInceptionOpen": 734.8200073242188,
