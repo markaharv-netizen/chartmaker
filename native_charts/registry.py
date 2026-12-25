@@ -286,7 +286,6 @@ NATIVE_CHARTS = {
     ("bot2", 1017772069),    # 33 BTC on-chain scoreboard (Coin Metrics Community API table PNG)
     ("bot2", 617854800),     # 37 Waymo paid rides per week (canonical Waymo/Alphabet CSV)
     ("bot2", 746117712),     # 41 Starship flight test history (canonical Starship Flights 1-14 table PNG)
-    ("bot2", 749256220),     # 47 EV market cap per car (canonical Q3 deliveries + Yahoo EV prices table PNG)
     ("bot2", 184640583),     # 51 Ford Model e loss per EV (canonical Ford 10-Q/earnings CSV)
     ("bot2", 1291311485),    # 52 Market cap per car sold vs legacy (canonical 2025 sales + Yahoo/FX table PNG)
     # Wave 4 Batch 5 (FINAL) — remaining 26 live-metric bot2 tabs (Yahoo Finance, Coin Metrics, BLS API v1, CoinGecko, btctop100.json, canonical CSV)

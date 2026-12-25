@@ -1267,6 +1267,7 @@ def self_test():
     assert not tab_excluded("bot2", 1132545646)  # 10 MSTR convertibles table (kept)
     assert tab_excluded("bot1", 733691549)  # 80 Productivity vs labor costs (retired 2026-12-23)
     assert tab_excluded("bot1", 594760140)  # 262 China tech vs Nasdaq (retired 2026-12-25)
+    assert tab_excluded("bot2", 749256220)  # 47 EV market cap per car (retired 2026-12-25)
     assert not tab_excluded("bot1", 1798867607)  # 08 Real home prices (kept)
     assert not tab_excluded("bot1", 639374194)  # 13 Real oil price (kept)
     assert not tab_excluded("bot1", 1220281045)  # 192 S&P 10-yr real returns (kept)
@@ -1377,6 +1378,7 @@ def self_test():
     assert tab_excluded("bot1", 868237201)  # 49 CRE loans vs office build (retired 2026-12-23)
     assert tab_excluded("bot1", 733691549)  # 80 Productivity vs labor costs (retired 2026-12-23)
     assert tab_excluded("bot1", 594760140)  # 262 China tech vs Nasdaq (retired 2026-12-25)
+    assert tab_excluded("bot2", 749256220)  # 47 EV market cap per car (retired 2026-12-25)
     assert not tab_excluded("bot3", 1828716508)  # Meta Active Users (kept)
     assert not tab_excluded("bot1", 868062827)  # 172 Job openings per jobless (kept)
     assert not tab_excluded("bot1", 1597166284)  # 249 Youth unemployment (kept)
@@ -1478,6 +1480,7 @@ def self_test():
     assert tab_excluded("bot1", 868237201)  # 49 CRE loans vs office build (retired 2026-12-23)
     assert tab_excluded("bot1", 733691549)  # 80 Productivity vs labor costs (retired 2026-12-23)
     assert tab_excluded("bot1", 594760140)  # 262 China tech vs Nasdaq (retired 2026-12-25)
+    assert tab_excluded("bot2", 749256220)  # 47 EV market cap per car (retired 2026-12-25)
     assert tab_excluded("bot1", 1538787023)  # 238 Health care job gains (retired 2026-11-30)
     assert tab_excluded("bot1", 1358538622)  # 208 Depreciation vs revenue (retired 2026-11-30)
     assert tab_excluded("bot2", 640768342)   # 54 Tesla vs legacy stocks 2026 YTD (retired 2026-11-30)
@@ -1632,6 +1635,7 @@ def self_test():
     assert ("bot1", 868237201) not in live  # 49 CRE loans vs office build (retired 2026-12-23)
     assert ("bot1", 733691549) not in live  # 80 Productivity vs labor costs (retired 2026-12-23)
     assert ("bot1", 594760140) not in live  # 262 China tech vs Nasdaq (retired 2026-12-25)
+    assert ("bot2", 749256220) not in live  # 47 EV market cap per car (retired 2026-12-25)
     blob = json.dumps(cat)
     assert "09 Real S&P 500" not in blob
     assert "41 VIX term structure" not in blob

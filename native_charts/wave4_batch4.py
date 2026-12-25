@@ -25,7 +25,6 @@ bot2 (bot experiments 2):
   21. 1017772069  33 BTC on-chain scoreboard       Live Coin Metrics Community API (now vs 1y & 4y ago) table PNG
   22. 617854800   37 Waymo paid rides per week     Canonical Waymo/Alphabet disclosures CSV
   23. 746117712   41 Starship flight test history  Canonical Starship Flights 1-14 table PNG
-  24. 749256220   47 EV market cap per car         Hybrid table PNG: canonical Q3 deliveries CSV + Live Yahoo EV prices
   25. 184640583   51 Ford Model e loss per EV      Canonical Ford 10-Q/earnings Model e EBIT/vehicle CSV
   26. 1291311485  52 Market cap per car sold vs legacy  Hybrid table PNG: canonical 2025 sales CSV + Live Yahoo & FX prices
 """
@@ -1577,56 +1576,12 @@ def build_starship_flight_history(repo: str) -> dict:
     return {"gid": gid, "tab": "41 Starship flight test history", "mode": "canonical", "rows": len(rows)}
 
 
-# ---------------------------------------------------------------------------
-# 24. 749256220 — 47 EV market cap per car (Hybrid LIVE table PNG: canonical deliveries + Yahoo prices)
-# ---------------------------------------------------------------------------
 def _fmt_mcap(b: float) -> str:
     if b >= 1000.0:
         return f"${b / 1000.0:.2f}T"
     if b >= 1.0:
         return f"${b:.1f}B"
     return f"${b * 1000.0:.0f}M"
-
-
-def build_ev_market_cap_per_car(repo: str) -> dict:
-    gid = 749256220
-    _, rows = _read_csv_rows(_csv_p(repo, gid))
-    start_unix = 1796083200
-    computed = []
-    asof = ""
-    for r in rows:
-        comp, ticker, base_mcap, base_px, deliv, note, rev_b = r[0], r[1], float(r[2]), float(r[3]), float(r[4]), r[5], _opt_float(r[6])
-        px_map = _fetch_yahoo_period(ticker, start_unix)
-        ld = max(px_map.keys())
-        if ld > asof:
-            asof = ld
-        live_px = px_map[ld]
-        mcap_b = base_mcap * (live_px / base_px)
-        per_car_k = (mcap_b * 1e9) / (deliv * 4.0) / 1000.0
-        ps = f"{mcap_b / rev_b:.1f}x" if rev_b else "n/a"
-        computed.append((per_car_k, comp, _fmt_mcap(mcap_b), note, f"${per_car_k:,.0f}K", ps))
-
-    computed.sort(key=lambda x: x[0], reverse=True)
-    tbl_rows = [[c[1], c[2], c[3], c[4], c[5]] for c in computed]
-    tsla_k = next(c[0] for c in computed if c[1] == "Tesla")
-    rivn_k = next(c[0] for c in computed if c[1] == "Rivian")
-    title = f"Tesla is valued at ${tsla_k:,.0f}K per car sold/yr; Rivian ${rivn_k:,.0f}K (market cap {_fmt_date_short(asof)} ÷ ann. Q3 deliveries)"
-    src = f"Source: Yahoo Finance ({_fmt_date_short(asof)}), company Q3 2026 delivery releases; †VinFast Q2"
-    _render_table_png(
-        _png_p(repo, gid),
-        title,
-        ["Company", f"Market cap\n({_fmt_date_short(asof)})", "Q3 2026 deliveries", "Market cap /\ncar sold / yr", "Market cap /\nann. Q2 rev"],
-        tbl_rows,
-        src,
-        col_widths=[1.35, 1.45, 1.9, 1.45, 1.35],
-        col_aligns=["left", "center", "center", "center", "center"],
-        figsize=(12.8, 8.2),
-        font_size=15,
-        header_font_size=15,
-        title_wrap=60,
-    )
-    build_thumbnail(_png_p(repo, gid), _thumb_p(repo, gid))
-    return {"gid": gid, "tab": "47 EV market cap per car", "mode": "hybrid_live", "latest": f"TSLA=${tsla_k:,.0f}K/car ({asof})"}
 
 
 # ---------------------------------------------------------------------------
@@ -1733,7 +1688,6 @@ BUILDERS = [
     build_btc_onchain_scoreboard,
     build_waymo_paid_rides,
     build_starship_flight_history,
-    build_ev_market_cap_per_car,
     build_ford_model_e_loss_per_ev,
     build_market_cap_per_car_legacy,
 ]

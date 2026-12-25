@@ -172,6 +172,7 @@ LIBRARY = {
     ("bot1", 868237201),  # 49 CRE loans vs office build (retired 2026-12-23)
     ("bot1", 733691549),  # 80 Productivity vs labor costs (retired 2026-12-23)
     ("bot1", 594760140),  # 262 China tech vs Nasdaq (retired 2026-12-25)
+    ("bot2", 749256220),  # 47 EV market cap per car (retired 2026-12-25)
 }
 DATED_2026_11_17 = {
     ("bot1", 909478550), ("bot1", 1828414017), ("bot1", 902803117),
