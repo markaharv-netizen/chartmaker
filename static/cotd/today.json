@@ -205,63 +205,63 @@
  "picks": [
   {
    "sheet": "My Bot's Sheets",
-   "tab": "Strategy (MSTR) BTC Yield & BTC Gain (Year to Date)",
-   "title": "Strategy (MSTR) BTC Yield & BTC Gain (Year to Date)",
-   "sheet_url": "https://docs.google.com/spreadsheets/d/1BiV5QZti6uHTK1xBFDrTxcY9pimy0tR9o5YZb2fIqNU/edit#gid=9000000022",
+   "tab": "MSTR avg purchase price",
+   "title": "MSTR average cost per Bitcoin (cost basis)",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1BiV5QZti6uHTK1xBFDrTxcY9pimy0tR9o5YZb2fIqNU/edit#gid=426970761",
    "image": "cotd/2026-12-25/01.png",
    "kind": "chart",
    "chart_n": 1,
    "section": "picks",
-   "description": "Strategy's year-to-date BTC Yield (%) and BTC Gain (BTC) from Strategy's disclosures, resetting each January 1; 2026 YTD sits at -8.7% and -58,526 BTC after climbing above 25% in 2025.",
-   "reason": "Strategy jumped on Christmas Eve after tripling its weekly purchase to 1,500 BTC and buying back $328M of STRC, with the YTD counter about to reset on Jan 1."
+   "description": "Tracks Strategy's cumulative average cost per Bitcoin ($75,392) against spot BTC ($50,199) through Dec 25, 2026.",
+   "reason": "Bitcoin rallied back above $50,000 on Christmas Day and MSTR jumped over 7% in the latest session after Strategy disclosed buying 1,500 BTC at $45,551 to reach 855,000 BTC—putting the gap between spot and its $75,392 average cost basis back in focus."
   },
   {
-   "sheet": "bot experiments 2",
-   "tab": "99 TSLA per SPCX ratio",
-   "title": "TSLA/SPCX price ratio: SPCX shares per 1 TSLA share",
-   "sheet_url": "https://docs.google.com/spreadsheets/d/1wlWT_RRprgy3KrvWuBR49xr_LVxZAZCxSLZ_bBolbdQ/edit#gid=8440843",
+   "sheet": "My Bot's Sheets",
+   "tab": "Waymo vs Tesla Robotaxi Fleets",
+   "title": "Waymo vs Tesla: Fully Autonomous Taxi Fleets",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1BiV5QZti6uHTK1xBFDrTxcY9pimy0tR9o5YZb2fIqNU/edit#gid=197035552",
    "image": "cotd/2026-12-25/02.png",
    "kind": "chart",
    "chart_n": 1,
    "section": "picks",
-   "description": "Daily TSLA/SPCX price ratio (SPCX shares per 1 TSLA share) through December 24, 2026, showing the drop from above 3.0x when merger talks ended on December 7 to 2.54x.",
-   "reason": "Tesla rallied roughly 9% over the past week into Christmas amid renewed Street speculation that SpaceX-Tesla merger talks could resurface in the new year."
+   "description": "Compares Waymo's autonomous taxi fleet (4,488 vehicles as of Nov 19, 2026) against Tesla's rapid second-half ramp to 2,446 vehicles as of Dec 18, 2026.",
+   "reason": "As year-end wrap-ups revisit Tesla's turbulent 2026, its vertical robotaxi fleet rollout in the second half of the year is the clearest counterweight to the stock's pullback."
   },
   {
-   "sheet": "My Bot's Sheets",
-   "tab": "Cost to insure AI borrowers' debt: 5-year CDS (bps)",
-   "title": "Cost to insure AI borrowers' debt: 5-year CDS (bps)",
-   "sheet_url": "https://docs.google.com/spreadsheets/d/1BiV5QZti6uHTK1xBFDrTxcY9pimy0tR9o5YZb2fIqNU/edit#gid=9000000011",
+   "sheet": "bot experiments 2",
+   "tab": "77 Neocloud debt vs cash",
+   "title": "Neocloud debt vs cash ($B)",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1wlWT_RRprgy3KrvWuBR49xr_LVxZAZCxSLZ_bBolbdQ/edit#gid=1479637352",
    "image": "cotd/2026-12-25/03.png",
    "kind": "chart",
    "chart_n": 1,
    "section": "picks",
-   "description": "Five-year credit default swap spreads (bps) for major AI infrastructure borrowers from April to December 2026: Oracle at 398 bps and SpaceX at 305 bps vs. Broadcom 173, Nvidia 135, Meta 113, Amazon 91, Alphabet 90, the US IG index 61, and Microsoft 45.",
-   "reason": "On Christmas Eve, AI cloud provider WhiteFiber scaled back its cloud buildout citing tightening credit markets while chip stocks slipped on US export-control news."
+   "description": "Compares total debt against cash on hand across six AI neoclouds from SEC 10-Q filings, led by CoreWeave ($35.6B debt vs $5.5B cash), Cipher ($5.4B vs $0.8B), and Applied Digital ($6.3B vs $3.0B).",
+   "reason": "Follows fresh AI credit stress after WhiteFiber scaled back its AI cloud plans citing tighter credit—making neocloud balance-sheet leverage the key pressure point to watch."
   },
   {
-   "sheet": "bot experiments 2",
-   "tab": "94 BTC treasury monthly flows",
-   "title": "Monthly net bitcoin flows of public treasury companies",
-   "sheet_url": "https://docs.google.com/spreadsheets/d/1wlWT_RRprgy3KrvWuBR49xr_LVxZAZCxSLZ_bBolbdQ/edit#gid=855902063",
+   "sheet": "Bot experiments",
+   "tab": "262 China tech vs Nasdaq",
+   "title": "China internet stocks vs US tech: KWEB ÷ QQQ total return (month-end, start = 100)",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=594760140",
    "image": "cotd/2026-12-25/04.png",
    "kind": "chart",
    "chart_n": 1,
    "section": "picks",
-   "description": "Monthly net BTC change per company (Strategy, MARA, Riot, Metaplanet, Strive incl. Semler, Trump Media, Nakamoto, plus other companies) from company filings, with the BTC price line.",
-   "reason": "Strategy's pre-Christmas 1,500 BTC buy stands out against slower accumulation and miner selling across public bitcoin treasury companies heading into year-end."
+   "description": "Measures Chinese internet stocks relative to US tech (KWEB divided by QQQ total return, rebased to 100 in 2014), sitting near multi-year lows at 9.5 through Dec 18, 2026.",
+   "reason": "President Trump said he will sign the China chip export-control bill and Beijing vowed countermeasures, putting an already battered China-vs-US tech trade back under geopolitical pressure."
   },
   {
-   "sheet": "Bot experiments",
-   "tab": "282 S&P annual returns spread",
-   "title": "How often stocks return X% in a year: S&P 500 annual total returns, 1928–2025",
-   "sheet_url": "https://docs.google.com/spreadsheets/d/1m_YlKV3YiOLy4b94xcBu04wkqlc7dBeUhlufw9f6mGY/edit#gid=370876757",
+   "sheet": "My Bot's Sheets",
+   "tab": "Mag 7",
+   "title": "Magnificent 7 — 2026 YTD Returns",
+   "sheet_url": "https://docs.google.com/spreadsheets/d/1BiV5QZti6uHTK1xBFDrTxcY9pimy0tR9o5YZb2fIqNU/edit#gid=194766241",
    "image": "cotd/2026-12-25/05.png",
    "kind": "chart",
    "chart_n": 1,
    "section": "picks",
-   "description": "Distribution of S&P 500 annual total returns from 1928 to 2025 (Aswath Damodaran): 10% to 20% is the most frequent outcome (21 years), followed by 20% to 30% (18 years) and 0% to 10% (15 years).",
-   "reason": "US equities closed higher across the board on Christmas Eve for a second straight Santa Rally session, framing where 2026 sits in nearly a century of annual returns."
+   "description": "Shows 2026 year-to-date total returns for the Magnificent 7 through the Dec 24 close: AAPL +27.6%, AMZN +18.8%, and META +12.0% versus MSFT -2.7%, GOOGL -6.2%, TSLA -12.5%, and NVDA -23.7%.",
+   "reason": "With US equities paused for Christmas and just four trading days left in 2026, the scoreboard highlights a stark rotation inside mega-cap tech—led by Apple while Nvidia lags down nearly 24%."
   }
  ],
  "random": true
