@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wave 2 Batch 1 native Python chart generators: 15 bot1 weekly charts (Bot experiments).
+"""Wave 2 Batch 1 native Python chart generators: 14 bot1 weekly charts (Bot experiments).
 
 Live sources only (no Google Sheets):
 - FRED (IPv4 curl via pipeline.fetch_fred_csv): CBBTCUSD, CBETHUSD
@@ -789,25 +789,6 @@ def run_bot1_1003143037(repo: str, cache: dict) -> dict:
             "val": f"S&P {a[-1]:+.1f}% / NDX {b[-1]:+.1f}%", "rows": len(dates)}
 
 
-def run_bot1_594760140(repo: str, cache: dict) -> dict:
-    """262 China tech vs Nasdaq (Yahoo adjusted KWEB, QQQ; month-end, latest week running)."""
-    gid = 594760140
-    _, kweb = _yahoo(cache, "KWEB"); _, qqq = _yahoo(cache, "QQQ")
-    dates = _month_end_dates("2014-01-31", _last_friday())
-    bk, bq = _asof(kweb, dates[0], 0), _asof(qqq, dates[0], 0)
-    vals = [(_asof(kweb, d) / bk) / (_asof(qqq, d) / bq) * 100 for d in dates]
-    csvp, png = _paths(repo, gid)
-    write_csv(csvp, ["date", "kweb_div_qqq_index"], [[d, f"{v:.2f}"] for d, v in zip(dates, vals)])
-    title = "China internet stocks vs US tech: KWEB ÷ QQQ total return (month-end)"
-    render_chart(png, title, "Relative performance (start = 100)",
-                 [_S("KWEB ÷ QQQ", dates, vals, "#D62728", lambda v: f"{v:.1f}")],
-                 f"Source: Yahoo Finance (adjusted KWEB, QQQ), through {dates[-1]}",
-                 left_fmt=lambda v: f"{v:.0f}", left_lim=(0.0, None))
-    _finish(repo, gid, png)
-    _update_json(repo, gid, dates, [_r(vals, 2)], "Yahoo Finance adjusted KWEB, QQQ · native Python pipeline")
-    return {"key": f"bot1/{gid}", "tab": "262 China tech vs Nasdaq", "latest": dates[-1], "val": round(vals[-1], 2), "rows": len(dates)}
-
-
 def run_bot1_1925440514(repo: str, cache: dict) -> dict:
     """278 Defense stocks vs S&P (Yahoo adjusted ITA, SPY; month-end, latest week running)."""
     gid = 1925440514
@@ -841,7 +822,6 @@ RUNNERS = [
     run_bot1_1286532189,
     run_bot1_1414734123,
     run_bot1_1003143037,
-    run_bot1_594760140,
     run_bot1_1925440514,
 ]
 
