@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-24T12:21:29Z",
+  "generated": "2026-12-25T12:21:55Z",
   "supported": true,
   "book": "bot2",
   "gid": 820312065,
@@ -268,7 +268,8 @@
     "2026-12-18",
     "2026-12-21",
     "2026-12-22",
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-24"
   ],
   "x": {
     "title": ""
@@ -542,14 +543,15 @@
         0.1413,
         0.1407,
         0.1387,
-        0.1362
+        0.1362,
+        0.1351
       ],
       "labels": false,
       "smooth": false,
       "step": false
     }
   ],
-  "source": "Source: Yahoo Finance (SATA & STRC 30-day rolling avg dollar volume, through 2026-12-23)",
+  "source": "Source: Yahoo Finance (SATA & STRC 30-day rolling avg dollar volume, through 2026-12-24)",
   "tab": "68 SATA-STRC volume ratio",
   "workbook": "bot experiments 2"
 }
