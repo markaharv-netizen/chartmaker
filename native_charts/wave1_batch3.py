@@ -1167,7 +1167,7 @@ def run_bot3_1898876351(repo: str, cache: dict) -> dict:
     fig, ax = plt.subplots(figsize=(12.8, 7.2), dpi=150, facecolor="#FFFFFF")
     xs = list(range(len(dates)))
     ax.bar(xs, inflows, color="#16A34A", width=0.72, label="Net Inflow", zorder=3)
-    ax.bar(xs, outflows, color="#8B5CF6", width=0.72, label="Net Outflow", zorder=3)
+    ax.bar(xs, outflows, color="#DC2626", width=0.72, label="Net Outflow", zorder=3)
     ax.axhline(0, color="#6B7280", linewidth=1.1, zorder=2)
     step = max(1, len(dates) // 6)
     ax.set_xticks(xs[::step])
@@ -1195,7 +1195,7 @@ def run_bot3_1898876351(repo: str, cache: dict) -> dict:
         y_title="Net Flow ($M)", y_format="number",
         series_list=[
             {"name": "Inflows", "type": "column", "axis": "left", "color": "#16A34A", "data": inflows, "labels": False, "smooth": False, "step": False},
-            {"name": "Outflows", "type": "column", "axis": "left", "color": "#8B5CF6", "data": outflows, "labels": False, "smooth": False, "step": False},
+            {"name": "Outflows", "type": "column", "axis": "left", "color": "#DC2626", "data": outflows, "labels": False, "smooth": False, "step": False},
         ],
         chart_type="column", y_min=None,
     )
