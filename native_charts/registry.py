@@ -323,4 +323,6 @@ NATIVE_CHARTS = {
     # BTC market charts (2026-12-26, Mark via Steve) - sheetless bot3, Coinbase/Yahoo and Farside
     ("bot3", 9000000024),    # Bitcoin's realized volatility vs. Semiconductors, Nasdaq-100 & Gold
     ("bot3", 9000000025),    # US spot Bitcoin ETFs: weekly & cumulative net flows
+    # Humanoid robot production (2026-12-26, Mark via Steve) - sheetless bot3, quarterly CSV
+    ("bot3", 9000000026),    # Global humanoid robot production by manufacturer
 }

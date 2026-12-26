@@ -12,7 +12,7 @@ REPO = os.path.dirname(SCRIPT_DIR)
 if REPO not in sys.path:
     sys.path.insert(0, REPO)
 
-from native_charts import strc_30d_avg_volume, wave1_batch1, wave1_batch2, wave1_batch3, wave1_batch4, wave2_batch1, wave2_batch2, wave2_batch3, wave2_batch4, wave3_batch1, wave3_batch2, wave3_batch3, wave3_batch4, wave3_batch5, wave4_batch1, wave4_batch2, wave4_batch3, wave4_batch4, wave4_batch5, strategy_mcp_charts, btc_market_charts
+from native_charts import strc_30d_avg_volume, wave1_batch1, wave1_batch2, wave1_batch3, wave1_batch4, wave2_batch1, wave2_batch2, wave2_batch3, wave2_batch4, wave3_batch1, wave3_batch2, wave3_batch3, wave3_batch4, wave3_batch5, wave4_batch1, wave4_batch2, wave4_batch3, wave4_batch4, wave4_batch5, strategy_mcp_charts, btc_market_charts, humanoid_robots
 
 
 def main() -> None:
@@ -39,6 +39,7 @@ def main() -> None:
     results.extend(wave4_batch5.run_all(REPO))
     results.extend(strategy_mcp_charts.run_all(REPO))
     results.extend(btc_market_charts.run_all(REPO))
+    results.extend(humanoid_robots.run_all(REPO))
     subprocess.run([sys.executable, os.path.join(REPO, "scripts", "chart_dates.py"), "update"], cwd=REPO, check=True)
     subprocess.run([sys.executable, os.path.join(REPO, "scripts", "sheets_data.py"), "--repo", REPO, "--check"], cwd=REPO, check=True)
     print(json.dumps(results, indent=2))

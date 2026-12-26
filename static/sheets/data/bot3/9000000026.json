@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "generated": "2026-12-26T16:53:46Z",
+  "supported": true,
+  "book": "bot3",
+  "gid": 9000000026,
+  "n": 1,
+  "chartId": 9000000026,
+  "title": "Global humanoid robot production by manufacturer",
+  "subtitle": "",
+  "type": "column",
+  "horizontal": false,
+  "stacked": "stacked",
+  "connectNulls": false,
+  "legend": true,
+  "categories": [
+    "2024",
+    "2025",
+    "2026 YTD",
+    "2027E"
+  ],
+  "x": {
+    "title": ""
+  },
+  "y": [
+    {
+      "title": "Units",
+      "format": "number",
+      "log": false,
+      "min": 0
+    }
+  ],
+  "series": [
+    {
+      "name": "AGIBOT",
+      "type": "column",
+      "axis": "left",
+      "color": "#F7931A",
+      "data": [
+        600,
+        5168,
+        13300,
+        27373
+      ],
+      "labels": false,
+      "smooth": false,
+      "step": false
+    },
+    {
+      "name": "Unitree",
+      "type": "column",
+      "axis": "left",
+      "color": "#38BDF8",
+      "data": [
+        800,
+        4200,
+        10800,
+        22958
+      ],
+      "labels": false,
+      "smooth": false,
+      "step": false
+    },
+    {
+      "name": "UBTECH",
+      "type": "column",
+      "axis": "left",
+      "color": "#10B981",
+      "data": [
+        250,
+        1000,
+        5700,
+        15894
+      ],
+      "labels": false,
+      "smooth": false,
+      "step": false
+    },
+    {
+      "name": "Leju",
+      "type": "column",
+      "axis": "left",
+      "color": "#F43F5E",
+      "data": [
+        100,
+        500,
+        1095,
+        2693
+      ],
+      "labels": false,
+      "smooth": false,
+      "step": false
+    },
+    {
+      "name": "Galbot",
+      "type": "column",
+      "axis": "left",
+      "color": "#A78BFA",
+      "data": [
+        0,
+        0,
+        795,
+        1955
+      ],
+      "labels": false,
+      "smooth": false,
+      "step": false
+    },
+    {
+      "name": "Others",
+      "type": "column",
+      "axis": "left",
+      "color": "#6B7280",
+      "data": [
+        550,
+        2500,
+        4210,
+        17427
+      ],
+      "labels": false,
+      "smooth": false,
+      "step": false
+    }
+  ],
+  "source": "Sources: Omdia vendor shipments, 2024\u20132025. SAG shipments, H1 + Q3 2026 (YTD through Q3). 2027E total: SAG, Dec 2026. Vendor split holds SAG 2026 shares (AGIBOT 31%, Unitree 26%, UBTECH 18%) and 2026 YTD shares for Leju and Galbot; Others is the rest.",
+  "tab": "Global humanoid robot production by manufacturer",
+  "workbook": "My Bot's Sheets"
+}
