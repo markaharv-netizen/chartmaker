@@ -1580,7 +1580,7 @@ def build_spacex_revenue_by_year(repo: str) -> dict:
     actual = [_opt_float(r[1]) for r in rows]
     est = [_opt_float(r[2]) for r in rows]
     title = "SpaceX revenue by year: actuals (2023–2025) & estimates (2026–2028)"
-    src = "Source: SpaceX investor disclosures & analyst revenue estimates ($B)"
+    src = "Source: SpaceX 424B4 prospectus (SEC); analyst consensus avg: Yahoo Finance & Koyfin, Dec 24, 2026"
     _render_column_chart(
         _png_p(repo, gid),
         title,
