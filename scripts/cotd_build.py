@@ -974,6 +974,7 @@ def self_test():
     assert pick_excluded({"spreadsheetId": bot1, "gid": 1173797512})  # 333 Big Tech net PP&E (retired 2026-11-21)
     assert pick_excluded({"spreadsheetId": bot1, "gid": 733691549})  # 80 Productivity vs labor costs (retired 2026-12-23)
     assert pick_excluded({"spreadsheetId": bot1, "gid": 594760140})  # 262 China tech vs Nasdaq (retired 2026-12-25)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 1414734123})  # 144 BTC miners AI pivot (retired 2026-12-26)
     assert not pick_excluded({"spreadsheetId": bot1, "gid": 1798867607})  # 08 Real home prices (kept)
     assert not pick_excluded({"spreadsheetId": bot1, "gid": 639374194})  # 13 Real oil price (kept)
     assert not pick_excluded({"spreadsheetId": bot1, "gid": 1220281045})  # 192 S&P 10-yr real returns (kept)
@@ -1101,6 +1102,7 @@ def self_test():
     assert pick_excluded({"spreadsheetId": bot1, "gid": 868237201})  # 49 CRE loans vs office build (retired 2026-12-23)
     assert pick_excluded({"spreadsheetId": bot1, "gid": 733691549})  # 80 Productivity vs labor costs (retired 2026-12-23)
     assert pick_excluded({"spreadsheetId": bot1, "gid": 594760140})  # 262 China tech vs Nasdaq (retired 2026-12-25)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 1414734123})  # 144 BTC miners AI pivot (retired 2026-12-26)
     assert pick_excluded({"spreadsheetId": bot2, "gid": 749256220})  # 47 EV market cap per car (retired 2026-12-25)
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 530554790})  # 75 CoreWeave backlog vs revenue
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 817552047})  # 73 US ETF BTC holdings

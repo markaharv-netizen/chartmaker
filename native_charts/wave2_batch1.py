@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wave 2 Batch 1 native Python chart generators: 14 bot1 weekly charts (Bot experiments).
+"""Wave 2 Batch 1 native Python chart generators: 13 bot1 weekly charts (Bot experiments).
 
 Live sources only (no Google Sheets):
 - FRED (IPv4 curl via pipeline.fetch_fred_csv): CBBTCUSD, CBETHUSD
@@ -735,31 +735,6 @@ def run_bot1_1286532189(repo: str, cache: dict) -> dict:
             "val": f"rel {rel[-1]:.1f} / beta {beta[-1]:.2f}", "rows": len(dates)}
 
 
-def run_bot1_1414734123(repo: str, cache: dict) -> dict:
-    """144 BTC miners AI pivot (Yahoo IREN, CIFR, WULF equal-wt, MARA, BTC-USD rebased Dec 29 2023)."""
-    gid = 1414734123
-    iren, _ = _yahoo(cache, "IREN"); cifr, _ = _yahoo(cache, "CIFR"); wulf, _ = _yahoo(cache, "WULF")
-    mara, _ = _yahoo(cache, "MARA"); btc, _ = _yahoo(cache, "BTC-USD")
-    b = "2023-12-29"
-    dates = _weekly_dates(b, _last_friday(), holiday_series=mara)
-    ai = [sum(_asof(s, d) / s[b] for s in (iren, cifr, wulf)) / 3 * 100 for d in dates]
-    ma = [_asof(mara, d) / mara[b] * 100 for d in dates]
-    bt = [_asof(btc, d) / btc[b] * 100 for d in dates]
-    csvp, png = _paths(repo, gid)
-    write_csv(csvp, ["date", "ai_pivot_miners_eq_wt_index", "mara_index", "btc_index"],
-              [[d, f"{x:.2f}", f"{y:.2f}", f"{z:.2f}"] for d, x, y, z in zip(dates, ai, ma, bt)])
-    title = "AI-pivot bitcoin miners vs MARA and bitcoin (Dec 29 2023 = 100)"
-    render_chart(png, title, "Index (log), Dec 29 2023=100",
-                 [_S("AI-pivot miners", dates, ai, "#9467BD", lambda v: f"AI miners {v:.0f}"),
-                  _S("MARA", dates, ma, "#6B7280", lambda v: f"MARA {v:.0f}"),
-                  _S("Bitcoin", dates, bt, "#F7931A", lambda v: f"BTC {v:.0f}")],
-                 f"Source: Yahoo Finance (IREN, CIFR, WULF, MARA, BTC-USD), through {dates[-1]}", log=True)
-    _finish(repo, gid, png)
-    _update_json(repo, gid, dates, [_r(ai, 2), _r(ma, 2), _r(bt, 2)], "Yahoo Finance IREN, CIFR, WULF, MARA, BTC-USD · native Python pipeline")
-    return {"key": f"bot1/{gid}", "tab": "144 BTC miners AI pivot", "latest": dates[-1],
-            "val": f"AI {ai[-1]:.1f} / MARA {ma[-1]:.1f} / BTC {bt[-1]:.1f}", "rows": len(dates)}
-
-
 def _vs_sma(series: Dict[str, float], d: str, n: int = 200) -> Optional[float]:
     ds = sorted(x for x in series if x <= d)
     if len(ds) < n:
@@ -820,7 +795,6 @@ RUNNERS = [
     run_bot1_386604193,
     run_bot1_2125842791,
     run_bot1_1286532189,
-    run_bot1_1414734123,
     run_bot1_1003143037,
     run_bot1_1925440514,
 ]
