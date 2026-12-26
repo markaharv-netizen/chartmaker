@@ -321,4 +321,7 @@ NATIVE_CHARTS = {
     ("bot3", 9000000021),    # Strategy (MSTR) Amplification
     ("bot3", 9000000022),    # Strategy (MSTR) BTC Yield & BTC Gain (Year to Date)
     ("bot3", 9000000023),    # Strategy (MSTR) BTC Hurdle, Breakeven & Floor ARR
+    # BTC market charts (2026-12-26, Mark via Steve) - sheetless bot3, Coinbase/Yahoo and Farside
+    ("bot3", 9000000024),    # Bitcoin's realized volatility vs. Semiconductors, Nasdaq-100 & Gold
+    ("bot3", 9000000025),    # US spot Bitcoin ETFs: weekly & cumulative net flows
 }

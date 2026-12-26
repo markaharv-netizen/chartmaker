@@ -500,6 +500,22 @@
    ],
    "cadence": "updates daily",
    "source": "Strategy (MSTR) BTC Hurdle, Breakeven & Floor ARR: native Python native_charts/strategy_mcp_charts.py from Strategy MCP get_history treasury (daily), daily native refresh 7:15 AM ET"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    9000000024
+   ],
+   "cadence": "updates daily",
+   "source": "Bitcoin's realized volatility vs. Semiconductors, Nasdaq-100 & Gold: native Python native_charts/btc_market_charts.py from Coinbase BTC-USD daily closes and Yahoo Finance SMH, QQQ, GLD, daily native refresh 7:15 AM ET"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    9000000025
+   ],
+   "cadence": "updates daily",
+   "source": "US spot Bitcoin ETFs: weekly & cumulative net flows: native Python native_charts/btc_market_charts.py from Farside Investors daily totals, daily native refresh 7:15 AM ET"
   }
  ]
 }
