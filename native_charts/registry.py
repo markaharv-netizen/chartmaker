@@ -69,7 +69,7 @@ NATIVE_CHARTS = {
     ("bot1", 1810821762),  # 04 BTC vs 200-week MA (FRED CBBTCUSD)
     ("bot1", 739558050),   # 24 BTC vs ETH volatility (FRED 30d realized vol)
     ("bot1", 434267729),   # 25 ETH beta to BTC (FRED 90d beta + correlation, dual axis)
-    ("bot1", 497665546),   # 26 BTC vs gold correlation (FRED CBBTCUSD + Yahoo GC=F)
+    ("bot1", 497665546),   # 26 BTC vs gold correlation (Yahoo BTC-USD + GC=F, 90-calendar-day corr of daily returns)
     ("bot1", 450495048),   # 83 TSLA drawdown (Yahoo TSLA, ^NDX)
     ("bot1", 2133126570),  # 96 MSTR vs IBIT (Yahoo MSTR, IBIT)
     ("bot1", 614337209),   # 121 India vs China stocks (Yahoo adj INDA, MCHI, dual axis)
@@ -325,4 +325,6 @@ NATIVE_CHARTS = {
     ("bot3", 9000000025),    # US spot Bitcoin ETFs: weekly & cumulative net flows
     # Humanoid robot production (2026-12-26, Mark via Steve) - sheetless bot3, quarterly CSV
     ("bot3", 9000000026),    # Global humanoid robot production by manufacturer
+    # BTC 90-day correlations matching Coinbase Chart 5 (2026-12-26, Mark) - sheetless bot3
+    ("bot3", 9000000027),    # Bitcoin vs. Nasdaq-100: 90-day correlation of daily returns
 }

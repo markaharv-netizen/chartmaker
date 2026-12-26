@@ -534,32 +534,10 @@ def run_bot1_434267729(repo: str, cache: dict) -> dict:
 
 
 def run_bot1_497665546(repo: str, cache: dict) -> dict:
-    """26 BTC vs gold correlation (FRED CBBTCUSD; Yahoo GC=F; 52-wk corr of weekly log returns)."""
-    gid = 497665546
-    btc = _fred(cache, "CBBTCUSD")
-    gc, _ = _yahoo(cache, "GC=F")
-    dates = _weekly_dates("2019-07-05", _last_friday())
-    vals = []
-    for d in dates:
-        ds = [_shift(d, weeks=-k) for k in range(53)][::-1]
-        b = [btc.get(x) for x in ds]
-        g = [_asof(gc, x, 6) for x in ds]
-        if any(v is None for v in b + g):
-            vals.append(None); continue
-        rb = [math.log(b[i] / b[i - 1]) for i in range(1, len(b))]
-        rg = [math.log(g[i] / g[i - 1]) for i in range(1, len(g))]
-        vals.append(_pearson(rb, rg))
-    csvp, png = _paths(repo, gid)
-    write_csv(csvp, ["date", "btc_usd", "gold_usd", "corr_52w_btc_gold"],
-              [[d, _fmt(btc.get(d), 2), _fmt(_asof(gc, d, 6), 2), _fmt(v)] for d, v in zip(dates, vals)])
-    title = "Is Bitcoin digital gold? 52-week correlation of weekly returns"
-    render_chart(png, title, "Correlation",
-                 [_S("52-wk corr BTC vs gold", dates, vals, "#F59E0B", lambda v: f"{v:+.2f}")],
-                 f"Source: FRED (CBBTCUSD), Yahoo Finance (GC=F), through {dates[-1]}",
-                 left_fmt=lambda v: f"{v:.1f}", hline=0.0)
-    _finish(repo, gid, png)
-    _update_json(repo, gid, dates, [_r(vals, 3)], "FRED CBBTCUSD; Yahoo Finance GC=F · native Python pipeline")
-    return {"key": f"bot1/{gid}", "tab": "26 BTC vs gold correlation", "latest": dates[-1], "val": round(vals[-1], 3), "rows": len(dates)}
+    """26 BTC vs gold correlation: Coinbase-style 90-calendar-day correlation of daily returns
+    (Yahoo Finance BTC-USD, GC=F). Rebuilt 2026-12-26 per Mark; see native_charts/btc_corr_90d.py."""
+    from native_charts import btc_corr_90d
+    return btc_corr_90d.run_gold(repo, cache)
 
 
 def _drawdown(series: Dict[str, float]) -> Dict[str, float]:

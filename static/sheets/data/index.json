@@ -887,7 +887,7 @@
       "gid": 497665546,
       "n": 1,
       "type": "line",
-      "title": "Is Bitcoin digital gold? 52-week correlation of weekly returns",
+      "title": "Is Bitcoin digital gold? 90-day correlation of daily returns",
       "tab": "26 BTC vs gold correlation",
       "supported": true,
       "file": "sheets/data/bot1/497665546.json"
@@ -3011,6 +3011,16 @@
       "tab": "Global humanoid robot production by manufacturer",
       "supported": true,
       "file": "sheets/data/bot3/9000000026.json"
+    },
+    {
+      "book": "bot3",
+      "gid": 9000000027,
+      "n": 1,
+      "type": "line",
+      "title": "Bitcoin vs. Nasdaq-100: 90-day correlation of daily returns",
+      "tab": "Bitcoin vs. Nasdaq-100: 90-day correlation of daily returns",
+      "supported": true,
+      "file": "sheets/data/bot3/9000000027.json"
     }
   ]
 }

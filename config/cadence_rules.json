@@ -548,6 +548,31 @@
    ],
    "cadence": "updates quarterly",
    "source": "Global humanoid robot production by manufacturer: native Python native_charts/humanoid_robots.py from canonical CSV data/charts/bot3/9000000026.csv (Omdia 2024-2025, SAG 2026 YTD and 2027E); Steve quarterly refresh Jan/Apr/Jul/Oct 15"
+  },
+  {
+   "book": "bot1",
+   "gids": [
+    497665546
+   ],
+   "cadence": "updates daily",
+   "source": "Is Bitcoin digital gold? 90-day correlation of daily returns: native Python native_charts/btc_corr_90d.py from Yahoo Finance BTC-USD and GC=F daily closes (90-calendar-day correlation of daily returns, Coinbase Chart 5 method), daily native refresh"
+  },
+  {
+   "book": "bot3",
+   "gids": [
+    9000000027
+   ],
+   "cadence": "updates daily",
+   "source": "Bitcoin vs. Nasdaq-100: 90-day correlation of daily returns: native Python native_charts/btc_corr_90d.py from Yahoo Finance BTC-USD and ^NDX daily closes (90-calendar-day correlation of daily returns, Coinbase Chart 5 method), daily native refresh"
+  }
+ ],
+ "charts": [
+  {
+   "book": "bot1",
+   "gid": 497665546,
+   "n": 1,
+   "cadence": "updates daily",
+   "source": "Is Bitcoin digital gold? 90-day correlation of daily returns: native Python native_charts/btc_corr_90d.py from Yahoo Finance BTC-USD and GC=F daily closes (90-calendar-day correlation of daily returns, Coinbase Chart 5 method), daily native refresh"
   }
  ]
 }

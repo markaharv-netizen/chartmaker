@@ -60,7 +60,7 @@ class MstrAsstShareCountTest(unittest.TestCase):
         self.assertTrue(hit.get("pin"))
         self.assertTrue(hit.get("sheetless"))
         self.assertEqual(hit.get("thumb"), "sheets/thumbs/bot3/%d.jpg" % GID)
-        self.assertEqual(len(cat["tabs"]), 328)
+        self.assertEqual(len(cat["tabs"]), 329)
         self.assertTrue(os.path.isfile(FULL))
         self.assertTrue(os.path.isfile(THUMB))
         with open(FULL, "rb") as f:
