@@ -917,7 +917,7 @@ def run_bot3_1757954198(repo: str, cache: dict) -> dict:
 
     labels = [x[0] for x in items]
     vals = [x[1] for x in items]
-    colors = ["#F7931A" if t == "BTC" else ("#2563EB" if t == "SPCX" else "#1E293B") for t in labels]
+    colors = ["#F7931A" if t == "BTC" else "#1E293B" for t in labels]
     date_lbl = dt.date.fromisoformat(latest_date).strftime("%b %d, %Y").replace(" 0", " ")
     title = "Mag7 + SPCX + Bitcoin = " + _usd(total_t, ".2f", "T") + f" combined ({date_lbl})"
 
