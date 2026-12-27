@@ -1003,28 +1003,135 @@ def run_crypto_vs_stocks(repo: str) -> dict:
 
 
 # 14. 1796631140 — 156 Nasdaq dot-com vs AI era (Live Yahoo ^IXIC + historical dot-com)
-def run_nasdaq_dotcom_vs_ai(repo: str) -> dict:
+# Weekly cadence (Mark, 2026-12-27): the daily native refresh calls this every morning,
+# but it pulls fresh ^IXIC only when the last successful live refresh is at least 7 days
+# old. A missed day is retried the next morning because a failed fetch does not advance
+# the stamp. The dot-com series stays fixed; the AI-era series keeps its 5-trading-day
+# grid and gains the latest trading day when that day is not already on the grid.
+_NASDAQ_WEEKLY_DAYS = 7
+
+
+def _nasdaq_weekly_state_path(repo: str) -> str:
+    return os.path.join(repo, "data", "charts", BOOK, "1796631140_weekly.json")
+
+
+def _nasdaq_et_today() -> dt.date:
+    try:
+        from zoneinfo import ZoneInfo
+        return dt.datetime.now(ZoneInfo("America/New_York")).date()
+    except Exception:
+        return dt.date.today()
+
+
+def _nasdaq_last_refresh(repo: str) -> Optional[dt.date]:
+    p = _nasdaq_weekly_state_path(repo)
+    if not os.path.isfile(p):
+        return None
+    try:
+        with open(p, encoding="utf-8") as f:
+            doc = json.load(f)
+        return dt.date.fromisoformat(str(doc.get("last_refresh", "")))
+    except (OSError, ValueError, TypeError, json.JSONDecodeError):
+        return None
+
+
+def _nasdaq_write_refresh(repo: str, day: dt.date, latest: str) -> None:
+    p = _nasdaq_weekly_state_path(repo)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w", encoding="utf-8") as f:
+        json.dump({"last_refresh": day.isoformat(), "ai_era_through": latest}, f, indent=2)
+        f.write("\n")
+
+
+def _nasdaq_drop_incomplete_session(ixic: Dict[str, float]) -> Dict[str, float]:
+    """Drop today's ^IXIC bar until the regular session has closed (16:00 ET)."""
+    try:
+        from zoneinfo import ZoneInfo
+        now = dt.datetime.now(ZoneInfo("America/New_York"))
+    except Exception:
+        return ixic
+    today = now.date().isoformat()
+    if today in ixic and (now.hour, now.minute) < (16, 0):
+        ixic = dict(ixic)
+        ixic.pop(today, None)
+    return ixic
+
+
+def run_nasdaq_dotcom_vs_ai(repo: str, force: bool = False) -> dict:
     gid = 1796631140
     csv_path = _csv_p(repo, gid)
+    today = _nasdaq_et_today()
+    last = _nasdaq_last_refresh(repo)
+    if not force and last is not None and (today - last).days < _NASDAQ_WEEKLY_DAYS:
+        return {
+            "key": f"{BOOK}/{gid}",
+            "skipped": True,
+            "reason": "weekly gate",
+            "last_refresh": last.isoformat(),
+            "next_due": (last + dt.timedelta(days=_NASDAQ_WEEKLY_DAYS)).isoformat(),
+        }
+
     if os.path.isfile(csv_path):
         _, raw = _read_csv_rows(csv_path)
-        tdays = [int(float(r[0])) for r in raw]
-        dotcom = [float(r[1]) if r[1] != "" else None for r in raw]
     else:
         with open(_json_p(repo, gid), encoding="utf-8") as f:
             doc = json.load(f)
-        tdays = [int(float(c)) for c in doc["categories"]]
-        dotcom = [float(v) if v is not None else None for v in doc["series"][0]["data"]]
+        raw = []
+        for i, c in enumerate(doc["categories"]):
+            dcv = doc["series"][0]["data"][i]
+            aiv = doc["series"][1]["data"][i]
+            raw.append([
+                str(c),
+                "" if dcv is None else str(dcv),
+                "" if aiv is None else str(aiv),
+            ])
 
-    ixic = _fetch_yahoo_period("^IXIC", 1669680000)
-    dates = sorted(d for d in ixic.keys() if d >= "2022-11-30")
-    base = ixic[dates[0]]
-    ai_series: List[Optional[float]] = []
-    for td in tdays:
-        if td < len(dates):
-            ai_series.append(round((ixic[dates[td]] / base) * 100.0, 2))
-        else:
-            ai_series.append(None)
+    dotcom_by_td: Dict[int, Optional[float]] = {}
+    ai_by_td: Dict[int, Optional[float]] = {}
+    for r in raw:
+        td = int(float(r[0]))
+        dotcom_by_td[td] = float(r[1]) if r[1] != "" else None
+        ai_by_td[td] = float(r[2]) if len(r) > 2 and r[2] != "" else None
+
+    live = False
+    latest_date = ""
+    try:
+        ixic = _nasdaq_drop_incomplete_session(_fetch_yahoo_period("^IXIC", 1669680000))
+        dates = sorted(d for d in ixic.keys() if d >= "2022-11-30")
+        if not dates or dates[0] != "2022-11-30":
+            raise RuntimeError("Yahoo ^IXIC missing the Nov 30 2022 base session")
+        base = ixic[dates[0]]
+        latest_idx = len(dates) - 1
+        latest_date = dates[-1]
+        grid = set(dotcom_by_td)
+        grid.add(latest_idx)
+        max_td = max(grid) if grid else 0
+        if latest_idx > max_td:
+            nxt = max_td + 5
+            while nxt <= latest_idx:
+                grid.add(nxt)
+                nxt += 5
+        tdays = sorted(grid)
+        dotcom = [dotcom_by_td.get(td) for td in tdays]
+        ai_series: List[Optional[float]] = []
+        for td in tdays:
+            if td <= latest_idx:
+                ai_series.append(round((ixic[dates[td]] / base) * 100.0, 2))
+            else:
+                ai_series.append(None)
+        live = True
+    except Exception as exc:
+        print(f"nasdaq dot-com vs AI: live ^IXIC fetch failed ({exc}); keeping CSV", file=sys.stderr)
+        tdays = sorted(dotcom_by_td)
+        dotcom = [dotcom_by_td[td] for td in tdays]
+        ai_series = [ai_by_td.get(td) for td in tdays]
+        try:
+            with open(_json_p(repo, gid), encoding="utf-8") as f:
+                src_prev = json.load(f).get("source") or ""
+        except (OSError, ValueError):
+            src_prev = ""
+        if "through " in src_prev:
+            latest_date = src_prev.rsplit("through ", 1)[-1].rstrip(")")
 
     write_csv(
         csv_path,
@@ -1032,7 +1139,7 @@ def run_nasdaq_dotcom_vs_ai(repo: str) -> dict:
         [(tdays[i], "" if dotcom[i] is None else dotcom[i], "" if ai_series[i] is None else ai_series[i]) for i in range(len(tdays))],
     )
     title = "NASDAQ Composite: dot-com run (from Netscape IPO) vs AI run (from ChatGPT launch)"
-    src = f"Source: Yahoo Finance ^IXIC (AI era through {dates[-1]})"
+    src = f"Source: Yahoo Finance ^IXIC (AI era through {latest_date})" if latest_date else "Source: Yahoo Finance ^IXIC"
     _render_numeric_x_lines(
         _png_p(repo, gid),
         title,
@@ -1055,7 +1162,17 @@ def run_nasdaq_dotcom_vs_ai(repo: str) -> dict:
         title=title,
         x_title="Trading days since start",
     )
-    return {"key": f"{BOOK}/{gid}", "latest": dates[-1], "rows": len(tdays)}
+    if live:
+        _nasdaq_write_refresh(repo, today, latest_date)
+    last_ai = next((v for v in reversed(ai_series) if v is not None), None)
+    return {
+        "key": f"{BOOK}/{gid}",
+        "latest": latest_date,
+        "latest_ai": last_ai,
+        "rows": len(tdays),
+        "live": live,
+        "cadence": "updates weekly",
+    }
 
 
 # 15. 1802447792 — 180 FX vs dollar scoreboard (Live Yahoo Finance FX)
