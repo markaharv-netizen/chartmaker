@@ -251,7 +251,6 @@ NATIVE_CHARTS = {
     ("bot1", 239048982),     # 301 Tesla regulatory credits (canonical Tesla SEC CSV)
     ("bot1", 406126240),     # 303 Tesla R&D intensity (SEC EDGAR XBRL TTM)
     ("bot1", 1522447490),    # 306 Tesla auto vs energy margin (canonical Tesla SEC CSV)
-    ("bot1", 426431229),     # 308 Tesla revenue per car (canonical Tesla IR/SEC CSV)
     ("bot1", 1715540423),    # 312 Tesla inventory days (SEC EDGAR XBRL TTM)
     ("bot1", 884128402),     # 313 Starlink subscribers (canonical SpaceX filing CSV)
     ("bot1", 1763497571),    # 314 Starlink ARPU (canonical SpaceX filing CSV)

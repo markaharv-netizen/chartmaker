@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wave 4 Batch 3 native Python chart generators: remaining 21 live-metric bot1 tabs.
+"""Wave 4 Batch 3 native Python chart generators: remaining 20 live-metric bot1 tabs.
 
 bot1 (Bot experiments):
   1.  2073191161  261 Fertility rates              Live World Bank API (SP.DYN.TFRT.IN) + canonical CSV fallback
@@ -13,7 +13,6 @@ bot1 (Bot experiments):
   9.  239048982   301 Tesla regulatory credits     Canonical Tesla SEC 10-Q/10-K CSV (Q1 2019-Q3 2026)
   10. 406126240   303 Tesla R&D intensity          Live SEC EDGAR XBRL (CIK 0001318605, trailing 4Q R&D / Revenue)
   11. 1522447490  306 Tesla auto vs energy margin  Canonical Tesla SEC 10-Q/10-K segment CSV (Q1 2019-Q3 2026)
-  12. 426431229   308 Tesla revenue per car        Canonical Tesla IR deliveries + SEC 10-Q/10-K CSV (Q1 2021-Q3 2026)
   13. 1715540423  312 Tesla inventory days         Live SEC EDGAR XBRL (CIK 0001318605, Inv / TTM CostOfRevenue * 365)
   14. 884128402   313 Starlink subscribers         Canonical SpaceX S-1 / filing CSV (2023-Q3 2026)
   15. 1763497571  314 Starlink ARPU                Canonical SpaceX S-1 / filing CSV (FY 2023-Q3 2026)
@@ -913,28 +912,6 @@ def run_tsla_auto_vs_energy_margin(repo: str) -> dict:
     return {"key": f"{BOOK}/{gid}", "latest": dates[-1], "rows": len(dates)}
 
 
-# 12. 426431229 — 308 Tesla revenue per car (Canonical Tesla IR + SEC CSV)
-def run_tsla_rev_per_car(repo: str) -> dict:
-    gid = 426431229
-    _, rows = _read_csv_rows(_csv_p(repo, gid))
-    dates = [r[0] for r in rows]
-    vals = [float(r[1]) for r in rows]
-    title = "Tesla automotive sales revenue per vehicle delivered (USD thousands)"
-    src = f"Source: Tesla IR deliveries & SEC 10-Q/10-K filings (through {_fmt_q_label(dates[-1])})"
-    render_minimalist_line_chart(
-        out_png=_png_p(repo, gid),
-        title=_wrap_title(title, 52),
-        y_title="USD thousands per vehicle",
-        series=[LineSeries("Rev / vehicle", dates, vals, "#CC0000", end_label_fmt=lambda v: _usd(v, ".1f", "k"))],
-        source_line=src,
-        y_min=0.0,
-        y_tick_formatter=lambda v, _: _usd(v, ".0f", "k"),
-    )
-    build_thumbnail(_png_p(repo, gid), _thumb_p(repo, gid))
-    _update_existing_json(repo, gid, dates, [vals], src, title=title, x_title="")
-    return {"key": f"{BOOK}/{gid}", "latest": dates[-1], "rows": len(dates)}
-
-
 # 13. 1715540423 — 312 Tesla inventory days (Live SEC EDGAR XBRL CIK 0001318605)
 def run_tsla_inventory_days(repo: str) -> dict:
     gid = 1715540423
@@ -1218,7 +1195,6 @@ def run_all(repo: str = REPO_DEFAULT) -> List[dict]:
         run_tsla_reg_credits,
         run_tsla_rd_intensity,
         run_tsla_auto_vs_energy_margin,
-        run_tsla_rev_per_car,
         run_tsla_inventory_days,
         run_starlink_subscribers,
         run_starlink_arpu,
