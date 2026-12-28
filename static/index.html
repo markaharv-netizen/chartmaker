@@ -195,8 +195,46 @@ em.upd{font-style:normal;font-size:12px;color:#6B7280;white-space:nowrap}em.upd.
   .hseg{display:flex;width:100%}
   .hseg button{flex:1 1 0;min-height:44px;font-size:15px;padding:8px 10px}
 }
+#bangers{display:none;padding:16px 16px 40px;max-width:1240px}#bangers h2{margin:0 0 4px;font-size:22px}#bangers .theme{color:#374151;margin:0 0 18px;font-size:15px}
+#bangers .card{background:#fff;border:1px solid #e5e7eb;border-radius:6px;padding:14px;margin-bottom:18px}#bangers .card img{width:100%;max-width:1200px;display:block;cursor:zoom-in;border:1px solid #f0f0f0}
+#bangers .card h3{margin:0 0 8px;font-size:17px}#bangers .src{font-size:12px;color:#6B7280;margin:6px 0 0}#bangers .src a{color:#2563eb}
+#bangers .kindline{font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:#6B7280;margin:0 0 8px}
+#bangers .tablepreview{border:1px dashed #D1D5DB;border-radius:6px;background:#F9FAFB;padding:28px 16px;text-align:center}
+#bangers .tablepreview .kind{display:inline-block;font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:#374151;border:1px solid #D1D5DB;border-radius:999px;padding:2px 8px}
+#bangers .tablepreview p{margin:10px 0 0;color:#374151;font-size:15px}#bangers .tablepreview a{color:#2563eb;font-size:14px}
+#bangers .cardtop{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}#bangers .cardtop h3{flex:1;min-width:0}
+#bangers .local{font-size:13px;color:#6B7280;margin:0 0 14px;line-height:1.45}
+#bangers [data-favmsg]:empty{display:none}
+#bangers h3.sec{margin:22px 0 12px;font-size:18px}
+#bangers .card.pick{padding:18px 18px 16px;margin-bottom:22px;border-color:#d1d5db}
+#bangers .card.pick h3{font-size:20px}
+#bangers .card .desc{margin:10px 0 0;font-size:15px;line-height:1.5;color:#1f2937}
+#bangers .card .why{margin:8px 0 0;font-size:14px;line-height:1.45;color:#374151}
+#bangers .card .why b{display:block;font-size:12px;color:#6B7280;font-weight:600;margin-bottom:2px}
+#sheets button.fav,#bangers button.fav{background:transparent;color:#4B5563;border:1px solid transparent;border-radius:8px;min-width:44px;min-height:44px;padding:0;font-size:22px;line-height:1;flex:none}
+#sheets button.fav[aria-pressed=true],#bangers button.fav[aria-pressed=true]{color:#B45309}
+#sheets button.fav:hover,#bangers button.fav:hover{background:#F3F4F6}
+#sheets button.fav:disabled,#bangers button.fav:disabled{opacity:.45;cursor:not-allowed}
+#sheets button.chip:focus-visible,#sheets button.fav:focus-visible,#bangers button.fav:focus-visible{outline:2px solid #111;outline-offset:2px}
+#sheets button.live,#bangers button.live{background:transparent;color:#2563eb;border:0;padding:0;margin:0;font-size:14px;font-weight:600;cursor:pointer;min-height:0;line-height:1.3}
+#sheets button.live[aria-pressed=true],#bangers button.live[aria-pressed=true]{color:#111}
+#sheets button.live:focus-visible,#bangers button.live:focus-visible{outline:2px solid #111;outline-offset:2px}
+#sheets .livebox,#bangers .livebox{flex:1 0 100%;margin-top:8px;background:#fff;border:1px solid #e5e7eb;border-radius:6px;padding:8px 8px 4px}
+#sheets .lvtitle,#bangers .lvtitle{font-size:16px;font-weight:650;margin:2px 8px 0;line-height:1.35;color:#111}
+#sheets .livebox .lv,#bangers .livebox .lv{width:100%;height:440px}
+#sheets .lvnote,#bangers .lvnote{font-size:12px;color:#6B7280;margin:4px 8px 6px;line-height:1.45}
+em.upd{font-style:normal;font-size:12px;color:#6B7280;white-space:nowrap}em.upd.old{color:#B45309}em.upd .cad{color:#6B7280!important}em.upd .cad.none{color:#B45309!important}#bangers .updline{margin:-4px 0 8px;line-height:1.3}
+#bangers .acts{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0 0}
+/* Bangers: screenshots of Mark's popular X posts (static/bangers/today.json, scripts/bangers_build.py). Same card layout as Charts of the day. */
+#bangers .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:18px;align-items:start}
+#bangers .grid .card{margin-bottom:0}
+#bangers .card img{width:auto;max-width:min(100%,600px);height:auto;margin:0 auto;cursor:pointer}
+#bangers .card.pick img{max-width:min(100%,680px)}
+#bangers .meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#374151;margin:8px 0 0}
+#bangers .meta a{color:#2563eb}
+#bangers .card .text{margin:8px 0 0;font-size:14px;line-height:1.45;color:#374151;white-space:pre-line;overflow-wrap:anywhere}
 </style></head><body>
-<div id="mode" style="padding:10px 12px 0;background:#fff"><button id="mBrief" class="on" title="Lloyd's 9 AM ET news briefing, newest first">Daily briefing</button><button id="mCotd">Charts of the day</button><button id="mSheets" title="Browse the chart-sheet workbooks">Sheets</button><button id="mXbm" title="Mark's X bookmarks (signed-in only)">X Bookmarks</button><select id="mChartType" aria-label="Chart" title="Price, financials, valuation, and watchlist"><option value="" disabled selected hidden>Chart</option><option value="prices">Price</option><option value="fin">Financials</option><option value="val">Valuation</option><option value="watch">Watchlist</option></select><select id="mViews" aria-label="Views" title="Heatmap, BTC treasury, price targets, and paper trading"><option value="" disabled selected hidden>Views</option><option value="heat">Heatmap</option><option value="tre">BTC Treasury</option><option value="pt">Price targets</option><option value="paper">Paper trading</option></select></div>
+<div id="mode" style="padding:10px 12px 0;background:#fff"><button id="mBrief" class="on" title="Lloyd's 9 AM ET news briefing, newest first">Daily briefing</button><button id="mCotd">Charts of the day</button><button id="mBangers" title="Screenshots of Mark's popular X posts">Bangers</button><button id="mSheets" title="Browse the chart-sheet workbooks">Sheets</button><button id="mXbm" title="Mark's X bookmarks (signed-in only)">X Bookmarks</button><select id="mChartType" aria-label="Chart" title="Price, financials, valuation, and watchlist"><option value="" disabled selected hidden>Chart</option><option value="prices">Price</option><option value="fin">Financials</option><option value="val">Valuation</option><option value="watch">Watchlist</option></select><select id="mViews" aria-label="Views" title="Heatmap, BTC treasury, price targets, and paper trading"><option value="" disabled selected hidden>Views</option><option value="heat">Heatmap</option><option value="tre">BTC Treasury</option><option value="pt">Price targets</option><option value="paper">Paper trading</option></select></div>
 <div id="vbar" style="display:flex;flex-wrap:wrap;gap:8px;padding:8px 12px;background:#fff;border-bottom:1px solid #ddd;align-items:center;font-size:13px">
 <label style="flex-direction:row;align-items:center;gap:6px;display:flex">Theme<select id="theme"><option value="white">White</option><option value="cream">Off-white / cream</option><option value="gray">Light gray</option><option value="dark">Dark</option><option value="navy">Navy</option><option value="black">Black (X dark)</option></select></label>
 <span id="tprev" style="padding:4px 10px;border:1px solid #ccc;border-radius:4px;font-weight:bold;letter-spacing:2px"></span>
@@ -285,6 +323,7 @@ em.upd{font-style:normal;font-size:12px;color:#6B7280;white-space:nowrap}em.upd.
 <div id="brief"></div>
 <div id="wrap"><div id="chart"></div><canvas id="ptcanvas" width="1600" height="720" aria-label="Steve's DCF price targets"></canvas></div>
 <div id="cotd"></div>
+<div id="bangers"></div>
 <div id="sheets"></div>
 <div id="xbm"></div>
 <div id="paper">
@@ -404,7 +443,7 @@ installColorPickers();
 function applyTheme(){T=THEMES[$('theme').value]||THEMES.white;axLabel={fontSize:16,color:T.text};split={lineStyle:{color:T.grid}};
   $('chart').style.background=T.bg;$('tprev').style.background=T.bg;$('tprev').style.color=T.title;
   $('tprev').innerHTML=`Aa <b style="color:${bc('#F7931A')}">■</b><b style="color:${bc('#8B5CF6')}">■</b><b style="color:${bc('#22C55E')}">■</b><b style="color:${bc('#EF4444')}">■</b>`}
-function rerender(){return MODE==='paper'?paperDraw():MODE==='sheets'||MODE==='cotd'?null:MODE==='pt'?ptdraw():MODE==='watch'?wdraw():MODE==='val'?vrender():MODE==='tre'?trender():MODE==='fin'?frender():MODE==='heat'?hrender():render()}
+function rerender(){return MODE==='paper'?paperDraw():MODE==='sheets'||MODE==='cotd'||MODE==='bangers'?null:MODE==='pt'?ptdraw():MODE==='watch'?wdraw():MODE==='val'?vrender():MODE==='tre'?trender():MODE==='fin'?frender():MODE==='heat'?hrender():render()}
 
 function rangeParams(){
   const r=$('range').value, now=Math.floor(Date.now()/1000), d=new Date();
@@ -910,9 +949,10 @@ addEventListener('scroll',ctxHide,true);addEventListener('blur',ctxHide);
 
 // ---------- Financials mode (SEC EDGAR XBRL via /api/fin) ----------
 let MODE='prices', flast=null;
-function setMode(m){MODE=m;wtipHide();const lib=m==='cotd'||m==='sheets'||m==='paper'||m==='briefing'||m==='xbm';
+function setMode(m){MODE=m;wtipHide();const lib=m==='cotd'||m==='bangers'||m==='sheets'||m==='paper'||m==='briefing'||m==='xbm';
   $('mBrief').classList.toggle('on',m==='briefing');$('brief').style.display=m==='briefing'?'block':'none';
   $('mCotd').classList.toggle('on',m==='cotd');$('cotd').style.display=m==='cotd'?'block':'none';
+  $('mBangers').classList.toggle('on',m==='bangers');$('bangers').style.display=m==='bangers'?'block':'none';
   $('mSheets').classList.toggle('on',m==='sheets');$('sheets').style.display=m==='sheets'?'block':'none';
   $('paper').style.display=m==='paper'?'block':'none';
   $('mXbm').classList.toggle('on',m==='xbm');$('xbm').style.display=m==='xbm'?'block':'none';
@@ -926,8 +966,8 @@ function setMode(m){MODE=m;wtipHide();const lib=m==='cotd'||m==='sheets'||m==='p
   if(m!=='tre'&&typeof fitChart==='function')fitChart();
   if(m!=='pt')chart.clear();$('status').textContent='';
   if(m==='heat')try{hgroupSync()}catch(e){}
-  if(m==='prices'){syncPriceUi();render()}else if(m==='briefing')briefEnter();else if(m==='paper')paperEnter();else if(m==='xbm')xbmEnter();else if(m==='pt')ptenter();else if(m==='sheets')sheetsEnter();else if(m==='cotd')cotdenter();else if(m==='watch')wenter();else if(m==='val')vrender();else if(m==='tre')trender();else if(m==='heat')hrender();else frender()}
-$('mBrief').onclick=()=>setMode('briefing');$('mChartType').onchange=()=>{const v=$('mChartType').value;if(v)setMode(v)};$('mViews').onchange=()=>{const v=$('mViews').value;if(v)setMode(v)};$('mCotd').onclick=()=>setMode('cotd');$('mSheets').onclick=()=>setMode('sheets');$('mXbm').onclick=()=>setMode('xbm');
+  if(m==='prices'){syncPriceUi();render()}else if(m==='briefing')briefEnter();else if(m==='paper')paperEnter();else if(m==='xbm')xbmEnter();else if(m==='pt')ptenter();else if(m==='sheets')sheetsEnter();else if(m==='cotd')cotdenter();else if(m==='bangers')bangersEnter();else if(m==='watch')wenter();else if(m==='val')vrender();else if(m==='tre')trender();else if(m==='heat')hrender();else frender()}
+$('mBrief').onclick=()=>setMode('briefing');$('mChartType').onchange=()=>{const v=$('mChartType').value;if(v)setMode(v)};$('mViews').onchange=()=>{const v=$('mViews').value;if(v)setMode(v)};$('mCotd').onclick=()=>setMode('cotd');$('mBangers').onclick=()=>setMode('bangers');$('mSheets').onclick=()=>setMode('sheets');$('mXbm').onclick=()=>setMode('xbm');
 // ---------- Favorites: shared by everyone signed in to this Chartmaker. No per-person accounts. ----------
 // Identity is book/gid/chartNumber (chart 1 is <gid>.png, chart n is <gid>_n.png). At most FAV_MAX.
 // A tab with no chart (a table) is one favorite, book/gid/1, labeled with the tab name. That is the
@@ -1412,6 +1452,35 @@ async function cotdenter(){const el=$('cotd'),E=escHtml;
     el.innerHTML=`<h2>Charts of the day · ${E(d)}</h2>${theme}${note}<p data-favmsg class="local"></p>`+body;
     favPaint();
   }catch(e){el.innerHTML='<p style="color:#EF4444">Could not load today\'s charts ('+E(e.message)+').</p>'}}
+// ---------- Bangers: static/bangers/today.json (scripts/bangers_build.py) ----------
+// Screenshots of Mark's popular X posts. Same two sections as Charts of the day:
+// "Today's picks" (5, with description and reason), then "Random from the library" (20).
+// No favorites, update lines, or live-chart controls here.
+function bangersNum(n){n=Number(n);return Number.isFinite(n)?n.toLocaleString('en-US'):''}
+function bangersDate(d){if(!/^\d{4}-\d{2}-\d{2}$/.test(d||''))return d||'';return new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}
+function bangersCard(x,i,pick){
+  const E=escHtml,url=/^https:\/\/x\.com\//.test(x.url||'')?x.url:'';
+  const imgPath=/^bangers\/img\/[A-Za-z0-9_.-]+$/.test(x.image||'')?x.image:'';
+  const alt='Post by @thepowerfulHRV on '+bangersDate(x.date);
+  const dims=(Number(x.width)>0&&Number(x.height)>0)?` width="${Number(x.width)}" height="${Number(x.height)}"`:'';
+  const img=imgPath?`<img src="${E(imgPath)}" alt="${E(alt)}" loading="lazy" decoding="async"${dims}>`:'';
+  const shot=img?(url?`<a href="${E(url)}" target="_blank" rel="noopener noreferrer">${img}</a>`:img):'';
+  const snippet=(!img&&x.text)?`<p class="text">${E(x.text)}</p>`:'';
+  const about=pick?`${x.description?`<p class="desc">${E(x.description)}</p>`:''}${x.reason?`<p class="why"><b>Why it was picked</b>${E(x.reason)}</p>`:''}`:'';
+  const meta=`<div class="meta"><span>${E(bangersDate(x.date))}</span><span>${E(bangersNum(x.impressions))} impressions</span><span>${E(bangersNum(x.likes))} likes</span>${url?`<a href="${E(url)}" target="_blank" rel="noopener noreferrer">View on X</a>`:''}</div>`;
+  return `<div class="card${pick?' pick':''}">${shot}${snippet}${about}${meta}</div>`;
+}
+async function bangersEnter(){const el=$('bangers'),E=escHtml;
+  el.innerHTML='<p>Loading…</p>';
+  try{const r=await fetch('bangers/today.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();if(MODE!=='bangers')return;
+    const d=j.date?new Date(j.date+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}):'';
+    const parts=cotdSplit(j);
+    const theme=j.random&&j.theme?`<p class="theme">${E(j.theme)}</p>`:'';
+    const body=parts.split
+      ?`<h3 class="sec">Today's picks</h3><div class="grid picks">`+parts.picks.map((x,i)=>bangersCard(x,i,true)).join('')+`</div><h3 class="sec">Random from the library</h3><div class="grid">`+parts.random.map((x,i)=>bangersCard(x,i,false)).join('')+`</div>`
+      :`<div class="grid">`+(j.items||[]).map((x,i)=>bangersCard(x,i,false)).join('')+`</div>`;
+    el.innerHTML=`<h2>Bangers · ${E(d)}</h2>${theme}`+body;
+  }catch(e){el.innerHTML='<p style="color:#EF4444">Could not load today\'s Bangers ('+E(e.message)+').</p>'}}
 // ---------- Sheets library: static/sheets/catalog.json (scripts/sheets_catalog.py). ----------
 // Thumbnails are optional catalog fields (static/sheets/thumbs/...). Shown only while the search box has a query.
 // View PNG and Download PNG open sheets/full/<book>/<gid>.png (chart 1) or <gid>_n.png (chart n) when that file exists, else the thumbnail for chart 1. The grid keeps the JPEG.
@@ -2323,7 +2392,7 @@ function applyPriceQuery(){
 applyTheme();annDraw();vload();applyPriceQuery();hgroupInit();
 window.__render=render; window.__frender=frender; window.__setMode=setMode;
 {let q;try{q=new URLSearchParams(location.search)}catch(e){q=new URLSearchParams()} // ?tab= keeps that tab; ticker deep links keep theirs; otherwise Daily briefing
-  const tabs={briefing:'briefing',daily:'briefing',paper:'paper',prices:'prices',charts:'prices',price:'prices',fin:'fin',financials:'fin',val:'val',valuation:'val',heat:'heat',heatmap:'heat',tre:'tre',treasury:'tre',cotd:'cotd',pt:'pt',targets:'pt',sheets:'sheets',watch:'watch',watchlist:'watch',xbm:'xbm',bookmarks:'xbm','x-bookmarks':'xbm',xbookmarks:'xbm'};
+  const tabs={briefing:'briefing',daily:'briefing',paper:'paper',prices:'prices',charts:'prices',price:'prices',fin:'fin',financials:'fin',val:'val',valuation:'val',heat:'heat',heatmap:'heat',tre:'tre',treasury:'tre',cotd:'cotd',bangers:'bangers',pt:'pt',targets:'pt',sheets:'sheets',watch:'watch',watchlist:'watch',xbm:'xbm',bookmarks:'xbm','x-bookmarks':'xbm',xbookmarks:'xbm'};
   const asked=tabs[(q.get('tab')||'').toLowerCase()];
   setMode(asked||(q.has('tickers')?'prices':q.has('ftickers')?'fin':q.has('vtickers')?'val':'briefing'))}
 </script><script>try{syncCustomDates()}catch(e){}</script></body></html>
