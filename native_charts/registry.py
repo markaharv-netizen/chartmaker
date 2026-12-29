@@ -325,4 +325,6 @@ NATIVE_CHARTS = {
     ("bot3", 9000000026),    # Global humanoid robot production by manufacturer
     # BTC 90-day correlations matching Coinbase Chart 5 (2026-12-26, Mark) - sheetless bot3
     ("bot3", 9000000027),    # Bitcoin vs. Nasdaq-100: 90-day correlation of daily returns
+    # Foreign holdings of U.S. Treasuries in $B (2026-12-29, Mark via Steve) - sheetless bot3, live Treasury TIC
+    ("bot3", 9000000028),    # Foreign Holdings of U.S. Treasuries ($B)
 }

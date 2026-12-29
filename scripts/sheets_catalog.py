@@ -464,6 +464,7 @@ STYLE_LOCKED_PNGS = {
     ("bot3", 9000000025),  # US spot Bitcoin ETFs: weekly & cumulative net flows (Farside; native Python, sheetless)
     ("bot3", 9000000026),  # Global humanoid robot production by manufacturer (Omdia/SAG CSV; native Python, sheetless)
     ("bot3", 9000000027),  # Bitcoin vs. Nasdaq-100: 90-day correlation of daily returns (Yahoo; native Python, sheetless)
+    ("bot3", 9000000028),  # Foreign Holdings of U.S. Treasuries ($B) (Treasury TIC; native Python, sheetless)
 }
 
 def style_locked(book, gid):
@@ -554,6 +555,7 @@ PINNED_TABS = {
     ("bot3", 9000000025): "US spot Bitcoin ETFs: weekly & cumulative net flows",
     ("bot3", 9000000026): "Global humanoid robot production by manufacturer",
     ("bot3", 9000000027): "Bitcoin vs. Nasdaq-100: 90-day correlation of daily returns",
+    ("bot3", 9000000028): "Foreign Holdings of U.S. Treasuries ($B)",
 }
 # Google Sheets sheetId is a non-negative int32 (max 2,147,483,647). A library
 # gid at or above this value is synthetic and can never collide with a real tab.
@@ -589,6 +591,7 @@ SHEETLESS_TABS = {
     ("bot3", 9000000025): "US spot Bitcoin ETFs: weekly & cumulative net flows",
     ("bot3", 9000000026): "Global humanoid robot production by manufacturer",
     ("bot3", 9000000027): "Bitcoin vs. Nasdaq-100: 90-day correlation of daily returns",
+    ("bot3", 9000000028): "Foreign Holdings of U.S. Treasuries ($B)",
 }
 # Optional library notes / credit file for sheetless rows. apply_pinned_flags
 # writes these onto the catalog row so a rebuild cannot drop the attribution.
@@ -1565,6 +1568,7 @@ def self_test():
     assert ("bot3", 9000000025) in live  # US spot Bitcoin ETFs: weekly & cumulative net flows
     assert ("bot3", 9000000026) in live  # Global humanoid robot production by manufacturer
     assert ("bot3", 9000000027) in live  # Bitcoin vs. Nasdaq-100: 90-day correlation of daily returns
+    assert ("bot3", 9000000028) in live  # Foreign Holdings of U.S. Treasuries ($B)
     assert ("bot3", 1088933824) in live  # SPCX Largest Shareholders
     assert ("bot3", 573914758) in live  # TSLA Quarterly Deliveries
     assert ("bot3", 514941984) in live  # TSLA CapEx
