@@ -347,6 +347,68 @@ def run_bot3_797114604(repo: str, cache: dict) -> dict:
 # ---------------------------------------------------------------------------
 # 3. bot3/133433935 — 10 Year comparisons (table PNG, 18 Yahoo Finance assets)
 # ---------------------------------------------------------------------------
+def _render_ten_year_cagr_png(out_png: str, rows: Sequence[Tuple], title: str, footer: str) -> None:
+    from matplotlib import font_manager
+    from matplotlib.patches import Rectangle
+
+    available = {f.name for f in font_manager.fontManager.ttflist}
+    family = "Liberation Sans" if "Liberation Sans" in available else "DejaVu Sans"
+    navy, orange = "#0B1F3A", "#F7931A"
+    text, grid, muted = "#111827", "#D1D5DB", "#6B7280"
+    green, red = "#16A34A", "#DC2626"
+
+    width = 8.4
+    top_margin, title_space = 0.35, 0.70
+    header_h, row_h = 0.57, 0.49
+    footer_lines = footer.count(chr(10)) + 1
+    footer_space = 0.20 + footer_lines * 0.28
+    bottom_margin = 0.30
+    table_h = header_h + len(rows) * row_h
+    height = top_margin + title_space + table_h + footer_space + bottom_margin
+
+    with plt.rc_context({"font.family": family}):
+        fig = plt.figure(figsize=(width, height), dpi=160, facecolor="#FFFFFF")
+        ax = fig.add_axes([0, 0, 1, 1])
+        ax.set_xlim(0, width)
+        ax.set_ylim(height, 0)
+        ax.axis("off")
+
+        left, right = 0.40, width - 0.40
+        split = left + (right - left) * 0.59
+        pad = 0.14
+        top = top_margin + title_space
+        bottom = top + table_h
+
+        ax.text(left, top - 0.22, title, fontsize=25, fontweight="bold", color=navy, ha="left", va="bottom")
+        ax.add_patch(Rectangle((left, top), right-left, header_h, facecolor=navy, edgecolor="none"))
+        mid = top + header_h / 2
+        ax.text(left+pad, mid, "Entity/Asset", fontsize=19, fontweight="bold", color="#FFFFFF", ha="left", va="center")
+        ax.text(right-pad, mid, "10-Year CAGR", fontsize=19, fontweight="bold", color="#FFFFFF", ha="right", va="center")
+
+        for i, row in enumerate(rows):
+            label, cagr = row[0], row[7]
+            y = top + header_h + i * row_h
+            ax.add_patch(Rectangle((left, y), right-left, row_h, facecolor="#FFFFFF", edgecolor=grid, linewidth=0.8))
+            ax.plot([split, split], [y, y+row_h], color=grid, linewidth=0.8)
+            ax.text(left+pad, y+row_h/2, label, fontsize=19, color=text, ha="left", va="center")
+            displayed = float(f"{cagr:.1f}")
+            if displayed == 0:
+                value, color = "+0.0%", green
+            elif displayed > 0:
+                value, color = f"+{displayed:,.1f}%", green
+            else:
+                value, color = f"{displayed:,.1f}%", red
+            ax.text(right-pad, y+row_h/2, value, fontsize=19, fontweight="bold", color=color, ha="right", va="center")
+
+        ax.plot([left, right], [top+header_h, top+header_h], color=orange, linewidth=2.4, solid_capstyle="butt", zorder=5)
+        for i, line in enumerate(footer.splitlines()):
+            ax.text(left, bottom + 0.17 + i*0.28, line, fontsize=15, color=muted, ha="left", va="top")
+
+        os.makedirs(os.path.dirname(os.path.abspath(out_png)), exist_ok=True)
+        fig.savefig(out_png, dpi=160, facecolor="#FFFFFF")
+        plt.close(fig)
+
+
 def run_bot3_133433935(repo: str, cache: dict) -> dict:
     assets = [
         ("NVIDIA", "NVDA"),
@@ -362,9 +424,9 @@ def run_bot3_133433935(repo: str, cache: dict) -> dict:
         ("Broadcom", "AVGO"),
         ("Axon Enterprise", "AXON"),
         ("Apple", "AAPL"),
-        ("Microsoft", "MSFT"),
-        ("Netflix", "NFLX"),
-        ("Amazon", "AMZN"),
+        ("Sterling Infrastructure", "STRL"),
+        ("Natera", "NTRA"),
+        ("FTAI Aviation", "FTAI"),
         ("S&P 500", "^GSPC"),
         ("Gold", "GC=F"),
     ]
@@ -419,16 +481,6 @@ def run_bot3_133433935(repo: str, cache: dict) -> dict:
         [(a, b, c, round(d, 4), e, round(f, 4), round(g, 2), round(h, 2)) for a, b, c, d, e, f, g, h in computed],
     )
 
-    cell_rows = []
-    btc_idx = None
-    for idx, (label, sym, d10, p10, dn, pn, tot, cagr) in enumerate(computed):
-        if label == "Bitcoin":
-            btc_idx = idx
-        fmt_10 = f"${p10:,.2f}"
-        fmt_now = f"${pn:,.2f}" if (pn < 100 or label in ("Gold",)) else f"${pn:,.0f}"
-        sign = "+" if tot >= 0 else ""
-        cell_rows.append([label, f"{cagr:.1f}%", f"{sign}{tot:,.0f}%", fmt_10, fmt_now])
-
     from collections import Counter
     counts = Counter(latest_dates)
     display_date = max(counts, key=lambda d: (counts[d], d))
@@ -436,35 +488,29 @@ def run_bot3_133433935(repo: str, cache: dict) -> dict:
     for row in computed:
         if row[4] != display_date:
             earlier.setdefault(row[4], []).append(row[0])
-    source_line = "Source: Yahoo Finance. Daily closing prices; returns exclude dividends."
+    as_of_label = dt.date.fromisoformat(display_date).strftime("%m/%d/%Y")
+    source_line = f"Source: Yahoo Finance. Closing prices as of {as_of_label}."
     if earlier:
-        exceptions = "; ".join(
-            f"{' and '.join(names)}: {dt.date.fromisoformat(day).strftime('%m/%d/%Y')}"
+        groups = [
+            f"{', '.join(names) if len(names) > 2 else ' and '.join(names)}: {dt.date.fromisoformat(day).strftime('%m/%d/%Y')}"
             for day, names in sorted(earlier.items(), reverse=True)
-        )
-        source_line += chr(10) + f"Other closing dates — {exceptions}."
+        ]
+        for group in groups:
+            source_line += chr(10) + group + "."
+    source_line += chr(10) + "Price returns exclude dividends."
 
     as_of_lbl = dt.date.fromisoformat(display_date).strftime("%m/%d/%Y")
     full_png = os.path.join(repo, "static", "sheets", "full", "bot3", "133433935.png")
     thumb_jpg = os.path.join(repo, "static", "sheets", "thumbs", "bot3", "133433935.jpg")
-    _render_centered_table_png(
+    _render_ten_year_cagr_png(
         out_png=full_png,
-        title=f"10-Year Comparisons: CAGR & Total Return (as of {as_of_lbl})",
-        col_labels=["Entity / Asset", "10-Year CAGR", "10-Year Return", "Price 10Y Ago", "Price Today"],
-        cell_rows=cell_rows,
-        source_line=source_line,
-        col_widths=[0.25, 0.17, 0.20, 0.20, 0.18],
-        header_bg="#511991",
-        stripe_bg="#F5F3FF",
-        highlight_row_idx=btc_idx,
-        highlight_bg="#FDE8CD",
-        left_align_cols=(0,),
-        figsize=(12.5, 12.6),
-        fontsize=15,
+        rows=computed,
+        title="10-Year Compound Annual Growth Rate",
+        footer=source_line,
     )
     build_thumbnail(full_png, thumb_jpg)
     top = computed[0]
-    btc_row = computed[btc_idx] if btc_idx is not None else top
+    btc_row = next((row for row in computed if row[1] == "BTC-USD"), top)
     return {"key": "bot3/133433935", "latest": as_of, "val": f"#1 {top[0]} {top[7]:.1f}% | BTC {btc_row[7]:.1f}%", "rows": len(computed)}
 
 
