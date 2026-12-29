@@ -134,7 +134,6 @@ NATIVE_CHARTS = {
     ("bot1", 171599627),   # 160 China vs Mexico vs Taiwan (IMPCH, IMPMX, IMP5830, IMP0004)
     # Wave 3 Batch 2 — 16 bot1 monthly/quarterly macro tabs (Bot experiments), live FRED
     ("bot1", 29052839),    # 167 Interest vs defense (A091RC1Q027SBEA, FDEFX)
-    ("bot1", 1226066028),  # 169 Non-mortgage interest (B069RC1, DSPI)
     ("bot1", 1470936556),  # 171 Money funds vs deposits (MMMFFAQ027S, DPSACBW027SBOG)
     ("bot1", 868062827),   # 172 Job openings per jobless (JTSJOL, UNEMPLOY)
     ("bot1", 1133267954),  # 178 Real home prices by country (BIS QUSR/QCAR/QDER628BIS)

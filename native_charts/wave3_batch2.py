@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wave 3 Batch 2 native Python chart generators: 16 bot1 monthly/quarterly macro charts (Bot experiments).
+"""Wave 3 Batch 2 native Python chart generators: 15 bot1 monthly/quarterly macro charts (Bot experiments).
 
 Live FRED only (IPv4 curl via pipeline.fetch_fred_csv, raw series without weekly Friday filling);
 no Google Sheets. Each tab recomputes the original Sheets series from FRED with the same definitions
@@ -8,7 +8,7 @@ data/charts/bot1/<gid>.csv, renders a minimalist full PNG (static/sheets/full/bo
 thumbnail, and refreshes the interactive JSON (static/sheets/data/bot1/<gid>.json) keeping chartId /
 series names / colours / axes.
 
-Tabs: 167 Interest vs defense, 169 Non-mortgage interest, 171 Money funds vs deposits,
+Tabs: 167 Interest vs defense, 171 Money funds vs deposits,
 172 Job openings per jobless, 178 Real home prices by country, 181 Yield curve 10Y-2Y 10Y-3M,
 190 Work minutes gas & eggs, 234 Part-time & second jobs, 235 Long-term unemployment,
 236 Temp jobs lead payrolls, 237 Federal job cuts, 243 Eating out vs eating in,
@@ -93,24 +93,6 @@ def run_bot1_29052839(repo: str, cache: dict) -> dict:
     _save_outputs(repo, gid, png, "FRED A091RC1Q027SBEA, FDEFX · native Python pipeline", dates, [_r(a, 2), _r(b, 2)])
     return {"key": "bot1/%d" % gid, "tab": "167 Interest vs defense", "latest": dates[-1],
             "val": "interest $%.1fB / defense $%.1fB" % (a[-1], b[-1]), "rows": len(dates), "mode": "live FRED"}
-
-
-def run_bot1_1226066028(repo: str, cache: dict) -> dict:
-    """169 Non-mortgage interest: B069RC1 / DSPI (BEA), monthly."""
-    gid = 1226066028
-    b = _fred(cache, "B069RC1"); d = _fred(cache, "DSPI")
-    dates = [m for m in sorted(b) if m >= "1995-01-01" and m in d and d[m]]
-    a = [b[m] / d[m] * 100.0 for m in dates]
-    csvp, png = _paths(repo, gid)
-    write_csv(csvp, ["month", "personal_interest_payments_bn", "disposable_personal_income_bn", "interest_pct_disposable_income"],
-              [[m, "%.1f" % b[m], "%.1f" % d[m], "%.3f" % x] for m, x in zip(dates, a)])
-    render_chart(png, "Non-mortgage interest paid by households as % of disposable income", "% of disposable income",
-                 [_S("Personal interest payments", dates, a, "#D62728", lambda v: "%.2f%%" % v)],
-                 "Source: FRED (BEA B069RC1, DSPI), monthly, through %s" % _mlabel(dates[-1]),
-                 left_fmt=lambda v: "%.1f%%" % v, left_lim=(0.0, None))
-    _save_outputs(repo, gid, png, "FRED B069RC1, DSPI · native Python pipeline", dates, [_r(a, 2)])
-    return {"key": "bot1/%d" % gid, "tab": "169 Non-mortgage interest", "latest": dates[-1],
-            "val": "%.2f%%" % a[-1], "rows": len(dates), "mode": "live FRED"}
 
 
 def run_bot1_1470936556(repo: str, cache: dict) -> dict:
@@ -403,7 +385,6 @@ def run_bot1_473417358(repo: str, cache: dict) -> dict:
 
 RUNNERS = [
     run_bot1_29052839,
-    run_bot1_1226066028,
     run_bot1_1470936556,
     run_bot1_868062827,
     run_bot1_1133267954,

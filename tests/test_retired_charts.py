@@ -174,6 +174,7 @@ LIBRARY = {
     ("bot1", 594760140),  # 262 China tech vs Nasdaq (retired 2026-12-25)
     ("bot1", 1414734123),  # 144 BTC miners AI pivot (retired 2026-12-26)
     ("bot1", 426431229),  # 308 Tesla revenue per car (retired 2026-12-28)
+    ("bot1", 1226066028),  # 169 Non-mortgage interest (retired 2026-12-29)
     ("bot2", 749256220),  # 47 EV market cap per car (retired 2026-12-25)
 }
 DATED_2026_11_17 = {
