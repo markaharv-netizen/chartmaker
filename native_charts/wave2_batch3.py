@@ -867,10 +867,9 @@ def run_bot2_1397281632(repo: str, cache: dict) -> dict:
         dates.append(x); price.append(px[x]); sma.append(m); ratio.append(px[x] / m)
     write_csv(_csv_path(repo, book, f"{gid}.csv"), ["date", "btc_price_usd", "avg_200w_usd", "ratio"],
               [[a, _f(b, 2), _f(c, 2), _f(e, 4)] for a, b, c, e in zip(dates, price, sma, ratio)])
-    render_chart(_full_png(repo, book, gid), "Bitcoin vs its 200-week average", "Ratio",
-                 [_S("Ratio", dates, ratio, "#4285F4", lambda v: f"{v:.2f}x")],
-                 f"Source: Coin Metrics community data (BTC PriceUSD), daily close ÷ 1,400-day average, through {dates[-1]}",
-                 left_fmt=lambda v: f"{v:,.2f}", left_lim=(0.0, None), hline=1.0)
+    from native_charts.btc_200w_ratio import render_btc_200w_ratio
+
+    render_btc_200w_ratio(_full_png(repo, book, gid), dates, ratio)
     _thumb(repo, book, gid)
     _update_json(repo, book, gid, dates, [_r(ratio, 4)], "Coin Metrics PriceUSD · native Python pipeline")
     return {"key": f"{book}/{gid}", "tab": "63 BTC 200-week ratio", "latest": dates[-1],
