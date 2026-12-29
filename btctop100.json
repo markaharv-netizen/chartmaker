@@ -6,7 +6,7 @@
   "sheet": "BTCTC Top 100",
   "gid": 73825060,
   "description": "Top 100 corporate bitcoin holdings from the BTCTC Top 100 tab of My Bot's Sheets. USD value is BTC times a live BTC price and is not part of this file.",
-  "fetchedAt": "2026-12-22T16:45:12Z",
+  "fetchedAt": "2026-12-29T16:36:05Z",
   "supply": 21000000,
   "companies": [
     {
@@ -14,26 +14,26 @@
       "name": "Strategy",
       "ticker": "MSTR",
       "country": "US",
-      "change": "+1,500",
+      "change": null,
       "btc": 855000,
-      "asOf": "2026-12-20",
-      "source": "SEC Form 8-K (filed 2026-12-21)",
+      "asOf": "2026-12-27",
+      "source": "SEC Form 8-K (filed 2026-12-28)",
       "sourceLabel": "SEC 8-K",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526504333/mstr-20261221.htm",
-      "notes": "Bought 1,500 BTC Dec 14-20, 2026 (avg ~$45,551)."
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526509243/mstr-20261228.htm",
+      "notes": "No BTC bought or sold Dec 21-27, 2026; holdings 855,000 BTC as of Dec 27."
     },
     {
       "rank": 2,
       "name": "Strive",
       "ticker": "ASST",
       "country": "US",
-      "change": "+40",
-      "btc": 44350,
-      "asOf": "2026-12-18",
-      "source": "SEC Form 8-K (filed 2026-12-21)",
+      "change": "+94",
+      "btc": 44444,
+      "asOf": "2026-12-24",
+      "source": "SEC Form 8-K (filed 2026-12-28)",
       "sourceLabel": "SEC 8-K",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1920406/000162828026080533/asst-20261221.htm",
-      "notes": "Company-stated: 44,350 BTC as of Dec 18, 2026 (bought 40 BTC Dec 12-18; avg ~$45,541)."
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1920406/000162828026081212/asst-20261228.htm",
+      "notes": "Company-stated: 44,444 BTC as of Dec 24, 2026 (bought 94 BTC Dec 19-24; avg ~$48,344)."
     },
     {
       "rank": 3,
@@ -287,7 +287,7 @@
       "name": "OranjeBTC",
       "ticker": "OBTC3.SA",
       "country": "BR",
-      "change": "+2",
+      "change": null,
       "btc": 3952,
       "asOf": "2026-12-06",
       "source": "CVM/B3 Comunicado ao Mercado 'Negociações de Tesouraria e Outros Assuntos' (period 30 Nov-6 Dec 2026, dated 2026-12-06)",
@@ -300,7 +300,7 @@
       "name": "Capital B",
       "ticker": "ALCPB.PA",
       "country": "FR",
-      "change": "+10",
+      "change": null,
       "btc": 3571,
       "asOf": "2026-12-21",
       "source": "Company press release (cptlb.com), 2026-12-21",
@@ -404,13 +404,13 @@
       "name": "The Smarter Web Company PLC",
       "ticker": "SWC.L",
       "country": "UK",
-      "change": null,
-      "btc": 2109,
-      "asOf": "2026-12-10",
-      "source": "Company RNS 'Bitcoin Purchase and MORE Treasury Shares Update' (2026-12-11)",
+      "change": "+11",
+      "btc": 2121,
+      "asOf": "2026-12-24",
+      "source": "Company RNS 'Bitcoin Purchase and ATM Update' (2026-12-24)",
       "sourceLabel": "RNS",
-      "sourceUrl": "https://www.investegate.co.uk/announcement/rns/the-smarter-web-company-plc--swc/bitcoin-purchase-and-more-treasury-shares-update/9920503",
-      "notes": "Company-stated: total Bitcoin holdings 2,109.30 BTC (bought 0.59 BTC; prior RNS 12-10 stated 2,108.72 after buying 8.72 BTC). Net avg purchase price GBP 99,003/BTC."
+      "sourceUrl": "https://www.investegate.co.uk/announcement/rns/the-smarter-web-company-plc--swc/bitcoin-purchase-and-atm-update-/9942368",
+      "notes": "Company-stated: total Bitcoin holdings 2,120.72 BTC (bought 11.41 BTC under the Bitcoin Accumulation Programme launched 12-21). Net avg purchase price GBP 98,665/BTC."
     },
     {
       "rank": 32,
@@ -674,19 +674,6 @@
     },
     {
       "rank": 52,
-      "name": "bitmax",
-      "ticker": "377030.KQ",
-      "country": "KR",
-      "change": null,
-      "btc": 552,
-      "asOf": "2026-11-16",
-      "source": "KRX/DART Q3 2026 quarterly report (bitmax, filed 2026-11-16)",
-      "sourceLabel": "DART filing",
-      "sourceUrl": "https://kind.krx.co.kr/external/2026/11/16/000923/20261116002231/11013.htm",
-      "notes": "Held as of Q3 report filing date (Nov 16, 2026)."
-    },
-    {
-      "rank": 53,
       "name": "3U Holding AG",
       "ticker": "UUU",
       "country": "DE",
@@ -699,7 +686,7 @@
       "notes": null
     },
     {
-      "rank": 54,
+      "rank": 53,
       "name": "Neptune Digital Assets",
       "ticker": "NDA.V",
       "country": "CA",
@@ -712,7 +699,7 @@
       "notes": null
     },
     {
-      "rank": 55,
+      "rank": 54,
       "name": "DMG Blockchain Solutions Inc.",
       "ticker": "DMGI.V",
       "country": "CA",
@@ -725,7 +712,7 @@
       "notes": null
     },
     {
-      "rank": 56,
+      "rank": 55,
       "name": "Net Holding A.S.",
       "ticker": "NTHOL.IS",
       "country": "TR",
@@ -738,7 +725,7 @@
       "notes": null
     },
     {
-      "rank": 57,
+      "rank": 56,
       "name": "The9 Limited",
       "ticker": "NCTY",
       "country": "CN",
@@ -751,7 +738,7 @@
       "notes": null
     },
     {
-      "rank": 58,
+      "rank": 57,
       "name": "Cipher Digital",
       "ticker": "CIFR",
       "country": "US",
@@ -764,7 +751,7 @@
       "notes": "Approximately 310 BTC per 10-Q; company has been selling mined BTC."
     },
     {
-      "rank": 59,
+      "rank": 58,
       "name": "Bitplanet",
       "ticker": "049470.KQ",
       "country": "KR",
@@ -777,7 +764,7 @@
       "notes": "Company states approx. 304 BTC held at end of Sept 2026 (book value KRW 34,586M)."
     },
     {
-      "rank": 60,
+      "rank": 59,
       "name": "Angel Studios, Inc.",
       "ticker": "ANGX",
       "country": "US",
@@ -790,7 +777,7 @@
       "notes": null
     },
     {
-      "rank": 61,
+      "rank": 60,
       "name": "POP Culture Group Co., Ltd.",
       "ticker": "CPOP",
       "country": "CN",
@@ -803,7 +790,7 @@
       "notes": "300 BTC held at 6/30/26 per 20-F."
     },
     {
-      "rank": 62,
+      "rank": 61,
       "name": "S-Science",
       "ticker": "5721.T",
       "country": "JP",
@@ -816,7 +803,7 @@
       "notes": "Company renamed S-Crypto Energy; unchanged since Oct 2025."
     },
     {
-      "rank": 63,
+      "rank": 62,
       "name": "DigitalX",
       "ticker": "DCC.AX",
       "country": "AU",
@@ -829,7 +816,7 @@
       "notes": "364 BTC at 6/30/26; sold 80 afterwards, retaining 'more than 283'."
     },
     {
-      "rank": 64,
+      "rank": 63,
       "name": "HIVE Digital Technologies",
       "ticker": "HIVE",
       "country": "CA",
@@ -842,7 +829,7 @@
       "notes": "Plus options to repurchase 212 pledged BTC."
     },
     {
-      "rank": 65,
+      "rank": 64,
       "name": "LQWD Technologies Corp.",
       "ticker": "LQWD.V",
       "country": "CA",
@@ -855,7 +842,7 @@
       "notes": null
     },
     {
-      "rank": 66,
+      "rank": 65,
       "name": "Digi Power X Inc.",
       "ticker": "DGXX",
       "country": "CA",
@@ -868,7 +855,7 @@
       "notes": "Formerly Digihost. Company states it held approximately 259 BTC at Sep 30, 2026 (digital currency continuity table)."
     },
     {
-      "rank": 67,
+      "rank": 66,
       "name": "Figure Technology Solutions, Inc",
       "ticker": "FIGR",
       "country": "US",
@@ -881,7 +868,7 @@
       "notes": "Borrower collateral recognized on balance sheet, not a proprietary treasury."
     },
     {
-      "rank": 68,
+      "rank": 67,
       "name": "WEMADE",
       "ticker": "112040.KQ",
       "country": "KR",
@@ -894,7 +881,7 @@
       "notes": "Consolidated 245 BTC at 9/30/26 (parent-only 215)."
     },
     {
-      "rank": 69,
+      "rank": 68,
       "name": "Phoenix Digital Assets",
       "ticker": "PNIX.AQ",
       "country": "GI",
@@ -907,7 +894,7 @@
       "notes": "Also holds 64,038 HYPE; sold digital assets in H1 2026 to fund tax/financing obligations."
     },
     {
-      "rank": 70,
+      "rank": 69,
       "name": "Parataxis Korea",
       "ticker": "288330.KQ",
       "country": "KR",
@@ -920,7 +907,7 @@
       "notes": null
     },
     {
-      "rank": 71,
+      "rank": 70,
       "name": "Vanadi Coffee, SA",
       "ticker": "VANA.MC",
       "country": "ES",
@@ -933,20 +920,20 @@
       "notes": null
     },
     {
-      "rank": 72,
+      "rank": 71,
       "name": "BitMine Immersion Technologies, Inc.",
       "ticker": "BMNR",
       "country": "US",
       "change": null,
       "btc": 216,
-      "asOf": "2026-12-06",
-      "source": "SEC 8-K Ex.99.1 holdings update (filed 2026-12-07)",
+      "asOf": "2026-12-27",
+      "source": "SEC 8-K Ex.99.1 holdings update (filed 2026-12-28)",
       "sourceLabel": "SEC 8-K",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1829311/000149315226055522/ex99-1.htm",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1829311/000149315226058342/ex99-1.htm",
       "notes": "Primarily an ETH treasury company."
     },
     {
-      "rank": 73,
+      "rank": 72,
       "name": "BTCS S.A.",
       "ticker": "36C.F",
       "country": "PL",
@@ -959,7 +946,7 @@
       "notes": null
     },
     {
-      "rank": 74,
+      "rank": 73,
       "name": "Coinsilium",
       "ticker": "COIN.AQ",
       "country": "GI",
@@ -972,7 +959,7 @@
       "notes": null
     },
     {
-      "rank": 75,
+      "rank": 74,
       "name": "Bitcoin Treasury Capital",
       "ticker": "BTCB.SE",
       "country": "SE",
@@ -985,7 +972,7 @@
       "notes": null
     },
     {
-      "rank": 76,
+      "rank": 75,
       "name": "Figma Inc",
       "ticker": "FIG",
       "country": "US",
@@ -998,7 +985,7 @@
       "notes": "Direct BTC only; also holds a bitcoin ETF position (~$49M) not counted."
     },
     {
-      "rank": 77,
+      "rank": 76,
       "name": "Fold Holdings Inc.",
       "ticker": "FLD",
       "country": "US",
@@ -1011,7 +998,7 @@
       "notes": "Investment treasury only (171 BTC at 9/30); a further 76 BTC in rewards treasury matched to customer liabilities (total 247)."
     },
     {
-      "rank": 78,
+      "rank": 77,
       "name": "B HODL",
       "ticker": "HODL.AQ",
       "country": "UK",
@@ -1024,7 +1011,7 @@
       "notes": null
     },
     {
-      "rank": 79,
+      "rank": 78,
       "name": "Matador Technologies Inc",
       "ticker": "MATA.V",
       "country": "CA",
@@ -1037,7 +1024,7 @@
       "notes": "138.22 BTC pledged as collateral."
     },
     {
-      "rank": 80,
+      "rank": 79,
       "name": "K33 AB",
       "ticker": "K33.ST",
       "country": "NO",
@@ -1050,7 +1037,7 @@
       "notes": "'Effective exposure' incl. look-through via ~46% stake in Sixty-Six Capital (partial double count); direct count not disclosed."
     },
     {
-      "rank": 81,
+      "rank": 80,
       "name": "The Brooker Group",
       "ticker": "BTC.BK",
       "country": "TH",
@@ -1063,7 +1050,7 @@
       "notes": "Stale: latest unit table found is 6/30/25."
     },
     {
-      "rank": 82,
+      "rank": 81,
       "name": "FRMO Corp.",
       "ticker": "FRMO",
       "country": "US",
@@ -1076,7 +1063,7 @@
       "notes": "Stale (Aug 2025); direct BTC only - most BTC exposure is via Grayscale ETF shares."
     },
     {
-      "rank": 83,
+      "rank": 82,
       "name": "Horizon Kinetics Holding Corp",
       "ticker": "HKHC",
       "country": "US",
@@ -1089,7 +1076,7 @@
       "notes": "Excludes 1,911 BTC held in consolidated client investment products."
     },
     {
-      "rank": 84,
+      "rank": 83,
       "name": "gumi Inc.",
       "ticker": "3903.T",
       "country": "JP",
@@ -1102,7 +1089,7 @@
       "notes": "Group holdings excl. funds. Company plans to migrate crypto holdings toward XRP; 144.14 BTC consolidated at 4/30/26 (annual securities report)."
     },
     {
-      "rank": 85,
+      "rank": 84,
       "name": "Jiuzi Holdings Inc",
       "ticker": "JZXN",
       "country": "CN",
@@ -1115,7 +1102,7 @@
       "notes": "100 BTC received 1/12/26 as share consideration; fiscal year ends Oct 31."
     },
     {
-      "rank": 86,
+      "rank": 85,
       "name": "Vaultz Capital",
       "ticker": "V3TC.AQ",
       "country": "UK",
@@ -1128,7 +1115,7 @@
       "notes": "Sold 47 BTC to fund a £3.0M AI-infrastructure investment; company states 86 BTC held after the disposal. Shareholders approved dropping the BTC treasury policy (Jul 2026)."
     },
     {
-      "rank": 87,
+      "rank": 86,
       "name": "Winland Holdings Corporation",
       "ticker": "WELX",
       "country": "US",
@@ -1141,7 +1128,7 @@
       "notes": "OTC Pink alternative-reporting company (not an SEC filer)."
     },
     {
-      "rank": 88,
+      "rank": 87,
       "name": "XCE-Connecting Excellence Group",
       "ticker": "XCE.AQ",
       "country": "UK",
@@ -1154,7 +1141,7 @@
       "notes": "Includes 10 BTC linked to BTC-denominated convertible bond programme and 8.216 BTC acquired with James Gray Recruitment (10/5/26); a portion is held as security under a new BitGo revolving credit facility."
     },
     {
-      "rank": 89,
+      "rank": 88,
       "name": "London BTC Company (formerly Vinanz)",
       "ticker": "BTC.L",
       "country": "UK",
@@ -1167,7 +1154,7 @@
       "notes": "Stale (Mar 2026): latest stated treasury count; annual report showed 80.16 BTC at 2/28/26. Miner output since may change total."
     },
     {
-      "rank": 90,
+      "rank": 89,
       "name": "Circle Internet Group, Inc.",
       "ticker": "CRCL",
       "country": "US",
@@ -1180,7 +1167,7 @@
       "notes": "Includes Circle-wrapped bitcoin (cirBTC)."
     },
     {
-      "rank": 91,
+      "rank": 90,
       "name": "RSXYZ PCL",
       "ticker": "XYZ.BK",
       "country": "TH",
@@ -1193,7 +1180,7 @@
       "notes": "Precision refresh, not a purchase: same holding as the 74.97 BTC announced Oct 2025, now shown to 8 decimals on the company IR page."
     },
     {
-      "rank": 92,
+      "rank": 91,
       "name": "Bitcoin Well Inc",
       "ticker": "BTCW.V",
       "country": "CA",
@@ -1206,7 +1193,7 @@
       "notes": "Approximate (\"net investment of approximately 69 bitcoin\" as at 8/12/26)."
     },
     {
-      "rank": 93,
+      "rank": 92,
       "name": "Stack BTC Plc",
       "ticker": "STAK",
       "country": "UK",
@@ -1219,7 +1206,7 @@
       "notes": "Latest stated count (Apr 2026)."
     },
     {
-      "rank": 94,
+      "rank": 93,
       "name": "NEOWIZ Holdings",
       "ticker": "042420.KQ",
       "country": "KR",
@@ -1232,7 +1219,7 @@
       "notes": "Consolidated; 59 at 9/30/26, down from 94 at start of 2026."
     },
     {
-      "rank": 95,
+      "rank": 94,
       "name": "Sixty-Six Capital Inc",
       "ticker": "SIX.CN",
       "country": "CA",
@@ -1245,7 +1232,7 @@
       "notes": "Direct BTC only; 'effective exposure' 257 incl. a 200-BTC call option."
     },
     {
-      "rank": 96,
+      "rank": 95,
       "name": "Bitdeer Technologies Group",
       "ticker": "BTDR",
       "country": "SG",
@@ -1258,7 +1245,7 @@
       "notes": "Excludes customer deposits; includes BTC pledged as collateral. Moving to quarterly updates."
     },
     {
-      "rank": 97,
+      "rank": 96,
       "name": "PowerCompute, Inc.",
       "ticker": "PWCM",
       "country": "US",
@@ -1271,7 +1258,7 @@
       "notes": "Company-stated: held 46.3 BTC at November 30, 2026 (65.7 at Oct 31; mined 9.6, sold 29.0 BTC in Nov to pay cash for 600 Bitmain S21++ miners)."
     },
     {
-      "rank": 98,
+      "rank": 97,
       "name": "Core Scientific",
       "ticker": "CORZ",
       "country": "US",
@@ -1282,6 +1269,19 @@
       "sourceLabel": "SEC 10-Q",
       "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000030/core-20260930.htm",
       "notes": "Self-mined BTC only (32 BTC held at 9/30)."
+    },
+    {
+      "rank": 98,
+      "name": "aifinyo AG",
+      "ticker": "EBEN.HM",
+      "country": "DE",
+      "change": null,
+      "btc": 31,
+      "asOf": "2025-11-18",
+      "source": "Company press release 'aifinyo AG Acquires Additional 2 BTC - Total Holdings Reach 30.9 BTC' (2025-11-18)",
+      "sourceLabel": "Press release",
+      "sourceUrl": "https://aifinyo.com/newsroom/aifinyo-ag-acquires-additional-2-btc-total-holdings-reach-30-9-btc",
+      "notes": "Company-stated: 30.9 BTC after buying 2 BTC (Nov 2025). Latest company-stated count; no later count found. Replaces bitmax (sold its BTC 12-21/22)."
     },
     {
       "rank": 99,
