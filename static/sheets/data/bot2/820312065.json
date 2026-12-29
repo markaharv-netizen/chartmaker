@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generated": "2026-12-28T12:22:05Z",
+  "generated": "2026-12-29T12:15:04Z",
   "supported": true,
   "book": "bot2",
   "gid": 820312065,
   "n": 1,
   "chartId": 290075579,
-  "title": "SATA vs STRC: ratio of 30-day average dollar volume (0.14x)",
+  "title": "SATA vs STRC: ratio of 30-day average dollar volume (0.13x)",
   "subtitle": "",
   "type": "line",
   "horizontal": false,
@@ -269,7 +269,8 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-28"
   ],
   "x": {
     "title": ""
@@ -544,14 +545,15 @@
         0.1407,
         0.1387,
         0.1362,
-        0.1351
+        0.1351,
+        0.1338
       ],
       "labels": false,
       "smooth": false,
       "step": false
     }
   ],
-  "source": "Source: Yahoo Finance (SATA & STRC 30-day rolling avg dollar volume, through 2026-12-24)",
+  "source": "Source: Yahoo Finance (SATA & STRC 30-day rolling avg dollar volume, through 2026-12-28)",
   "tab": "68 SATA-STRC volume ratio",
   "workbook": "bot experiments 2"
 }

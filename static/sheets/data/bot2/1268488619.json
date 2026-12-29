@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generated": "2026-12-28T12:21:52Z",
+  "generated": "2026-12-29T12:14:51Z",
   "supported": true,
   "book": "bot2",
   "gid": 1268488619,
   "n": 1,
   "chartId": 1046783452,
-  "title": "Strategy preferreds yield 10.5\u201314.9% vs 8.4% US HY",
+  "title": "Strategy preferreds yield 10.5\u201315.2% vs 8.4% US HY",
   "subtitle": "",
   "type": "line",
   "horizontal": false,
@@ -113,7 +113,8 @@
     "2026-12-04",
     "2026-12-11",
     "2026-12-18",
-    "2026-12-24"
+    "2026-12-25",
+    "2026-12-28"
   ],
   "x": {
     "title": ""
@@ -233,7 +234,8 @@
         10.97,
         11.13,
         10.94,
-        10.51
+        10.51,
+        10.52
       ],
       "labels": false,
       "smooth": false,
@@ -344,7 +346,8 @@
         13.78,
         13.05,
         12.62,
-        12.15
+        12.15,
+        12.16
       ],
       "labels": false,
       "smooth": false,
@@ -455,7 +458,8 @@
         15.01,
         14.06,
         14.26,
-        12.2
+        12.2,
+        12.39
       ],
       "labels": false,
       "smooth": false,
@@ -566,7 +570,8 @@
         17.63,
         17.16,
         18.01,
-        14.93
+        14.93,
+        15.21
       ],
       "labels": false,
       "smooth": false,
@@ -677,14 +682,15 @@
         8.4,
         8.56,
         8.45,
-        8.39
+        8.38,
+        8.38
       ],
       "labels": false,
       "smooth": false,
       "step": false
     }
   ],
-  "source": "Source: Yahoo Finance (STRF, STRC, STRK, STRD) & FRED BAMLH0A0HYM2EY (through 2026-12-24)",
+  "source": "Source: Yahoo Finance (STRF, STRC, STRK, STRD) & FRED BAMLH0A0HYM2EY (through 2026-12-28)",
   "tab": "7 MSTR preferred yields",
   "workbook": "bot experiments 2"
 }

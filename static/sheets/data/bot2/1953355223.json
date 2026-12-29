@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generated": "2026-12-28T12:22:09Z",
+  "generated": "2026-12-29T12:15:10Z",
   "supported": true,
   "book": "bot2",
   "gid": 1953355223,
   "n": 1,
   "chartId": 370871256,
-  "title": "Bitcoin treasury amplification (Dec 28, 2026)",
+  "title": "Bitcoin treasury amplification (Dec 29, 2026)",
   "subtitle": "",
   "type": "column",
   "horizontal": false,
@@ -36,17 +36,17 @@
       "axis": "left",
       "color": "#F7931A",
       "data": [
-        100.41,
-        44.81,
-        42.4,
-        13.45
+        100.0,
+        44.63,
+        42.23,
+        13.4
       ],
       "labels": false,
       "smooth": false,
       "step": false
     }
   ],
-  "source": "Source: SEC/TSE/RNS filings, btctop100.json & Yahoo BTC-USD ($48,078); formula: (debt + pref) \u00f7 BTC value",
+  "source": "Source: SEC/TSE/RNS filings, btctop100.json & Yahoo BTC-USD ($48,277); formula: (debt + pref) \u00f7 BTC value",
   "tab": "88 BTC treasury amplification",
   "workbook": "bot experiments 2"
 }
