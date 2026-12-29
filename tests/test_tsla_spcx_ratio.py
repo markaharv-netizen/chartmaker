@@ -6,7 +6,7 @@ annotation at Dec 7, 2026, y-axis title, source "Source: Yahoo Finance") titled
 "TSLA/SPCX price ratio: SPCX shares per 1 TSLA share". The sheet tab has no
 native chart; the tab is pinned and KEEP_MANUAL_PNGS protects the PNG. The
 interactive bundle has the one ratio line in violet. The cadence label is
-"updates weekly" (Steve's Saturday ~8:45 AM ET refresh). The PNG is not
+"updates daily" (daily native Python refresh from Yahoo Finance closes). The PNG is not
 hash-locked because the Saturday refresh replaces it.
 """
 import json
@@ -62,9 +62,9 @@ class TslaSpcxRatioTest(unittest.TestCase):
         idx = _load("static", "sheets", "data", "index.json")
         self.assertTrue(any(c.get("book") == "bot2" and c.get("gid") == GID for c in idx["charts"]))
 
-    def test_cadence_is_weekly(self):
+    def test_cadence_is_daily(self):
         doc = _load("static", "sheets", "cadence.json")
-        self.assertEqual(cadence.resolve(doc, "bot2", GID, 1)[0], "updates weekly")
+        self.assertEqual(cadence.resolve(doc, "bot2", GID, 1)[0], "updates daily")
 
 
 if __name__ == "__main__":

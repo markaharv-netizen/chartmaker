@@ -27,7 +27,11 @@ Inputs, lowest to highest priority:
      similar is ignored. Cadence words: daily, weekdays, weekly, twice a month
      (or semimonthly), monthly, quarterly. Annual and unknown words match no label,
      so that row is ignored and the tab stays on its rule or "not on a schedule".
-  3. "charts" overrides in config/cadence_rules.json ({"book","gid","n","cadence"})
+  3. native_charts/registry.py plus the "native" section of config/cadence_rules.json.
+     Registered native charts use their configured data frequency. This replaces
+     an older rule or inventory label that describes a different frequency, and
+     the source notes the conflict.
+  4. "charts" overrides in config/cadence_rules.json ({"book","gid","n","cadence"})
      for one chart on a multi-chart tab.
 
 Output, static/sheets/cadence.json:
@@ -41,20 +45,21 @@ and the catalog and retire scripts call it, so no chart is left without an entry
   python3 scripts/cadence.py check                      exit 1 when a catalog chart has no valid entry
   python3 scripts/cadence.py summary                    counts per label and book, and the unscheduled bot1 tabs
 """
-import argparse, csv, json, os, re, sys
+import argparse, ast, csv, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_REL = "static/sheets/cadence.json"
 RULES_REL = "config/cadence_rules.json"
 CATALOG_REL = "static/sheets/catalog.json"
 DEFAULT_INVENTORY = "/workspace/bot1-refresh/inventory.csv"
+REGISTRY_REL = "native_charts/registry.py"
 LABELS = ("updates daily", "updates weekdays", "updates weekly", "updates twice a month",
           "updates monthly", "updates quarterly", "not on a schedule")
 NONE = "not on a schedule"
 DEFAULT_SOURCE = "no refresh job found"
 NOTE = ("How often each chart's data gets new rows, by book/gid (and book/gid/n for a one-chart "
-        "override). Built by scripts/cadence.py from config/cadence_rules.json and the bot1 "
-        "refresh inventory. c is the label, s says where it came from.")
+        "override). Built by scripts/cadence.py from config/cadence_rules.json, the bot1 "
+        "refresh inventory, and the native Python refresh registry. c is the label, s says where it came from.")
 
 WORDS = [  # (regex on the lowercased inventory cadence, label); first match wins
     (r"twice\s*(a|per)?[\s-]*month|semi[\s-]?monthly|2x\s*(a\s*)?month|1st\s*(and|&)\s*15th|3rd\s*(and|&)\s*17th", "updates twice a month"),
@@ -158,20 +163,89 @@ def read_inventory(path, tabs):
     return out
 
 
+def native_registry(repo):
+    """Read this repo's native registry without importing the chart builders."""
+    path = os.path.join(repo, REGISTRY_REL)
+    if not os.path.isfile(path):
+        return set()
+    with open(path, encoding="utf-8") as f:
+        tree = ast.parse(f.read(), filename=path)
+    for node in tree.body:
+        targets = node.targets if isinstance(node, ast.Assign) else (
+            [node.target] if isinstance(node, ast.AnnAssign) else [])
+        if any(isinstance(t, ast.Name) and t.id == "NATIVE_CHARTS" for t in targets):
+            return {"%s/%d" % (book, int(gid)) for book, gid in ast.literal_eval(node.value)}
+    raise ValueError("NATIVE_CHARTS not found in %s" % REGISTRY_REL)
+
+
+def load_native(repo):
+    """Native cadence by book/gid. Explicit entries win; new registered tabs use the default."""
+    doc = _read_json(os.path.join(repo, RULES_REL), {}) or {}
+    cfg = doc.get("native")
+    if not cfg:
+        return {}
+    registry = native_registry(repo)
+    default = cfg.get("default") or {}
+    overrides = cfg.get("overrides") or {}
+    daily = cfg.get("daily_data") or {}
+    for key, value in [("default", default)] + list(overrides.items()):
+        if value.get("cadence") not in LABELS or value.get("cadence") == NONE:
+            raise ValueError("bad native cadence %r for %s in %s" % (value.get("cadence"), key, RULES_REL))
+    overlap = set(overrides) & set(daily)
+    if overlap:
+        raise ValueError("native cadence claimed twice: %s" % ", ".join(sorted(overlap)))
+    source = cfg.get("source") or "native Python refresh"
+    out = {}
+    for key in registry:
+        if key in overrides:
+            rule = overrides[key]
+        elif key in daily:
+            rule = {"cadence": default["cadence"], "data": daily[key]}
+        else:
+            rule = dict(default, unclassified=True)
+        out[key] = (rule["cadence"], "%s: %s" % (source, rule.get("data") or "registered chart"),
+                    bool(rule.get("unclassified")))
+    return out
+
+
+def native_entry(native, previous):
+    cadence_label, source, unclassified = native
+    old_label, old_source = previous
+    if old_label == NONE:
+        return {"c": cadence_label, "s": source}
+    if unclassified:
+        # A new native chart may already have an explicit schedule; honor it
+        # until its data frequency is recorded in the native configuration.
+        return {"c": old_label, "s": "%s; existing schedule: %s" % (source.split(":")[0], old_source)}
+    if old_label == cadence_label:
+        return {"c": cadence_label, "s": source}
+    return {"c": cadence_label, "s": "%s (overrides conflicting %s from %s)" % (source, old_label, old_source)}
+
+
 def build(repo=ROOT, inventory=None):
     tabs = catalog_tabs(repo)
     tab_rules, chart_rules = load_rules(repo)
-    inv = read_inventory(inventory if inventory is not None else os.environ.get("BOT1_INVENTORY", DEFAULT_INVENTORY), tabs)
+    native = load_native(repo)
+    inventory_path = inventory if inventory is not None else os.environ.get("BOT1_INVENTORY", DEFAULT_INVENTORY)
+    inventory_available = bool(inventory_path and os.path.isfile(inventory_path))
+    inv = read_inventory(inventory_path, tabs)
+    rules_doc = _read_json(os.path.join(repo, RULES_REL), {}) or {}
+    recorded_inventory = (rules_doc.get("native") or {}).get("recorded_inventory_conflicts") or {}
     out_tabs, out_charts = {}, {}
     for t in sorted(tabs, key=lambda t: (t["book"], int(t["gid"]))):
         key = "%s/%d" % (t["book"], int(t["gid"]))
         label, source = tab_rules.get(key, (NONE, DEFAULT_SOURCE))
         if key in inv:
             label, source = inv[key]
-        out_tabs[key] = {"c": label, "s": source}
+        elif key in native and not inventory_available and key in recorded_inventory:
+            saved = recorded_inventory[key]
+            label, source = saved["cadence"], saved["source"]
+        previous = (label, source)
+        out_tabs[key] = native_entry(native[key], previous) if key in native else {"c": label, "s": source}
         for n in chart_numbers(t):
             ck = "%s/%d" % (key, n)
             if ck in chart_rules:
+                # A chart-specific rule remains the most specific setting.
                 out_charts[ck] = {"c": chart_rules[ck][0], "s": chart_rules[ck][1]}
     return {"note": NOTE, "labels": list(LABELS), "tabs": out_tabs, "charts": out_charts}
 
@@ -229,6 +303,15 @@ def check(repo=ROOT):
         for n in chart_numbers(t):
             if resolve(doc, t["book"], t["gid"], n) is None:
                 problems.append("%s/%s/%s (%s): no valid cadence entry" % (t["book"], t["gid"], n, t.get("tab")))
+    native = load_native(repo)
+    for t in catalog_tabs(repo):
+        key = "%s/%d" % (t["book"], int(t["gid"]))
+        if key not in native:
+            continue
+        for n in chart_numbers(t):
+            res = resolve(doc, t["book"], t["gid"], n)
+            if res and res[0] == NONE:
+                problems.append("%s/%s (%s): native Python chart is not on a schedule" % (key, n, t.get("tab")))
     for sect in ("tabs", "charts"):
         for k, e in (doc.get(sect) or {}).items():
             if e.get("c") not in LABELS:

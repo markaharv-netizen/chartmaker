@@ -42,6 +42,8 @@ def main() -> None:
     results.extend(humanoid_robots.run_all(REPO))
     results.append(btc_corr_90d.run_ndx(REPO))  # gold chart bot1/497665546 runs inside wave2_batch1
     subprocess.run([sys.executable, os.path.join(REPO, "scripts", "chart_dates.py"), "update"], cwd=REPO, check=True)
+    subprocess.run([sys.executable, os.path.join(REPO, "scripts", "cadence.py"), "sync", "--repo", REPO], cwd=REPO, check=True,
+                   stdout=sys.stderr)
     subprocess.run([sys.executable, os.path.join(REPO, "scripts", "sheets_data.py"), "--repo", REPO, "--check"], cwd=REPO, check=True)
     print(json.dumps(results, indent=2))
 
