@@ -150,6 +150,7 @@ def render_columns(
     last_alpha: Optional[float] = None,
     delivery_estimates: Optional[Dict[int, float]] = None,
     delivery_quarters: Optional[Sequence[str]] = None,
+    hide_footer: bool = False,
 ) -> None:
     os.makedirs(os.path.dirname(os.path.abspath(out_png)), exist_ok=True)
     plt.rcParams.update({"font.family": "DejaVu Sans", "axes.linewidth": 1.0})
@@ -277,7 +278,8 @@ def render_columns(
                   label="Consensus estimate"),
         ], loc="upper left", frameon=True, facecolor=bg, edgecolor="none",
                   framealpha=1, fontsize=15, labelcolor=tick)
-    fig.text(0.06, 0.03, source_line, fontsize=15, color=source_color, ha="left", va="bottom")
+    if not hide_footer:
+        fig.text(0.06, 0.03, source_line, fontsize=15, color=source_color, ha="left", va="bottom")
     bottom = 0.15
     if rotate or n > 16:
         bottom = 0.30
@@ -1456,7 +1458,6 @@ def run_bot3_573914758(repo: str, cache: dict) -> dict:
     gid = 573914758
     ql, qv, points, pending = _tesla_delivery_points(repo, gid)
     png1 = _png_n(repo, gid, 1)
-    source = "Source: Tesla quarterly Production & Deliveries press releases (SEC 8-K Ex. 99.1), through %s" % ql[-1]
     json_source = "Tesla quarterly delivery releases · native Python pipeline"
     extra = {}
     json_categories = [quarter for quarter, _ in points]
@@ -1471,7 +1472,7 @@ def run_bot3_573914758(repo: str, cache: dict) -> dict:
                 delivery_estimates[i] = value
                 json_categories[i] = quarter + "E"
         note = "; ".join(notes)
-        source = '\n'.join([source, note])
+        note = "; ".join(notes)
         json_source += " · " + note
         extra["delivery_estimates"] = delivery_estimates
         extra["delivery_quarters"] = [quarter for quarter, _ in points]
@@ -1481,9 +1482,18 @@ def run_bot3_573914758(repo: str, cache: dict) -> dict:
     ]
     rendered_values = [value for _, value in points]
     render_columns(png1, "Tesla Deliveries by Quarter", "Vehicles delivered", labels,
-                   [("Deliveries", rendered_values, "#FF2020")], source,
+                   [("Deliveries", rendered_values, "#FF2020")], "",
                    y_fmt=lambda v: "{:,.0f}".format(v), value_labels=False, rotate=True,
-                   figsize=(12.8, 6.4), **extra)
+                   figsize=(12.8, 6.4), hide_footer=True, **extra)
+    # Trim unused space below the quarterly chart's date labels.
+    with Image.open(png1) as im:
+        from PIL import ImageChops
+        rgb = im.convert("RGB")
+        bbox = ImageChops.difference(rgb, Image.new("RGB", rgb.size, (255, 255, 255))).getbbox()
+        if bbox:
+            new_h = min(im.height, bbox[3] + 36)
+            cropped = im.crop((0, 0, im.width, new_h))
+            cropped.save(png1, dpi=(150, 150))
     _update_json_n(repo, gid, 1, json_categories, [_r(rendered_values, 0)], json_source)
     a = _read_csv(_csv_path(repo, BOOK, "%d_annual.csv" % gid))
     al = [r["year"].replace(" (", "\n(") for r in a]
