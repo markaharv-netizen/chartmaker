@@ -148,6 +148,8 @@ def render_columns(
     legend: bool = True, figsize: Tuple[float, float] = (12.8, 7.2), dpi: int = 150,
     zero_line: bool = True, source_color: str = "#6B7280", end_label_only: bool = False,
     last_alpha: Optional[float] = None,
+    delivery_estimates: Optional[Dict[int, float]] = None,
+    delivery_quarters: Optional[Sequence[str]] = None,
 ) -> None:
     os.makedirs(os.path.dirname(os.path.abspath(out_png)), exist_ok=True)
     plt.rcParams.update({"font.family": "DejaVu Sans", "axes.linewidth": 1.0})
@@ -173,11 +175,22 @@ def render_columns(
                       color=cols, label=name, zorder=3)
         if shade_last and n:
             bars[-1].set_alpha(last_alpha or 0.55)
+        if delivery_estimates:
+            from matplotlib.colors import to_rgb
+            for i, v in delivery_estimates.items():
+                fg, back = to_rgb(cols[i]), to_rgb(bg)
+                faded = tuple(b + 0.40 * (f - b) for f, b in zip(fg, back))
+                bars[i].set_facecolor(faded)
+                bars[i].set_edgecolor(cols[i])
+                bars[i].set_linewidth(1.5)
+                bars[i].set_linestyle((0, (4, 2)))
         bars_info.append((offs, vals, cols))
         allv.extend(float(v) for v in vals if v is not None)
     lo, hi = min(allv), max(allv)
     rng = (hi - lo) or 1.0
     ax.set_ylim(lo - rng * (0.16 if lo < 0 else 0.0), hi + rng * (0.14 if hi > 0 else 0.05))
+    if delivery_estimates:
+        ax.set_ylim(top=hi + rng * 0.32)
     if lo < 0 and zero_line:
         ax.axhline(0, color="#6B7280", linewidth=1.1, zorder=4)
     if estimates_from is not None:
@@ -240,6 +253,30 @@ def render_columns(
     ax.set_title(title, loc="left", fontsize=21, fontweight="bold", color=ink, pad=22)
     if legend and k > 1:
         ax.legend(loc="upper left", ncol=k, frameon=False, fontsize=15, labelcolor=tick)
+    if delivery_estimates:
+        from matplotlib.colors import to_rgb
+        from matplotlib.patches import Patch
+        y0, y1 = ax.get_ylim()
+        span = y1 - y0
+        color0 = series[0][2]
+        fg, back = to_rgb(color0), to_rgb(bg)
+        faded = tuple(b + 0.40 * (f - b) for f, b in zip(fg, back))
+        for i, v in sorted(delivery_estimates.items()):
+            quarter = delivery_quarters[i]
+            lines = []
+            if i > 0 and (i - 1) not in delivery_estimates:
+                lines.append("%s actual: {:,.0f}".format(series[0][1][i - 1]) % delivery_quarters[i - 1])
+            lines.append("%sE: {:,.0f}".format(v) % quarter)
+            ax.text(n - 0.45, y1 - span * 0.025, "\n".join(lines),
+                    ha="right", va="top", fontsize=15, fontweight="bold", color=ink,
+                    linespacing=1.35, multialignment="left", zorder=6,
+                    bbox=dict(facecolor=bg, edgecolor="none", pad=2))
+        ax.legend(handles=[
+            Patch(facecolor=color0, label="Actual deliveries"),
+            Patch(facecolor=faded, edgecolor=color0, linewidth=1.5, linestyle=(0, (4, 2)),
+                  label="Consensus estimate"),
+        ], loc="upper left", frameon=True, facecolor=bg, edgecolor="none",
+                  framealpha=1, fontsize=15, labelcolor=tick)
     fig.text(0.06, 0.03, source_line, fontsize=15, color=source_color, ha="left", va="bottom")
     bottom = 0.15
     if rotate or n > 16:
@@ -1382,18 +1419,72 @@ def run_bot3_1642407363(repo: str, cache: dict) -> dict:
 QEND_LBL = {"1": "3/31", "2": "6/30", "3": "9/30", "4": "12/31"}
 
 
-def run_bot3_573914758(repo: str, cache: dict) -> dict:
-    gid = 573914758
+def _tesla_quarter_key(quarter: str) -> Tuple[int, int]:
+    m = re.fullmatch(r"Q([1-4]) (\d{4})", quarter)
+    if not m:
+        raise ValueError("Invalid Tesla deliveries quarter: %r" % quarter)
+    return int(m.group(2)), int(m.group(1))
+
+
+def _tesla_delivery_points(repo: str, gid: int):
+    """Combine reported deliveries with estimates only for quarters lacking an actual."""
     q = _read_csv(_csv_path(repo, BOOK, "%d.csv" % gid))
+    est_path = _csv_path(repo, BOOK, "%d_estimates.json" % gid)
+    estimates = {}
+    if os.path.exists(est_path):
+        with open(est_path, encoding="utf-8") as f:
+            estimates = json.load(f)
+    # An empty placeholder is not an actual delivery figure.
+    q = [r for r in q if (r.get("deliveries") or "").strip() or r["quarter"] not in estimates]
     ql = [r["quarter"] for r in q]
     qv = [float(r["deliveries"]) for r in q]
-    labels = ["%s/%s" % (QEND_LBL[x[1]], x[3:]) for x in ql]
+    points = list(zip(ql, qv))
+    actual = set(ql)
+    pending = {quarter: est for quarter, est in estimates.items() if quarter not in actual}
+    if pending:
+        for quarter, est in pending.items():
+            points.append((quarter, float(est["deliveries"])))
+        for quarter, _ in points:
+            _tesla_quarter_key(quarter)
+        points.sort(key=lambda point: _tesla_quarter_key(point[0]))
+    return ql, qv, points, pending
+
+
+def run_bot3_573914758(repo: str, cache: dict) -> dict:
+    from native_charts.wave3_batch4 import _fit_text
+    _fit_text()
+    gid = 573914758
+    ql, qv, points, pending = _tesla_delivery_points(repo, gid)
     png1 = _png_n(repo, gid, 1)
+    source = "Source: Tesla quarterly Production & Deliveries press releases (SEC 8-K Ex. 99.1), through %s" % ql[-1]
+    json_source = "Tesla quarterly delivery releases · native Python pipeline"
+    extra = {}
+    json_categories = [quarter for quarter, _ in points]
+    if pending:
+        notes = []
+        delivery_estimates = {}
+        for i, (quarter, value) in enumerate(points):
+            if quarter in pending:
+                est = pending[quarter]
+                published = dt.date.fromisoformat(est["published"])
+                notes.append("%sE: %s (%s)" % (quarter, est["source"], published.strftime("%b %-d, %Y")))
+                delivery_estimates[i] = value
+                json_categories[i] = quarter + "E"
+        note = "; ".join(notes)
+        source = '\n'.join([source, note])
+        json_source += " · " + note
+        extra["delivery_estimates"] = delivery_estimates
+        extra["delivery_quarters"] = [quarter for quarter, _ in points]
+    labels = [
+        "Q%s '%sE" % (x[1], x[-2:]) if x in pending else "%s/%s" % (QEND_LBL[x[1]], x[3:])
+        for x, _ in points
+    ]
+    rendered_values = [value for _, value in points]
     render_columns(png1, "Tesla Deliveries by Quarter", "Vehicles delivered", labels,
-                   [("Deliveries", qv, "#FF2020")],
-                   "Source: Tesla quarterly Production & Deliveries press releases (SEC 8-K Ex. 99.1), through %s" % ql[-1],
-                   y_fmt=lambda v: "{:,.0f}".format(v), value_labels=False, rotate=True, figsize=(12.8, 6.4))
-    _update_json_n(repo, gid, 1, ql, [_r(qv, 0)], "Tesla quarterly delivery releases · native Python pipeline")
+                   [("Deliveries", rendered_values, "#FF2020")], source,
+                   y_fmt=lambda v: "{:,.0f}".format(v), value_labels=False, rotate=True,
+                   figsize=(12.8, 6.4), **extra)
+    _update_json_n(repo, gid, 1, json_categories, [_r(rendered_values, 0)], json_source)
     a = _read_csv(_csv_path(repo, BOOK, "%d_annual.csv" % gid))
     al = [r["year"].replace(" (", "\n(") for r in a]
     av = [float(r["annual_deliveries"]) for r in a]
