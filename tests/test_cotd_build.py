@@ -5,6 +5,7 @@ exclusions, the 3-day no-repeat rule, table eligibility, and the count of 20.
 It also opens the Charts of the day tab and checks that every card is shown
 without the old recommendation notes.
 """
+import ast
 import base64
 import json
 import os
@@ -23,6 +24,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import cotd_build
+import retired_charts
+import sheets_catalog
 
 SCRIPT = os.path.join(ROOT, "scripts", "cotd_build.py")
 INDEX = os.path.join(ROOT, "static", "index.html")
@@ -1223,6 +1226,219 @@ class Cdp:
         header.extend(mask)
         masked = bytes(b ^ mask[i % 4] for i, b in enumerate(payload))
         self.sock.sendall(bytes(header) + masked)
+
+
+def _self_test_banned_charts():
+    """Read banned charts from self_test itself, including direct today.json checks.
+
+    Reading the assertions independently catches a new ban that was never added
+    to the exclusion filter.
+    """
+    with open(SCRIPT, encoding="utf-8") as f:
+        tree = ast.parse(f.read())
+    fn = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "self_test")
+    books = {sid: pair[0] for sid, pair in sheets_catalog.BY_ID.items()}
+
+    def value(node, env):
+        if isinstance(node, ast.Name):
+            return env[node.id]
+        if isinstance(node, (ast.Tuple, ast.List)):
+            return tuple(value(e, env) for e in node.elts)
+        if isinstance(node, ast.Dict):
+            return {value(k, env): value(v, env) for k, v in zip(node.keys, node.values)}
+        return ast.literal_eval(node)
+
+    banned = set()
+    published = set()
+    global_env = dict(cotd_build.__dict__)
+    for n in fn.body:
+        if isinstance(n, ast.Assign) and isinstance(n.value, ast.Constant):
+            for target in n.targets:
+                if isinstance(target, ast.Name):
+                    global_env[target.id] = n.value.value
+
+    retired_live = ()
+    for n in ast.walk(fn):
+        if isinstance(n, ast.Assign):
+            for target in n.targets:
+                if isinstance(target, ast.Name) and target.id == "retired_live":
+                    retired_live = ast.literal_eval(n.value)
+    global_env["retired_live"] = retired_live
+
+    def record(test, env):
+        if isinstance(test, ast.Call) and isinstance(test.func, ast.Name) and test.func.id == "pick_excluded":
+            try:
+                item = value(test.args[0], env)
+            except (KeyError, ValueError):
+                raise AssertionError("unrecognized pick_excluded assertion on line %d" % test.lineno)
+            banned.add((books[item["spreadsheetId"]], int(item["gid"])))
+        elif isinstance(test, ast.Compare) and len(test.ops) == 1:
+            right = test.comparators[0]
+            if isinstance(test.ops[0], ast.In) and isinstance(right, ast.Name) and right.id == "COTD_EXCLUDED":
+                try:
+                    key = value(test.left, env)
+                except (KeyError, ValueError):
+                    return
+                banned.add(tuple(key))
+            elif isinstance(test.ops[0], ast.NotIn):
+                target = ast.unparse(right)
+                if target in ("today_blob", "blob"):
+                    left = test.left
+                    if isinstance(left, ast.Call) and isinstance(left.func, ast.Name) and left.func.id == "str":
+                        left = left.args[0]
+                    try:
+                        published.add(str(value(left, env)))
+                    except (KeyError, ValueError):
+                        pass
+
+    def visit(body, env):
+        for n in body:
+            if isinstance(n, ast.Assert):
+                record(n.test, env)
+            elif isinstance(n, ast.For):
+                iterable = None
+                try:
+                    it = n.iter
+                    if (isinstance(it, ast.Call) and isinstance(it.func, ast.Name)
+                            and it.func.id == "sorted"):
+                        iterable = sorted(value(it.args[0], env))
+                    elif (isinstance(it, ast.Call) and isinstance(it.func, ast.Attribute)
+                          and it.func.attr == "items"):
+                        iterable = value(it.func.value, env).items()
+                    else:
+                        iterable = value(it, env)
+                except (KeyError, ValueError, TypeError):
+                    # Keep looking inside other loops, such as the one over published files.
+                    visit(n.body, env)
+                    continue
+                for entry in iterable:
+                    child = dict(env)
+                    if isinstance(n.target, ast.Name):
+                        child[n.target.id] = entry
+                    elif isinstance(n.target, ast.Tuple):
+                        for target, part in zip(n.target.elts, entry):
+                            if isinstance(target, ast.Name):
+                                child[target.id] = part
+                    else:
+                        continue
+                    for stmt in n.body:
+                        if isinstance(stmt, ast.Call) or (isinstance(stmt, ast.Expr) and isinstance(stmt.value, ast.Call)):
+                            call = stmt.value if isinstance(stmt, ast.Expr) else stmt
+                            if isinstance(call.func, ast.Name) and call.func.id == "rejected":
+                                if "gid" in child and "sid" in child:
+                                    banned.add((books[child["sid"]], int(child["gid"])))
+                    visit(n.body, child)
+            else:
+                for field in ("body", "orelse", "finalbody"):
+                    nested = getattr(n, field, None)
+                    if isinstance(nested, list):
+                        visit(nested, env)
+
+    visit(fn.body, global_env)
+
+    rows = retired_charts.charts()
+    live = cotd_build.load_catalog_doc(ROOT)
+    for text in published:
+        matches = set()
+        if text.isdigit():
+            gid = int(text)
+            matches = {(r["book"], int(r["gid"])) for r in rows if int(r["gid"]) == gid}
+            matches |= {(t["book"], int(t["gid"])) for t in live["tabs"] if int(t["gid"]) == gid}
+        else:
+            matches = {key for key, labels in cotd_build.COTD_EXCLUDED_LABELS.items() if text in labels}
+            for t in live["tabs"]:
+                titles = [t.get("tab") or ""] + [c.get("title") or "" for c in t.get("chartList") or []]
+                if any(text in title for title in titles):
+                    matches.add((t["book"], int(t["gid"])))
+        if not matches:
+            raise AssertionError("could not identify chart banned by self_test: %r" % text)
+        banned |= matches
+    return banned, published
+
+
+class CotdSelfTestExclusionsTest(unittest.TestCase):
+    def test_every_self_test_ban_is_filtered_before_random_selection(self):
+        from unittest.mock import patch
+
+        banned, published = _self_test_banned_charts()
+        self.assertIn(("bot2", 645072508), banned)
+        self.assertIn(("bot2", 1690294676), banned)
+        self.assertIn(("bot3", 1536200109), banned)
+
+        live = cotd_build.load_catalog_doc(ROOT)
+        live_tabs = {(t["book"], int(t["gid"])): t for t in live["tabs"]}
+        # Reinsert every banned tab, including retired tabs already absent from
+        # the live catalog, so a missing filter cannot pass unnoticed.
+        tabs = []
+        for book, gid in sorted(banned):
+            if (book, gid) == ("bot3", 1536200109):
+                # Gold Priced in BTC stays in the library; its duplicate titles
+                # are what keep its charts out of the random pool.
+                tabs.append(dict(live_tabs[(book, gid)]))
+            else:
+                tabs.append(_chart(gid, "Banned candidate %s %s" % (book, gid), book=book))
+        allowed = [_chart(720000 + i, "Eligible chart %02d" % i) for i in range(21)]
+        tabs.extend(allowed)
+
+        with tempfile.TemporaryDirectory(prefix="cotd-self-test-bans-") as repo:
+            doc = _write_catalog(repo, tabs)
+            doc["books"] = live["books"]
+            with open(os.path.join(repo, "static", "sheets", "catalog.json"), "w", encoding="utf-8") as f:
+                json.dump(doc, f)
+
+            for catalog, path in ((doc, None), (live, None)):
+                pool = cotd_build.pool_items(catalog, path)
+                pairs = {(it["book"], int(it["gid"])) for it in pool}
+                self.assertEqual(pairs & banned, set())
+                blob = json.dumps(pool)
+                for text in published:
+                    self.assertNotIn(text, blob)
+
+            real_sample = cotd_build.random.Random.sample
+            sampled = []
+
+            def capture(rng, population, k):
+                population = list(population)
+                sampled.append(population)
+                return real_sample(rng, population, k)
+
+            with patch.object(cotd_build.random.Random, "sample", capture):
+                drawn = cotd_build.select_edition(repo, "2026-12-28")
+            self.assertEqual(len(sampled), 1)
+            expected = {(t["book"], t["gid"]) for t in allowed}
+            self.assertEqual({(it["book"], it["gid"]) for it in sampled[0]}, expected)
+            self.assertEqual(len(drawn), 20)
+
+    def test_default_seed_for_2026_12_28_no_longer_draws_leverage_chart(self):
+        from unittest.mock import patch
+
+        date = "2026-12-28"
+        leverage = _chart(
+            1690294676,
+            "Strategy vs Strive leverage: Strategy 31% of its bitcoin, Strive 65%",
+            book="bot2",
+        )
+        leverage["tab"] = "6 MSTR vs ASST leverage"
+        tabs = [_chart(720000 + i, "Eligible chart %02d" % i) for i in range(29)]
+        tabs.append(leverage)
+        key = ("bot2", 1690294676)
+
+        with tempfile.TemporaryDirectory(prefix="cotd-dec28-") as repo:
+            _write_catalog(repo, tabs)
+            # Show that this same fixture and default seed drew the chart before
+            # it was added to the filter.
+            without_leverage_ban = set(cotd_build.COTD_EXCLUDED) - {key}
+            with patch.object(cotd_build, "COTD_EXCLUDED", without_leverage_ban):
+                previous = cotd_build.select_edition(repo, date)
+            self.assertIn(key, {(it["book"], it["gid"]) for it in previous})
+
+            drawn = cotd_build.select_edition(repo, date)
+            self.assertEqual(len(drawn), 20)
+            self.assertNotIn(key, {(it["book"], it["gid"]) for it in drawn})
+            self.assertNotIn(key, {
+                (it["book"], it["gid"])
+                for it in cotd_build.pool_items(cotd_build.load_catalog_doc(repo))
+            })
 
 
 if __name__ == "__main__":

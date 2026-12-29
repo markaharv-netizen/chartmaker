@@ -47,7 +47,15 @@ PICKS_SIZE = 5
 # ("bot2", 645072508) is BX2-069, tab "69 Mark MSTR red dot tracker", chart
 # "Mark's Red Dot Tracker: MSTR". The tab still exists. It is left out of this edition only.
 import retired_charts
-COTD_EXCLUDED = retired_charts.cotd_pairs()
+# Previous labels of Charts of the day-only exclusions. self_test rejects these
+# labels in today.json. Their tabs are also excluded from the candidate pool.
+COTD_EXCLUDED_LABELS = {
+    ("bot2", 1690294676): (
+        "6 MSTR leverage",
+        "Strategy vs Strive leverage: Strategy 31% of its bitcoin, Strive 65%",
+    ),
+}
+COTD_EXCLUDED = retired_charts.cotd_pairs() | set(COTD_EXCLUDED_LABELS)
 
 def check(im, path):
     import sheets_thumbs
@@ -888,6 +896,9 @@ def self_test():
     bot3 = "1BiV5QZti6uHTK1xBFDrTxcY9pimy0tR9o5YZb2fIqNU"
     assert EDITION_MAX == 20 and EDITION_SIZE == 20 and PICKS_SIZE == 5
     assert ("bot2", 645072508) in COTD_EXCLUDED
+    for key in COTD_EXCLUDED_LABELS:
+        # Keep the shared configuration and the self-test labels in agreement.
+        assert key in retired_charts.cotd_pairs(), key
     assert pick_excluded({"spreadsheetId": bot1, "gid": 1547332232})
     assert pick_excluded({"spreadsheetId": bot1, "gid": 643299192})
     assert pick_excluded({"spreadsheetId": bot1, "gid": 333185169})
@@ -1111,7 +1122,7 @@ def self_test():
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 530554790})  # 75 CoreWeave backlog vs revenue
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 817552047})  # 73 US ETF BTC holdings
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 1793142140})  # 76 Neocloud capex vs revenue
-    assert not pick_excluded({"spreadsheetId": bot2, "gid": 1690294676})  # 6 MSTR vs ASST leverage
+    assert pick_excluded({"spreadsheetId": bot2, "gid": 1690294676})  # 6 MSTR vs ASST leverage (Charts of the day only)
     assert not pick_excluded({"spreadsheetId": bot1, "gid": 1672892616})  # 34 BTC supply inflation
     assert not pick_excluded({"spreadsheetId": bot1, "gid": 1415455632})  # 36 Gold vs real yield
     assert pick_excluded({"spreadsheetId": bot1, "gid": 378380409})  # 74 Real GDP vs GDI (retired 2026-11-18)
@@ -1146,7 +1157,8 @@ def self_test():
         today_doc = json.load(f)
         today_blob = json.dumps(today_doc)
     assert "645072508" in catalog_blob
-    assert "645072508" not in today_blob
+    for book, gid in sorted(COTD_EXCLUDED):
+        assert str(gid) not in today_blob, (book, gid)
     for gid in (530554790, 397488583, 1892662496, 1027111563, 82966268, 1546024641, 134436208):
         assert str(gid) in catalog_blob, gid
     # The published edition moves every day. Check its shape against that date,
@@ -1158,8 +1170,9 @@ def self_test():
     assert isinstance(items, list)
     assert today_doc.get("theme") == theme_line(len(items), len(picks)), today_doc.get("theme")
     assert "1536200109" not in today_blob
-    assert "6 MSTR leverage" not in today_blob
-    assert "Strategy vs Strive leverage: Strategy 31% of its bitcoin, Strive 65%" not in today_blob
+    for key, labels in COTD_EXCLUDED_LABELS.items():
+        for label in labels:
+            assert label not in today_blob, (key, label)
     for card in list(items) + list(picks):
         image = card.get("image") if isinstance(card, dict) else None
         if not image:
