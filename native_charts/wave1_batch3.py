@@ -51,7 +51,7 @@ from native_charts.pipeline import (
 REPO_DEFAULT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-def _fetch_yahoo_period(symbol: str, start_year: int = 2015) -> Dict[str, dict]:
+def _fetch_yahoo_period(symbol: str, start_year: int = 2015, live_meta: Optional[dict] = None) -> Dict[str, dict]:
     """Fetch daily OHLCV from start_year-01-01 to today using period1/period2 (never falls back to monthly)."""
     p1 = int(dt.datetime(start_year, 1, 1, tzinfo=dt.timezone.utc).timestamp())
     p2 = int(dt.datetime.now(tz=dt.timezone.utc).timestamp()) + 86400
@@ -61,6 +61,10 @@ def _fetch_yahoo_period(symbol: str, start_year: int = 2015) -> Dict[str, dict]:
     with urllib.request.urlopen(req, timeout=30) as resp:
         payload = json.load(resp)
     res = payload["chart"]["result"][0]
+    if live_meta is not None:
+        meta = res.get("meta") or {}
+        live_meta["price"] = meta.get("regularMarketPrice")
+        live_meta["time"] = meta.get("regularMarketTime")
     ts = res["timestamp"]
     q = res["indicators"]["quote"][0]
     out: Dict[str, dict] = {}
@@ -347,24 +351,22 @@ def run_bot3_797114604(repo: str, cache: dict) -> dict:
 # ---------------------------------------------------------------------------
 # 3. bot3/133433935 — 10 Year comparisons (table PNG, 18 Yahoo Finance assets)
 # ---------------------------------------------------------------------------
-def _render_ten_year_cagr_png(out_png: str, rows: Sequence[Tuple], title: str, footer: str) -> None:
+def _render_ten_year_cagr_png(out_png: str, rows: Sequence[Tuple], title: str) -> None:
     from matplotlib import font_manager
     from matplotlib.patches import Rectangle
 
     available = {f.name for f in font_manager.fontManager.ttflist}
     family = "Liberation Sans" if "Liberation Sans" in available else "DejaVu Sans"
     navy, orange = "#0B1F3A", "#F7931A"
-    text, grid, muted = "#111827", "#D1D5DB", "#6B7280"
+    text, grid = "#111827", "#D1D5DB"
     green, red = "#16A34A", "#DC2626"
 
     width = 8.4
     top_margin, title_space = 0.35, 0.70
     header_h, row_h = 0.57, 0.49
-    footer_lines = footer.count(chr(10)) + 1
-    footer_space = 0.20 + footer_lines * 0.28
-    bottom_margin = 0.30
+    bottom_margin = 0.39
     table_h = header_h + len(rows) * row_h
-    height = top_margin + title_space + table_h + footer_space + bottom_margin
+    height = top_margin + title_space + table_h + bottom_margin
 
     with plt.rc_context({"font.family": family}):
         fig = plt.figure(figsize=(width, height), dpi=160, facecolor="#FFFFFF")
@@ -401,9 +403,6 @@ def _render_ten_year_cagr_png(out_png: str, rows: Sequence[Tuple], title: str, f
             ax.text(right-pad, y+row_h/2, value, fontsize=19, fontweight="bold", color=color, ha="right", va="center")
 
         ax.plot([left, right], [top+header_h, top+header_h], color=orange, linewidth=2.4, solid_capstyle="butt", zorder=5)
-        for i, line in enumerate(footer.splitlines()):
-            ax.text(left, bottom + 0.17 + i*0.28, line, fontsize=15, color=muted, ha="left", va="top")
-
         os.makedirs(os.path.dirname(os.path.abspath(out_png)), exist_ok=True)
         fig.savefig(out_png, dpi=160, facecolor="#FFFFFF")
         plt.close(fig)
@@ -439,21 +438,47 @@ def run_bot3_133433935(repo: str, cache: dict) -> dict:
     computed = []
     latest_dates = []
     for label, sym in assets:
-        series = _fetch_yahoo_period(sym, start_year=today.year - 11)
-        if sym == "BTC-USD":
-            # Bitcoin's daily candle closes at 00:00 UTC.
-            cutoff = now_utc.date() - dt.timedelta(days=1)
+        intraday = sym in ("BTC-USD", "GC=F")
+        live_meta: dict = {}
+        if intraday:
+            series = dict(_fetch_yahoo_period(sym, start_year=today.year - 11, live_meta=live_meta))
+            # Bitcoin and gold use the latest available price as of today's ET date.
+            cutoff = today
         else:
-            # US stocks close at 16:00 ET (allow 15 minutes); gold futures close at 17:00 ET.
-            closed = (now_et.hour, now_et.minute) >= ((17, 15) if sym == "GC=F" else (16, 15))
+            series = _fetch_yahoo_period(sym, start_year=today.year - 11)
+            # US stocks close at 16:00 ET (allow 15 minutes).
+            closed = (now_et.hour, now_et.minute) >= (16, 15)
             cutoff = today if closed else today - dt.timedelta(days=1)
         ds = sorted(
             d for d, rec in series.items()
             if d <= cutoff.isoformat() and math.isfinite(rec["c"]) and rec["c"] > 0
         )
         if not ds:
-            raise RuntimeError(f"No completed closes for {sym}")
+            raise RuntimeError(f"No {'intraday prices' if intraday else 'completed closes'} for {sym}")
         d_now = ds[-1]
+        if intraday:
+            quote = live_meta.get("price")
+            quote_time = live_meta.get("time")
+            live_price = None
+            if quote is not None and quote_time is not None:
+                candidate = float(quote)
+                quote_date = dt.datetime.fromtimestamp(float(quote_time), tz=ZoneInfo("America/New_York")).date()
+                if math.isfinite(candidate) and candidate > 0:
+                    # Bitcoin's UTC candle rolls over at 19:00/20:00 ET; keep the ET date.
+                    if quote_date == today:
+                        live_price = candidate
+            if live_price is None and sym == "BTC-USD":
+                # Fall back to the newest Bitcoin daily candle through the current UTC day.
+                btc_days = sorted(
+                    d for d, rec in series.items()
+                    if d <= now_utc.date().isoformat() and math.isfinite(rec["c"]) and rec["c"] > 0
+                )
+                if btc_days and btc_days[-1] >= today.isoformat():
+                    live_price = float(series[btc_days[-1]]["c"])
+            if live_price is not None:
+                d_now = today.isoformat()
+                series[d_now] = {**series.get(d_now, {}), "c": live_price}
+                ds = sorted(set(ds + [d_now]))
         latest_dates.append(d_now)
         end = dt.date.fromisoformat(d_now)
         try:
@@ -481,32 +506,12 @@ def run_bot3_133433935(repo: str, cache: dict) -> dict:
         [(a, b, c, round(d, 4), e, round(f, 4), round(g, 2), round(h, 2)) for a, b, c, d, e, f, g, h in computed],
     )
 
-    from collections import Counter
-    counts = Counter(latest_dates)
-    display_date = max(counts, key=lambda d: (counts[d], d))
-    earlier = {}
-    for row in computed:
-        if row[4] != display_date:
-            earlier.setdefault(row[4], []).append(row[0])
-    as_of_label = dt.date.fromisoformat(display_date).strftime("%m/%d/%Y")
-    source_line = f"Source: Yahoo Finance. Closing prices as of {as_of_label}."
-    if earlier:
-        groups = [
-            f"{', '.join(names) if len(names) > 2 else ' and '.join(names)}: {dt.date.fromisoformat(day).strftime('%m/%d/%Y')}"
-            for day, names in sorted(earlier.items(), reverse=True)
-        ]
-        for group in groups:
-            source_line += chr(10) + group + "."
-    source_line += chr(10) + "Price returns exclude dividends."
-
-    as_of_lbl = dt.date.fromisoformat(display_date).strftime("%m/%d/%Y")
     full_png = os.path.join(repo, "static", "sheets", "full", "bot3", "133433935.png")
     thumb_jpg = os.path.join(repo, "static", "sheets", "thumbs", "bot3", "133433935.jpg")
     _render_ten_year_cagr_png(
         out_png=full_png,
         rows=computed,
         title="10-Year Compound Annual Growth Rate",
-        footer=source_line,
     )
     build_thumbnail(full_png, thumb_jpg)
     top = computed[0]
