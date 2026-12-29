@@ -151,6 +151,7 @@ def render_columns(
     delivery_estimates: Optional[Dict[int, float]] = None,
     delivery_quarters: Optional[Sequence[str]] = None,
     hide_footer: bool = False,
+    auto_rotate: bool = False,
 ) -> None:
     os.makedirs(os.path.dirname(os.path.abspath(out_png)), exist_ok=True)
     plt.rcParams.update({"font.family": "DejaVu Sans", "axes.linewidth": 1.0})
@@ -266,8 +267,8 @@ def render_columns(
             quarter = delivery_quarters[i]
             lines = []
             if i > 0 and (i - 1) not in delivery_estimates:
-                lines.append("%s actual: {:,.0f}".format(series[0][1][i - 1]) % delivery_quarters[i - 1])
-            lines.append("%sE: {:,.0f}".format(v) % quarter)
+                lines.append("%s actual: {:,.0f}".format(series[0][1][i - 1]) % _tesla_short_quarter(delivery_quarters[i - 1]))
+            lines.append("%sE: {:,.0f}".format(v) % _tesla_short_quarter(quarter))
             ax.text(n - 0.45, y1 - span * 0.025, "\n".join(lines),
                     ha="right", va="top", fontsize=15, fontweight="bold", color=ink,
                     linespacing=1.35, multialignment="left", zorder=6,
@@ -286,6 +287,23 @@ def render_columns(
     if any("\n" in str(l) for l in labels):
         bottom = max(bottom, 0.24)
     fig.subplots_adjust(left=0.09 if y_axis_visible else 0.04, right=0.97, top=0.88, bottom=bottom)
+    if auto_rotate and n:
+        fig.canvas.draw()
+        rend = fig.canvas.get_renderer()
+        ticks = ax.get_xticklabels()
+        for t in ticks:
+            t.set_rotation(0)
+            t.set_ha("center")
+        fig.canvas.draw()
+        boxes = [t.get_window_extent(rend) for t in ticks]
+        horizontal = all(
+            boxes[i].x1 + 4 <= boxes[i + 1].x0 for i in range(len(boxes) - 1)
+        ) and boxes[0].x0 >= 0 and boxes[-1].x1 <= fig.bbox.width
+        if not horizontal:
+            for t in ticks:
+                t.set_rotation(90)
+                t.set_ha("center")
+                t.set_va("center_baseline")
     fig.savefig(out_png, dpi=dpi, facecolor=bg)
     plt.close(fig)
 
@@ -1421,6 +1439,11 @@ def run_bot3_1642407363(repo: str, cache: dict) -> dict:
 QEND_LBL = {"1": "3/31", "2": "6/30", "3": "9/30", "4": "12/31"}
 
 
+def _tesla_short_quarter(quarter: str) -> str:
+    year, q = _tesla_quarter_key(quarter)
+    return "Q%d '%02d" % (q, year % 100)
+
+
 def _tesla_quarter_key(quarter: str) -> Tuple[int, int]:
     m = re.fullmatch(r"Q([1-4]) (\d{4})", quarter)
     if not m:
@@ -1472,19 +1495,18 @@ def run_bot3_573914758(repo: str, cache: dict) -> dict:
                 delivery_estimates[i] = value
                 json_categories[i] = quarter + "E"
         note = "; ".join(notes)
-        note = "; ".join(notes)
         json_source += " · " + note
         extra["delivery_estimates"] = delivery_estimates
         extra["delivery_quarters"] = [quarter for quarter, _ in points]
     labels = [
-        "Q%s '%sE" % (x[1], x[-2:]) if x in pending else "%s/%s" % (QEND_LBL[x[1]], x[3:])
+        _tesla_short_quarter(x) + ("E" if x in pending else "")
         for x, _ in points
     ]
     rendered_values = [value for _, value in points]
     render_columns(png1, "Tesla Deliveries by Quarter", "Vehicles delivered", labels,
                    [("Deliveries", rendered_values, "#FF2020")], "",
                    y_fmt=lambda v: "{:,.0f}".format(v), value_labels=False, rotate=True,
-                   figsize=(12.8, 6.4), hide_footer=True, **extra)
+                   figsize=(12.8, 6.4), hide_footer=True, auto_rotate=True, **extra)
     # Trim unused space below the quarterly chart's date labels.
     with Image.open(png1) as im:
         from PIL import ImageChops
