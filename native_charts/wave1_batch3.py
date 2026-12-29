@@ -368,19 +368,41 @@ def run_bot3_133433935(repo: str, cache: dict) -> dict:
         ("S&P 500", "^GSPC"),
         ("Gold", "GC=F"),
     ]
-    today = dt.date.today()
-    target_10y = dt.date(today.year - 10, today.month, min(today.day, 28)).isoformat()
+    from zoneinfo import ZoneInfo
+
+    now_utc = dt.datetime.now(dt.timezone.utc)
+    now_et = now_utc.astimezone(ZoneInfo("America/New_York"))
+    today = now_et.date()
 
     computed = []
     latest_dates = []
     for label, sym in assets:
         series = _fetch_yahoo_period(sym, start_year=today.year - 11)
-        ds = sorted(series)
+        if sym == "BTC-USD":
+            # Bitcoin's daily candle closes at 00:00 UTC.
+            cutoff = now_utc.date() - dt.timedelta(days=1)
+        else:
+            # US stocks close at 16:00 ET (allow 15 minutes); gold futures close at 17:00 ET.
+            closed = (now_et.hour, now_et.minute) >= ((17, 15) if sym == "GC=F" else (16, 15))
+            cutoff = today if closed else today - dt.timedelta(days=1)
+        ds = sorted(
+            d for d, rec in series.items()
+            if d <= cutoff.isoformat() and math.isfinite(rec["c"]) and rec["c"] > 0
+        )
+        if not ds:
+            raise RuntimeError(f"No completed closes for {sym}")
         d_now = ds[-1]
         latest_dates.append(d_now)
+        end = dt.date.fromisoformat(d_now)
+        try:
+            target_10y = end.replace(year=end.year - 10).isoformat()
+        except ValueError:  # February 29, ten years earlier was not a leap year
+            target_10y = end.replace(year=end.year - 10, day=28).isoformat()
         # Nearest trading day on or before target_10y
         prior = [d for d in ds if d <= target_10y]
-        d_10y = prior[-1] if prior else ds[0]
+        if not prior:
+            raise RuntimeError(f"No 10-year starting close for {sym}")
+        d_10y = prior[-1]
         p_10y = series[d_10y]["c"]
         p_now = series[d_now]["c"]
         yrs = max((dt.date.fromisoformat(d_now) - dt.date.fromisoformat(d_10y)).days / 365.25, 1.0)
@@ -407,7 +429,22 @@ def run_bot3_133433935(repo: str, cache: dict) -> dict:
         sign = "+" if tot >= 0 else ""
         cell_rows.append([label, f"{cagr:.1f}%", f"{sign}{tot:,.0f}%", fmt_10, fmt_now])
 
-    as_of_lbl = dt.date.fromisoformat(as_of).strftime("%m/%d/%Y")
+    from collections import Counter
+    counts = Counter(latest_dates)
+    display_date = max(counts, key=lambda d: (counts[d], d))
+    earlier = {}
+    for row in computed:
+        if row[4] != display_date:
+            earlier.setdefault(row[4], []).append(row[0])
+    source_line = "Source: Yahoo Finance. Daily closing prices; returns exclude dividends."
+    if earlier:
+        exceptions = "; ".join(
+            f"{' and '.join(names)}: {dt.date.fromisoformat(day).strftime('%m/%d/%Y')}"
+            for day, names in sorted(earlier.items(), reverse=True)
+        )
+        source_line += chr(10) + f"Other closing dates — {exceptions}."
+
+    as_of_lbl = dt.date.fromisoformat(display_date).strftime("%m/%d/%Y")
     full_png = os.path.join(repo, "static", "sheets", "full", "bot3", "133433935.png")
     thumb_jpg = os.path.join(repo, "static", "sheets", "thumbs", "bot3", "133433935.jpg")
     _render_centered_table_png(
@@ -415,14 +452,14 @@ def run_bot3_133433935(repo: str, cache: dict) -> dict:
         title=f"10-Year Comparisons: CAGR & Total Return (as of {as_of_lbl})",
         col_labels=["Entity / Asset", "10-Year CAGR", "10-Year Return", "Price 10Y Ago", "Price Today"],
         cell_rows=cell_rows,
-        source_line=f"Source: Yahoo Finance. Data as of {as_of_lbl}. @thepowerfulHRV",
-        col_widths=[0.30, 0.17, 0.19, 0.17, 0.17],
+        source_line=source_line,
+        col_widths=[0.25, 0.17, 0.20, 0.20, 0.18],
         header_bg="#511991",
         stripe_bg="#F5F3FF",
         highlight_row_idx=btc_idx,
         highlight_bg="#FDE8CD",
         left_align_cols=(0,),
-        figsize=(11.5, 12.6),
+        figsize=(12.5, 12.6),
         fontsize=15,
     )
     build_thumbnail(full_png, thumb_jpg)
