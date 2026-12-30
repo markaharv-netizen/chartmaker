@@ -591,6 +591,126 @@ def run_bot3_161117315(repo: str, cache: dict) -> dict:
     return {"key": "bot3/161117315", "latest": dates[-1], "val": f"${vals[-1]:,.1f}B", "rows": len(rows)}
 
 
+def _place_btc_cycle_callout(fig, ax, day: int, val: float):
+    """Place the current-value callout in the nearest clear area beside or above its endpoint."""
+    import numpy as np
+
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    text = f"Current: {val:.1f}% (Day {day})"
+    scale = fig.dpi / 72.0
+    probe = ax.text(0, 0, text, fontsize=15, fontweight="bold")
+    tb = probe.get_window_extent(renderer)
+    probe.remove()
+    w, h = tb.width, tb.height
+
+    fw, fh = fig.canvas.get_width_height()
+    mask = np.zeros((int(fh) + 1, int(fw) + 1), dtype=np.int32)
+    for line in ax.lines:
+        if line.get_transform() is not ax.transData:
+            continue
+        pts = ax.transData.transform(np.column_stack((line.get_xdata(), line.get_ydata())).astype(float))
+        if len(pts) == 0:
+            continue
+        samples = [pts[:1]]
+        if len(pts) > 1:
+            start, end = pts[:-1], pts[1:]
+            counts = np.maximum(1, np.ceil(np.hypot(*(end - start).T) / 2.0).astype(int))
+            idx = np.repeat(np.arange(len(counts)), counts)
+            offsets = np.arange(counts.sum()) - np.repeat(np.cumsum(counts) - counts, counts)
+            samples.append(start[idx] + (end[idx] - start[idx]) * (offsets / counts[idx])[:, None])
+        samples.append(pts[-1:])
+        p = np.concatenate(samples)
+        p = p[np.isfinite(p).all(axis=1)]
+        if len(p):
+            xs = np.clip(np.rint(p[:, 0]).astype(int), 0, fw)
+            ys = np.clip(np.rint(p[:, 1]).astype(int), 0, fh)
+            mask[ys, xs] = 1
+
+    # Keep the callout below the dashed peak line as well.
+    zero_y = ax.transData.transform((0, 0))[1]
+    bounds = ax.get_window_extent(renderer)
+    integral = np.pad(mask, ((1, 0), (1, 0))).cumsum(axis=0).cumsum(axis=1)
+
+    def hits(x0, y0, x1, y1):
+        ix0, iy0 = max(0, int(math.floor(x0))), max(0, int(math.floor(y0)))
+        ix1, iy1 = min(int(fw) + 1, int(math.ceil(x1)) + 1), min(int(fh) + 1, int(math.ceil(y1)) + 1)
+        if ix1 <= ix0 or iy1 <= iy0:
+            return 0
+        return int(integral[iy1, ix1] - integral[iy0, ix1] - integral[iy1, ix0] + integral[iy0, ix0])
+
+    ex, ey = ax.transData.transform((day, val))
+    pad = 7.0 * scale
+    best = None
+    step = max(4, int(round(4 * scale)))
+    xmin, xmax = bounds.x0 + pad, bounds.x1 - w - pad
+    ymin, ymax = bounds.y0 + pad, zero_y - h - pad
+    for y0 in range(int(math.ceil(ymin)), int(math.floor(ymax)) + 1, step):
+        for x0 in range(int(math.ceil(xmin)), int(math.floor(xmax)) + 1, step):
+            # Nearest point of the label box to the endpoint.
+            nx = min(max(ex, x0), x0 + w)
+            ny = min(max(ey, y0), y0 + h)
+            dist = math.hypot(nx - ex, ny - ey)
+            if dist < 12 * scale:
+                continue
+            cx, cy = x0 + w / 2.0, y0 + h / 2.0
+            center_dist = math.hypot(cx - ex, cy - ey)
+            # Prefer the right-hand side and the area above the endpoint.
+            penalty = 0.0
+            if nx < ex and x0 + w < ex:
+                penalty += 100 * scale
+            if y0 + h < ey:
+                penalty += 120 * scale
+            cost = dist + 0.35 * center_dist + penalty
+            if best is not None and cost >= best[0]:
+                continue
+            if hits(x0 - pad, y0 - pad, x0 + w + pad, y0 + h + pad):
+                continue
+            # Penalize a connecting line that crosses plotted data.
+            crossings = 0
+            if dist > 28 * scale:
+                for t in np.linspace(0.08, 0.92, 40):
+                    px, py = ex + (cx - ex) * t, ey + (cy - ey) * t
+                    if x0 - pad <= px <= x0 + w + pad and y0 - pad <= py <= y0 + h + pad:
+                        continue
+                    ix, iy = int(round(px)), int(round(py))
+                    if mask[max(0, iy - 3):iy + 4, max(0, ix - 3):ix + 4].any():
+                        crossings += 1
+                cost += min(crossings, 12) * 12 * scale
+            if best is None or cost < best[0]:
+                best = (cost, x0, y0, dist)
+
+    if best is None:
+        # Extremely dense data should not stop a daily refresh.
+        candidates = (
+            (hits(x0 - pad, y0 - pad, x0 + w + pad, y0 + h + pad), x0, y0)
+            for y0 in range(int(math.ceil(ymin)), int(math.floor(ymax)) + 1, step * 3)
+            for x0 in range(int(math.ceil(xmin)), int(math.floor(xmax)) + 1, step * 3)
+        )
+        _, fx, fy = min(candidates)
+        best = (0, fx, fy, 0)
+    _, x0, y0, dist = best
+    # Anchor at the left-center of the text using pixel offsets from the endpoint.
+    offset = ((x0 - ex) / scale, (y0 + h / 2.0 - ey) / scale)
+    arrow = None
+    if dist > 28 * scale:
+        arrow = dict(arrowstyle="-", color="#D97706", linewidth=1.2, shrinkA=5, shrinkB=8,
+                     relpos=(0.5, 0.0) if y0 > ey else (0.0, 0.5))
+    return ax.annotate(
+        text,
+        xy=(day, val),
+        xytext=offset,
+        textcoords="offset points",
+        fontsize=15,
+        fontweight="bold",
+        color="#D97706",
+        ha="left",
+        va="center",
+        arrowprops=arrow,
+        zorder=6,
+    )
+
+
 # ---------------------------------------------------------------------------
 # 5. bot3/2017072406 — Major Bitcoin Cycles
 # ---------------------------------------------------------------------------
@@ -656,17 +776,6 @@ def run_bot3_2017072406(repo: str, cache: dict) -> dict:
         ax.plot(xs, ys, label=name, color=color, linewidth=lw, alpha=alpha, zorder=4 if "Current" in name else 3)
 
     ax.scatter([last_cur_day], [last_cur_val], color="#F7931A", s=65, zorder=5)
-    ax.annotate(
-        f"Current: {last_cur_val:.1f}% (Day {last_cur_day})",
-        xy=(last_cur_day, last_cur_val),
-        xytext=(last_cur_day + 18, last_cur_val + 9),
-        fontsize=15,
-        fontweight="bold",
-        color="#D97706",
-        va="center",
-        bbox=dict(boxstyle="round,pad=0.25", facecolor="#FFFFFF", edgecolor="none", alpha=0.88),
-        zorder=6,
-    )
 
     ax.axhline(0, color="#6B7280", linewidth=1.1, linestyle="--", zorder=2)
     ax.spines["top"].set_visible(False)
@@ -681,14 +790,57 @@ def run_bot3_2017072406(repo: str, cache: dict) -> dict:
     ax.set_xlim(0, 1180)
     ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: f"{v:.0f}%"))
     ax.tick_params(axis="both", labelsize=15, colors="#374151")
-    ax.legend(loc="lower right", frameon=True, facecolor="#FFFFFF", edgecolor="#E5E7EB", fontsize=15)
-
-    fig.text(
-        0.09, 0.015,
-        f"Source: Yahoo Finance (BTC-USD). Current cycle peak Oct 6, 2025 (${peak_price:,.0f}); latest {latest_d}: {last_cur_val:.1f}%",
-        fontsize=15, color="#6B7280", ha="left", va="bottom",
-    )
+    # Legend sits outside the plotting area, below the x-axis title.
+    handles, _ = ax.get_legend_handles_labels()
+    legend_labels = [
+        "1st (2011–13)",
+        "2nd (2013–17)",
+        "3rd (2017–20)",
+        "4th (2021–24)",
+        "Current (2025–today)",
+    ]
     fig.subplots_adjust(left=0.09, right=0.96, top=0.88, bottom=0.16)
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    scale = fig.dpi / 72.0
+    legend_kw = dict(
+        loc="upper center", frameon=False, fontsize=15,
+        handlelength=1.4, handletextpad=0.5, columnspacing=1.1,
+        borderaxespad=0, borderpad=0,
+    )
+    legend = fig.legend(handles=handles, labels=legend_labels, ncol=5,
+                        bbox_to_anchor=(0.525, 0.0), **legend_kw)
+    fig.canvas.draw()
+    lbb = legend.get_window_extent(renderer)
+    if lbb.width > fig.bbox.width - 40 * scale:
+        legend.remove()
+        # Arrange three entries on the first row and two on the second.
+        order = [0, 3, 1, 4, 2]
+        legend = fig.legend(handles=[handles[i] for i in order],
+                            labels=[legend_labels[i] for i in order],
+                            ncol=3, bbox_to_anchor=(0.525, 0.0), **legend_kw)
+
+    # Preserve the original plot size and add only the space the legend needs.
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    plot_bb = ax.get_window_extent(renderer)
+    xaxis_bb = ax.xaxis.get_tightbbox(renderer)
+    lbb = legend.get_window_extent(renderer)
+    width_in = fig.get_figwidth()
+    top_in = 7.2 * (1 - 0.88)
+    plot_in = 7.2 * (0.88 - 0.16)
+    bottom_in = ((plot_bb.y0 - xaxis_bb.y0) / fig.dpi
+                 + 12 / 72.0 + lbb.height / fig.dpi + 16 / 72.0)
+    height_in = top_in + plot_in + bottom_in
+    fig.set_size_inches(width_in, height_in, forward=True)
+    fig.subplots_adjust(left=0.09, right=0.96,
+                        top=1 - top_in / height_in,
+                        bottom=bottom_in / height_in)
+    legend.set_bbox_to_anchor((0.525, (bottom_in - (plot_bb.y0 - xaxis_bb.y0) / fig.dpi - 12 / 72.0) / height_in),
+                              transform=fig.transFigure)
+
+    _place_btc_cycle_callout(fig, ax, last_cur_day, last_cur_val)
+
     fig.savefig(full_png, dpi=150, facecolor="#FFFFFF")
     plt.close(fig)
 
