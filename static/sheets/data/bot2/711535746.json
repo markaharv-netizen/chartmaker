@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generated": "2026-12-29T12:15:13Z",
+  "generated": "2026-12-30T12:15:05Z",
   "supported": true,
   "book": "bot2",
   "gid": 711535746,
   "n": 1,
   "chartId": 2127922506,
-  "title": "Strategy balance sheet ($B): May 31 vs Dec 29, 2026",
+  "title": "Strategy balance sheet ($B): May 31 vs Dec 30, 2026",
   "subtitle": "",
   "type": "column",
   "horizontal": false,
@@ -48,12 +48,12 @@
       "step": false
     },
     {
-      "name": "Dec 29, 2026",
+      "name": "Dec 30, 2026",
       "type": "column",
       "axis": "left",
       "color": "#F49E0A",
       "data": [
-        41.2771,
+        41.598,
         12.487,
         6.7137,
         4.82
@@ -63,7 +63,7 @@
       "step": false
     }
   ],
-  "source": "Source: Strategy SEC 8-K filings, btctop100.json (855,000 BTC) & Yahoo BTC-USD ($48,277)",
+  "source": "Source: Strategy SEC 8-K filings, btctop100.json (855,000 BTC) & Yahoo BTC-USD ($48,653)",
   "tab": "97 MSTR position Jun 1 vs now",
   "workbook": "bot experiments 2"
 }
