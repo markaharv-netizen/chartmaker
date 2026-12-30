@@ -52,6 +52,11 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker as mticker
 import numpy as np
 
+from native_charts.live_fetchers import (
+    fetch_mstr_quarterly_btc_pnl,
+    fetch_strategy_btc_transactions,
+    fetch_strategy_credit_risk,
+)
 from native_charts.pipeline import (
     LineSeries,
     build_thumbnail,
@@ -605,7 +610,31 @@ def build_btc_midterm_year(repo: str) -> dict:
 # ---------------------------------------------------------------------------
 def build_mstr_btc_buys_sales(repo: str) -> dict:
     gid = 560255331
-    _, rows = _read_csv_rows(_csv_p(repo, gid))
+    csv_path = _csv_p(repo, gid)
+    _, rows = _read_csv_rows(csv_path)
+    by_date = {r[0]: (r[1], r[2]) for r in rows if r}
+    try:
+        txs = fetch_strategy_btc_transactions(limit=100)
+        if txs:
+            max_existing = max(by_date.keys())
+            changed = False
+            for t in txs:
+                d = str(t.get("date") or "")[:10]
+                amt = t.get("btc_acquired")
+                if not d or amt is None or d <= max_existing:
+                    continue
+                k_val = round(float(amt) / 1000.0, 3)
+                if k_val >= 0:
+                    by_date[d] = (f"{k_val:g}", "")
+                else:
+                    by_date[d] = ("", f"{k_val:g}")
+                changed = True
+            if changed:
+                out_rows = [[d, by_date[d][0], by_date[d][1]] for d in sorted(by_date)]
+                write_csv(csv_path, ["week_date", "btc_bought_k", "btc_sold_k"], out_rows)
+                rows = out_rows
+    except Exception:
+        pass
     cats = [r[0] for r in rows]
     buys = [_opt_float(r[1]) for r in rows]
     sells = [_opt_float(r[2]) for r in rows]
@@ -678,7 +707,28 @@ def build_mstr_capital_raised(repo: str) -> dict:
 # ---------------------------------------------------------------------------
 def build_mstr_preferred_stack(repo: str) -> dict:
     gid = 1172553519
-    _, rows = _read_csv_rows(_csv_p(repo, gid))
+    csv_path = _csv_p(repo, gid)
+    _, rows = _read_csv_rows(csv_path)
+    try:
+        cr = fetch_strategy_credit_risk()
+        if cr:
+            fdate = str(cr["filing_reported_date"])
+            inst_map = {str(it.get("name") or "").upper(): float(it.get("notional_mUSD") or 0.0) / 1000.0 for it in (cr.get("instruments") or []) if it.get("type") == "preferred"}
+            if fdate >= rows[-1][0] and inst_map.get("STRC", 0) > 0:
+                new_row = [
+                    fdate,
+                    f"{inst_map.get('STRF', 0.0):.3f}",
+                    f"{inst_map.get('STRC', 0.0):.3f}",
+                    f"{inst_map.get('STRE', 0.0):.3f}",
+                    f"{inst_map.get('STRK', 0.0):.3f}",
+                    f"{inst_map.get('STRD', 0.0):.3f}",
+                ]
+                by_d = {r[0]: r for r in rows}
+                by_d[fdate] = new_row
+                rows = [by_d[d] for d in sorted(by_d)]
+                write_csv(csv_path, ["week_date", "strf_bn", "strc_bn", "stre_bn", "strk_bn", "strd_bn"], rows)
+    except Exception:
+        pass
     cats = [r[0] for r in rows]
     s_strf = [_opt_float(r[1]) or 0.0 for r in rows]
     s_strc = [_opt_float(r[2]) or 0.0 for r in rows]
@@ -716,7 +766,21 @@ def build_mstr_preferred_stack(repo: str) -> dict:
 # ---------------------------------------------------------------------------
 def build_mstr_usd_reserve_vs_dividends(repo: str) -> dict:
     gid = 49428948
-    _, rows = _read_csv_rows(_csv_p(repo, gid))
+    csv_path = _csv_p(repo, gid)
+    _, rows = _read_csv_rows(csv_path)
+    try:
+        cr = fetch_strategy_credit_risk()
+        if cr and cr.get("usd_reserve_mUSD") is not None:
+            fdate = str(cr["filing_reported_date"])
+            res_v = round(float(cr["usd_reserve_mUSD"]))
+            div_v = round(float(cr["total_cum_int_div_mUSD"]))
+            if fdate >= rows[-1][0] and 0 < res_v < 50000 and 100 < div_v < 10000:
+                by_d = {r[0]: r for r in rows}
+                by_d[fdate] = [fdate, str(res_v), str(div_v)]
+                rows = [by_d[d] for d in sorted(by_d)]
+                write_csv(csv_path, ["week_date", "usd_reserve_m", "annual_div_interest_m"], rows)
+    except Exception:
+        pass
     cats = [r[0] for r in rows]
     res_m = [_opt_float(r[1]) for r in rows]
     div_m = [_opt_float(r[2]) for r in rows]
@@ -1009,7 +1073,26 @@ def build_mstr_convertibles_table(repo: str) -> dict:
 # ---------------------------------------------------------------------------
 def build_mstr_quarterly_btc_gains(repo: str) -> dict:
     gid = 557289630
-    _, rows = _read_csv_rows(_csv_p(repo, gid))
+    csv_path = _csv_p(repo, gid)
+    _, rows = _read_csv_rows(csv_path)
+    try:
+        pnl = fetch_mstr_quarterly_btc_pnl()
+        if pnl:
+            def _qk(q: str) -> Tuple[int, int]:
+                p = q.split()
+                return (int(p[1]), int(p[0][1:]))
+            by_q = {r[0]: r for r in rows}
+            last_k = _qk(rows[-1][0])
+            changed = False
+            for q, val_bn in sorted(pnl.items(), key=lambda kv: _qk(kv[0])):
+                if _qk(q) > last_k and -100.0 <= val_bn <= 100.0:
+                    by_q[q] = [q, f"{val_bn:g}", ""] if val_bn >= 0 else [q, "", f"{val_bn:g}"]
+                    changed = True
+            if changed:
+                rows = [by_q[q] for q in sorted(by_q, key=_qk)]
+                write_csv(csv_path, ["quarter", "gain_bn", "loss_bn"], rows)
+    except Exception:
+        pass
     cats = [r[0] for r in rows]
     gains = [_opt_float(r[1]) for r in rows]
     losses = [_opt_float(r[2]) for r in rows]

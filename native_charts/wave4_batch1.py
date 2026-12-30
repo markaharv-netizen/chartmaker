@@ -43,6 +43,12 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.ticker as mticker
 
+from native_charts.live_fetchers import (
+    fetch_hyperscaler_net_cash_updates,
+    fetch_imf_debt_to_gdp,
+    fetch_strategy_credit_risk,
+    sec_quarterly_shares_by_cyq,
+)
 from native_charts.pipeline import (
     LineSeries,
     build_thumbnail,
@@ -697,8 +703,43 @@ def build_share_count_change(repo: str) -> dict:
     gid = 1921102868
     csv_path = _csv_p(repo, str(gid))
     _, rows = _read_csv_rows(csv_path)
-    quarters = [r[0] for r in rows]
     tickers = ["MSFT", "AMZN", "GOOGL", "META", "ORCL"]
+    ciks = {"MSFT": "0000789019", "AMZN": "0001018724", "GOOGL": "0001652044", "META": "0001326801", "ORCL": "0001341439"}
+    # Extend with any new completed calendar quarter where all 5 SEC XBRL filings are live
+    try:
+        def _q_key(ql: str) -> Tuple[int, int]:
+            p = ql.split()
+            return (int(p[1]), int(p[0][1:]))
+        last_q = rows[-1][0]
+        last_k = _q_key(last_q)
+        sec_map = {t: sec_quarterly_shares_by_cyq(ciks[t]) for t in tickers}
+        cand_qs = sorted(
+            {q for m in sec_map.values() for q in m.keys() if _q_key(q) > last_k},
+            key=_q_key,
+        )
+        changed = False
+        for nq in cand_qs:
+            if not all(nq in sec_map[t] and last_q in sec_map[t] for t in tickers):
+                continue
+            new_vals = []
+            ok = True
+            for idx_t, t in enumerate(tickers):
+                prev_pct = float(rows[-1][idx_t + 1])
+                ratio = sec_map[t][nq] / sec_map[t][last_q]
+                if not (0.7 <= ratio <= 1.3):
+                    ok = False
+                    break
+                new_pct = round(((1.0 + prev_pct / 100.0) * ratio - 1.0) * 100.0, 3)
+                new_vals.append(f"{new_pct:.3f}")
+            if ok:
+                rows.append([nq] + new_vals)
+                last_q = nq
+                changed = True
+        if changed:
+            write_csv(csv_path, ["quarter"] + tickers, rows)
+    except Exception:
+        pass
+    quarters = [r[0] for r in rows]
     colors = ["#2563EB", "#DC2626", "#D97706", "#16A34A", "#EA580C"]
     series_vals: List[List[float]] = []
     for i in range(1, 6):
@@ -828,7 +869,19 @@ def build_hyperscaler_net_cash(repo: str) -> dict:
     gid = 1120646409
     csv_path = _csv_p(repo, str(gid))
     _, seed_rows = _read_csv_rows(csv_path)
-    ordered = [(r[0], float(r[1])) for r in seed_rows if r]
+    by_co = {r[0]: float(r[1]) for r in seed_rows if r}
+    latest_end = "latest quarter"
+    try:
+        live = fetch_hyperscaler_net_cash_updates()
+        if len(live) >= 4:
+            for co, (end_d, val_bn) in live.items():
+                if co in by_co:
+                    by_co[co] = val_bn
+                    if latest_end == "latest quarter" or end_d > latest_end:
+                        latest_end = end_d
+    except Exception:
+        pass
+    ordered = list(by_co.items())
     ordered.sort(key=lambda kv: kv[1], reverse=True)
     labels = [k for k, _ in ordered]
     vals = [round(v, 1) for _, v in ordered]
@@ -847,7 +900,7 @@ def build_hyperscaler_net_cash(repo: str) -> dict:
     )
     build_thumbnail(_png_p(repo, gid), _thumb_p(repo, gid))
     _update_existing_json(repo, gid, labels, [vals], src)
-    return {"key": f"{BOOK}/{gid}", "tab": "Hyperscaler Net Cash", "latest": "latest quarter", "rows": len(labels)}
+    return {"key": f"{BOOK}/{gid}", "tab": "Hyperscaler Net Cash", "latest": latest_end, "rows": len(labels)}
 
 
 # ---------------------------------------------------------------------------
@@ -855,12 +908,24 @@ def build_hyperscaler_net_cash(repo: str) -> dict:
 # ---------------------------------------------------------------------------
 def build_debt_to_gdp_countries(repo: str) -> dict:
     gid = 1428522791
-    _, rows = _read_csv_rows(_csv_p(repo, str(gid)))
-    items = [(r[0], float(r[1])) for r in rows if r]
+    csv_path = _csv_p(repo, str(gid))
+    _, rows = _read_csv_rows(csv_path)
+    by_country = {r[0]: float(r[1]) for r in rows if r}
+    weo_year = "IMF WEO"
+    try:
+        live = fetch_imf_debt_to_gdp(list(by_country.keys()))
+        if live:
+            weo_year, updates = live
+            for c, v in updates.items():
+                by_country[c] = round(v)
+    except Exception:
+        pass
+    items = list(by_country.items())
     items.sort(key=lambda kv: kv[1], reverse=True)
     labels = [k for k, _ in items]
     vals = [v for _, v in items]
-    src = "Source: IMF World Economic Outlook (General Government Gross Debt % of GDP)"
+    write_csv(csv_path, ["country", "debt_to_gdp_pct"], [[k, f"{v:.0f}"] for k, v in items])
+    src = f"Source: IMF World Economic Outlook ({weo_year}, General Government Gross Debt % of GDP)" if weo_year != "IMF WEO" else "Source: IMF World Economic Outlook (General Government Gross Debt % of GDP)"
     _render_bar_chart(
         out_png=_png_p(repo, gid),
         title="Public Debt-to-GDP ratio by Country",
@@ -874,7 +939,7 @@ def build_debt_to_gdp_countries(repo: str) -> dict:
         figsize=(11.5, 9.2),
     )
     build_thumbnail(_png_p(repo, gid), _thumb_p(repo, gid))
-    return {"key": f"{BOOK}/{gid}", "tab": "Debt-to-GDP ratio of countries", "latest": "IMF WEO", "rows": len(items)}
+    return {"key": f"{BOOK}/{gid}", "tab": "Debt-to-GDP ratio of countries", "latest": weo_year, "rows": len(items)}
 
 
 # ---------------------------------------------------------------------------
@@ -951,9 +1016,21 @@ def build_waymo_vs_tesla_texas(repo: str) -> dict:
 # ---------------------------------------------------------------------------
 def build_mstr_dividend_obligations(repo: str) -> dict:
     gid = 898949742
-    _, rows = _read_csv_rows(_csv_p(repo, str(gid)))
-    dates = [r[0] for r in rows]
-    vals = [float(r[1]) for r in rows]
+    csv_path = _csv_p(repo, str(gid))
+    _, rows = _read_csv_rows(csv_path)
+    by_date = {r[0]: float(r[1]) for r in rows if r}
+    try:
+        cr = fetch_strategy_credit_risk()
+        if cr:
+            fdate = str(cr["filing_reported_date"])
+            ann = round(float(cr["total_cum_int_div_mUSD"]), 1)
+            if fdate >= max(by_date.keys()) and 100.0 <= ann <= 10000.0:
+                by_date[fdate] = ann
+                write_csv(csv_path, ["week_date", "annual_int_div_m"], [[d, f"{by_date[d]:.1f}"] for d in sorted(by_date)])
+    except Exception:
+        pass
+    dates = sorted(by_date.keys())
+    vals = [by_date[d] for d in dates]
     short_labels = [d[5:] for d in dates]
     src = f"Source: Strategy SEC 8-K weekly filings · Latest {dates[-1]}"
     _render_bar_chart(

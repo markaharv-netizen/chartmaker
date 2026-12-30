@@ -54,6 +54,10 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker as mticker
 import numpy as np
 
+from native_charts.live_fetchers import (
+    fetch_fda_novel_drug_approvals,
+    fetch_treasury_interest_expense_by_fy,
+)
 from native_charts.pipeline import (
     LineSeries,
     build_thumbnail,
@@ -1132,11 +1136,29 @@ def build_ibit_30d_avg_dollar_volume(repo: str) -> dict:
 # ---------------------------------------------------------------------------
 def build_fda_novel_drug_approvals(repo: str) -> dict:
     gid = 947227357
-    _, rows = _read_csv_rows(_csv_p(repo, gid))
+    csv_path = _csv_p(repo, gid)
+    _, rows = _read_csv_rows(csv_path)
+    cur_yr = dt.date.today().year
+    try:
+        cnt = fetch_fda_novel_drug_approvals(cur_yr)
+        if cnt is not None:
+            ytd_label = f"{cur_yr} YTD"
+            if rows and rows[-1][0].startswith(str(cur_yr)):
+                rows[-1] = [ytd_label, str(cnt)]
+            else:
+                # Finalize previous year label if it still says YTD
+                if rows and rows[-1][0].endswith(" YTD"):
+                    prev_yr = int(rows[-1][0].split()[0])
+                    prev_cnt = fetch_fda_novel_drug_approvals(prev_yr)
+                    rows[-1] = [str(prev_yr), str(prev_cnt if prev_cnt is not None else rows[-1][1])]
+                rows.append([ytd_label, str(cnt)])
+            write_csv(csv_path, ["year", "approvals"], rows)
+    except Exception:
+        pass
     cats = [r[0] for r in rows]
     vals = [float(r[1]) for r in rows]
-    title = f"FDA novel drug approvals by year (2026 YTD: {vals[-1]:.0f})"
-    src = "Source: U.S. FDA CDER Novel Drug Approvals annual reports (1985–2026 YTD)"
+    title = f"FDA novel drug approvals by year ({cats[-1]}: {vals[-1]:.0f})"
+    src = f"Source: U.S. FDA CDER Novel Drug Approvals annual reports ({cats[0]}–{cats[-1]})"
     _render_column_chart(
         _png_p(repo, gid),
         title,
@@ -1261,7 +1283,18 @@ def build_btc_treasury_amplification(repo: str) -> dict:
 # ---------------------------------------------------------------------------
 def build_us_interest_expense(repo: str) -> dict:
     gid = 1135406116
-    _, rows = _read_csv_rows(_csv_p(repo, gid))
+    csv_path = _csv_p(repo, gid)
+    _, rows = _read_csv_rows(csv_path)
+    try:
+        live = fetch_treasury_interest_expense_by_fy(min_fy=2018)
+        if live:
+            by_fy = {r[0]: float(r[1]) for r in rows if r}
+            for fy, v in live.items():
+                by_fy[fy] = v
+            rows = [[fy, f"{by_fy[fy]:g}"] for fy in sorted(by_fy.keys())]
+            write_csv(csv_path, ["fiscal_year", "interest_expense_usd_b"], rows)
+    except Exception:
+        pass
     cats = [r[0] for r in rows]
     vals = [float(r[1]) for r in rows]
     title = f"US interest expense on federal debt: ${vals[-1]:,.0f}B in {cats[-1]}"

@@ -1,1538 +1,1538 @@
 {
- "note": "Curated cadence rules for scripts/cadence.py. Labels are fixed. Native registry tabs use the 'native' section. Anything not matched here, by a bot1 inventory.csv row, or by the native registry is 'not on a schedule'. Weekdays/Wed-Fri/Tue-Fri jobs use the closest allowed label. Steve's late-month stale-tab run (26th, first run Dec 26) and Sunday run for bot1 weekly tabs 30/146/149/150 are not counted: nothing has run yet.",
- "labels": [
-  "updates daily",
-  "updates weekdays",
-  "updates weekly",
-  "updates twice a month",
-  "updates monthly",
-  "updates quarterly",
-  "not on a schedule"
- ],
- "rules": [
-  {
-   "book": "bot3",
-   "gids": [
-    222613956,
-    1898876351
-   ],
-   "cadence": "updates daily",
-   "source": "Steve daily A3 run 8:15 AM ET (A3 Bitcoin Return Data and Bitcoin ETF Inflows); manifest: daily"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    1863510679,
-    996995418,
-    247561209
-   ],
-   "cadence": "updates weekdays",
-   "source": "Steve weekday evening combined run ~8:20 PM ET (S&P 500 caps, STRC ATM, SATA Volume Over 100)"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    73825060
-   ],
-   "cadence": "updates weekdays",
-   "source": "BTCTC Top 100 + Treasury sync, weekdays 11:00 ET (Chief; manifest)"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    1358850029
-   ],
-   "cadence": "updates weekly",
-   "source": "SATA ATM: Steve weekday evening run, Wed and Fri only (closest label: weekly)"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    1757954198
-   ],
-   "cadence": "updates weekly",
-   "source": "Mag7 Plus: Steve weekday evening run, Tue and Fri only (closest label: weekly)"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    885856590,
-    394809130
-   ],
-   "cadence": "updates weekly",
-   "source": "Steve Thursday run ~5 PM ET (Fed Balance Sheet, 30 Fixed Mortgage Rate)"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    161117315
-   ],
-   "cadence": "updates weekly",
-   "source": "Steve Friday BTC Market Cap job ~3:03 PM ET"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    401131720,
-    1770358701,
-    644674451,
-    1390662132,
-    1738538915,
-    133433935,
-    1491835473,
-    1536200109,
-    922821390
-   ],
-   "cadence": "updates weekly",
-   "source": "Steve Saturday 10:17 AM ET combined run (STRC price buckets, STRC Volume, MSTR and ETH priced in BTC, A25 S&P 500, 10 Year comparisons, SPCX/TSLA correlation, Gold priced in BTC, Nasdaq-100 forward P/E)"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    1310881550,
-    1187650332,
-    1831652715,
-    564771202
-   ],
-   "cadence": "updates weekly",
-   "source": "Steve Monday run ~1:55 PM ET after Strategy's 8-K (BTC Flippening, MSTR Volume, BTC Rating, mNAV Comparisons)"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    1832638460,
-    1396309136,
-    771002940,
-    1469908655,
-    1638568075
-   ],
-   "cadence": "updates weekly",
-   "source": "Steve Sunday run ~2:17 PM ET (Global 10-Year Bonds, MSTR vs IBIT, SATA BTC purchase estimates, M0 by country, US Bond Yields)"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    564681563
-   ],
-   "cadence": "updates weekly",
-   "source": "GPU Rental Prices: added to Steve's Sunday run Nov 22"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    9000000010
-   ],
-   "cadence": "updates weekly",
-   "source": "Tesla Robotaxi miles: weekly reading in Steve's Sunday run (Dec 2); manifest"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    197035552,
-    9000000001,
-    9000000008,
-    9000000009
-   ],
-   "cadence": "updates weekly",
-   "source": "Waymo vs Tesla fleets + Robotaxi service area sync, Saturday 11:15 AM ET (Chief) from Steve's Saturday robotaxi refresh"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    1099402183
-   ],
-   "cadence": "updates weekly",
-   "source": "Monday Power Law table sync (Chief)"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    9000000002
-   ],
-   "cadence": "updates weekly",
-   "source": "Strategy accretive swaps sync, Monday 2:30 PM ET (Chief)"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    819961031,
-    797114604
-   ],
-   "cadence": "updates weekly",
-   "source": "Returns tables sync, Sunday 3 PM ET (Chief); manifest"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    1608741572,
-    37354382
-   ],
-   "cadence": "updates weekly",
-   "source": "Chief's Monday Chartmaker sweep (weekly Bot experiments refresh 1/3 names these tabs)"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    1145735379,
-    729377719
-   ],
-   "cadence": "updates weekly",
-   "source": "Monday MSTR Debt routine (set up Dec 7); PNG changed on each of the last four Mondays"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    200127853,
-    349949205,
-    1210324154,
-    1608508815,
-    1618426207,
-    1913107481,
-    731953139,
-    2017072406,
-    1835154494,
-    2017231620
-   ],
-   "cadence": "updates weekly",
-   "source": "Observed: the PNG changed in at least 3 of the 4 weeks Nov 16 to Dec 7 (Monday sweep over live-formula tabs). Steve confirms he has no routine for these."
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    874288811
-   ],
-   "cadence": "updates twice a month",
-   "source": "Central Bank Ranking: 2nd and 17th (Chief; Steve manifest says 3rd and 17th)"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    1096550447,
-    110478647
-   ],
-   "cadence": "updates twice a month",
-   "source": "Pref sharpes / Prev vol: Steve twice-monthly run, 3rd and 17th; manifest"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    1223238712,
-    595234181,
-    194766241,
-    375370705,
-    1802341250,
-    248451829
-   ],
-   "cadence": "updates twice a month",
-   "source": "Steve twice-monthly run, 3rd and 17th (hash rate, BTC miners, Mag 7, Bitcoin Holdings, US Trade Balance, Cycle Comparisons)"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    2081496397
-   ],
-   "cadence": "updates monthly",
-   "source": "Tether Reserves: monthly, on the 17th in Steve's twice-monthly run (Steve, 11/18)"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    628026316
-   ],
-   "cadence": "updates monthly",
-   "source": "Foreign Holders of US Treasuries: Treasury check on the 20th, monthly (Steve, 12/1)"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    1535698560,
-    454282423,
-    1843894178
-   ],
-   "cadence": "updates monthly",
-   "source": "Steve late-month run, 26th (M2 money supply, BTC vs Global M2, US Rents)"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    1146551181
-   ],
-   "cadence": "updates monthly",
-   "source": "Bitcoin Monthly returns: Steve routine on the 1st of each month"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    9000000005
-   ],
-   "cadence": "updates monthly",
-   "source": "Steve monthly treasury net-flow render, early each month"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    9000000006,
-    9000000007
-   ],
-   "cadence": "updates monthly",
-   "source": "NICS charts: Steve, 3rd of each month"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    19854586
-   ],
-   "cadence": "updates monthly",
-   "source": "Options OI % of Market Cap: monthly on the 5th (Steve; manifest)"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    1088933824,
-    55678636,
-    723768963,
-    1496030446
-   ],
-   "cadence": "updates quarterly",
-   "source": "Holder cards: Feb/May/Aug/Nov 17 (Steve; manifest)"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    943655962,
-    9000000003,
-    1027111563,
-    318084443
-   ],
-   "cadence": "updates quarterly",
-   "source": "Hyperscaler FCF routine, 20th of Feb/May/Aug/Nov (Steve); quarterly renders"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    1828716508
-   ],
-   "cadence": "updates quarterly",
-   "source": "Meta Active Users: quarterly DAP, owned by Chief's Monday sweep"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    514941984,
-    1284634184,
-    1898460187,
-    2036086117,
-    573914758,
-    481801781,
-    1642407363
-   ],
-   "cadence": "updates quarterly",
-   "source": "Steve's tesla-deliveries-earnings-chart-updates routine, re-renders after each Tesla deliveries/earnings 8-K"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    1092720424
-   ],
-   "cadence": "updates quarterly",
-   "source": "M1 by country: quarterly job on the 1st of Jan/Apr/Jul/Oct (Steve's Sept schedule; kept in the 11/18 merge)"
-  },
-  {
-   "book": "bot2",
-   "gids": [
-    1285597519,
-    1078237833
-   ],
-   "cadence": "updates weekly",
-   "source": "Weekly BTC cost basis refresh, Monday 6:30 AM ET"
-  },
-  {
-   "book": "bot2",
-   "gids": [
-    1254733482,
-    1333746591,
-    645072508,
-    536596317
-   ],
-   "cadence": "updates weekly",
-   "source": "Chief Monday 6:15 AM weekly sweep; manifest"
-  },
-  {
-   "book": "bot2",
-   "gids": [
-    1397281632,
-    2117483213,
-    63526413,
-    73869283,
-    35106055
-   ],
-   "cadence": "updates weekly",
-   "source": "Chief Monday sweep: PNG changed in each of the last four weeks (71 and 93 are named weekly items in the Monday prompt)"
-  },
-  {
-   "book": "bot2",
-   "gids": [
-    40739930
-   ],
-   "cadence": "updates weekly",
-   "source": "Weekly driverless Robotaxi fare check, Monday 6:35 AM ET (inferred: it re-renders the SF fares table)"
-  },
-  {
-   "book": "bot2",
-   "gids": [
-    855902063
-   ],
-   "cadence": "updates monthly",
-   "source": "BTC treasury monthly flows sync, 3rd of the month (Chief)"
-  },
-  {
-   "book": "bot1",
-   "gids": [
-    779854179,
-    1902100886
-   ],
-   "cadence": "updates weekly",
-   "source": "Strategy avg cost + BTC in gold routine, Saturday 9:00 AM ET (bot1 tabs 94 and 21)"
-  },
-  {
-   "book": "bot2",
-   "gids": [
-    2038679142
-   ],
-   "cadence": "updates weekly",
-   "source": "Steve weekly refresh of 98 ETF buyers paper losses, Saturday morning (Farside flows, Coinbase price)"
-  },
-  {
-   "book": "bot2",
-   "gids": [
-    8440843
-   ],
-   "cadence": "updates weekly",
-   "source": "Steve weekly refresh of 99 TSLA per SPCX ratio, Saturday ~8:45 AM ET (Yahoo Finance closes)"
-  },
-  {
-   "book": "bot2",
-   "gids": [
-    617854800
-   ],
-   "cadence": "updates quarterly",
-   "source": "Waymo paid rides per week: quarterly refresh after Alphabet earnings (Mark, 2026-12-26)"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    9000000011
-   ],
-   "cadence": "updates monthly",
-   "source": "AI borrower 5-year CDS chart: Steve re-renders /workspace/ai_cds/ai_cds_line_chart.png on the 12th of each month ~10:47 AM ET; Chartmaker sync scripts/sync_ai_cds.py"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    9000000012
-   ],
-   "cadence": "not on a schedule",
-   "source": "US interest expense chart (FY18-FY26 actuals + OMB FY27-FY31 estimates): Steve overwrites /workspace/us_interest/steve/us_interest_latest.png rarely, next when OMB's FY2028 budget comes out in early 2027; Chartmaker sync scripts/sync_us_interest.py"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    9000000004
-   ],
-   "cadence": "updates monthly",
-   "source": "Founder-CEO Tier List card: Steve edits /workspace/ceo_tier/ceo_tier_card_tall_2026-12-12.png (tall layout) when Mark asks; monthly Chartmaker sync scripts/sync_ceo_tier.py"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    9000000013,
-    9000000014,
-    9000000015,
-    9000000016
-   ],
-   "cadence": "updates weekly",
-   "source": "Weekly candles charts (BTC Coinbase; MSTR/SPCX/TSLA Yahoo Finance): Steve's routine 'BTC weekly candlestick chart' overwrites /workspace/btc_weekly_candles/*_weekly_candles.png every Sunday ~8:15-8:35 PM ET; Chartmaker sync scripts/sync_weekly_candles.py"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    9000000017
-   ],
-   "cadence": "not on a schedule",
-   "source": "MSTR & ASST share count change chart: Steve's matplotlib render /workspace/share_count_mstr_asst/share_count_change_MSTR_ASST.png, data changes quarterly after 10-Q/10-K filings; no recurring sync set up"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    9000000018
-   ],
-   "cadence": "not on a schedule",
-   "source": "Used Tesla average price (1Y) chart: Steve's matplotlib render /workspace/used_tesla_cargurus/used_tesla_cargurus_yoy.png from CarGurus Used Car Price Index daily Tesla series (Dec 15, 2025 - Dec 16, 2026); no recurring sync set up"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    9000000019
-   ],
-   "cadence": "updates daily",
-   "source": "Strategy (MSTR) mNAV daily close: native Python native_charts/strategy_mcp_charts.py from Strategy MCP get_history treasury, daily native refresh 7:15 AM ET"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    9000000020
-   ],
-   "cadence": "updates twice a month",
-   "source": "Strategy (MSTR) short interest: FINRA twice-monthly settlement data via Strategy MCP get_short_interest_history; re-checked daily by native_charts/strategy_mcp_charts.py in the 7:15 AM ET native refresh"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    9000000021
-   ],
-   "cadence": "updates daily",
-   "source": "Strategy (MSTR) Amplification: native Python native_charts/strategy_mcp_charts.py from Strategy MCP get_history treasury (daily), daily native refresh 7:15 AM ET"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    9000000022
-   ],
-   "cadence": "updates daily",
-   "source": "Strategy (MSTR) BTC Yield & BTC Gain YTD: native Python native_charts/strategy_mcp_charts.py from Strategy MCP get_history treasury (daily; KPIs update with each 8-K), daily native refresh 7:15 AM ET"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    9000000023
-   ],
-   "cadence": "updates daily",
-   "source": "Strategy (MSTR) BTC Hurdle, Breakeven & Floor ARR: native Python native_charts/strategy_mcp_charts.py from Strategy MCP get_history treasury (daily), daily native refresh 7:15 AM ET"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    9000000024
-   ],
-   "cadence": "updates daily",
-   "source": "Bitcoin's realized volatility vs. Semiconductors, Nasdaq-100 & Gold: native Python native_charts/btc_market_charts.py from Coinbase BTC-USD daily closes and Yahoo Finance SMH, QQQ, GLD, daily native refresh 7:15 AM ET"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    9000000025
-   ],
-   "cadence": "updates daily",
-   "source": "US spot Bitcoin ETFs: weekly & cumulative net flows: native Python native_charts/btc_market_charts.py from Farside Investors daily totals, daily native refresh 7:15 AM ET"
-  },
-  {
-   "book": "bot2",
-   "gids": [
-    818663135
-   ],
-   "cadence": "updates monthly",
-   "source": "96 SpaceX revenue by year: monthly refresh of SpaceX actuals and analyst consensus estimates, starting Dec 26, 2026 (Mark)"
-  },
-  {
-   "book": "bot2",
-   "gids": [
-    1953355223
-   ],
-   "cadence": "updates twice a month",
-   "source": "88 BTC treasury amplification: Steve twice-monthly filings refresh (1st & 15th ~10:00 AM ET) for debt+pref; BTC price & btctop100.json refresh daily in wave4_batch5.py"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    9000000026
-   ],
-   "cadence": "updates quarterly",
-   "source": "Global humanoid robot production by manufacturer: native Python native_charts/humanoid_robots.py from canonical CSV data/charts/bot3/9000000026.csv (Omdia 2024-2025, SAG 2026 YTD and 2027E); Steve quarterly refresh Jan/Apr/Jul/Oct 15"
-  },
-  {
-   "book": "bot1",
-   "gids": [
-    497665546
-   ],
-   "cadence": "updates daily",
-   "source": "Is Bitcoin digital gold? 90-day correlation of daily returns: native Python native_charts/btc_corr_90d.py from Yahoo Finance BTC-USD and GC=F daily closes (90-calendar-day correlation of daily returns, Coinbase Chart 5 method), daily native refresh"
-  },
-  {
-   "book": "bot3",
-   "gids": [
-    9000000027
-   ],
-   "cadence": "updates daily",
-   "source": "Bitcoin vs. Nasdaq-100: 90-day correlation of daily returns: native Python native_charts/btc_corr_90d.py from Yahoo Finance BTC-USD and ^NDX daily closes (90-calendar-day correlation of daily returns, Coinbase Chart 5 method), daily native refresh"
-  },
-  {
-   "book": "bot1",
-   "gids": [
-    1796631140
-   ],
-   "cadence": "updates weekly",
-   "source": "NASDAQ Composite dot-com vs AI run: native Python native_charts/wave4_batch2.py pulls live Yahoo Finance ^IXIC once a week inside the daily native refresh (7:15 AM ET); refreshes when the last successful live refresh is at least 7 days old, and the next morning catches up a missed day (Mark, 2026-12-27)"
+  "note": "Curated cadence rules for scripts/cadence.py. Labels are fixed. Native registry tabs use the 'native' section. Anything not matched here, by a bot1 inventory.csv row, or by the native registry is 'not on a schedule'. Weekdays/Wed-Fri/Tue-Fri jobs use the closest allowed label. Steve's late-month stale-tab run (26th, first run Dec 26) and Sunday run for bot1 weekly tabs 30/146/149/150 are not counted: nothing has run yet.",
+  "labels": [
+    "updates daily",
+    "updates weekdays",
+    "updates weekly",
+    "updates twice a month",
+    "updates monthly",
+    "updates quarterly",
+    "not on a schedule"
+  ],
+  "rules": [
+    {
+      "book": "bot3",
+      "gids": [
+        222613956,
+        1898876351
+      ],
+      "cadence": "updates daily",
+      "source": "Steve daily A3 run 8:15 AM ET (A3 Bitcoin Return Data and Bitcoin ETF Inflows); manifest: daily"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        1863510679,
+        996995418,
+        247561209
+      ],
+      "cadence": "updates weekdays",
+      "source": "Steve weekday evening combined run ~8:20 PM ET (S&P 500 caps, STRC ATM, SATA Volume Over 100)"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        73825060
+      ],
+      "cadence": "updates weekdays",
+      "source": "BTCTC Top 100 + Treasury sync, weekdays 11:00 ET (Chief; manifest)"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        1358850029
+      ],
+      "cadence": "updates weekly",
+      "source": "SATA ATM: Steve weekday evening run, Wed and Fri only (closest label: weekly)"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        1757954198
+      ],
+      "cadence": "updates weekly",
+      "source": "Mag7 Plus: Steve weekday evening run, Tue and Fri only (closest label: weekly)"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        885856590,
+        394809130
+      ],
+      "cadence": "updates weekly",
+      "source": "Steve Thursday run ~5 PM ET (Fed Balance Sheet, 30 Fixed Mortgage Rate)"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        161117315
+      ],
+      "cadence": "updates weekly",
+      "source": "Steve Friday BTC Market Cap job ~3:03 PM ET"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        401131720,
+        1770358701,
+        644674451,
+        1390662132,
+        1738538915,
+        133433935,
+        1491835473,
+        1536200109,
+        922821390
+      ],
+      "cadence": "updates weekly",
+      "source": "Steve Saturday 10:17 AM ET combined run (STRC price buckets, STRC Volume, MSTR and ETH priced in BTC, A25 S&P 500, 10 Year comparisons, SPCX/TSLA correlation, Gold priced in BTC, Nasdaq-100 forward P/E)"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        1310881550,
+        1187650332,
+        1831652715,
+        564771202
+      ],
+      "cadence": "updates weekly",
+      "source": "Steve Monday run ~1:55 PM ET after Strategy's 8-K (BTC Flippening, MSTR Volume, BTC Rating, mNAV Comparisons)"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        1832638460,
+        1396309136,
+        771002940,
+        1469908655,
+        1638568075
+      ],
+      "cadence": "updates weekly",
+      "source": "Steve Sunday run ~2:17 PM ET (Global 10-Year Bonds, MSTR vs IBIT, SATA BTC purchase estimates, M0 by country, US Bond Yields)"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        564681563
+      ],
+      "cadence": "updates weekly",
+      "source": "GPU Rental Prices: added to Steve's Sunday run Nov 22"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        9000000010
+      ],
+      "cadence": "updates weekly",
+      "source": "Tesla Robotaxi miles: weekly reading in Steve's Sunday run (Dec 2); manifest"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        197035552,
+        9000000001,
+        9000000008,
+        9000000009
+      ],
+      "cadence": "updates weekly",
+      "source": "Waymo vs Tesla fleets + Robotaxi service area sync, Saturday 11:15 AM ET (Chief) from Steve's Saturday robotaxi refresh"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        1099402183
+      ],
+      "cadence": "updates weekly",
+      "source": "Monday Power Law table sync (Chief)"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        9000000002
+      ],
+      "cadence": "updates weekly",
+      "source": "Strategy accretive swaps sync, Monday 2:30 PM ET (Chief)"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        819961031,
+        797114604
+      ],
+      "cadence": "updates weekly",
+      "source": "Returns tables sync, Sunday 3 PM ET (Chief); manifest"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        1608741572,
+        37354382
+      ],
+      "cadence": "updates weekly",
+      "source": "Chief's Monday Chartmaker sweep (weekly Bot experiments refresh 1/3 names these tabs)"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        1145735379,
+        729377719
+      ],
+      "cadence": "updates weekly",
+      "source": "Monday MSTR Debt routine (set up Dec 7); PNG changed on each of the last four Mondays"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        200127853,
+        349949205,
+        1210324154,
+        1608508815,
+        1618426207,
+        1913107481,
+        731953139,
+        2017072406,
+        1835154494,
+        2017231620
+      ],
+      "cadence": "updates weekly",
+      "source": "Observed: the PNG changed in at least 3 of the 4 weeks Nov 16 to Dec 7 (Monday sweep over live-formula tabs). Steve confirms he has no routine for these."
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        874288811
+      ],
+      "cadence": "updates twice a month",
+      "source": "Central Bank Ranking: 2nd and 17th (Chief; Steve manifest says 3rd and 17th)"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        1096550447,
+        110478647
+      ],
+      "cadence": "updates twice a month",
+      "source": "Pref sharpes / Prev vol: Steve twice-monthly run, 3rd and 17th; manifest"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        1223238712,
+        595234181,
+        194766241,
+        375370705,
+        1802341250,
+        248451829
+      ],
+      "cadence": "updates twice a month",
+      "source": "Steve twice-monthly run, 3rd and 17th (hash rate, BTC miners, Mag 7, Bitcoin Holdings, US Trade Balance, Cycle Comparisons)"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        2081496397
+      ],
+      "cadence": "updates monthly",
+      "source": "Tether Reserves: monthly, on the 17th in Steve's twice-monthly run (Steve, 11/18)"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        628026316
+      ],
+      "cadence": "updates monthly",
+      "source": "Foreign Holders of US Treasuries: Treasury check on the 20th, monthly (Steve, 12/1)"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        1535698560,
+        454282423,
+        1843894178
+      ],
+      "cadence": "updates monthly",
+      "source": "Steve late-month run, 26th (M2 money supply, BTC vs Global M2, US Rents)"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        1146551181
+      ],
+      "cadence": "updates monthly",
+      "source": "Bitcoin Monthly returns: Steve routine on the 1st of each month"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        9000000005
+      ],
+      "cadence": "updates monthly",
+      "source": "Steve monthly treasury net-flow render, early each month"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        9000000006,
+        9000000007
+      ],
+      "cadence": "updates monthly",
+      "source": "NICS charts: Steve, 3rd of each month"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        19854586
+      ],
+      "cadence": "updates monthly",
+      "source": "Options OI % of Market Cap: monthly on the 5th (Steve; manifest)"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        1088933824,
+        55678636,
+        723768963,
+        1496030446
+      ],
+      "cadence": "updates quarterly",
+      "source": "Holder cards: Feb/May/Aug/Nov 17 (Steve; manifest)"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        943655962,
+        9000000003,
+        1027111563,
+        318084443
+      ],
+      "cadence": "updates quarterly",
+      "source": "Hyperscaler FCF routine, 20th of Feb/May/Aug/Nov (Steve); quarterly renders"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        1828716508
+      ],
+      "cadence": "updates quarterly",
+      "source": "Meta Active Users: quarterly DAP, owned by Chief's Monday sweep"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        514941984,
+        1284634184,
+        1898460187,
+        2036086117,
+        573914758,
+        481801781,
+        1642407363
+      ],
+      "cadence": "updates quarterly",
+      "source": "Steve's tesla-deliveries-earnings-chart-updates routine, re-renders after each Tesla deliveries/earnings 8-K"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        1092720424
+      ],
+      "cadence": "updates quarterly",
+      "source": "M1 by country: quarterly job on the 1st of Jan/Apr/Jul/Oct (Steve's Sept schedule; kept in the 11/18 merge)"
+    },
+    {
+      "book": "bot2",
+      "gids": [
+        1285597519,
+        1078237833
+      ],
+      "cadence": "updates weekly",
+      "source": "Weekly BTC cost basis refresh, Monday 6:30 AM ET"
+    },
+    {
+      "book": "bot2",
+      "gids": [
+        1254733482,
+        1333746591,
+        645072508,
+        536596317
+      ],
+      "cadence": "updates weekly",
+      "source": "Chief Monday 6:15 AM weekly sweep; manifest"
+    },
+    {
+      "book": "bot2",
+      "gids": [
+        1397281632,
+        2117483213,
+        63526413,
+        73869283,
+        35106055
+      ],
+      "cadence": "updates weekly",
+      "source": "Chief Monday sweep: PNG changed in each of the last four weeks (71 and 93 are named weekly items in the Monday prompt)"
+    },
+    {
+      "book": "bot2",
+      "gids": [
+        40739930
+      ],
+      "cadence": "updates weekly",
+      "source": "Weekly driverless Robotaxi fare check, Monday 6:35 AM ET (inferred: it re-renders the SF fares table)"
+    },
+    {
+      "book": "bot2",
+      "gids": [
+        855902063
+      ],
+      "cadence": "updates monthly",
+      "source": "BTC treasury monthly flows sync, 3rd of the month (Chief)"
+    },
+    {
+      "book": "bot1",
+      "gids": [
+        779854179,
+        1902100886
+      ],
+      "cadence": "updates weekly",
+      "source": "Strategy avg cost + BTC in gold routine, Saturday 9:00 AM ET (bot1 tabs 94 and 21)"
+    },
+    {
+      "book": "bot2",
+      "gids": [
+        2038679142
+      ],
+      "cadence": "updates weekly",
+      "source": "Steve weekly refresh of 98 ETF buyers paper losses, Saturday morning (Farside flows, Coinbase price)"
+    },
+    {
+      "book": "bot2",
+      "gids": [
+        8440843
+      ],
+      "cadence": "updates weekly",
+      "source": "Steve weekly refresh of 99 TSLA per SPCX ratio, Saturday ~8:45 AM ET (Yahoo Finance closes)"
+    },
+    {
+      "book": "bot2",
+      "gids": [
+        617854800
+      ],
+      "cadence": "updates quarterly",
+      "source": "Waymo paid rides per week: quarterly refresh after Alphabet earnings (Mark, 2026-12-26)"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        9000000011
+      ],
+      "cadence": "updates monthly",
+      "source": "AI borrower 5-year CDS chart: Steve re-renders /workspace/ai_cds/ai_cds_line_chart.png on the 12th of each month ~10:47 AM ET; Chartmaker sync scripts/sync_ai_cds.py"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        9000000012
+      ],
+      "cadence": "not on a schedule",
+      "source": "US interest expense chart (FY18-FY26 actuals + OMB FY27-FY31 estimates): Steve overwrites /workspace/us_interest/steve/us_interest_latest.png rarely, next when OMB's FY2028 budget comes out in early 2027; Chartmaker sync scripts/sync_us_interest.py"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        9000000004
+      ],
+      "cadence": "updates monthly",
+      "source": "Founder-CEO Tier List card: Steve edits /workspace/ceo_tier/ceo_tier_card_tall_2026-12-12.png (tall layout) when Mark asks; monthly Chartmaker sync scripts/sync_ceo_tier.py"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        9000000013,
+        9000000014,
+        9000000015,
+        9000000016
+      ],
+      "cadence": "updates weekly",
+      "source": "Weekly candles charts (BTC Coinbase; MSTR/SPCX/TSLA Yahoo Finance): Steve's routine 'BTC weekly candlestick chart' overwrites /workspace/btc_weekly_candles/*_weekly_candles.png every Sunday ~8:15-8:35 PM ET; Chartmaker sync scripts/sync_weekly_candles.py"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        9000000017
+      ],
+      "cadence": "not on a schedule",
+      "source": "MSTR & ASST share count change chart: Steve's matplotlib render /workspace/share_count_mstr_asst/share_count_change_MSTR_ASST.png, data changes quarterly after 10-Q/10-K filings; no recurring sync set up"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        9000000018
+      ],
+      "cadence": "not on a schedule",
+      "source": "Used Tesla average price (1Y) chart: Steve's matplotlib render /workspace/used_tesla_cargurus/used_tesla_cargurus_yoy.png from CarGurus Used Car Price Index daily Tesla series (Dec 15, 2025 - Dec 16, 2026); no recurring sync set up"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        9000000019
+      ],
+      "cadence": "updates daily",
+      "source": "Strategy (MSTR) mNAV daily close: native Python native_charts/strategy_mcp_charts.py from Strategy MCP get_history treasury, daily native refresh 7:15 AM ET"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        9000000020
+      ],
+      "cadence": "updates twice a month",
+      "source": "Strategy (MSTR) short interest: FINRA twice-monthly settlement data via Strategy MCP get_short_interest_history; re-checked daily by native_charts/strategy_mcp_charts.py in the 7:15 AM ET native refresh"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        9000000021
+      ],
+      "cadence": "updates daily",
+      "source": "Strategy (MSTR) Amplification: native Python native_charts/strategy_mcp_charts.py from Strategy MCP get_history treasury (daily), daily native refresh 7:15 AM ET"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        9000000022
+      ],
+      "cadence": "updates daily",
+      "source": "Strategy (MSTR) BTC Yield & BTC Gain YTD: native Python native_charts/strategy_mcp_charts.py from Strategy MCP get_history treasury (daily; KPIs update with each 8-K), daily native refresh 7:15 AM ET"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        9000000023
+      ],
+      "cadence": "updates daily",
+      "source": "Strategy (MSTR) BTC Hurdle, Breakeven & Floor ARR: native Python native_charts/strategy_mcp_charts.py from Strategy MCP get_history treasury (daily), daily native refresh 7:15 AM ET"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        9000000024
+      ],
+      "cadence": "updates daily",
+      "source": "Bitcoin's realized volatility vs. Semiconductors, Nasdaq-100 & Gold: native Python native_charts/btc_market_charts.py from Coinbase BTC-USD daily closes and Yahoo Finance SMH, QQQ, GLD, daily native refresh 7:15 AM ET"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        9000000025
+      ],
+      "cadence": "updates daily",
+      "source": "US spot Bitcoin ETFs: weekly & cumulative net flows: native Python native_charts/btc_market_charts.py from Farside Investors daily totals, daily native refresh 7:15 AM ET"
+    },
+    {
+      "book": "bot2",
+      "gids": [
+        818663135
+      ],
+      "cadence": "updates monthly",
+      "source": "96 SpaceX revenue by year: monthly refresh of SpaceX actuals and analyst consensus estimates, starting Dec 26, 2026 (Mark)"
+    },
+    {
+      "book": "bot2",
+      "gids": [
+        1953355223
+      ],
+      "cadence": "updates twice a month",
+      "source": "88 BTC treasury amplification: Steve twice-monthly filings refresh (1st & 15th ~10:00 AM ET) for debt+pref; BTC price & btctop100.json refresh daily in wave4_batch5.py"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        9000000026
+      ],
+      "cadence": "updates quarterly",
+      "source": "Global humanoid robot production by manufacturer: native Python native_charts/humanoid_robots.py from canonical CSV data/charts/bot3/9000000026.csv (Omdia 2024-2025, SAG 2026 YTD and 2027E); Steve quarterly refresh Jan/Apr/Jul/Oct 15"
+    },
+    {
+      "book": "bot1",
+      "gids": [
+        497665546
+      ],
+      "cadence": "updates daily",
+      "source": "Is Bitcoin digital gold? 90-day correlation of daily returns: native Python native_charts/btc_corr_90d.py from Yahoo Finance BTC-USD and GC=F daily closes (90-calendar-day correlation of daily returns, Coinbase Chart 5 method), daily native refresh"
+    },
+    {
+      "book": "bot3",
+      "gids": [
+        9000000027
+      ],
+      "cadence": "updates daily",
+      "source": "Bitcoin vs. Nasdaq-100: 90-day correlation of daily returns: native Python native_charts/btc_corr_90d.py from Yahoo Finance BTC-USD and ^NDX daily closes (90-calendar-day correlation of daily returns, Coinbase Chart 5 method), daily native refresh"
+    },
+    {
+      "book": "bot1",
+      "gids": [
+        1796631140
+      ],
+      "cadence": "updates weekly",
+      "source": "NASDAQ Composite dot-com vs AI run: native Python native_charts/wave4_batch2.py pulls live Yahoo Finance ^IXIC once a week inside the daily native refresh (7:15 AM ET); refreshes when the last successful live refresh is at least 7 days old, and the next morning catches up a missed day (Mark, 2026-12-27)"
+    }
+  ],
+  "charts": [
+    {
+      "book": "bot1",
+      "gid": 497665546,
+      "n": 1,
+      "cadence": "updates daily",
+      "source": "Is Bitcoin digital gold? 90-day correlation of daily returns: native Python native_charts/btc_corr_90d.py from Yahoo Finance BTC-USD and GC=F daily closes (90-calendar-day correlation of daily returns, Coinbase Chart 5 method), daily native refresh"
+    }
+  ],
+  "native": {
+    "note": "Tabs in native_charts/registry.py are rebuilt by the daily native Python refresh. The label describes how often the chart data itself changes. Daily is the default for live prices and daily series; overrides list charts whose plotted data changes weekly, monthly, quarterly, or otherwise less often. When adding a native chart, add an override if it is not daily. These values take precedence over older curated rules and bot1 inventory rows for native charts; any conflicting older label is retained in the generated source metadata.",
+    "source": "native Python refresh",
+    "default": {
+      "cadence": "updates daily",
+      "data": "daily or live data"
+    },
+    "overrides": {
+      "bot1/29052839": {
+        "cadence": "updates quarterly",
+        "data": "167 Interest vs defense (A091RC1Q027SBEA, FDEFX)"
+      },
+      "bot1/62435828": {
+        "cadence": "updates weekly",
+        "data": "310 Tesla price-to-sales (canonical history + Yahoo TSLA x SEC XBRL)"
+      },
+      "bot1/64933222": {
+        "cadence": "updates monthly",
+        "data": "292 Sun Belt vs Northeast homes (Case-Shiller metros)"
+      },
+      "bot1/100216645": {
+        "cadence": "updates weekly",
+        "data": "283 Crypto since 2024 election (Yahoo BTC/ETH/SOL/XRP-USD)"
+      },
+      "bot1/108643996": {
+        "cadence": "updates quarterly",
+        "data": "07 Mortgage payment (MSPUS, MORTGAGE30US; columns + rate line)"
+      },
+      "bot1/134436208": {
+        "cadence": "updates quarterly",
+        "data": "Committed quarterly company filings or industry data; updated separately"
+      },
+      "bot1/171599627": {
+        "cadence": "updates monthly",
+        "data": "160 China vs Mexico vs Taiwan (IMPCH, IMPMX, IMP5830, IMP0004)"
+      },
+      "bot1/179437664": {
+        "cadence": "updates quarterly",
+        "data": "247 Top 1% vs bottom 50% wealth (FRED DFA)"
+      },
+      "bot1/239048982": {
+        "cadence": "updates quarterly",
+        "data": "Committed quarterly company filings or industry data; updated separately"
+      },
+      "bot1/259576402": {
+        "cadence": "updates quarterly",
+        "data": "294 Median home in BTC & gold (MSPUS, Yahoo BTC-USD, GC=F)"
+      },
+      "bot1/309995467": {
+        "cadence": "updates quarterly",
+        "data": "224 Supermicro rev vs margin (SEC XBRL)"
+      },
+      "bot1/310431964": {
+        "cadence": "updates quarterly",
+        "data": "338 Utility capex boom (SEC XBRL + inline XBRL)"
+      },
+      "bot1/324128550": {
+        "cadence": "updates monthly",
+        "data": "266 US net oil exporter (EIA snapshot CSV)"
+      },
+      "bot1/347162127": {
+        "cadence": "updates quarterly",
+        "data": "14 Federal interest burden (A091RC1Q027SBEA, W006RC1Q027SBEA, GDP)"
+      },
+      "bot1/370876757": {
+        "cadence": "updates quarterly",
+        "data": "Annual or semiannual source data; quarterly is the slowest available label"
+      },
+      "bot1/386604193": {
+        "cadence": "updates weekly",
+        "data": "138 Utilities vs S&P (Yahoo adj XLU, SPY, dual axis)"
+      },
+      "bot1/397488583": {
+        "cadence": "updates quarterly",
+        "data": "331 Big Tech D&A per quarter (SEC XBRL + MSFT inline XBRL)"
+      },
+      "bot1/399190070": {
+        "cadence": "updates quarterly",
+        "data": "Committed quarterly company filings or industry data; updated separately"
+      },
+      "bot1/406126240": {
+        "cadence": "updates quarterly",
+        "data": "303 Tesla R&D intensity (SEC EDGAR XBRL TTM)"
+      },
+      "bot1/418716759": {
+        "cadence": "updates quarterly",
+        "data": "Annual or semiannual source data; quarterly is the slowest available label"
+      },
+      "bot1/434267729": {
+        "cadence": "updates weekly",
+        "data": "25 ETH beta to BTC (FRED 90d beta + correlation, dual axis)"
+      },
+      "bot1/450495048": {
+        "cadence": "updates weekly",
+        "data": "83 TSLA drawdown (Yahoo TSLA, ^NDX)"
+      },
+      "bot1/467293370": {
+        "cadence": "updates quarterly",
+        "data": "Committed quarterly company filings or industry data; updated separately"
+      },
+      "bot1/473417358": {
+        "cadence": "updates monthly",
+        "data": "253 Fed Treasuries vs MBS (TREAST, WSHOMCB)"
+      },
+      "bot1/477052168": {
+        "cadence": "updates weekly",
+        "data": "195 BTC vs NVDA vs TSLA vol (Yahoo BTC-USD 90d realized vol)"
+      },
+      "bot1/496113047": {
+        "cadence": "updates quarterly",
+        "data": "Annual or semiannual source data; quarterly is the slowest available label"
+      },
+      "bot1/501922147": {
+        "cadence": "updates quarterly",
+        "data": "Committed quarterly company filings or industry data; updated separately"
+      },
+      "bot1/539321674": {
+        "cadence": "updates monthly",
+        "data": "69 Federal deficit % GDP (MTSDS133FMS, GDP)"
+      },
+      "bot1/543385142": {
+        "cadence": "updates quarterly",
+        "data": "62 Credit card APR vs delinq (TERMCBCCALLNS, DRCCLACBS)"
+      },
+      "bot1/556824671": {
+        "cadence": "updates weekly",
+        "data": "148 BTC-Nasdaq correlation (FRED CBBTCUSD, NASDAQCOM 90d corr)"
+      },
+      "bot1/571274868": {
+        "cadence": "updates monthly",
+        "data": "340 Data center vs power build (Census C30)"
+      },
+      "bot1/577053605": {
+        "cadence": "updates quarterly",
+        "data": "207 Hyperscaler free cash flow (SEC XBRL, TTM)"
+      },
+      "bot1/603612019": {
+        "cadence": "updates monthly",
+        "data": "66 New-home supply vs starts (MSACSR, HOUST1F)"
+      },
+      "bot1/611082842": {
+        "cadence": "updates weekly",
+        "data": "150 Stablecoin dry powder ratio (DefiLlama, Coin Metrics market caps)"
+      },
+      "bot1/614337209": {
+        "cadence": "updates weekly",
+        "data": "121 India vs China stocks (Yahoo adj INDA, MCHI, dual axis)"
+      },
+      "bot1/639374194": {
+        "cadence": "updates monthly",
+        "data": "13 Real oil price (DCOILWTICO monthly avg, CPIAUCSL)"
+      },
+      "bot1/701983699": {
+        "cadence": "updates quarterly",
+        "data": "252 Bank reserves % of GDP (WRESBAL, GDP)"
+      },
+      "bot1/709718897": {
+        "cadence": "updates monthly",
+        "data": "77 Power output vs industry (IPG2211S, INDPRO)"
+      },
+      "bot1/714704640": {
+        "cadence": "updates monthly",
+        "data": "190 Work minutes gas & eggs (GASREGW, APU0000708111, AHETPI)"
+      },
+      "bot1/723841577": {
+        "cadence": "updates weekly",
+        "data": "279 Lilly vs Novo (Yahoo adjusted LLY, NVO)"
+      },
+      "bot1/739558050": {
+        "cadence": "updates weekly",
+        "data": "24 BTC vs ETH volatility (FRED 30d realized vol)"
+      },
+      "bot1/745450763": {
+        "cadence": "updates monthly",
+        "data": "29 BTC fee share of revenue (blockchain.com)"
+      },
+      "bot1/757588511": {
+        "cadence": "updates weekly",
+        "data": "287 DeFi market share by chain (DefiLlama historicalChainTvl)"
+      },
+      "bot1/770432496": {
+        "cadence": "updates quarterly",
+        "data": "221 CoreWeave rev capex debt (SEC XBRL)"
+      },
+      "bot1/779854179": {
+        "cadence": "updates weekly",
+        "data": "94 MSTR BTC holdings & cost (canonical history + FRED CBBTCUSD + Strategy 8-Ks)"
+      },
+      "bot1/827857247": {
+        "cadence": "updates quarterly",
+        "data": "291 Homes built per person (COMPUTSA, POPTHM)"
+      },
+      "bot1/838233664": {
+        "cadence": "updates weekly",
+        "data": "30 Stablecoins vs BTC (DefiLlama, FRED CBBTCUSD, dual axis)"
+      },
+      "bot1/868062827": {
+        "cadence": "updates monthly",
+        "data": "172 Job openings per jobless (JTSJOL, UNEMPLOY)"
+      },
+      "bot1/877453467": {
+        "cadence": "updates quarterly",
+        "data": "Committed quarterly company filings or industry data; updated separately"
+      },
+      "bot1/881312954": {
+        "cadence": "updates quarterly",
+        "data": "244 E-commerce share of retail (ECOMPCTSA)"
+      },
+      "bot1/884128402": {
+        "cadence": "updates quarterly",
+        "data": "Committed quarterly company filings or industry data; updated separately"
+      },
+      "bot1/900897940": {
+        "cadence": "updates quarterly",
+        "data": "257 Federal debt % of GDP (FYGFGDQ188S)"
+      },
+      "bot1/906159148": {
+        "cadence": "updates quarterly",
+        "data": "Committed quarterly company filings or industry data; updated separately"
+      },
+      "bot1/919949704": {
+        "cadence": "updates quarterly",
+        "data": "Annual or semiannual source data; quarterly is the slowest available label"
+      },
+      "bot1/925046515": {
+        "cadence": "updates weekly",
+        "data": "Yahoo Finance Bitcoin prices sampled on a weekly grid"
+      },
+      "bot1/1003143037": {
+        "cadence": "updates weekly",
+        "data": "193 Stocks vs 200-day average (Yahoo ^GSPC, ^NDX)"
+      },
+      "bot1/1049400644": {
+        "cadence": "updates monthly",
+        "data": "265 SPR vs commercial crude (EIA snapshot CSV)"
+      },
+      "bot1/1070970002": {
+        "cadence": "updates monthly",
+        "data": "269 Silver in today's dollars (Yahoo SI=F, CPIAUCSL)"
+      },
+      "bot1/1070995885": {
+        "cadence": "updates weekly",
+        "data": "FRED Indeed job postings, plotted weekly"
+      },
+      "bot1/1097159598": {
+        "cadence": "updates quarterly",
+        "data": "Annual or semiannual source data; quarterly is the slowest available label"
+      },
+      "bot1/1133267954": {
+        "cadence": "updates quarterly",
+        "data": "178 Real home prices by country (BIS QUSR/QCAR/QDER628BIS)"
+      },
+      "bot1/1138005522": {
+        "cadence": "updates quarterly",
+        "data": "216 R&D intensity (SEC XBRL, TTM)"
+      },
+      "bot1/1166817037": {
+        "cadence": "updates monthly",
+        "data": "270 Gold-to-oil ratio (Yahoo GC=F, DCOILWTICO)"
+      },
+      "bot1/1169775304": {
+        "cadence": "updates weekly",
+        "data": "02 ETH-BTC ratio (FRED CBETHUSD / CBBTCUSD)"
+      },
+      "bot1/1212802436": {
+        "cadence": "updates monthly",
+        "data": "236 Temp jobs lead payrolls (TEMPHELPS, PAYEMS)"
+      },
+      "bot1/1214530761": {
+        "cadence": "updates quarterly",
+        "data": "Committed quarterly company filings or industry data; updated separately"
+      },
+      "bot1/1220281045": {
+        "cadence": "updates monthly",
+        "data": "192 S&P 10-yr real returns (Yahoo ^SP500TR, CPIAUCSL)"
+      },
+      "bot1/1274887805": {
+        "cadence": "updates weekly",
+        "data": "28 BTC hashprice (blockchain.com miners-revenue, hash-rate)"
+      },
+      "bot1/1286532189": {
+        "cadence": "updates weekly",
+        "data": "143 Coinbase vs BTC (Yahoo COIN, BTC-USD, dual axis)"
+      },
+      "bot1/1307998812": {
+        "cadence": "updates quarterly",
+        "data": "Committed quarterly company filings or industry data; updated separately"
+      },
+      "bot1/1324885807": {
+        "cadence": "updates monthly",
+        "data": "234 Part-time & second jobs (LNS12032194, LNS12026619, CE16OV)"
+      },
+      "bot1/1413634477": {
+        "cadence": "updates quarterly",
+        "data": "Annual or semiannual source data; quarterly is the slowest available label"
+      },
+      "bot1/1415455632": {
+        "cadence": "updates monthly",
+        "data": "36 Gold vs real yield (Pink Sheet, DFII10)"
+      },
+      "bot1/1438475208": {
+        "cadence": "updates quarterly",
+        "data": "Annual or semiannual source data; quarterly is the slowest available label"
+      },
+      "bot1/1465433288": {
+        "cadence": "updates monthly",
+        "data": "37 Gold-silver ratio (Pink Sheet)"
+      },
+      "bot1/1470936556": {
+        "cadence": "updates quarterly",
+        "data": "171 Money funds vs deposits (MMMFFAQ027S, DPSACBW027SBOG)"
+      },
+      "bot1/1522447490": {
+        "cadence": "updates quarterly",
+        "data": "Committed quarterly company filings or industry data; updated separately"
+      },
+      "bot1/1527784059": {
+        "cadence": "updates monthly",
+        "data": "237 Federal job cuts (CES9091000001, CES9092000001+CES9093000001, USPRIV)"
+      },
+      "bot1/1546024641": {
+        "cadence": "updates weekly",
+        "data": "01 BTC vol vs VIX (FRED CBBTCUSD 30d realized vol, VIXCLS)"
+      },
+      "bot1/1584116198": {
+        "cadence": "updates weekly",
+        "data": "341 Lightning capacity (canonical history CSV + mempool.emzy.de, Yahoo BTC-USD)"
+      },
+      "bot1/1597166284": {
+        "cadence": "updates monthly",
+        "data": "249 Youth unemployment (LNS14024887, UNRATE)"
+      },
+      "bot1/1640277307": {
+        "cadence": "updates monthly",
+        "data": "243 Eating out vs eating in (RSFSDP, RSGCS)"
+      },
+      "bot1/1672892616": {
+        "cadence": "updates monthly",
+        "data": "34 BTC supply inflation (blockchain.com)"
+      },
+      "bot1/1715540423": {
+        "cadence": "updates quarterly",
+        "data": "312 Tesla inventory days (SEC EDGAR XBRL TTM)"
+      },
+      "bot1/1763497571": {
+        "cadence": "updates quarterly",
+        "data": "Committed quarterly company filings or industry data; updated separately"
+      },
+      "bot1/1786290992": {
+        "cadence": "updates weekly",
+        "data": "32 BTC transactions vs price (blockchain.com n-transactions 30d avg)"
+      },
+      "bot1/1796631140": {
+        "cadence": "updates weekly",
+        "data": "156 Nasdaq dot-com vs AI era (Yahoo ^IXIC + historical CSV)"
+      },
+      "bot1/1798867607": {
+        "cadence": "updates monthly",
+        "data": "08 Real home prices (CSUSHPINSA, CPIAUCSL)"
+      },
+      "bot1/1810821762": {
+        "cadence": "updates weekly",
+        "data": "04 BTC vs 200-week MA (FRED CBBTCUSD)"
+      },
+      "bot1/1810990664": {
+        "cadence": "updates weekly",
+        "data": "139 BTC MVRV (Coin Metrics CapMVRVCur, PriceUSD, dual axis)"
+      },
+      "bot1/1836327978": {
+        "cadence": "updates quarterly",
+        "data": "Tesla quarterly deliveries and quarter-by-quarter TSLA price"
+      },
+      "bot1/1884314136": {
+        "cadence": "updates weekly",
+        "data": "140 ETH supply since Merge (Coin Metrics SplyCur, PriceUSD, dual axis)"
+      },
+      "bot1/1892662496": {
+        "cadence": "updates quarterly",
+        "data": "68 Trade balance % GDP (BOPGSTB, GDP)"
+      },
+      "bot1/1902100886": {
+        "cadence": "updates monthly",
+        "data": "Monthly averages of FRED CBBTCUSD and Yahoo GC=F"
+      },
+      "bot1/1913133592": {
+        "cadence": "updates quarterly",
+        "data": "Annual or semiannual source data; quarterly is the slowest available label"
+      },
+      "bot1/1918411046": {
+        "cadence": "updates monthly",
+        "data": "137 Real ground beef price (APU0000703112, CPIAUCSL)"
+      },
+      "bot1/1923977933": {
+        "cadence": "updates monthly",
+        "data": "235 Long-term unemployment (LNS13025703, UEMPMED)"
+      },
+      "bot1/1958436869": {
+        "cadence": "updates monthly",
+        "data": "264 Diesel premium (GASDESW, GASREGW)"
+      },
+      "bot1/1959457920": {
+        "cadence": "updates quarterly",
+        "data": "Annual or semiannual source data; quarterly is the slowest available label"
+      },
+      "bot1/1973681990": {
+        "cadence": "updates quarterly",
+        "data": "70 Foreign share of US debt (FDHBFIN, GFDEBTN)"
+      },
+      "bot1/2073191161": {
+        "cadence": "updates quarterly",
+        "data": "Annual or semiannual source data; quarterly is the slowest available label"
+      },
+      "bot1/2090456245": {
+        "cadence": "updates monthly",
+        "data": "130 Brent-WTI spread (DCOILBRENTEU, DCOILWTICO)"
+      },
+      "bot1/2093913364": {
+        "cadence": "updates weekly",
+        "data": "286 Stablecoins by chain (DefiLlama stablecoincharts by chain)"
+      },
+      "bot1/2125842791": {
+        "cadence": "updates weekly",
+        "data": "141 SOL vs ETH ratio (Yahoo SOL-USD, ETH-USD, BTC-USD, dual axis)"
+      },
+      "bot1/2133126570": {
+        "cadence": "updates weekly",
+        "data": "96 MSTR vs IBIT (Yahoo MSTR, IBIT)"
+      },
+      "bot2/40739930": {
+        "cadence": "updates weekly",
+        "data": "34 SF robotaxi fares table (canonical CSV -> table PNG)"
+      },
+      "bot2/49428948": {
+        "cadence": "updates weekly",
+        "data": "5 MSTR USD reserve vs dividends (Strategy MCP get_credit_risk)"
+      },
+      "bot2/54674006": {
+        "cadence": "updates monthly",
+        "data": "Committed tracker or registry snapshot updated manually; monthly is the closest label"
+      },
+      "bot2/63526413": {
+        "cadence": "updates weekly",
+        "data": "71 BTC vs Gold ETF flows (Farside + SPDR GLD/GLDM)"
+      },
+      "bot2/73869283": {
+        "cadence": "updates weekly",
+        "data": "93 BTC treasury buys vs sales (canonical CSV + native JSON)"
+      },
+      "bot2/82966268": {
+        "cadence": "updates quarterly",
+        "data": "Committed quarterly company filings or industry data; updated separately"
+      },
+      "bot2/184640583": {
+        "cadence": "updates quarterly",
+        "data": "Committed quarterly company filings or industry data; updated separately"
+      },
+      "bot2/247483864": {
+        "cadence": "updates monthly",
+        "data": "Coin Metrics prices sampled on the first day of each month"
+      },
+      "bot2/530554790": {
+        "cadence": "updates quarterly",
+        "data": "Committed quarterly company filings or industry data; updated separately"
+      },
+      "bot2/557289630": {
+        "cadence": "updates quarterly",
+        "data": "14 MSTR quarterly BTC gains (SEC EDGAR XBRL CIK0001050446)"
+      },
+      "bot2/560255331": {
+        "cadence": "updates weekly",
+        "data": "2 MSTR BTC buys & sales (Strategy MCP get_btc_transactions)"
+      },
+      "bot2/572335799": {
+        "cadence": "updates quarterly",
+        "data": "Annual or semiannual source data; quarterly is the slowest available label"
+      },
+      "bot2/591025300": {
+        "cadence": "updates weekly",
+        "data": "Company Bitcoin disclosures plus btctop100.json holdings"
+      },
+      "bot2/617854800": {
+        "cadence": "updates quarterly",
+        "data": "37 Waymo paid rides per week (canonical Waymo/Alphabet CSV)"
+      },
+      "bot2/746117712": {
+        "cadence": "updates monthly",
+        "data": "Committed tracker or registry snapshot updated manually; monthly is the closest label"
+      },
+      "bot2/751548644": {
+        "cadence": "updates monthly",
+        "data": "Committed tracker or registry snapshot updated manually; monthly is the closest label"
+      },
+      "bot2/757276361": {
+        "cadence": "updates weekly",
+        "data": "Company Bitcoin disclosures plus btctop100.json holdings"
+      },
+      "bot2/790116244": {
+        "cadence": "updates quarterly",
+        "data": "Committed quarterly company filings or industry data; updated separately"
+      },
+      "bot2/817552047": {
+        "cadence": "updates weekly",
+        "data": "Committed snapshot of issuer ETF holdings; no automatic feed updates this CSV"
+      },
+      "bot2/818663135": {
+        "cadence": "updates monthly",
+        "data": "96 SpaceX revenue by year (canonical SpaceX actuals + estimates CSV)"
+      },
+      "bot2/855902063": {
+        "cadence": "updates monthly",
+        "data": "94 BTC treasury monthly flows (canonical CSV + Yahoo BTC-USD)"
+      },
+      "bot2/947227357": {
+        "cadence": "updates monthly",
+        "data": "86 FDA novel drug approvals (FDA CDER novel-drug-approvals)"
+      },
+      "bot2/956514556": {
+        "cadence": "updates weekdays",
+        "data": "Public-company holdings from the weekdays btctop100.json sync plus committed ETF holdings"
+      },
+      "bot2/978808662": {
+        "cadence": "updates weekly",
+        "data": "Strategy weekly 8-K data stored in committed CSV"
+      },
+      "bot2/1078237833": {
+        "cadence": "updates weekly",
+        "data": "13 BTC cost basis by holder, 2 charts (same pipeline)"
+      },
+      "bot2/1082237727": {
+        "cadence": "updates monthly",
+        "data": "Committed tracker or registry snapshot updated manually; monthly is the closest label"
+      },
+      "bot2/1095486377": {
+        "cadence": "updates quarterly",
+        "data": "Committed quarterly company filings or industry data; updated separately"
+      },
+      "bot2/1135406116": {
+        "cadence": "updates monthly",
+        "data": "89 US interest expense (U.S. Treasury Fiscal Data API interest_expense)"
+      },
+      "bot2/1146906291": {
+        "cadence": "updates monthly",
+        "data": "BLS monthly prices and wages"
+      },
+      "bot2/1172553519": {
+        "cadence": "updates weekly",
+        "data": "4 MSTR preferred stack (Strategy MCP get_credit_risk)"
+      },
+      "bot2/1193697114": {
+        "cadence": "updates quarterly",
+        "data": "Committed quarterly company filings or industry data; updated separately"
+      },
+      "bot2/1285597519": {
+        "cadence": "updates weekly",
+        "data": "12 ETF vs company BTC cost basis (canonical weekly + Yahoo/Farside/8-K)"
+      },
+      "bot2/1457451809": {
+        "cadence": "updates weekly",
+        "data": "Strategy weekly 8-K data stored in committed CSV"
+      },
+      "bot2/1479637352": {
+        "cadence": "updates quarterly",
+        "data": "Committed quarterly company filings or industry data; updated separately"
+      },
+      "bot2/1601417155": {
+        "cadence": "updates monthly",
+        "data": "Committed tracker or registry snapshot updated manually; monthly is the closest label"
+      },
+      "bot2/1670158709": {
+        "cadence": "updates monthly",
+        "data": "Committed tracker or registry snapshot updated manually; monthly is the closest label"
+      },
+      "bot2/1793142140": {
+        "cadence": "updates quarterly",
+        "data": "Committed quarterly company filings or industry data; updated separately"
+      },
+      "bot2/1913607487": {
+        "cadence": "updates monthly",
+        "data": "Committed tracker or registry snapshot updated manually; monthly is the closest label"
+      },
+      "bot2/1936535169": {
+        "cadence": "updates quarterly",
+        "data": "Committed quarterly company filings or industry data; updated separately"
+      },
+      "bot2/2038679142": {
+        "cadence": "updates weekly",
+        "data": "98 ETF buyers paper losses (canonical CSV + native JSON)"
+      },
+      "bot3/19854586": {
+        "cadence": "updates monthly",
+        "data": "Options OI % of Market Cap (canonical CSV)"
+      },
+      "bot3/30369989": {
+        "cadence": "updates quarterly",
+        "data": "US Interest Payments (FRED A091RC1Q027SBEA)"
+      },
+      "bot3/55678636": {
+        "cadence": "updates quarterly",
+        "data": "TSLA Largest Shareholders (canonical 13F CSV, dark card)"
+      },
+      "bot3/73825060": {
+        "cadence": "updates weekdays",
+        "data": "BTCTC Top 100 (canonical btctop100.json -> table PNG)"
+      },
+      "bot3/197035552": {
+        "cadence": "updates weekly",
+        "data": "Waymo vs Tesla Robotaxi Fleets (canonical CSV + native JSON)"
+      },
+      "bot3/247561209": {
+        "cadence": "updates weekdays",
+        "data": "SATA Volume Over 100 (Yahoo Finance SATA daily OHLCV)"
+      },
+      "bot3/318084443": {
+        "cadence": "updates quarterly",
+        "data": "SpaceX Free Cash Flow (canonical CSV)"
+      },
+      "bot3/375370705": {
+        "cadence": "updates twice a month",
+        "data": "Bitcoin in ETFs (canonical issuer holdings CSV)"
+      },
+      "bot3/394809130": {
+        "cadence": "updates weekly",
+        "data": "30 Fixed Mortgage Rate (FRED MORTGAGE30US)"
+      },
+      "bot3/454282423": {
+        "cadence": "updates monthly",
+        "data": "BTC vs Global M2 (Yahoo BTC-USD 1st-of-month + canonical Global M2)"
+      },
+      "bot3/481801781": {
+        "cadence": "updates quarterly",
+        "data": "TSLA Sales (SEC XBRL)"
+      },
+      "bot3/514941984": {
+        "cadence": "updates quarterly",
+        "data": "TSLA CapEx (SEC XBRL)"
+      },
+      "bot3/564681563": {
+        "cadence": "updates weekly",
+        "data": "GPU Rental Prices (canonical CSV + native JSON)"
+      },
+      "bot3/564771202": {
+        "cadence": "updates weekly",
+        "data": "mNAV Comparisons (canonical CSV -> table PNG)"
+      },
+      "bot3/573914758": {
+        "cadence": "updates quarterly",
+        "data": "TSLA Quarterly Deliveries (canonical CSV)"
+      },
+      "bot3/586475330": {
+        "cadence": "updates quarterly",
+        "data": "Spending on Interest (FRED A091RC1Q027SBEA / FGEXPND)"
+      },
+      "bot3/628026316": {
+        "cadence": "updates monthly",
+        "data": "Foreign Holders of US Treasuries (Treasury TIC)"
+      },
+      "bot3/708256804": {
+        "cadence": "updates monthly",
+        "data": "Committed monthly miner production data"
+      },
+      "bot3/723768963": {
+        "cadence": "updates quarterly",
+        "data": "BTC ETF Largest Holders (canonical 13F CSV, dark card)"
+      },
+      "bot3/729377719": {
+        "cadence": "updates weekly",
+        "data": "MSTR Debt recording (canonical CSV -> 3 charts + 3 JSONs)"
+      },
+      "bot3/771002940": {
+        "cadence": "updates weekly",
+        "data": "SATA BTC Purchase Estimates (canonical CSV -> table PNG)"
+      },
+      "bot3/885856590": {
+        "cadence": "updates weekly",
+        "data": "Fed Balance Sheet (FRED WALCL)"
+      },
+      "bot3/898949742": {
+        "cadence": "updates weekly",
+        "data": "MSTR Dividend Obligations (Strategy MCP get_credit_risk)"
+      },
+      "bot3/922821390": {
+        "cadence": "updates weekly",
+        "data": "Nasdaq-100 Forward PE (canonical CSV + native JSON)"
+      },
+      "bot3/943655962": {
+        "cadence": "updates quarterly",
+        "data": "Hyperscaler FCF (estimates) (canonical CSV)"
+      },
+      "bot3/970035917": {
+        "cadence": "updates quarterly",
+        "data": "Buybacks TTM (SEC EDGAR XBRL TTM)"
+      },
+      "bot3/996995418": {
+        "cadence": "updates weekdays",
+        "data": "STRC ATM (table-only: canonical CSV, no PNG)"
+      },
+      "bot3/1012263553": {
+        "cadence": "updates quarterly",
+        "data": "Money market funds (FRED MMMFFAQ027S)"
+      },
+      "bot3/1027111563": {
+        "cadence": "updates quarterly",
+        "data": "SpaceX Capex (canonical CSV)"
+      },
+      "bot3/1088933824": {
+        "cadence": "updates quarterly",
+        "data": "SPCX Largest Shareholders (canonical 13F CSV, dark card)"
+      },
+      "bot3/1092720424": {
+        "cadence": "updates quarterly",
+        "data": "M1 by country and Bitcoin (canonical CSV table)"
+      },
+      "bot3/1120646409": {
+        "cadence": "updates quarterly",
+        "data": "Hyperscaler Net Cash (SEC EDGAR XBRL cash & marketable securities minus total debt + canonical SpaceX)"
+      },
+      "bot3/1137793313": {
+        "cadence": "updates monthly",
+        "data": "FRED monthly CPI"
+      },
+      "bot3/1145735379": {
+        "cadence": "updates weekly",
+        "data": "MSTR Debt (canonical CSV -> 5 charts + 5 JSONs)"
+      },
+      "bot3/1146551181": {
+        "cadence": "updates monthly",
+        "data": "Bitcoin Monthly returns (heatmap table; Yahoo BTC-USD month-end)"
+      },
+      "bot3/1231662205": {
+        "cadence": "updates weekly",
+        "data": "Yahoo Finance Bitcoin prices sampled on a weekly grid"
+      },
+      "bot3/1284634184": {
+        "cadence": "updates quarterly",
+        "data": "TSLA Energy Gross Margin (canonical CSV)"
+      },
+      "bot3/1358850029": {
+        "cadence": "updates weekly",
+        "data": "SATA ATM (canonical CSV -> table PNG)"
+      },
+      "bot3/1396309136": {
+        "cadence": "updates weekly",
+        "data": "MSTR vs IBIT (canonical CSV + native JSON)"
+      },
+      "bot3/1408701012": {
+        "cadence": "updates monthly",
+        "data": "Committed tracker or registry snapshot updated manually; monthly is the closest label"
+      },
+      "bot3/1428522791": {
+        "cadence": "updates quarterly",
+        "data": "Debt-to-GDP ratio of countries (IMF DataMapper WEO GGXWDG_NGDP)"
+      },
+      "bot3/1469908655": {
+        "cadence": "updates weekly",
+        "data": "M0 by country and Bitcoin (canonical CSV -> table PNG)"
+      },
+      "bot3/1496030446": {
+        "cadence": "updates quarterly",
+        "data": "MSTR Largest Shareholders (canonical 13F CSV, dark card)"
+      },
+      "bot3/1535698560": {
+        "cadence": "updates monthly",
+        "data": "M2 money supply (FRED M2NS YoY)"
+      },
+      "bot3/1608741572": {
+        "cadence": "updates weekly",
+        "data": "Bitcoin ETFs Weekly Flows (Farside weekly + BTC-USD 2-panel)"
+      },
+      "bot3/1642407363": {
+        "cadence": "updates quarterly",
+        "data": "Tesla Delivery Growth (canonical CSV)"
+      },
+      "bot3/1648750130": {
+        "cadence": "updates monthly",
+        "data": "Committed monthly miner production data"
+      },
+      "bot3/1802341250": {
+        "cadence": "updates quarterly",
+        "data": "BEA annual trade balance; quarterly is the slowest available label"
+      },
+      "bot3/1828716508": {
+        "cadence": "updates quarterly",
+        "data": "Meta Active Users (canonical CSV)"
+      },
+      "bot3/1831652715": {
+        "cadence": "updates weekly",
+        "data": "BTC Rating (HTML-rendered table via scripts/sync_btc_rating.py)"
+      },
+      "bot3/1832638460": {
+        "cadence": "updates weekly",
+        "data": "Global 10-Year Bonds (canonical CSV + FRED DGS10, 2 charts)"
+      },
+      "bot3/1843894178": {
+        "cadence": "updates monthly",
+        "data": "US Rents (Apartment List)"
+      },
+      "bot3/1863510679": {
+        "cadence": "updates weekdays",
+        "data": "S&P 500 Market Caps (table-only: canonical CSV, no PNG)"
+      },
+      "bot3/1898460187": {
+        "cadence": "updates quarterly",
+        "data": "TSLA Energy Revenue (canonical CSV)"
+      },
+      "bot3/1913107481": {
+        "cadence": "updates weekly",
+        "data": "ASST BTC per share (canonical CSV + 2 charts)"
+      },
+      "bot3/1921102868": {
+        "cadence": "updates quarterly",
+        "data": "Share Count Change (SEC EDGAR XBRL quarterly diluted shares)"
+      },
+      "bot3/1936154568": {
+        "cadence": "updates quarterly",
+        "data": "Annual or semiannual source data; quarterly is the slowest available label"
+      },
+      "bot3/2036086117": {
+        "cadence": "updates quarterly",
+        "data": "TSLA FSD Subscriptions (canonical CSV)"
+      },
+      "bot3/2081496397": {
+        "cadence": "updates monthly",
+        "data": "Tether Reserves (canonical attestations + DefiLlama)"
+      },
+      "bot3/9000000020": {
+        "cadence": "updates twice a month",
+        "data": "Strategy (MSTR) Short Interest (% of Shares Outstanding)"
+      },
+      "bot3/9000000026": {
+        "cadence": "updates quarterly",
+        "data": "Global humanoid robot production by manufacturer"
+      },
+      "bot3/9000000028": {
+        "cadence": "updates monthly",
+        "data": "Foreign Holdings of U.S. Treasuries ($B) (Treasury TIC Major Foreign Holders, monthly mid-month release)"
+      },
+      "bot3/9000000029": {
+        "cadence": "updates weekly",
+        "data": "S&P 500 Forward P/E (History of Market forward P/E, fetched on the native refresh; weekly cadence)"
+      }
+    },
+    "daily_data": {
+      "bot3/9000000030": "S&P 500 Returns By Year (native Python table of ^GSPC daily closes)",
+      "bot3/1045685066": "ASST Priced in BTC (Yahoo ASST / BTC-USD)",
+      "bot3/1795571477": "ASST Avg Purchase Price (Yahoo BTC-USD + canonical 8-K cost basis)",
+      "bot3/2096217393": "BTC Missing Best Days (Yahoo BTC-USD 10y daily)",
+      "bot3/426970761": "MSTR avg purchase price (Yahoo BTC-USD + canonical 8-K cost basis)",
+      "bot1/1390301732": "120 Country ETF scoreboard (Yahoo iShares ETFs adjclose)",
+      "bot1/1642110491": "31 BTC vs S&P by year (Yahoo BTC-USD & ^GSPC)",
+      "bot1/1778759744": "142 Crypto vs stocks scoreboard (Yahoo Finance)",
+      "bot1/1788831373": "03 BTC by month (Yahoo BTC-USD)",
+      "bot1/1802447792": "180 FX vs dollar scoreboard (Yahoo FX pairs)",
+      "bot1/192458593": "33 BTC daily move distribution (Yahoo BTC-USD)",
+      "bot1/300951275": "23 BTC by weekday (Yahoo BTC-USD)",
+      "bot1/322752733": "229 Nvidia vs country GDPs (Yahoo NVDA * SEC shares + IMF GDP)",
+      "bot1/1121141532": "273 S&P 500 by calendar month (Yahoo ^GSPC)",
+      "bot1/860374575": "274 Missing the best days (Yahoo ^GSPC trailing 20y)",
+      "bot1/88726790": "284 Bitcoin bear markets (Yahoo BTC-USD daily)",
+      "bot1/917876394": "342 S&P 500 P/E (canonical Shiller CSV + Yahoo ^GSPC scaled latest)",
+      "bot2/1017772069": "33 BTC on-chain scoreboard (Coin Metrics Community API table PNG)",
+      "bot2/1132545646": "10 MSTR convertibles table (canonical notes CSV + Yahoo MSTR table PNG)",
+      "bot2/1268488619": "7 MSTR preferred yields (Yahoo STRF/STRC/STRK/STRD + FRED BAMLH0A0HYM2EY)",
+      "bot2/1291311485": "52 Market cap per car sold vs legacy (canonical 2025 sales + Yahoo/FX table PNG)",
+      "bot2/1379690938": "29 BTC on exchanges (Coin Metrics Community API SplyExNtv/SplyCur)",
+      "bot2/1497466824": "1 BTC midterm year (Yahoo BTC-USD 2018/2022/2026 + canonical 2014 CSV)",
+      "bot2/1543869427": "30 Who holds bitcoin (canonical + Coin Metrics SplyExNtv & btctop100.json)",
+      "bot2/1690294676": "6 MSTR vs ASST leverage (canonical + Yahoo BTC-USD & btctop100.json)",
+      "bot2/758746387": "31 BTC active addresses (Coin Metrics Community API AdrActCnt)",
+      "bot2/847213730": "8 MSTR BTC cost by year (canonical cost CSV + Yahoo BTC-USD)",
+      "bot2/1048971421": "64 BTC vs altcoins in BTC (canonical + Yahoo BTC & altcoin basket)",
+      "bot2/1373480110": "VIX vs S&P 500 (Yahoo ^GSPC & ^VIX 10Y weekly dual-axis)",
+      "bot2/1639210623": "72 BTC dominance ex-stables (canonical + CoinGecko /global)",
+      "bot2/185222515": "87 Neocloud debt vs market cap (canonical debt + Yahoo neocloud prices)",
+      "bot2/549787515": "85 IBIT 30d avg dollar volume (Yahoo IBIT 30d rolling avg $ vol)",
+      "bot2/711535746": "97 MSTR position Jun 1 vs now (canonical May 31 & 8-K + btctop100.json & Yahoo BTC-USD)",
+      "bot2/820312065": "68 SATA-STRC volume ratio (Yahoo SATA & STRC 30d avg $ vol)",
+      "bot1/497665546": "26 BTC vs gold correlation (Yahoo BTC-USD + GC=F, 90-calendar-day corr of daily returns)",
+      "bot2/1333746591": "67 STRC 30d avg volume (Yahoo Finance STRC)",
+      "bot2/8440843": "99 TSLA per SPCX ratio (Yahoo Finance TSLA/SPCX)",
+      "bot3/1390662132": "ETH Priced in BTC (Yahoo Finance ETH-USD / BTC-USD)",
+      "bot3/1491835473": "SPCX and TSLA Correlation (Yahoo Finance TSLA/SPCX 30d corr)",
+      "bot3/1618426207": "ASST 30 Day Avg Volume (Yahoo Finance ASST)",
+      "bot3/1738538915": "A25. S&P 500 (Yahoo Finance ^GSPC + 1008d SMA)",
+      "bot3/644674451": "MSTR priced in BTC (Yahoo Finance MSTR / BTC-USD)",
+      "bot3/1187650332": "MSTR Volume (Yahoo Finance MSTR 30d avg + STRC/MSTR ratio)",
+      "bot3/1210324154": "IBIT Volume (Yahoo Finance IBIT 30d avg dollar volume)",
+      "bot3/1536200109": "Gold Priced in BTC (Yahoo Finance BTC-USD / GC=F)",
+      "bot3/1638568075": "US Bond Yields (FRED DGS2, DGS10, DGS30)",
+      "bot3/1835154494": "BTC and Gold Correlation (Yahoo Finance BTC-USD/GC=F 30d corr)",
+      "bot3/200127853": "Preferred volumes comparison (Yahoo Finance SATA/STRC 30d avg)",
+      "bot3/2017231620": "BTC and NASDAQ Correlation (Yahoo Finance BTC-USD/^IXIC 30d corr)",
+      "bot3/401131720": "STRC price buckets (Yahoo Finance STRC close distribution table)",
+      "bot3/731953139": "Bitcoin YoY (Yahoo Finance BTC-USD YoY %)",
+      "bot3/1099402183": "Power Law (3 charts + 10Y return table PNG)",
+      "bot3/133433935": "10 Year comparisons (Yahoo Finance 18-asset CAGR table PNG)",
+      "bot3/161117315": "BTC Market Cap (BTC-USD * circulating supply)",
+      "bot3/2017072406": "Major Bitcoin Cycles (4 historical cycles + live Current Cycle)",
+      "bot3/37354382": "YTD Performance of Bitcoin treasury companies (14 Yahoo tickers)",
+      "bot3/797114604": "NASDAQ Returns by Year (Yahoo Finance ^IXIC table PNG)",
+      "bot3/819961031": "BTC Returns by Year (Yahoo Finance BTC-USD table PNG)",
+      "bot3/1310881550": "BTC Company Flipping (live Yahoo + SpaceX)",
+      "bot3/1608508815": "SATA Volume (Yahoo Finance SATA 5 charts)",
+      "bot3/1757954198": "Mag7 Plus (live Yahoo + SpaceX)",
+      "bot3/1770358701": "STRC Volume (Yahoo Finance STRC 4 charts)",
+      "bot3/349949205": "Cash on Balance Sheets (canonical CSV + live BTC-USD)",
+      "bot1/1948267700": "318 SPCX price-to-sales (canonical history + Yahoo SPCX x shares/TTM steps)",
+      "bot2/1254733482": "66 SATA 30d avg volume (Yahoo SATA)",
+      "bot2/1397281632": "63 BTC 200-week ratio (Coin Metrics PriceUSD)",
+      "bot2/2117483213": "49 EV stocks 2026 YTD (Yahoo)",
+      "bot2/35106055": "83 Neocloud stocks 2026 return YTD (Yahoo)",
+      "bot2/536596317": "VIX vs S&P 500 Daily (Yahoo ^GSPC, ^VIX)",
+      "bot2/645072508": "69 Mark MSTR red dot tracker (canonical buys + Yahoo MSTR)",
+      "bot3/1096550447": "Pref sharpes (Yahoo adjusted closes, FRED DGS3MO)",
+      "bot3/110478647": "Prev vol by timeframe (Yahoo adjusted closes)",
+      "bot3/1223238712": "Bitcoin 30 Day Mean Hash Rate (canonical history + blockchain.com)",
+      "bot3/194766241": "Mag 7 (Yahoo adjusted closes, 2026 YTD)",
+      "bot3/248451829": "Cycle Comparisons (canonical weekly history + Yahoo BTC-USD)",
+      "bot3/595234181": "BTC Miner BTC/market cap (canonical BTC held + shares, Yahoo closes, BTC-USD)",
+      "bot3/874288811": "Central Bank Ranking (canonical ranking CSV + BTC-USD, table PNG)",
+      "bot1/719011886": "181 Yield curve 10Y-2Y 10Y-3M (DGS10, DGS2, DGS3MO)",
+      "bot1/1934181206": "255 2Y yield minus fed funds (DGS2, DFF)",
+      "bot2/1953355223": "88 BTC treasury amplification (canonical oblig + btctop100.json & Yahoo BTC-USD)",
+      "bot3/1898876351": "Bitcoin ETF Inflows and Outflows (Farside daily net flows)",
+      "bot3/222613956": "A3. Bitcoin Return Data (4 charts: buckets, 200W MA, 4Y/5Y CAGR)",
+      "bot3/9000000019": "Strategy (MSTR) mNAV - Daily Close (4:00 PM ET)",
+      "bot3/9000000021": "Strategy (MSTR) Amplification",
+      "bot3/9000000022": "Strategy (MSTR) BTC Yield & BTC Gain (Year to Date)",
+      "bot3/9000000023": "Strategy (MSTR) BTC Hurdle, Breakeven & Floor ARR",
+      "bot3/9000000024": "Bitcoin's realized volatility vs. Semiconductors, Nasdaq-100 & Gold",
+      "bot3/9000000025": "US spot Bitcoin ETFs: weekly & cumulative net flows",
+      "bot3/9000000027": "Bitcoin vs. Nasdaq-100: 90-day correlation of daily returns"
+    },
+    "recorded_inventory_conflicts": {
+      "bot1/1934181206": {
+        "cadence": "updates monthly",
+        "source": "bot1 refresh inventory: monthly"
+      },
+      "bot1/1948267700": {
+        "cadence": "updates weekly",
+        "source": "bot1 refresh inventory: weekly"
+      },
+      "bot1/497665546": {
+        "cadence": "updates weekly",
+        "source": "bot1 refresh inventory: weekly"
+      },
+      "bot1/719011886": {
+        "cadence": "updates monthly",
+        "source": "bot1 refresh inventory: monthly"
+      }
+    },
+    "recorded_inventory_conflicts_note": "Used only when the external bot1 inventory is unavailable, so rebuilding elsewhere keeps the same conflict notes."
   }
- ],
- "charts": [
-  {
-   "book": "bot1",
-   "gid": 497665546,
-   "n": 1,
-   "cadence": "updates daily",
-   "source": "Is Bitcoin digital gold? 90-day correlation of daily returns: native Python native_charts/btc_corr_90d.py from Yahoo Finance BTC-USD and GC=F daily closes (90-calendar-day correlation of daily returns, Coinbase Chart 5 method), daily native refresh"
-  }
- ],
- "native": {
-  "note": "Tabs in native_charts/registry.py are rebuilt by the daily native Python refresh. The label describes how often the chart data itself changes. Daily is the default for live prices and daily series; overrides list charts whose plotted data changes weekly, monthly, quarterly, or otherwise less often. When adding a native chart, add an override if it is not daily. These values take precedence over older curated rules and bot1 inventory rows for native charts; any conflicting older label is retained in the generated source metadata.",
-  "source": "native Python refresh",
-  "default": {
-   "cadence": "updates daily",
-   "data": "daily or live data"
-  },
-  "overrides": {
-   "bot1/29052839": {
-    "cadence": "updates quarterly",
-    "data": "167 Interest vs defense (A091RC1Q027SBEA, FDEFX)"
-   },
-   "bot1/62435828": {
-    "cadence": "updates weekly",
-    "data": "310 Tesla price-to-sales (canonical history + Yahoo TSLA x SEC XBRL)"
-   },
-   "bot1/64933222": {
-    "cadence": "updates monthly",
-    "data": "292 Sun Belt vs Northeast homes (Case-Shiller metros)"
-   },
-   "bot1/100216645": {
-    "cadence": "updates weekly",
-    "data": "283 Crypto since 2024 election (Yahoo BTC/ETH/SOL/XRP-USD)"
-   },
-   "bot1/108643996": {
-    "cadence": "updates quarterly",
-    "data": "07 Mortgage payment (MSPUS, MORTGAGE30US; columns + rate line)"
-   },
-   "bot1/134436208": {
-    "cadence": "updates quarterly",
-    "data": "Committed quarterly company filings or industry data; updated separately"
-   },
-   "bot1/171599627": {
-    "cadence": "updates monthly",
-    "data": "160 China vs Mexico vs Taiwan (IMPCH, IMPMX, IMP5830, IMP0004)"
-   },
-   "bot1/179437664": {
-    "cadence": "updates quarterly",
-    "data": "247 Top 1% vs bottom 50% wealth (FRED DFA)"
-   },
-   "bot1/239048982": {
-    "cadence": "updates quarterly",
-    "data": "Committed quarterly company filings or industry data; updated separately"
-   },
-   "bot1/259576402": {
-    "cadence": "updates quarterly",
-    "data": "294 Median home in BTC & gold (MSPUS, Yahoo BTC-USD, GC=F)"
-   },
-   "bot1/309995467": {
-    "cadence": "updates quarterly",
-    "data": "224 Supermicro rev vs margin (SEC XBRL)"
-   },
-   "bot1/310431964": {
-    "cadence": "updates quarterly",
-    "data": "338 Utility capex boom (SEC XBRL + inline XBRL)"
-   },
-   "bot1/324128550": {
-    "cadence": "updates monthly",
-    "data": "266 US net oil exporter (EIA snapshot CSV)"
-   },
-   "bot1/347162127": {
-    "cadence": "updates quarterly",
-    "data": "14 Federal interest burden (A091RC1Q027SBEA, W006RC1Q027SBEA, GDP)"
-   },
-   "bot1/370876757": {
-    "cadence": "updates quarterly",
-    "data": "Annual or semiannual source data; quarterly is the slowest available label"
-   },
-   "bot1/386604193": {
-    "cadence": "updates weekly",
-    "data": "138 Utilities vs S&P (Yahoo adj XLU, SPY, dual axis)"
-   },
-   "bot1/397488583": {
-    "cadence": "updates quarterly",
-    "data": "331 Big Tech D&A per quarter (SEC XBRL + MSFT inline XBRL)"
-   },
-   "bot1/399190070": {
-    "cadence": "updates quarterly",
-    "data": "Committed quarterly company filings or industry data; updated separately"
-   },
-   "bot1/406126240": {
-    "cadence": "updates quarterly",
-    "data": "303 Tesla R&D intensity (SEC EDGAR XBRL TTM)"
-   },
-   "bot1/418716759": {
-    "cadence": "updates quarterly",
-    "data": "Annual or semiannual source data; quarterly is the slowest available label"
-   },
-   "bot1/434267729": {
-    "cadence": "updates weekly",
-    "data": "25 ETH beta to BTC (FRED 90d beta + correlation, dual axis)"
-   },
-   "bot1/450495048": {
-    "cadence": "updates weekly",
-    "data": "83 TSLA drawdown (Yahoo TSLA, ^NDX)"
-   },
-   "bot1/467293370": {
-    "cadence": "updates quarterly",
-    "data": "Committed quarterly company filings or industry data; updated separately"
-   },
-   "bot1/473417358": {
-    "cadence": "updates monthly",
-    "data": "253 Fed Treasuries vs MBS (TREAST, WSHOMCB)"
-   },
-   "bot1/477052168": {
-    "cadence": "updates weekly",
-    "data": "195 BTC vs NVDA vs TSLA vol (Yahoo BTC-USD 90d realized vol)"
-   },
-   "bot1/496113047": {
-    "cadence": "updates quarterly",
-    "data": "Annual or semiannual source data; quarterly is the slowest available label"
-   },
-   "bot1/501922147": {
-    "cadence": "updates quarterly",
-    "data": "Committed quarterly company filings or industry data; updated separately"
-   },
-   "bot1/539321674": {
-    "cadence": "updates monthly",
-    "data": "69 Federal deficit % GDP (MTSDS133FMS, GDP)"
-   },
-   "bot1/543385142": {
-    "cadence": "updates quarterly",
-    "data": "62 Credit card APR vs delinq (TERMCBCCALLNS, DRCCLACBS)"
-   },
-   "bot1/556824671": {
-    "cadence": "updates weekly",
-    "data": "148 BTC-Nasdaq correlation (FRED CBBTCUSD, NASDAQCOM 90d corr)"
-   },
-   "bot1/571274868": {
-    "cadence": "updates monthly",
-    "data": "340 Data center vs power build (Census C30)"
-   },
-   "bot1/577053605": {
-    "cadence": "updates quarterly",
-    "data": "207 Hyperscaler free cash flow (SEC XBRL, TTM)"
-   },
-   "bot1/603612019": {
-    "cadence": "updates monthly",
-    "data": "66 New-home supply vs starts (MSACSR, HOUST1F)"
-   },
-   "bot1/611082842": {
-    "cadence": "updates weekly",
-    "data": "150 Stablecoin dry powder ratio (DefiLlama, Coin Metrics market caps)"
-   },
-   "bot1/614337209": {
-    "cadence": "updates weekly",
-    "data": "121 India vs China stocks (Yahoo adj INDA, MCHI, dual axis)"
-   },
-   "bot1/639374194": {
-    "cadence": "updates monthly",
-    "data": "13 Real oil price (DCOILWTICO monthly avg, CPIAUCSL)"
-   },
-   "bot1/701983699": {
-    "cadence": "updates quarterly",
-    "data": "252 Bank reserves % of GDP (WRESBAL, GDP)"
-   },
-   "bot1/709718897": {
-    "cadence": "updates monthly",
-    "data": "77 Power output vs industry (IPG2211S, INDPRO)"
-   },
-   "bot1/714704640": {
-    "cadence": "updates monthly",
-    "data": "190 Work minutes gas & eggs (GASREGW, APU0000708111, AHETPI)"
-   },
-   "bot1/723841577": {
-    "cadence": "updates weekly",
-    "data": "279 Lilly vs Novo (Yahoo adjusted LLY, NVO)"
-   },
-   "bot1/739558050": {
-    "cadence": "updates weekly",
-    "data": "24 BTC vs ETH volatility (FRED 30d realized vol)"
-   },
-   "bot1/745450763": {
-    "cadence": "updates monthly",
-    "data": "29 BTC fee share of revenue (blockchain.com)"
-   },
-   "bot1/757588511": {
-    "cadence": "updates weekly",
-    "data": "287 DeFi market share by chain (DefiLlama historicalChainTvl)"
-   },
-   "bot1/770432496": {
-    "cadence": "updates quarterly",
-    "data": "221 CoreWeave rev capex debt (SEC XBRL)"
-   },
-   "bot1/779854179": {
-    "cadence": "updates weekly",
-    "data": "94 MSTR BTC holdings & cost (canonical history + FRED CBBTCUSD + Strategy 8-Ks)"
-   },
-   "bot1/827857247": {
-    "cadence": "updates quarterly",
-    "data": "291 Homes built per person (COMPUTSA, POPTHM)"
-   },
-   "bot1/838233664": {
-    "cadence": "updates weekly",
-    "data": "30 Stablecoins vs BTC (DefiLlama, FRED CBBTCUSD, dual axis)"
-   },
-   "bot1/868062827": {
-    "cadence": "updates monthly",
-    "data": "172 Job openings per jobless (JTSJOL, UNEMPLOY)"
-   },
-   "bot1/877453467": {
-    "cadence": "updates quarterly",
-    "data": "Committed quarterly company filings or industry data; updated separately"
-   },
-   "bot1/881312954": {
-    "cadence": "updates quarterly",
-    "data": "244 E-commerce share of retail (ECOMPCTSA)"
-   },
-   "bot1/884128402": {
-    "cadence": "updates quarterly",
-    "data": "Committed quarterly company filings or industry data; updated separately"
-   },
-   "bot1/900897940": {
-    "cadence": "updates quarterly",
-    "data": "257 Federal debt % of GDP (FYGFGDQ188S)"
-   },
-   "bot1/906159148": {
-    "cadence": "updates quarterly",
-    "data": "Committed quarterly company filings or industry data; updated separately"
-   },
-   "bot1/919949704": {
-    "cadence": "updates quarterly",
-    "data": "Annual or semiannual source data; quarterly is the slowest available label"
-   },
-   "bot1/925046515": {
-    "cadence": "updates weekly",
-    "data": "Yahoo Finance Bitcoin prices sampled on a weekly grid"
-   },
-   "bot1/1003143037": {
-    "cadence": "updates weekly",
-    "data": "193 Stocks vs 200-day average (Yahoo ^GSPC, ^NDX)"
-   },
-   "bot1/1049400644": {
-    "cadence": "updates monthly",
-    "data": "265 SPR vs commercial crude (EIA snapshot CSV)"
-   },
-   "bot1/1070970002": {
-    "cadence": "updates monthly",
-    "data": "269 Silver in today's dollars (Yahoo SI=F, CPIAUCSL)"
-   },
-   "bot1/1070995885": {
-    "cadence": "updates weekly",
-    "data": "FRED Indeed job postings, plotted weekly"
-   },
-   "bot1/1097159598": {
-    "cadence": "updates quarterly",
-    "data": "Annual or semiannual source data; quarterly is the slowest available label"
-   },
-   "bot1/1133267954": {
-    "cadence": "updates quarterly",
-    "data": "178 Real home prices by country (BIS QUSR/QCAR/QDER628BIS)"
-   },
-   "bot1/1138005522": {
-    "cadence": "updates quarterly",
-    "data": "216 R&D intensity (SEC XBRL, TTM)"
-   },
-   "bot1/1166817037": {
-    "cadence": "updates monthly",
-    "data": "270 Gold-to-oil ratio (Yahoo GC=F, DCOILWTICO)"
-   },
-   "bot1/1169775304": {
-    "cadence": "updates weekly",
-    "data": "02 ETH-BTC ratio (FRED CBETHUSD / CBBTCUSD)"
-   },
-   "bot1/1212802436": {
-    "cadence": "updates monthly",
-    "data": "236 Temp jobs lead payrolls (TEMPHELPS, PAYEMS)"
-   },
-   "bot1/1214530761": {
-    "cadence": "updates quarterly",
-    "data": "Committed quarterly company filings or industry data; updated separately"
-   },
-   "bot1/1220281045": {
-    "cadence": "updates monthly",
-    "data": "192 S&P 10-yr real returns (Yahoo ^SP500TR, CPIAUCSL)"
-   },
-   "bot1/1274887805": {
-    "cadence": "updates weekly",
-    "data": "28 BTC hashprice (blockchain.com miners-revenue, hash-rate)"
-   },
-   "bot1/1286532189": {
-    "cadence": "updates weekly",
-    "data": "143 Coinbase vs BTC (Yahoo COIN, BTC-USD, dual axis)"
-   },
-   "bot1/1307998812": {
-    "cadence": "updates quarterly",
-    "data": "Committed quarterly company filings or industry data; updated separately"
-   },
-   "bot1/1324885807": {
-    "cadence": "updates monthly",
-    "data": "234 Part-time & second jobs (LNS12032194, LNS12026619, CE16OV)"
-   },
-   "bot1/1413634477": {
-    "cadence": "updates quarterly",
-    "data": "Annual or semiannual source data; quarterly is the slowest available label"
-   },
-   "bot1/1415455632": {
-    "cadence": "updates monthly",
-    "data": "36 Gold vs real yield (Pink Sheet, DFII10)"
-   },
-   "bot1/1438475208": {
-    "cadence": "updates quarterly",
-    "data": "Annual or semiannual source data; quarterly is the slowest available label"
-   },
-   "bot1/1465433288": {
-    "cadence": "updates monthly",
-    "data": "37 Gold-silver ratio (Pink Sheet)"
-   },
-   "bot1/1470936556": {
-    "cadence": "updates quarterly",
-    "data": "171 Money funds vs deposits (MMMFFAQ027S, DPSACBW027SBOG)"
-   },
-   "bot1/1522447490": {
-    "cadence": "updates quarterly",
-    "data": "Committed quarterly company filings or industry data; updated separately"
-   },
-   "bot1/1527784059": {
-    "cadence": "updates monthly",
-    "data": "237 Federal job cuts (CES9091000001, CES9092000001+CES9093000001, USPRIV)"
-   },
-   "bot1/1546024641": {
-    "cadence": "updates weekly",
-    "data": "01 BTC vol vs VIX (FRED CBBTCUSD 30d realized vol, VIXCLS)"
-   },
-   "bot1/1584116198": {
-    "cadence": "updates weekly",
-    "data": "341 Lightning capacity (canonical history CSV + mempool.emzy.de, Yahoo BTC-USD)"
-   },
-   "bot1/1597166284": {
-    "cadence": "updates monthly",
-    "data": "249 Youth unemployment (LNS14024887, UNRATE)"
-   },
-   "bot1/1640277307": {
-    "cadence": "updates monthly",
-    "data": "243 Eating out vs eating in (RSFSDP, RSGCS)"
-   },
-   "bot1/1672892616": {
-    "cadence": "updates monthly",
-    "data": "34 BTC supply inflation (blockchain.com)"
-   },
-   "bot1/1715540423": {
-    "cadence": "updates quarterly",
-    "data": "312 Tesla inventory days (SEC EDGAR XBRL TTM)"
-   },
-   "bot1/1763497571": {
-    "cadence": "updates quarterly",
-    "data": "Committed quarterly company filings or industry data; updated separately"
-   },
-   "bot1/1786290992": {
-    "cadence": "updates weekly",
-    "data": "32 BTC transactions vs price (blockchain.com n-transactions 30d avg)"
-   },
-   "bot1/1796631140": {
-    "cadence": "updates weekly",
-    "data": "156 Nasdaq dot-com vs AI era (Yahoo ^IXIC + historical CSV)"
-   },
-   "bot1/1798867607": {
-    "cadence": "updates monthly",
-    "data": "08 Real home prices (CSUSHPINSA, CPIAUCSL)"
-   },
-   "bot1/1810821762": {
-    "cadence": "updates weekly",
-    "data": "04 BTC vs 200-week MA (FRED CBBTCUSD)"
-   },
-   "bot1/1810990664": {
-    "cadence": "updates weekly",
-    "data": "139 BTC MVRV (Coin Metrics CapMVRVCur, PriceUSD, dual axis)"
-   },
-   "bot1/1836327978": {
-    "cadence": "updates quarterly",
-    "data": "Tesla quarterly deliveries and quarter-by-quarter TSLA price"
-   },
-   "bot1/1884314136": {
-    "cadence": "updates weekly",
-    "data": "140 ETH supply since Merge (Coin Metrics SplyCur, PriceUSD, dual axis)"
-   },
-   "bot1/1892662496": {
-    "cadence": "updates quarterly",
-    "data": "68 Trade balance % GDP (BOPGSTB, GDP)"
-   },
-   "bot1/1902100886": {
-    "cadence": "updates monthly",
-    "data": "Monthly averages of FRED CBBTCUSD and Yahoo GC=F"
-   },
-   "bot1/1913133592": {
-    "cadence": "updates quarterly",
-    "data": "Annual or semiannual source data; quarterly is the slowest available label"
-   },
-   "bot1/1918411046": {
-    "cadence": "updates monthly",
-    "data": "137 Real ground beef price (APU0000703112, CPIAUCSL)"
-   },
-   "bot1/1923977933": {
-    "cadence": "updates monthly",
-    "data": "235 Long-term unemployment (LNS13025703, UEMPMED)"
-   },
-   "bot1/1958436869": {
-    "cadence": "updates monthly",
-    "data": "264 Diesel premium (GASDESW, GASREGW)"
-   },
-   "bot1/1959457920": {
-    "cadence": "updates quarterly",
-    "data": "Annual or semiannual source data; quarterly is the slowest available label"
-   },
-   "bot1/1973681990": {
-    "cadence": "updates quarterly",
-    "data": "70 Foreign share of US debt (FDHBFIN, GFDEBTN)"
-   },
-   "bot1/2073191161": {
-    "cadence": "updates quarterly",
-    "data": "Annual or semiannual source data; quarterly is the slowest available label"
-   },
-   "bot1/2090456245": {
-    "cadence": "updates monthly",
-    "data": "130 Brent-WTI spread (DCOILBRENTEU, DCOILWTICO)"
-   },
-   "bot1/2093913364": {
-    "cadence": "updates weekly",
-    "data": "286 Stablecoins by chain (DefiLlama stablecoincharts by chain)"
-   },
-   "bot1/2125842791": {
-    "cadence": "updates weekly",
-    "data": "141 SOL vs ETH ratio (Yahoo SOL-USD, ETH-USD, BTC-USD, dual axis)"
-   },
-   "bot1/2133126570": {
-    "cadence": "updates weekly",
-    "data": "96 MSTR vs IBIT (Yahoo MSTR, IBIT)"
-   },
-   "bot2/40739930": {
-    "cadence": "updates weekly",
-    "data": "34 SF robotaxi fares table (canonical CSV -> table PNG)"
-   },
-   "bot2/49428948": {
-    "cadence": "updates weekly",
-    "data": "Strategy weekly 8-K data stored in committed CSV"
-   },
-   "bot2/54674006": {
-    "cadence": "updates monthly",
-    "data": "Committed tracker or registry snapshot updated manually; monthly is the closest label"
-   },
-   "bot2/63526413": {
-    "cadence": "updates weekly",
-    "data": "71 BTC vs Gold ETF flows (Farside + SPDR GLD/GLDM)"
-   },
-   "bot2/73869283": {
-    "cadence": "updates weekly",
-    "data": "93 BTC treasury buys vs sales (canonical CSV + native JSON)"
-   },
-   "bot2/82966268": {
-    "cadence": "updates quarterly",
-    "data": "Committed quarterly company filings or industry data; updated separately"
-   },
-   "bot2/184640583": {
-    "cadence": "updates quarterly",
-    "data": "Committed quarterly company filings or industry data; updated separately"
-   },
-   "bot2/247483864": {
-    "cadence": "updates monthly",
-    "data": "Coin Metrics prices sampled on the first day of each month"
-   },
-   "bot2/530554790": {
-    "cadence": "updates quarterly",
-    "data": "Committed quarterly company filings or industry data; updated separately"
-   },
-   "bot2/557289630": {
-    "cadence": "updates quarterly",
-    "data": "Committed quarterly company filings or industry data; updated separately"
-   },
-   "bot2/560255331": {
-    "cadence": "updates weekly",
-    "data": "Strategy weekly 8-K data stored in committed CSV"
-   },
-   "bot2/572335799": {
-    "cadence": "updates quarterly",
-    "data": "Annual or semiannual source data; quarterly is the slowest available label"
-   },
-   "bot2/591025300": {
-    "cadence": "updates weekly",
-    "data": "Company Bitcoin disclosures plus btctop100.json holdings"
-   },
-   "bot2/617854800": {
-    "cadence": "updates quarterly",
-    "data": "37 Waymo paid rides per week (canonical Waymo/Alphabet CSV)"
-   },
-   "bot2/746117712": {
-    "cadence": "updates monthly",
-    "data": "Committed tracker or registry snapshot updated manually; monthly is the closest label"
-   },
-   "bot2/751548644": {
-    "cadence": "updates monthly",
-    "data": "Committed tracker or registry snapshot updated manually; monthly is the closest label"
-   },
-   "bot2/757276361": {
-    "cadence": "updates weekly",
-    "data": "Company Bitcoin disclosures plus btctop100.json holdings"
-   },
-   "bot2/790116244": {
-    "cadence": "updates quarterly",
-    "data": "Committed quarterly company filings or industry data; updated separately"
-   },
-   "bot2/817552047": {
-    "cadence": "updates weekly",
-    "data": "Committed snapshot of issuer ETF holdings; no automatic feed updates this CSV"
-   },
-   "bot2/818663135": {
-    "cadence": "updates monthly",
-    "data": "96 SpaceX revenue by year (canonical SpaceX actuals + estimates CSV)"
-   },
-   "bot2/855902063": {
-    "cadence": "updates monthly",
-    "data": "94 BTC treasury monthly flows (canonical CSV + Yahoo BTC-USD)"
-   },
-   "bot2/947227357": {
-    "cadence": "updates quarterly",
-    "data": "Annual or semiannual source data; quarterly is the slowest available label"
-   },
-   "bot2/956514556": {
-    "cadence": "updates weekdays",
-    "data": "Public-company holdings from the weekdays btctop100.json sync plus committed ETF holdings"
-   },
-   "bot2/978808662": {
-    "cadence": "updates weekly",
-    "data": "Strategy weekly 8-K data stored in committed CSV"
-   },
-   "bot2/1078237833": {
-    "cadence": "updates weekly",
-    "data": "13 BTC cost basis by holder, 2 charts (same pipeline)"
-   },
-   "bot2/1082237727": {
-    "cadence": "updates monthly",
-    "data": "Committed tracker or registry snapshot updated manually; monthly is the closest label"
-   },
-   "bot2/1095486377": {
-    "cadence": "updates quarterly",
-    "data": "Committed quarterly company filings or industry data; updated separately"
-   },
-   "bot2/1135406116": {
-    "cadence": "updates quarterly",
-    "data": "Annual or semiannual source data; quarterly is the slowest available label"
-   },
-   "bot2/1146906291": {
-    "cadence": "updates monthly",
-    "data": "BLS monthly prices and wages"
-   },
-   "bot2/1172553519": {
-    "cadence": "updates weekly",
-    "data": "Strategy weekly 8-K data stored in committed CSV"
-   },
-   "bot2/1193697114": {
-    "cadence": "updates quarterly",
-    "data": "Committed quarterly company filings or industry data; updated separately"
-   },
-   "bot2/1285597519": {
-    "cadence": "updates weekly",
-    "data": "12 ETF vs company BTC cost basis (canonical weekly + Yahoo/Farside/8-K)"
-   },
-   "bot2/1457451809": {
-    "cadence": "updates weekly",
-    "data": "Strategy weekly 8-K data stored in committed CSV"
-   },
-   "bot2/1479637352": {
-    "cadence": "updates quarterly",
-    "data": "Committed quarterly company filings or industry data; updated separately"
-   },
-   "bot2/1601417155": {
-    "cadence": "updates monthly",
-    "data": "Committed tracker or registry snapshot updated manually; monthly is the closest label"
-   },
-   "bot2/1670158709": {
-    "cadence": "updates monthly",
-    "data": "Committed tracker or registry snapshot updated manually; monthly is the closest label"
-   },
-   "bot2/1793142140": {
-    "cadence": "updates quarterly",
-    "data": "Committed quarterly company filings or industry data; updated separately"
-   },
-   "bot2/1913607487": {
-    "cadence": "updates monthly",
-    "data": "Committed tracker or registry snapshot updated manually; monthly is the closest label"
-   },
-   "bot2/1936535169": {
-    "cadence": "updates quarterly",
-    "data": "Committed quarterly company filings or industry data; updated separately"
-   },
-   "bot2/2038679142": {
-    "cadence": "updates weekly",
-    "data": "98 ETF buyers paper losses (canonical CSV + native JSON)"
-   },
-   "bot3/19854586": {
-    "cadence": "updates monthly",
-    "data": "Options OI % of Market Cap (canonical CSV)"
-   },
-   "bot3/30369989": {
-    "cadence": "updates quarterly",
-    "data": "US Interest Payments (FRED A091RC1Q027SBEA)"
-   },
-   "bot3/55678636": {
-    "cadence": "updates quarterly",
-    "data": "TSLA Largest Shareholders (canonical 13F CSV, dark card)"
-   },
-   "bot3/73825060": {
-    "cadence": "updates weekdays",
-    "data": "BTCTC Top 100 (canonical btctop100.json -> table PNG)"
-   },
-   "bot3/197035552": {
-    "cadence": "updates weekly",
-    "data": "Waymo vs Tesla Robotaxi Fleets (canonical CSV + native JSON)"
-   },
-   "bot3/247561209": {
-    "cadence": "updates weekdays",
-    "data": "SATA Volume Over 100 (Yahoo Finance SATA daily OHLCV)"
-   },
-   "bot3/318084443": {
-    "cadence": "updates quarterly",
-    "data": "SpaceX Free Cash Flow (canonical CSV)"
-   },
-   "bot3/375370705": {
-    "cadence": "updates twice a month",
-    "data": "Bitcoin in ETFs (canonical issuer holdings CSV)"
-   },
-   "bot3/394809130": {
-    "cadence": "updates weekly",
-    "data": "30 Fixed Mortgage Rate (FRED MORTGAGE30US)"
-   },
-   "bot3/454282423": {
-    "cadence": "updates monthly",
-    "data": "BTC vs Global M2 (Yahoo BTC-USD 1st-of-month + canonical Global M2)"
-   },
-   "bot3/481801781": {
-    "cadence": "updates quarterly",
-    "data": "TSLA Sales (SEC XBRL)"
-   },
-   "bot3/514941984": {
-    "cadence": "updates quarterly",
-    "data": "TSLA CapEx (SEC XBRL)"
-   },
-   "bot3/564681563": {
-    "cadence": "updates weekly",
-    "data": "GPU Rental Prices (canonical CSV + native JSON)"
-   },
-   "bot3/564771202": {
-    "cadence": "updates weekly",
-    "data": "mNAV Comparisons (canonical CSV -> table PNG)"
-   },
-   "bot3/573914758": {
-    "cadence": "updates quarterly",
-    "data": "TSLA Quarterly Deliveries (canonical CSV)"
-   },
-   "bot3/586475330": {
-    "cadence": "updates quarterly",
-    "data": "Spending on Interest (FRED A091RC1Q027SBEA / FGEXPND)"
-   },
-   "bot3/628026316": {
-    "cadence": "updates monthly",
-    "data": "Foreign Holders of US Treasuries (Treasury TIC)"
-   },
-   "bot3/708256804": {
-    "cadence": "updates monthly",
-    "data": "Committed monthly miner production data"
-   },
-   "bot3/723768963": {
-    "cadence": "updates quarterly",
-    "data": "BTC ETF Largest Holders (canonical 13F CSV, dark card)"
-   },
-   "bot3/729377719": {
-    "cadence": "updates weekly",
-    "data": "MSTR Debt recording (canonical CSV -> 3 charts + 3 JSONs)"
-   },
-   "bot3/771002940": {
-    "cadence": "updates weekly",
-    "data": "SATA BTC Purchase Estimates (canonical CSV -> table PNG)"
-   },
-   "bot3/885856590": {
-    "cadence": "updates weekly",
-    "data": "Fed Balance Sheet (FRED WALCL)"
-   },
-   "bot3/898949742": {
-    "cadence": "updates weekly",
-    "data": "Strategy weekly 8-K data stored in committed CSV"
-   },
-   "bot3/922821390": {
-    "cadence": "updates weekly",
-    "data": "Nasdaq-100 Forward PE (canonical CSV + native JSON)"
-   },
-   "bot3/943655962": {
-    "cadence": "updates quarterly",
-    "data": "Hyperscaler FCF (estimates) (canonical CSV)"
-   },
-   "bot3/970035917": {
-    "cadence": "updates quarterly",
-    "data": "Buybacks TTM (SEC EDGAR XBRL TTM)"
-   },
-   "bot3/996995418": {
-    "cadence": "updates weekdays",
-    "data": "STRC ATM (table-only: canonical CSV, no PNG)"
-   },
-   "bot3/1012263553": {
-    "cadence": "updates quarterly",
-    "data": "Money market funds (FRED MMMFFAQ027S)"
-   },
-   "bot3/1027111563": {
-    "cadence": "updates quarterly",
-    "data": "SpaceX Capex (canonical CSV)"
-   },
-   "bot3/1088933824": {
-    "cadence": "updates quarterly",
-    "data": "SPCX Largest Shareholders (canonical 13F CSV, dark card)"
-   },
-   "bot3/1092720424": {
-    "cadence": "updates quarterly",
-    "data": "M1 by country and Bitcoin (canonical CSV table)"
-   },
-   "bot3/1120646409": {
-    "cadence": "updates quarterly",
-    "data": "Committed quarterly company filings or industry data; updated separately"
-   },
-   "bot3/1137793313": {
-    "cadence": "updates monthly",
-    "data": "FRED monthly CPI"
-   },
-   "bot3/1145735379": {
-    "cadence": "updates weekly",
-    "data": "MSTR Debt (canonical CSV -> 5 charts + 5 JSONs)"
-   },
-   "bot3/1146551181": {
-    "cadence": "updates monthly",
-    "data": "Bitcoin Monthly returns (heatmap table; Yahoo BTC-USD month-end)"
-   },
-   "bot3/1231662205": {
-    "cadence": "updates weekly",
-    "data": "Yahoo Finance Bitcoin prices sampled on a weekly grid"
-   },
-   "bot3/1284634184": {
-    "cadence": "updates quarterly",
-    "data": "TSLA Energy Gross Margin (canonical CSV)"
-   },
-   "bot3/1358850029": {
-    "cadence": "updates weekly",
-    "data": "SATA ATM (canonical CSV -> table PNG)"
-   },
-   "bot3/1396309136": {
-    "cadence": "updates weekly",
-    "data": "MSTR vs IBIT (canonical CSV + native JSON)"
-   },
-   "bot3/1408701012": {
-    "cadence": "updates monthly",
-    "data": "Committed tracker or registry snapshot updated manually; monthly is the closest label"
-   },
-   "bot3/1428522791": {
-    "cadence": "updates quarterly",
-    "data": "Annual or semiannual source data; quarterly is the slowest available label"
-   },
-   "bot3/1469908655": {
-    "cadence": "updates weekly",
-    "data": "M0 by country and Bitcoin (canonical CSV -> table PNG)"
-   },
-   "bot3/1496030446": {
-    "cadence": "updates quarterly",
-    "data": "MSTR Largest Shareholders (canonical 13F CSV, dark card)"
-   },
-   "bot3/1535698560": {
-    "cadence": "updates monthly",
-    "data": "M2 money supply (FRED M2NS YoY)"
-   },
-   "bot3/1608741572": {
-    "cadence": "updates weekly",
-    "data": "Bitcoin ETFs Weekly Flows (Farside weekly + BTC-USD 2-panel)"
-   },
-   "bot3/1642407363": {
-    "cadence": "updates quarterly",
-    "data": "Tesla Delivery Growth (canonical CSV)"
-   },
-   "bot3/1648750130": {
-    "cadence": "updates monthly",
-    "data": "Committed monthly miner production data"
-   },
-   "bot3/1802341250": {
-    "cadence": "updates quarterly",
-    "data": "BEA annual trade balance; quarterly is the slowest available label"
-   },
-   "bot3/1828716508": {
-    "cadence": "updates quarterly",
-    "data": "Meta Active Users (canonical CSV)"
-   },
-   "bot3/1831652715": {
-    "cadence": "updates weekly",
-    "data": "BTC Rating (HTML-rendered table via scripts/sync_btc_rating.py)"
-   },
-   "bot3/1832638460": {
-    "cadence": "updates weekly",
-    "data": "Global 10-Year Bonds (canonical CSV + FRED DGS10, 2 charts)"
-   },
-   "bot3/1843894178": {
-    "cadence": "updates monthly",
-    "data": "US Rents (Apartment List)"
-   },
-   "bot3/1863510679": {
-    "cadence": "updates weekdays",
-    "data": "S&P 500 Market Caps (table-only: canonical CSV, no PNG)"
-   },
-   "bot3/1898460187": {
-    "cadence": "updates quarterly",
-    "data": "TSLA Energy Revenue (canonical CSV)"
-   },
-   "bot3/1913107481": {
-    "cadence": "updates weekly",
-    "data": "ASST BTC per share (canonical CSV + 2 charts)"
-   },
-   "bot3/1921102868": {
-    "cadence": "updates quarterly",
-    "data": "Committed quarterly company filings or industry data; updated separately"
-   },
-   "bot3/1936154568": {
-    "cadence": "updates quarterly",
-    "data": "Annual or semiannual source data; quarterly is the slowest available label"
-   },
-   "bot3/2036086117": {
-    "cadence": "updates quarterly",
-    "data": "TSLA FSD Subscriptions (canonical CSV)"
-   },
-   "bot3/2081496397": {
-    "cadence": "updates monthly",
-    "data": "Tether Reserves (canonical attestations + DefiLlama)"
-   },
-   "bot3/9000000020": {
-    "cadence": "updates twice a month",
-    "data": "Strategy (MSTR) Short Interest (% of Shares Outstanding)"
-   },
-   "bot3/9000000026": {
-    "cadence": "updates quarterly",
-    "data": "Global humanoid robot production by manufacturer"
-   },
-   "bot3/9000000028": {
-    "cadence": "updates monthly",
-    "data": "Foreign Holdings of U.S. Treasuries ($B) (Treasury TIC Major Foreign Holders, monthly mid-month release)"
-   },
-   "bot3/9000000029": {
-    "cadence": "updates weekly",
-    "data": "S&P 500 Forward P/E (History of Market forward P/E, fetched on the native refresh; weekly cadence)"
-   }
-  },
-  "daily_data": {
-   "bot3/9000000030": "S&P 500 Returns By Year (native Python table of ^GSPC daily closes)",
-   "bot3/1045685066": "ASST Priced in BTC (Yahoo ASST / BTC-USD)",
-   "bot3/1795571477": "ASST Avg Purchase Price (Yahoo BTC-USD + canonical 8-K cost basis)",
-   "bot3/2096217393": "BTC Missing Best Days (Yahoo BTC-USD 10y daily)",
-   "bot3/426970761": "MSTR avg purchase price (Yahoo BTC-USD + canonical 8-K cost basis)",
-   "bot1/1390301732": "120 Country ETF scoreboard (Yahoo iShares ETFs adjclose)",
-   "bot1/1642110491": "31 BTC vs S&P by year (Yahoo BTC-USD & ^GSPC)",
-   "bot1/1778759744": "142 Crypto vs stocks scoreboard (Yahoo Finance)",
-   "bot1/1788831373": "03 BTC by month (Yahoo BTC-USD)",
-   "bot1/1802447792": "180 FX vs dollar scoreboard (Yahoo FX pairs)",
-   "bot1/192458593": "33 BTC daily move distribution (Yahoo BTC-USD)",
-   "bot1/300951275": "23 BTC by weekday (Yahoo BTC-USD)",
-   "bot1/322752733": "229 Nvidia vs country GDPs (Yahoo NVDA * SEC shares + IMF GDP)",
-   "bot1/1121141532": "273 S&P 500 by calendar month (Yahoo ^GSPC)",
-   "bot1/860374575": "274 Missing the best days (Yahoo ^GSPC trailing 20y)",
-   "bot1/88726790": "284 Bitcoin bear markets (Yahoo BTC-USD daily)",
-   "bot1/917876394": "342 S&P 500 P/E (canonical Shiller CSV + Yahoo ^GSPC scaled latest)",
-   "bot2/1017772069": "33 BTC on-chain scoreboard (Coin Metrics Community API table PNG)",
-   "bot2/1132545646": "10 MSTR convertibles table (canonical notes CSV + Yahoo MSTR table PNG)",
-   "bot2/1268488619": "7 MSTR preferred yields (Yahoo STRF/STRC/STRK/STRD + FRED BAMLH0A0HYM2EY)",
-   "bot2/1291311485": "52 Market cap per car sold vs legacy (canonical 2025 sales + Yahoo/FX table PNG)",
-   "bot2/1379690938": "29 BTC on exchanges (Coin Metrics Community API SplyExNtv/SplyCur)",
-   "bot2/1497466824": "1 BTC midterm year (Yahoo BTC-USD 2018/2022/2026 + canonical 2014 CSV)",
-   "bot2/1543869427": "30 Who holds bitcoin (canonical + Coin Metrics SplyExNtv & btctop100.json)",
-   "bot2/1690294676": "6 MSTR vs ASST leverage (canonical + Yahoo BTC-USD & btctop100.json)",
-   "bot2/758746387": "31 BTC active addresses (Coin Metrics Community API AdrActCnt)",
-   "bot2/847213730": "8 MSTR BTC cost by year (canonical cost CSV + Yahoo BTC-USD)",
-   "bot2/1048971421": "64 BTC vs altcoins in BTC (canonical + Yahoo BTC & altcoin basket)",
-   "bot2/1373480110": "VIX vs S&P 500 (Yahoo ^GSPC & ^VIX 10Y weekly dual-axis)",
-   "bot2/1639210623": "72 BTC dominance ex-stables (canonical + CoinGecko /global)",
-   "bot2/185222515": "87 Neocloud debt vs market cap (canonical debt + Yahoo neocloud prices)",
-   "bot2/549787515": "85 IBIT 30d avg dollar volume (Yahoo IBIT 30d rolling avg $ vol)",
-   "bot2/711535746": "97 MSTR position Jun 1 vs now (canonical May 31 & 8-K + btctop100.json & Yahoo BTC-USD)",
-   "bot2/820312065": "68 SATA-STRC volume ratio (Yahoo SATA & STRC 30d avg $ vol)",
-   "bot1/497665546": "26 BTC vs gold correlation (Yahoo BTC-USD + GC=F, 90-calendar-day corr of daily returns)",
-   "bot2/1333746591": "67 STRC 30d avg volume (Yahoo Finance STRC)",
-   "bot2/8440843": "99 TSLA per SPCX ratio (Yahoo Finance TSLA/SPCX)",
-   "bot3/1390662132": "ETH Priced in BTC (Yahoo Finance ETH-USD / BTC-USD)",
-   "bot3/1491835473": "SPCX and TSLA Correlation (Yahoo Finance TSLA/SPCX 30d corr)",
-   "bot3/1618426207": "ASST 30 Day Avg Volume (Yahoo Finance ASST)",
-   "bot3/1738538915": "A25. S&P 500 (Yahoo Finance ^GSPC + 1008d SMA)",
-   "bot3/644674451": "MSTR priced in BTC (Yahoo Finance MSTR / BTC-USD)",
-   "bot3/1187650332": "MSTR Volume (Yahoo Finance MSTR 30d avg + STRC/MSTR ratio)",
-   "bot3/1210324154": "IBIT Volume (Yahoo Finance IBIT 30d avg dollar volume)",
-   "bot3/1536200109": "Gold Priced in BTC (Yahoo Finance BTC-USD / GC=F)",
-   "bot3/1638568075": "US Bond Yields (FRED DGS2, DGS10, DGS30)",
-   "bot3/1835154494": "BTC and Gold Correlation (Yahoo Finance BTC-USD/GC=F 30d corr)",
-   "bot3/200127853": "Preferred volumes comparison (Yahoo Finance SATA/STRC 30d avg)",
-   "bot3/2017231620": "BTC and NASDAQ Correlation (Yahoo Finance BTC-USD/^IXIC 30d corr)",
-   "bot3/401131720": "STRC price buckets (Yahoo Finance STRC close distribution table)",
-   "bot3/731953139": "Bitcoin YoY (Yahoo Finance BTC-USD YoY %)",
-   "bot3/1099402183": "Power Law (3 charts + 10Y return table PNG)",
-   "bot3/133433935": "10 Year comparisons (Yahoo Finance 18-asset CAGR table PNG)",
-   "bot3/161117315": "BTC Market Cap (BTC-USD * circulating supply)",
-   "bot3/2017072406": "Major Bitcoin Cycles (4 historical cycles + live Current Cycle)",
-   "bot3/37354382": "YTD Performance of Bitcoin treasury companies (14 Yahoo tickers)",
-   "bot3/797114604": "NASDAQ Returns by Year (Yahoo Finance ^IXIC table PNG)",
-   "bot3/819961031": "BTC Returns by Year (Yahoo Finance BTC-USD table PNG)",
-   "bot3/1310881550": "BTC Company Flipping (live Yahoo + SpaceX)",
-   "bot3/1608508815": "SATA Volume (Yahoo Finance SATA 5 charts)",
-   "bot3/1757954198": "Mag7 Plus (live Yahoo + SpaceX)",
-   "bot3/1770358701": "STRC Volume (Yahoo Finance STRC 4 charts)",
-   "bot3/349949205": "Cash on Balance Sheets (canonical CSV + live BTC-USD)",
-   "bot1/1948267700": "318 SPCX price-to-sales (canonical history + Yahoo SPCX x shares/TTM steps)",
-   "bot2/1254733482": "66 SATA 30d avg volume (Yahoo SATA)",
-   "bot2/1397281632": "63 BTC 200-week ratio (Coin Metrics PriceUSD)",
-   "bot2/2117483213": "49 EV stocks 2026 YTD (Yahoo)",
-   "bot2/35106055": "83 Neocloud stocks 2026 return YTD (Yahoo)",
-   "bot2/536596317": "VIX vs S&P 500 Daily (Yahoo ^GSPC, ^VIX)",
-   "bot2/645072508": "69 Mark MSTR red dot tracker (canonical buys + Yahoo MSTR)",
-   "bot3/1096550447": "Pref sharpes (Yahoo adjusted closes, FRED DGS3MO)",
-   "bot3/110478647": "Prev vol by timeframe (Yahoo adjusted closes)",
-   "bot3/1223238712": "Bitcoin 30 Day Mean Hash Rate (canonical history + blockchain.com)",
-   "bot3/194766241": "Mag 7 (Yahoo adjusted closes, 2026 YTD)",
-   "bot3/248451829": "Cycle Comparisons (canonical weekly history + Yahoo BTC-USD)",
-   "bot3/595234181": "BTC Miner BTC/market cap (canonical BTC held + shares, Yahoo closes, BTC-USD)",
-   "bot3/874288811": "Central Bank Ranking (canonical ranking CSV + BTC-USD, table PNG)",
-   "bot1/719011886": "181 Yield curve 10Y-2Y 10Y-3M (DGS10, DGS2, DGS3MO)",
-   "bot1/1934181206": "255 2Y yield minus fed funds (DGS2, DFF)",
-   "bot2/1953355223": "88 BTC treasury amplification (canonical oblig + btctop100.json & Yahoo BTC-USD)",
-   "bot3/1898876351": "Bitcoin ETF Inflows and Outflows (Farside daily net flows)",
-   "bot3/222613956": "A3. Bitcoin Return Data (4 charts: buckets, 200W MA, 4Y/5Y CAGR)",
-   "bot3/9000000019": "Strategy (MSTR) mNAV - Daily Close (4:00 PM ET)",
-   "bot3/9000000021": "Strategy (MSTR) Amplification",
-   "bot3/9000000022": "Strategy (MSTR) BTC Yield & BTC Gain (Year to Date)",
-   "bot3/9000000023": "Strategy (MSTR) BTC Hurdle, Breakeven & Floor ARR",
-   "bot3/9000000024": "Bitcoin's realized volatility vs. Semiconductors, Nasdaq-100 & Gold",
-   "bot3/9000000025": "US spot Bitcoin ETFs: weekly & cumulative net flows",
-   "bot3/9000000027": "Bitcoin vs. Nasdaq-100: 90-day correlation of daily returns"
-  },
-  "recorded_inventory_conflicts": {
-   "bot1/1934181206": {
-    "cadence": "updates monthly",
-    "source": "bot1 refresh inventory: monthly"
-   },
-   "bot1/1948267700": {
-    "cadence": "updates weekly",
-    "source": "bot1 refresh inventory: weekly"
-   },
-   "bot1/497665546": {
-    "cadence": "updates weekly",
-    "source": "bot1 refresh inventory: weekly"
-   },
-   "bot1/719011886": {
-    "cadence": "updates monthly",
-    "source": "bot1 refresh inventory: monthly"
-   }
-  },
-  "recorded_inventory_conflicts_note": "Used only when the external bot1 inventory is unavailable, so rebuilding elsewhere keeps the same conflict notes."
- }
 }
