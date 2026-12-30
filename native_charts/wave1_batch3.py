@@ -1014,8 +1014,9 @@ def run_bot3_222613956(repo: str, cache: dict) -> dict:
     render_minimalist_line_chart(
         out_png=png3, title=t3, y_title="4-Year CAGR (%)",
         series=[LineSeries(name="4-Year CAGR", dates=cagr_dates, values=cagr4, color="#F7931A", end_label_fmt=lambda v: f"{v:.1f}%", linewidth=2.6)],
-        source_line=f"Source: Yahoo Finance (BTC-USD). Latest {latest_d}: {cagr4[-1]:.1f}%",
+        source_line="",
         y_tick_formatter=lambda v, _: f"{v:.0f}%", y_min=None, hline=0.0,
+        trim_footer=True,
     )
     write_interactive_json(
         repo=repo, book="bot3", gid=222613956, n=3, chart_id=1609380048,

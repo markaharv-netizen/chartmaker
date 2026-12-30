@@ -108,6 +108,7 @@ def render_minimalist_line_chart(
     right_pad_frac: float = 0.15,
     figsize: tuple[float, float] = (12.8, 7.2),
     dpi: int = 150,
+    trim_footer: bool = False,
 ) -> None:
     """Render a minimalist 16:9 PNG chart strictly adhering to Mark's X-ready style."""
     if x_title.strip().lower() in FORBIDDEN_X_TITLES:
@@ -248,10 +249,21 @@ def render_minimalist_line_chart(
             )
 
     # Source line (bottom-left, understated gray, >= 15pt per Mark's font-size floor)
-    fig.text(0.06, 0.03, source_line, fontsize=15, color="#6B7280", ha="left", va="bottom")
+    if not trim_footer:
+        fig.text(0.06, 0.03, source_line, fontsize=15, color="#6B7280", ha="left", va="bottom")
 
     fig.subplots_adjust(left=0.11, right=0.96, top=0.88, bottom=0.15)
     fig.savefig(out_png, dpi=dpi, facecolor=bg_color)
+    if trim_footer:
+        # Crop only the bottom so the rest of the chart remains unchanged.
+        import math
+        fig.canvas.draw()
+        bottom_px = fig.get_tightbbox(fig.canvas.get_renderer()).y0 * fig.dpi
+        scale = dpi / fig.dpi
+        with Image.open(out_png) as saved:
+            im = saved.copy()
+        bottom = min(im.height, math.ceil(im.height - bottom_px * scale + 14 * dpi / 72.0))
+        im.crop((0, 0, im.width, bottom)).save(out_png, dpi=(dpi, dpi))
     plt.close(fig)
 
 
