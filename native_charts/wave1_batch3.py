@@ -287,7 +287,7 @@ def _render_btc_returns_by_year(
         for c, value in enumerate(row):
             color = "#000000"
             if c == 3:
-                color = "#C0392B" if value.startswith("-") else "#6AA84F"
+                color = "#000000" if value == "0%" else ("#C0392B" if value.startswith("-") else "#6AA84F")
             text((edges[c] + edges[c + 1]) / 2, y + row_h / 2, value, 21, color,
                  c in (0, 3))
 

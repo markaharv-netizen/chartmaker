@@ -328,4 +328,6 @@ NATIVE_CHARTS = {
     ("bot3", 9000000028),    # Foreign Holdings of U.S. Treasuries ($B)
     # S&P 500 forward P/E (2026-12-30, Mark) - sheetless bot3, History of Market forward P/E
     ("bot3", 9000000029),    # S&P 500 Forward P/E
+    # S&P 500 returns by year (2026-12-30, Mark) - sheetless bot3
+    ("bot3", 9000000030),    # S&P 500 Returns By Year
 }
