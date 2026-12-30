@@ -229,6 +229,83 @@ def _render_centered_table_png(
     plt.close(fig)
 
 
+def _render_btc_returns_by_year(
+    out_png: str,
+    title: str,
+    col_labels: Sequence[str],
+    cell_rows: Sequence[Sequence[str]],
+) -> None:
+    """Render the Bitcoin yearly returns table with its title inside the outer border."""
+    from matplotlib import font_manager
+    from matplotlib.patches import Rectangle
+
+    try:
+        font_manager.findfont("Liberation Sans", fallback_to_default=False)
+        family = "Liberation Sans"
+    except ValueError:
+        family = "DejaVu Sans"
+
+    os.makedirs(os.path.dirname(os.path.abspath(out_png)), exist_ok=True)
+    margin = 16.0
+    width = 700.0 if family == "Liberation Sans" else 800.0
+    title_h, head_h, row_h = 58.0, 42.0, 38.0
+    height = title_h + head_h + row_h * len(cell_rows)
+    fig_w, fig_h = width + 2 * margin, height + 2 * margin
+    navy = "#1A365D"
+    grid = "#D9D9D9"
+
+    fig = plt.figure(figsize=(fig_w / 72.0, fig_h / 72.0), dpi=150, facecolor="#FFFFFF")
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, fig_w)
+    ax.set_ylim(fig_h, 0)
+    ax.axis("off")
+
+    def rect(x, y, w, h, color):
+        ax.add_patch(Rectangle((x, y), w, h, facecolor=color, edgecolor="none", zorder=1))
+
+    def text(x, y, value, size, color, bold=False):
+        ax.text(x, y, value, fontsize=size, color=color, fontfamily=family,
+                fontweight="bold" if bold else "normal", ha="center", va="center", zorder=4)
+
+    left = top = margin
+    right, bottom = margin + width, margin + height
+    ratios = [0.235, 0.270, 0.270, 0.225] if family == "Liberation Sans" else [0.23, 0.26, 0.26, 0.25]
+    edges = [left]
+    for ratio in ratios:
+        edges.append(edges[-1] + width * ratio)
+
+    text(left + width / 2, top + title_h / 2, title, 31, navy, True)
+    header_top = top + title_h
+    body_top = header_top + head_h
+    rect(left, header_top, width, head_h, navy)
+    for c, label in enumerate(col_labels):
+        text((edges[c] + edges[c + 1]) / 2, header_top + head_h / 2, label, 21, "#FFFFFF", True)
+
+    for r, row in enumerate(cell_rows):
+        y = body_top + r * row_h
+        rect(left, y, width, row_h, "#FFFFFF" if r % 2 == 0 else "#EFEFEF")
+        for c, value in enumerate(row):
+            color = "#000000"
+            if c == 3:
+                color = "#C0392B" if value.startswith("-") else "#6AA84F"
+            text((edges[c] + edges[c + 1]) / 2, y + row_h / 2, value, 21, color,
+                 c in (0, 3))
+
+    ax.plot([left, right], [header_top, header_top], color=grid, linewidth=0.9, zorder=3)
+    for r in range(1, len(cell_rows)):
+        y = body_top + r * row_h
+        ax.plot([left, right], [y, y], color=grid, linewidth=0.8, zorder=3)
+    for x in edges[1:-1]:
+        ax.plot([x, x], [header_top, body_top], color="#8A98AA", linewidth=0.9, zorder=3)
+        ax.plot([x, x], [body_top, bottom], color=grid, linewidth=0.8, zorder=3)
+    ax.plot([left, right], [body_top, body_top], color="#F4A340", linewidth=1.4, zorder=3)
+    ax.add_patch(Rectangle((left, top), width, height, fill=False, edgecolor="#CFCFCF",
+                           linewidth=1.1, zorder=5, clip_on=False))
+
+    fig.savefig(out_png, dpi=150, facecolor="#FFFFFF")
+    plt.close(fig)
+
+
 # ---------------------------------------------------------------------------
 # 1. bot3/819961031 — BTC Returns by Year (table PNG)
 # ---------------------------------------------------------------------------
@@ -262,7 +339,8 @@ def run_bot3_819961031(repo: str, cache: dict) -> dict:
         csv_rows.append((yr, round(s, 2), round(e, 2), round(pct, 2)))
         fmt_p = lambda p: f"${p:,.1f}" if p < 1 else f"${p:,.0f}"
         sign = "+" if pct >= 0 else ""
-        cell_rows.append([str(yr), fmt_p(s), fmt_p(e), f"{sign}{pct:,.0f}%"])
+        year_label = f"{yr} YTD" if yr == 2026 else str(yr)
+        cell_rows.append([year_label, fmt_p(s), fmt_p(e), f"{sign}{pct:,.0f}%"])
 
     write_csv(
         os.path.join(repo, "data", "charts", "bot3", "819961031.csv"),
@@ -272,17 +350,11 @@ def run_bot3_819961031(repo: str, cache: dict) -> dict:
 
     full_png = os.path.join(repo, "static", "sheets", "full", "bot3", "819961031.png")
     thumb_jpg = os.path.join(repo, "static", "sheets", "thumbs", "bot3", "819961031.jpg")
-    _render_centered_table_png(
+    _render_btc_returns_by_year(
         out_png=full_png,
         title="Bitcoin Returns By Year",
         col_labels=["Year", "Year Start", "Year End", "% Change"],
         cell_rows=cell_rows,
-        source_line=f"Source: Yahoo Finance (BTC-USD). 2026 YTD through {latest_d}. @thepowerfulHRV",
-        col_widths=[0.18, 0.28, 0.28, 0.26],
-        header_bg="#0B3B66",
-        color_pct_col=3,
-        figsize=(10.5, 11.2),
-        fontsize=15,
     )
     build_thumbnail(full_png, thumb_jpg)
     ytd_2026 = (latest_c / 87509.0 - 1.0) * 100.0
