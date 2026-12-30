@@ -180,6 +180,7 @@ def _render_bar_chart(
     horizontal: bool = False,
     rotate_x: int = 0,
     figsize: Tuple[float, float] = (12.0, 6.8),
+    label_step: int = 1,
 ) -> None:
     os.makedirs(os.path.dirname(out_png), exist_ok=True)
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 15})
@@ -223,7 +224,9 @@ def _render_bar_chart(
         ax.set_ylim(vmin - (0.14 * span if vmin < 0 else 0.0), vmax + 0.16 * span)
         if vmin < 0:
             ax.axhline(0, color="#6B7280", linewidth=1.0)
-        for bar, v in zip(bars, values):
+        for idx, (bar, v) in enumerate(zip(bars, values)):
+            if label_step > 1 and ((idx % label_step != 0 and idx != len(values) - 1) or idx == len(values) - 2):
+                continue
             offset = 0.02 * span if v >= 0 else -0.02 * span
             va = "bottom" if v >= 0 else "top"
             ax.text(
@@ -264,7 +267,7 @@ def _render_purple_table(
     os.makedirs(os.path.dirname(out_png), exist_ok=True)
     n_cols = len(headers)
     n_rows = len(rows)
-    fig_w = max(10.5, 1.15 * n_cols + 1.8)
+    fig_w = max(10.5, 1.15 * n_cols + 1.8, len(title) * 0.175 + 1.2)
     fig_h = max(5.6, 0.48 * (n_rows + 1) + 1.8)
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 15})
     fig = plt.figure(figsize=(fig_w, fig_h), dpi=150, facecolor="white")
@@ -759,7 +762,10 @@ def build_share_count_change(repo: str) -> dict:
     step = max(1, len(quarters) // 6)
     tick_idx = list(range(0, len(quarters), step))
     if tick_idx[-1] != len(quarters) - 1:
-        tick_idx.append(len(quarters) - 1)
+        if (len(quarters) - 1) - tick_idx[-1] < max(2, step // 2):
+            tick_idx[-1] = len(quarters) - 1
+        else:
+            tick_idx.append(len(quarters) - 1)
     ax.set_xticks(tick_idx)
     ax.set_xticklabels([quarters[i] for i in tick_idx], fontsize=14, color="#374151")
     ax.set_xlim(0, len(quarters) + 3.2)
@@ -894,7 +900,7 @@ def build_hyperscaler_net_cash(repo: str) -> dict:
         values=vals,
         y_title="Net Cash ($B)",
         source_line=src,
-        val_fmt=lambda v: "$" + f"{v:+.1f}B" if v < 0 else "$" + f"{v:.1f}B",
+        val_fmt=lambda v: ("-$" + f"{abs(v):.1f}B") if v < 0 else ("$" + f"{v:.1f}B"),
         color="#16A34A",
         neg_color="#DC2626",
     )
@@ -999,8 +1005,8 @@ def build_waymo_vs_tesla_texas(repo: str) -> dict:
         title="Waymo vs Tesla in Texas",
         y_title="Registered vehicles",
         series=[
-            LineSeries("Waymo (Texas)", dates, waymo, color="#2563EB", end_label_fmt=lambda v: f"{v:,.0f}"),
-            LineSeries("Tesla (Texas)", dates, tesla, color="#DC2626", end_label_fmt=lambda v: f"{v:,.0f}"),
+            LineSeries("Waymo (Texas)", dates, waymo, color="#2563EB", end_label_fmt=lambda v: f"Waymo {v:,.0f}"),
+            LineSeries("Tesla (Texas)", dates, tesla, color="#DC2626", end_label_fmt=lambda v: f"Tesla {v:,.0f}"),
         ],
         source_line=src,
         y_tick_formatter=lambda v, _: f"{v:,.0f}",
@@ -1043,7 +1049,8 @@ def build_mstr_dividend_obligations(repo: str) -> dict:
         val_fmt=lambda v: "$" + f"{v:,.0f}",
         color="#F7931A",
         rotate_x=45,
-        figsize=(13.5, 6.8),
+        figsize=(14.5, 6.8),
+        label_step=2,
     )
     build_thumbnail(_png_p(repo, gid), _thumb_p(repo, gid))
     _update_existing_json(repo, gid, dates, [vals], src)

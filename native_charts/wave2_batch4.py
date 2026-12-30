@@ -333,7 +333,7 @@ def run_bot3_375370705(repo: str, cache: dict) -> dict:
     fig.text(0.06, 0.025,
              f"Source: Spot Bitcoin ETF issuer holdings pages and SEC filings; quarterly snapshots plus {_short_day(dates[-1])}",
              fontsize=15, color="#6B7280", ha="left", va="bottom")
-    fig.subplots_adjust(left=0.10, right=0.97, top=0.88, bottom=0.15)
+    fig.subplots_adjust(left=0.145, right=0.97, top=0.88, bottom=0.15)
     fig.savefig(_full_png(repo, gid), dpi=150, facecolor="#FFFFFF")
     plt.close(fig)
     _thumb(repo, gid)
@@ -530,7 +530,7 @@ def run_bot3_1802341250(repo: str, cache: dict) -> dict:
     fig.text(0.06, 0.025,
              f"Source: U.S. BEA / Census Bureau, FT-900 Table 1 annual balance (goods and services), {years[0]}–{years[-1]}",
              fontsize=15, color="#6B7280", ha="left", va="bottom")
-    fig.subplots_adjust(left=0.10, right=0.97, top=0.88, bottom=0.15)
+    fig.subplots_adjust(left=0.145, right=0.97, top=0.88, bottom=0.15)
     fig.savefig(_full_png(repo, gid), dpi=150, facecolor="#FFFFFF")
     plt.close(fig)
     _thumb(repo, gid)

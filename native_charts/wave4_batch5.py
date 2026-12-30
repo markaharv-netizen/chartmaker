@@ -698,7 +698,7 @@ def build_btc_vs_altcoins_in_btc(repo: str) -> dict:
     ax.set_ylabel("Index (16 Mar 2020 = 100, log)", fontsize=16, color="#374151", labelpad=10)
     ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: f"{v:,.0f}" if v >= 1 else f"{v:.1f}"))
     span = (dts[-1] - dts[0]).days
-    ax.set_xlim(dts[0], dts[-1] + dt.timedelta(days=int(span * 0.24)))
+    ax.set_xlim(dts[0], dts[-1] + dt.timedelta(days=int(span * 0.36)))
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
     ax.annotate(f"BTC (USD): {btc_idx[-1]:,.0f}", xy=(dts[-1], btc_idx[-1]), xytext=(8, 0),
                 textcoords="offset points", va="center", ha="left", fontsize=15, fontweight="bold", color="#F7931A")
@@ -741,7 +741,7 @@ def build_us_robotaxi_fleets_by_state(repo: str) -> dict:
         src,
         stacked=True,
         y_formatter=lambda v, _: f"{v:,.0f}",
-        y_max=5000.0,
+        y_max=5900.0,
         bar_label_fmt=lambda v: f"{v:,.0f}",
         legend=True,
     )
@@ -1139,7 +1139,7 @@ def build_ibit_30d_avg_dollar_volume(repo: str) -> dict:
     render_minimalist_line_chart(
         _png_p(repo, gid),
         title,
-        "30-day avg $ volume ($M)",
+        "30-day avg daily volume",
         [LineSeries("IBIT 30d avg", cats, vals, color="#4285F4", end_label_fmt=lambda v: f"${v / 1000:.2f}B")],
         src,
         y_tick_formatter=lambda v, _: f"${v / 1000:.1f}B" if v >= 1000 else f"${v:.0f}M",
@@ -1574,7 +1574,7 @@ def build_vix_vs_sp500(repo: str) -> dict:
     ax2.set_ylim(0, max(vix_vals) * 1.15)
 
     span = (dts[-1] - dts[0]).days
-    ax1.set_xlim(dts[0], dts[-1] + dt.timedelta(days=int(span * 0.14)))
+    ax1.set_xlim(dts[0], dts[-1] + dt.timedelta(days=int(span * 0.24)))
     ax1.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
     ax1.annotate(f"S&P: {sp_vals[-1]:,.0f}", xy=(dts[-1], sp_vals[-1]), xytext=(8, 0),
                  textcoords="offset points", va="center", ha="left", fontsize=15, fontweight="bold", color="#4285F4")

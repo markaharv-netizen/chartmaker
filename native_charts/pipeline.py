@@ -253,6 +253,25 @@ def render_minimalist_line_chart(
         fig.text(0.06, 0.03, source_line, fontsize=15, color="#6B7280", ha="left", va="bottom")
 
     fig.subplots_adjust(left=0.11, right=0.96, top=0.88, bottom=0.15)
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    fig_w_px = fig.get_window_extent(renderer).width
+    try:
+        y_bb = ax.yaxis.get_tightbbox(renderer)
+        if y_bb is not None and y_bb.x0 < 8:
+            extra_l = (12 - y_bb.x0) / fig_w_px
+            fig.subplots_adjust(left=min(0.18, fig.subplotpars.left + extra_l))
+            fig.canvas.draw()
+            renderer = fig.canvas.get_renderer()
+    except Exception:
+        pass
+    try:
+        max_x1 = max((t.get_window_extent(renderer).x1 for t in ax.texts if t.get_text()), default=0.0)
+        if max_x1 > fig_w_px - 8:
+            extra_r = (max_x1 - (fig_w_px - 14)) / fig_w_px
+            fig.subplots_adjust(right=max(0.76, fig.subplotpars.right - extra_r))
+    except Exception:
+        pass
     fig.savefig(out_png, dpi=dpi, facecolor=bg_color)
     if trim_footer:
         # Crop only the bottom so the rest of the chart remains unchanged.

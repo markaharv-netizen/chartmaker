@@ -1166,7 +1166,7 @@ def run_spacex_segment_profits(repo: str) -> dict:
         series=[(specs[i][0], svals[i], specs[i][1]) for i in range(3)],
         y_title="USD bn (negative = loss)",
         source_line=src,
-        y_fmt=lambda v, _: _usd(v, "+.0f", "B"),
+        y_fmt=lambda v, _: ("-$" + f"{abs(v):.0f}B") if v < 0 else (("+$" + f"{v:.0f}B") if v > 0 else "$0B"),
     )
     build_thumbnail(_png_p(repo, gid), _thumb_p(repo, gid))
     _update_existing_json(repo, gid, cats, svals, src, title=title, x_title="")
@@ -1188,9 +1188,9 @@ def run_spacex_fcf(repo: str) -> dict:
         series=[("Free cash flow (USD bn)", vals, "#1F3A93")],
         y_title="USD bn (negative = cash burn)",
         source_line=src,
-        y_fmt=lambda v, _: _usd(v, "+.0f", "B"),
+        y_fmt=lambda v, _: ("-$" + f"{abs(v):.0f}B") if v < 0 else (("+$" + f"{v:.0f}B") if v > 0 else "$0B"),
         show_bar_labels=True,
-        bar_label_fmt=lambda v: _usd(v, "+.1f", "B"),
+        bar_label_fmt=lambda v: ("-$" + f"{abs(v):.1f}B") if v < 0 else (("+$" + f"{v:.1f}B") if v > 0 else "$0.0B"),
     )
     build_thumbnail(_png_p(repo, gid), _thumb_p(repo, gid))
     _update_existing_json(repo, gid, cats, [vals], src, title=title, x_title="")

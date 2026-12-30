@@ -657,7 +657,7 @@ def render_stacked_price(
     fig.legend(h1 + h2, l1 + l2, loc="lower center", bbox_to_anchor=(0.5, 0.06), ncol=5, frameon=False,
                fontsize=15)
     fig.text(0.06, 0.012, source_line, fontsize=15, color="#6B7280", ha="left", va="bottom")
-    fig.subplots_adjust(left=0.09, right=0.92, top=0.89, bottom=0.30)
+    fig.subplots_adjust(left=0.125, right=0.88, top=0.89, bottom=0.30)
     fig.savefig(out_png, dpi=150, facecolor="#FFFFFF")
     plt.close(fig)
 

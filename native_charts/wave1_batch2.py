@@ -414,7 +414,7 @@ def run_bot3_1210324154(repo: str, cache: dict) -> dict:
     render_minimalist_line_chart(
         out_png=full_png,
         title=title,
-        y_title="30-day avg daily volume ($M)",
+        y_title="30-day avg daily volume",
         series=[LineSeries("30-day avg volume ($M)", dates, avgs, color="#2563EB", end_label_fmt=lambda v: f"${v/1000:.2f}B" if v >= 1000 else f"${v:,.0f}M")],
         source_line=f"Source: Yahoo Finance (IBIT), through {dates[-1]}",
         y_tick_formatter=lambda v, _: f"${v/1000:.1f}B" if v >= 1000 else f"${v:.0f}M",

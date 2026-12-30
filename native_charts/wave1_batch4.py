@@ -1139,10 +1139,10 @@ def run_bot3_564771202(repo: str, _cache: dict) -> dict:
         ["Company", "Ticker", "BTC", "BTC NAV", "Market Cap", "Enterprise Value", "EV mNAV"],
         rows,
         source_line="Source: Company filings & BitcoinTreasuries · @thepowerfulHRV",
-        col_widths=[0.28, 0.10, 0.11, 0.13, 0.13, 0.14, 0.11],
+        col_widths=[0.25, 0.09, 0.10, 0.12, 0.13, 0.19, 0.12],
         col_align=["left", "left", "right", "right", "right", "right", "right"],
         highlight_rows=hi,
-        fig_width=14.0, row_height=0.38, font_size=13, header_font_size=15,
+        fig_width=15.5, row_height=0.38, font_size=13, header_font_size=15,
     )
     build_thumbnail(p1, os.path.join(repo, "static", "sheets", "thumbs", "bot3", f"{gid}.jpg"))
     return {"key": f"bot3/{gid}", "tab": tab, "mode": "canonical-csv", "latest": "2026-12-18", "rows": len(rows)}
@@ -1500,10 +1500,10 @@ def run_bot3_1358850029(repo: str, _cache: dict) -> dict:
         p1, "SATA Weekly ATM Estimates",
         headers, rows,
         source_line="Source: bitcointreasuries.net/digital-credit/SATA · @thepowerfulHRV",
-        col_widths=[0.30, 0.11, 0.11, 0.11, 0.11, 0.11, 0.15],
+        col_widths=[0.24, 0.125, 0.125, 0.125, 0.125, 0.125, 0.135],
         col_align=["left"] + ["right"] * 6,
         highlight_rows={len(rows) - 1: "#FFF7ED"},
-        fig_width=13.5, row_height=0.52, font_size=15, header_font_size=15,
+        fig_width=15.8, row_height=0.52, font_size=15, header_font_size=15,
     )
     build_thumbnail(p1, os.path.join(repo, "static", "sheets", "thumbs", "bot3", f"{gid}.jpg"))
     return {"key": f"bot3/{gid}", "tab": tab, "mode": "canonical-csv", "latest": "2026-12-18", "rows": len(rows)}
@@ -1525,7 +1525,7 @@ def run_bot3_771002940(repo: str, _cache: dict) -> dict:
         p1, "SATA BTC Purchase Estimates",
         headers, rows,
         source_line="Source: STRC.Live, Mark Harvey (SATA ATM), BitcoinTreasuries.net, Bitcoin for Corporations",
-        col_widths=[0.28, 0.11, 0.11, 0.11, 0.11, 0.11, 0.17],
+        col_widths=[0.24, 0.12, 0.12, 0.12, 0.12, 0.12, 0.16],
         col_align=["left"] + ["right"] * 6,
         highlight_rows={len(rows) - 1: "#FFF7ED"},
         fig_width=13.5, row_height=0.54, font_size=15, header_font_size=15,
