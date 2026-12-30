@@ -381,6 +381,14 @@ def render_chart(
 
     fig.text(0.06, 0.03, source_line, fontsize=15, color="#6B7280", ha="left", va="bottom")
     fig.subplots_adjust(left=0.10, right=0.80 if axes_r is not None else 0.96, top=0.88, bottom=0.15)
+    if axes_r is not None:
+        fig.canvas.draw()
+        renderer = fig.canvas.get_renderer()
+        y_bb = ax.yaxis.get_tightbbox(renderer)
+        padding = 12
+        if y_bb is not None and y_bb.x0 < 0:
+            left = fig.subplotpars.left + (padding - y_bb.x0) / fig.bbox.width
+            fig.subplots_adjust(left=left)
     fig.savefig(out_png, dpi=150, facecolor="#FFFFFF")
     plt.close(fig)
 
