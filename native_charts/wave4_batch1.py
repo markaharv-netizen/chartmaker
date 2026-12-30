@@ -9,7 +9,7 @@ bot3 (My Bot's Sheets):
   5.  30369989    US Interest Payments             Live FRED A091RC1Q027SBEA (IPv4)
   6.  586475330   Spending on Interest             Live FRED A091RC1Q027SBEA / FGEXPND * 100 (IPv4)
   7.  1137793313  USD Purchasing Power             Live FRED CPIAUCNS since 1913 (IPv4)
-  8.  1936154568  US Income vs Outlays             Live FRED FYFR + canonical OMB outlays CSV
+  8.  1936154568  US Income vs Outlays             Live OMB Historical Tables
   9.  2096217393  BTC Missing Best Days            Live Yahoo Finance BTC-USD (trailing 10y daily)
   10. 1231662205  BTC Quarterly Declines           Live Yahoo Finance BTC-USD (Sat weekly closes since 2014)
   11. 1921102868  Share Count Change               Live SEC EDGAR XBRL + canonical CSV seed
@@ -512,50 +512,11 @@ def build_usd_purchasing_power(repo: str) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# 8. bot3/1936154568 — US Income vs Outlays (FRED FYFR + canonical OMB CSV)
+# 8. bot3/1936154568 — US Income vs Outlays (OMB Historical Tables)
 # ---------------------------------------------------------------------------
 def build_us_income_vs_outlays(repo: str) -> dict:
-    gid = 1936154568
-    csv_path = _csv_p(repo, str(gid))
-    _, rows = _read_csv_rows(csv_path)
-    try:
-        fyfr = fetch_fred_csv("FYFR")
-        base_1971 = fyfr.get("1971-06-30")
-        existing_dates = {r[0] for r in rows}
-        if base_1971 and base_1971 > 0:
-            for d in sorted(fyfr.keys()):
-                if d > "2025-09-30" and d not in existing_dates:
-                    mult = round((fyfr[d] / base_1971) - 1.0, 4)
-                    rows.append([d, str(mult), "", "", "", ""])
-            write_csv(csv_path, ["date", "federal_tax_receipts", "defense", "social_security", "medicare", "health_programs"], rows)
-    except Exception:
-        pass
-
-    dates = [r[0] for r in rows]
-    col_names = ["Federal Tax Receipts", "Defense", "Social Security", "Medicare", "Health Programs"]
-    col_colors = ["#111827", "#DC2626", "#D97706", "#16A34A", "#2563EB"]
-    all_series_vals: List[List[Optional[float]]] = []
-    line_objs: List[LineSeries] = []
-    for idx, (nm, clr) in enumerate(zip(col_names, col_colors), start=1):
-        vals = [float(r[idx]) if idx < len(r) and r[idx] != "" else None for r in rows]
-        all_series_vals.append(vals)
-        sub_d = [d for d, v in zip(dates, vals) if v is not None]
-        sub_v = [v * 100.0 for v in vals if v is not None]
-        line_objs.append(LineSeries(nm, sub_d, sub_v, color=clr, end_label_fmt=lambda v: f"{v:,.0f}%"))
-
-    src = f"Source: OMB Historical Tables & FRED (FYFR) · Through {dates[-1][:4]}"
-    render_minimalist_line_chart(
-        out_png=_png_p(repo, gid),
-        title="Federal tax receipts vs. spending growth since 1971",
-        y_title="% growth since 1971",
-        series=line_objs,
-        source_line=src,
-        y_tick_formatter=lambda v, _: f"{v:,.0f}%",
-        y_min=0.0,
-    )
-    build_thumbnail(_png_p(repo, gid), _thumb_p(repo, gid))
-    _update_existing_json(repo, gid, dates, all_series_vals, src, drop_extra_series=True)
-    return {"key": f"{BOOK}/{gid}", "tab": "US Income vs Outlays", "latest": dates[-1], "rows": len(dates)}
+    from native_charts.federal_budget_growth import build
+    return build(repo)
 
 
 # ---------------------------------------------------------------------------

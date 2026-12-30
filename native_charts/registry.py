@@ -205,7 +205,7 @@ NATIVE_CHARTS = {
     ("bot3", 30369989),      # US Interest Payments (FRED A091RC1Q027SBEA)
     ("bot3", 586475330),     # Spending on Interest (FRED A091RC1Q027SBEA / FGEXPND)
     ("bot3", 1137793313),    # USD Purchasing Power (FRED CPIAUCNS)
-    ("bot3", 1936154568),    # US Income vs Outlays (FRED FYFR + canonical OMB outlays)
+    ("bot3", 1936154568),    # US Income vs Outlays (OMB Historical Tables)
     ("bot3", 2096217393),    # BTC Missing Best Days (Yahoo BTC-USD 10y daily)
     ("bot3", 1231662205),    # BTC Quarterly Declines (Yahoo BTC-USD Sat weekly closes)
     ("bot3", 1921102868),    # Share Count Change (SEC 10-Q/10-K canonical CSV)
