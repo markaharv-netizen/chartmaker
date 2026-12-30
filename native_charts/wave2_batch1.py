@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wave 2 Batch 1 native Python chart generators: 13 bot1 weekly charts (Bot experiments).
+"""Wave 2 Batch 1 native Python chart generators: 12 bot1 weekly charts (Bot experiments).
 
 Live sources only (no Google Sheets):
 - FRED (IPv4 curl via pipeline.fetch_fred_csv): CBBTCUSD, CBETHUSD
@@ -742,25 +742,6 @@ def run_bot1_1003143037(repo: str, cache: dict) -> dict:
             "val": f"S&P {a[-1]:+.1f}% / NDX {b[-1]:+.1f}%", "rows": len(dates)}
 
 
-def run_bot1_1925440514(repo: str, cache: dict) -> dict:
-    """278 Defense stocks vs S&P (Yahoo adjusted ITA, SPY; month-end, latest week running)."""
-    gid = 1925440514
-    _, ita = _yahoo(cache, "ITA"); _, spy = _yahoo(cache, "SPY")
-    dates = _month_end_dates("2007-01-31", _last_friday())
-    bi, bs = _asof(ita, dates[0], 0), _asof(spy, dates[0], 0)
-    vals = [(_asof(ita, d) / bi) / (_asof(spy, d) / bs) * 100 for d in dates]
-    csvp, png = _paths(repo, gid)
-    write_csv(csvp, ["date", "ita_div_spy_index"], [[d, f"{v:.2f}"] for d, v in zip(dates, vals)])
-    title = "Defense stocks vs the market: ITA ÷ SPY, total return (month-end)"
-    render_chart(png, title, "Relative performance (Jan 2007 = 100)",
-                 [_S("ITA ÷ SPY", dates, vals, "#8A8D1B", lambda v: f"{v:.0f}")],
-                 f"Source: Yahoo Finance (adjusted ITA, SPY), through {dates[-1]}",
-                 left_fmt=lambda v: f"{v:.0f}", left_lim=(0.0, None))
-    _finish(repo, gid, png)
-    _update_json(repo, gid, dates, [_r(vals, 2)], "Yahoo Finance adjusted ITA, SPY · native Python pipeline")
-    return {"key": f"bot1/{gid}", "tab": "278 Defense stocks vs S&P", "latest": dates[-1], "val": round(vals[-1], 2), "rows": len(dates)}
-
-
 RUNNERS = [
     run_bot1_1169775304,
     run_bot1_1810821762,
@@ -774,7 +755,6 @@ RUNNERS = [
     run_bot1_2125842791,
     run_bot1_1286532189,
     run_bot1_1003143037,
-    run_bot1_1925440514,
 ]
 
 
