@@ -1148,6 +1148,145 @@ def run_bot3_564771202(repo: str, _cache: dict) -> dict:
     return {"key": f"bot3/{gid}", "tab": tab, "mode": "canonical-csv", "latest": "2026-12-18", "rows": len(rows)}
 
 
+def _short_date(iso: str) -> str:
+    """'2020-09-30' -> '9/30/20' (reference-chart style)."""
+    d = dt.date.fromisoformat(iso)
+    return f"{d.month}/{d.day}/{d.year % 100:02d}"
+
+
+def _boxes_overlap(a, b, pad: float = 2.0) -> bool:
+    return not (a.x1 + pad < b.x0 or b.x1 + pad < a.x0 or a.y1 + pad < b.y0 or b.y1 + pad < a.y0)
+
+
+def render_mstr_mcap_vs_btc(png: str, dates, mcap, btc_res, ratio, source_line: str = "") -> list:
+    """MSTR Market Cap vs. BTC Reserve Value, reference style.
+
+    Grouped bars (red = MSTR market cap, orange = value of BTC) on the left $B axis,
+    black ratio line with round markers on the right axis, an "x.xxX" label on every
+    line point, a date label for every period, legend centered at the top.
+    Returns the placed label texts (for tests).
+    """
+    from matplotlib.transforms import Bbox
+
+    n = len(dates)
+    x = np.arange(n)
+    fig_w = max(16.0, 0.62 * n + 2.6)
+    fig, ax = plt.subplots(figsize=(fig_w, 8.6), dpi=130)
+    fig.patch.set_facecolor("white")
+    ax.set_facecolor("white")
+    w = 0.40
+    b1 = ax.bar(x - w / 2, [v / 1e9 for v in mcap], width=w, color="#FF0000", label="MSTR Market Cap", zorder=2)
+    b2 = ax.bar(x + w / 2, [v / 1e9 for v in btc_res], width=w, color="#FFA500", label="Value of BTC", zorder=2)
+    ax2 = ax.twinx()
+    (line,) = ax2.plot(
+        x, ratio, color="#000000", linewidth=2.2, marker="o", markersize=9,
+        markerfacecolor="#000000", markeredgecolor="#000000",
+        label="MSTR Market Cap/Value of BTC", zorder=5,
+    )
+
+    # Left axis: $B, headroom above the tallest bar.
+    top_bar = max([v / 1e9 for v in mcap] + [v / 1e9 for v in btc_res] + [0.0])
+    ax.set_ylim(0, top_bar * 1.12 if top_bar > 0 else 1.0)
+    ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: _usd(v, ",.0f", "B")))
+    # Right axis: 0.00X, room above the highest point and below the lowest for labels.
+    r_vals = [r for r in ratio if r is not None and np.isfinite(r)]
+    r_hi = max(r_vals + [0.0])
+    r_lo = min(r_vals + [0.0])
+    span = max(r_hi - r_lo, 0.5)
+    ax2.set_ylim(min(0.0, r_lo - 0.12 * span), r_hi + 0.16 * span)
+    ax2.yaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: f"{v:.2f}X"))
+
+    ax.set_xlim(-0.6, n - 0.4)
+    ax.set_xticks(x)
+    ax.set_xticklabels([_short_date(d) for d in dates], fontsize=15, rotation=45, ha="right",
+                       rotation_mode="anchor", color="#222222")
+    ax.tick_params(axis="y", labelsize=16, colors="#222222")
+    ax2.tick_params(axis="y", labelsize=16, colors="#222222")
+    ax.tick_params(axis="x", length=0)
+    for a in (ax, ax2):
+        a.spines["top"].set_visible(False)
+    ax.spines["left"].set_color("#BBBBBB")
+    ax.spines["bottom"].set_color("#BBBBBB")
+    ax2.spines["right"].set_color("#BBBBBB")
+    ax.yaxis.grid(True, linestyle="-", linewidth=0.8, color="#E3E3E3")
+    ax.set_axisbelow(True)
+
+    handles = [b1, b2, line]
+    fig.legend(handles, [h.get_label() for h in handles], frameon=False, fontsize=17,
+               loc="upper center", bbox_to_anchor=(0.5, 0.995), ncol=3, handlelength=1.6,
+               columnspacing=2.2)
+    ax2.tick_params(axis="x", labelbottom=False)
+    fig.tight_layout(rect=[0.0, 0.045 if source_line else 0.0, 1.0, 0.925])
+    if source_line:
+        fig.text(0.01, 0.012, source_line, fontsize=15, color="#666666", ha="left", va="bottom")
+
+    # Data labels on every line point, placed to avoid other labels, markers and bar tops.
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    axes_box = ax.get_window_extent(renderer)
+    obstacles = []
+    for i in range(n):
+        px, py = ax2.transData.transform((x[i], ratio[i]))
+        obstacles.append(Bbox.from_extents(px - 7, py - 7, px + 7, py + 7))
+    for bars in (b1, b2):
+        for rect in bars:
+            bb = rect.get_window_extent(renderer)
+            obstacles.append(Bbox.from_extents(bb.x0, bb.y1 - 3, bb.x1, bb.y1 + 3))
+    # Line segments between markers, so labels never sit on the line itself.
+    pts = [ax2.transData.transform((x[i], ratio[i])) for i in range(n)]
+    for i in range(n - 1):
+        (x0, y0), (x1, y1) = pts[i], pts[i + 1]
+        steps = max(2, int(max(abs(x1 - x0), abs(y1 - y0)) / 3))
+        for k in range(steps + 1):
+            f = k / steps
+            sx, sy = x0 + f * (x1 - x0), y0 + f * (y1 - y0)
+            obstacles.append(Bbox.from_extents(sx - 2, sy - 2, sx + 2, sy + 2))
+
+    cands = []
+    for dist in (12, 24, 38, 54, 72):
+        cands.append((0, dist, "center", "bottom"))
+        cands.append((0, -dist, "center", "top"))
+    for dist in (14, 28, 44):
+        for dx, ha in ((10, "left"), (-10, "right")):
+            cands.append((dx, dist, ha, "bottom"))
+            cands.append((dx, -dist, ha, "top"))
+
+    placed = []
+    texts = []
+    for i in range(n):
+        r = ratio[i]
+        if r is None or not np.isfinite(r):
+            continue
+        label = f"{r:.2f}X"
+        chosen = None
+        for dx, dy, ha, va in cands:
+            t = ax2.annotate(
+                label, (x[i], r), textcoords="offset points", xytext=(dx, dy),
+                ha=ha, va=va, fontsize=15, fontweight="bold", color="#000000", zorder=6,
+                bbox=dict(boxstyle="round,pad=0.12", facecolor="white", edgecolor="none", alpha=0.78),
+            )
+            bb = t.get_window_extent(renderer)
+            # Stay inside the axes, and left of the right spine so a label never
+            # runs into the right-axis tick labels or off the figure.
+            inside = (bb.x0 >= axes_box.x0 - 4 and bb.x1 <= axes_box.x1 - 2
+                      and bb.y0 >= axes_box.y0 and bb.y1 <= axes_box.y1 + 2)
+            hit = any(_boxes_overlap(bb, p) for p in placed) or any(_boxes_overlap(bb, o, pad=0.5) for o in obstacles)
+            if inside and not hit:
+                chosen = (t, bb)
+                break
+            t.remove()
+        if chosen is None:
+            t = ax2.annotate(label, (x[i], r), textcoords="offset points", xytext=(0, 12),
+                             ha="center", va="bottom", fontsize=15, fontweight="bold", color="#000000", zorder=6)
+            chosen = (t, t.get_window_extent(renderer))
+        placed.append(chosen[1])
+        texts.append(chosen[0])
+
+    fig.savefig(png, dpi=130, facecolor="white")
+    plt.close(fig)
+    return [t.get_text() for t in texts]
+
+
 # =====================================================================
 # 10. bot3/1145735379 — MSTR Debt (5 charts + 5 JSONs from canonical CSV)
 # =====================================================================
@@ -1261,39 +1400,7 @@ def run_bot3_1145735379(repo: str, _cache: dict) -> dict:
     )
 
     p5 = os.path.join(repo, "static", "sheets", "full", "bot3", f"{gid}_5.png")
-    fig, ax = plt.subplots(figsize=(12.5, 6.8), dpi=130)
-    fig.patch.set_facecolor("white")
-    ax.set_facecolor("white")
-    x = np.arange(len(dates))
-    w = 0.38
-    ax.bar(x - w / 2, [v / 1e9 for v in mcap], width=w, color="#DC2626", label="MSTR Market Cap ($B)")
-    ax.bar(x + w / 2, [v / 1e9 for v in btc_res], width=w, color="#F7931A", label="BTC Reserve ($B)")
-    ax2 = ax.twinx()
-    ax2.plot(x, ratio, color="#111111", linewidth=2.4, label="MSTR Market Cap / BTC Value")
-    step = max(1, math.ceil(len(dates) / 10))
-    tick_idx = list(range(0, len(dates), step))
-    if tick_idx[-1] != len(dates) - 1:
-        tick_idx.append(len(dates) - 1)
-    ax.set_xticks(tick_idx)
-    ax.set_xticklabels([dates[i] for i in tick_idx], fontsize=15, rotation=35, ha="right", color="#333333")
-    ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: _usd(v, ",.0f", "B")))
-    ax2.yaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: f"{v:.1f}x"))
-    ax.tick_params(axis="y", labelsize=15, colors="#444444")
-    ax2.tick_params(axis="y", labelsize=15, colors="#111111")
-    ax.set_ylabel("USD Billions", fontsize=15, color="#333333")
-    ax2.set_ylabel("Market Cap / BTC Ratio", fontsize=15, color="#111111")
-    ax.set_title("MSTR Market Cap vs. BTC Reserve Value", fontsize=20, fontweight="bold", color="#111111", loc="left", pad=16)
-    ax.spines["top"].set_visible(False)
-    ax2.spines["top"].set_visible(False)
-    ax.yaxis.grid(True, linestyle="-", alpha=0.22, color="#AAAAAA")
-    ax.set_axisbelow(True)
-    h1, l1 = ax.get_legend_handles_labels()
-    h2, l2 = ax2.get_legend_handles_labels()
-    ax.legend(h1 + h2, l1 + l2, frameon=False, fontsize=14, loc="upper left")
-    fig.text(0.01, 0.01, src, fontsize=11, color="#666666", ha="left", va="bottom")
-    plt.tight_layout(rect=[0.0, 0.04, 1.0, 1.0])
-    fig.savefig(p5, dpi=130, facecolor="white")
-    plt.close(fig)
+    render_mstr_mcap_vs_btc(p5, dates, mcap, btc_res, ratio, source_line=src)
     _write_json_full(
         repo, "bot3", gid, 5, _read_existing_chart_id(repo, "bot3", gid, 5),
         "MSTR Market Cap vs. BTC Reserve Value", tab,
