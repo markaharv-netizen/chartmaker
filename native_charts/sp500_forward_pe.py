@@ -6,6 +6,9 @@
                    consensus operating EPS for the next twelve months),
                    Jun 1990 onward. Canonical CSV:
                    data/charts/bot3/9000000029.csv
+                   The CSV keeps the full history. The chart and interactive
+                   data start at Jan 1, 2008 (Mark, 2026-12-30), and the
+                   average covers only that displayed window.
 
 Data: History of Market (historyofmarket.com), the same public JSON the
 existing Nasdaq-100 Forward P/E chart (bot3/922821390) is built from:
@@ -55,6 +58,7 @@ WORKBOOK = "My Bot's Sheets"
 TAB = "S&P 500 Forward P/E"
 TITLE = "S&P 500 Forward P/E"
 URL = "https://historyofmarket.com/api/sp500/forward-pe.json"
+DISPLAY_START = "2008-01-01"
 WEEKLY_END = "2026-08-05"  # last weekly consensus observation; daily blended after
 SOURCE = "History of Market (historyofmarket.com) S&P 500 forward P/E · native Python pipeline"
 
@@ -144,7 +148,12 @@ def time_weighted_mean(df: pd.DataFrame) -> float:
     return tot / w if w else float(sum(v) / len(v))
 
 
+def displayed(df: pd.DataFrame) -> pd.DataFrame:
+    return df.loc[df["date"] >= pd.Timestamp(DISPLAY_START)].reset_index(drop=True)
+
+
 def render(df: pd.DataFrame, out_png: str) -> dict:
+    df = displayed(df)
     for weight in ("Regular", "Bold"):
         font_path = "/usr/share/fonts/truetype/sand-box/google/Lato/Lato-%s.ttf" % weight
         if os.path.exists(font_path):
@@ -173,14 +182,16 @@ def render(df: pd.DataFrame, out_png: str) -> dict:
     ax.plot(dates, vals, color=LINE, lw=2.4, solid_capstyle="round", zorder=3)
     ax.axhline(avg, color=AVG, lw=2.0, ls=(0, (6, 5)), zorder=2)
 
-    ymin, ymax = 8, 28
+    ymin = min(8, 4 * int(vals.min() // 4))
+    ymax = max(25, float(vals.max()) + 1.5)
     ax.set_ylim(ymin, ymax)
-    start_x = dates.iloc[0] - pd.Timedelta(days=120)
+    start_x = pd.Timestamp(DISPLAY_START)
     span_days = (last_date - start_x).days
     end_x = last_date + pd.Timedelta(days=int(span_days * 0.075))
     ax.set_xlim(start_x, end_x)
-    ax.set_xticks(pd.date_range("1992-01-01", last_date, freq="4YS"))
+    ax.set_xticks(pd.date_range(DISPLAY_START, last_date, freq="2YS"))
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
+    ax.get_xticklabels()[0].set_horizontalalignment("left")
     ax.yaxis.set_major_locator(MultipleLocator(4))
     ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: "%dx" % v))
     ax.tick_params(axis="both", labelsize=17, length=0, pad=10)
@@ -195,7 +206,7 @@ def render(df: pd.DataFrame, out_png: str) -> dict:
     # End labels to the right of the plot: latest value and long-run average.
     trans = ax.get_yaxis_transform()
     lab_latest, lab_avg = last_val, avg
-    gap = 1.25
+    gap = 1.25 * (ymax - ymin) / 20
     if abs(lab_latest - lab_avg) < gap:
         mid = (lab_latest + lab_avg) / 2
         if last_val >= avg:
@@ -212,12 +223,15 @@ def render(df: pd.DataFrame, out_png: str) -> dict:
     ax.text(1.016, lab_avg, "Avg %.1fx" % avg, transform=trans, ha="left", va="center",
             fontsize=17, fontweight="bold", color="#5E594F", clip_on=False)
 
-    # Dot-com peak marker.
-    pk = df.loc[vals.idxmax()]
-    ax.scatter([pk["date"]], [pk["forward_pe"]], s=55, color=PEAK, zorder=6, edgecolor=BG, linewidth=1.2)
-    ax.annotate("Dot-com peak %.1fx\n%s" % (pk["forward_pe"], pk["date"].strftime("%b %Y")),
-                xy=(pk["date"], pk["forward_pe"]), xytext=(0, 16), textcoords="offset points",
-                ha="center", va="bottom", fontsize=16, color=PEAK, fontweight="bold")
+    # 2008 financial-crisis low.
+    crisis = df.loc[df["date"].dt.year == 2008]
+    low = crisis.loc[crisis["forward_pe"].idxmin()] if len(crisis) else df.loc[vals.idxmin()]
+    ax.scatter([low["date"]], [low["forward_pe"]], s=45, color=PEAK, zorder=6, edgecolor=BG, linewidth=1.2)
+    ax.annotate("%.1fx, %s" % (low["forward_pe"], low["date"].strftime("%b %Y")),
+                xy=(low["date"], low["forward_pe"]),
+                xytext=(pd.Timestamp("2010-06-01"), 9.6), textcoords="data",
+                ha="left", va="center", fontsize=16, color=PEAK, fontweight="bold",
+                arrowprops=dict(arrowstyle="-", color=PEAK, lw=1.2, shrinkA=4, shrinkB=5))
 
     fig.canvas.draw()
     renderer = fig.canvas.get_renderer()
@@ -247,12 +261,13 @@ def render(df: pd.DataFrame, out_png: str) -> dict:
     os.makedirs(os.path.dirname(out_png), exist_ok=True)
     fig.savefig(out_png, dpi=120, facecolor=BG)
     plt.close(fig)
-    return {"avg": avg, "latest": last_val, "peak": (pk["date"], float(pk["forward_pe"]))}
+    return {"avg": avg, "latest": last_val, "low": (low["date"], float(low["forward_pe"]))}
 
 
 def run(repo: str) -> dict:
     csv_path, png, thumb = _paths(repo)
     df, mode = refresh(csv_path)
+    df = displayed(df)
     info = render(df, png)
     build_thumbnail(png, thumb)
     cats = [d.strftime("%Y-%m-%d") for d in df["date"]]
@@ -266,7 +281,7 @@ def run(repo: str) -> dict:
             {"name": "Forward P/E", "type": "line", "axis": "left", "color": LINE,
              "data": [round(float(v), 2) for v in df["forward_pe"]],
              "labels": False, "smooth": False, "step": False},
-            {"name": "Long-run average %.1fx" % avg, "type": "line", "axis": "left", "color": AVG,
+            {"name": "Avg %.1fx" % avg, "type": "line", "axis": "left", "color": AVG,
              "data": [round(avg, 2) for _ in cats],
              "labels": False, "smooth": False, "step": False},
         ],
@@ -275,7 +290,7 @@ def run(repo: str) -> dict:
     return {
         "key": "%s/%d" % (BOOK, GID), "tab": TAB, "mode": mode,
         "latest": cats[-1], "val": round(info["latest"], 2), "avg": round(avg, 2),
-        "peak": "%s %.2f" % (info["peak"][0].date(), info["peak"][1]), "rows": len(cats),
+        "low": "%s %.2f" % (info["low"][0].date(), info["low"][1]), "rows": len(cats),
     }
 
 
