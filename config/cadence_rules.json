@@ -612,8 +612,9 @@
         "data": "07 Mortgage payment (MSPUS, MORTGAGE30US; columns + rate line)"
       },
       "bot1/134436208": {
-        "cadence": "updates quarterly",
-        "data": "Committed quarterly company filings or industry data; updated separately"
+        "cadence": "not on a schedule",
+        "manual": true,
+        "data": "Manual: AWS/Azure/GCP segment YoY growth from earnings releases & footnote tables"
       },
       "bot1/171599627": {
         "cadence": "updates monthly",
@@ -624,8 +625,9 @@
         "data": "247 Top 1% vs bottom 50% wealth (FRED DFA)"
       },
       "bot1/239048982": {
-        "cadence": "updates quarterly",
-        "data": "Committed quarterly company filings or industry data; updated separately"
+        "cadence": "not on a schedule",
+        "manual": true,
+        "data": "Manual: Tesla automotive regulatory credits are in 10-Q/10-K footnotes, not standard XBRL"
       },
       "bot1/259576402": {
         "cadence": "updates quarterly",
@@ -649,7 +651,7 @@
       },
       "bot1/370876757": {
         "cadence": "updates quarterly",
-        "data": "Annual or semiannual source data; quarterly is the slowest available label"
+        "data": "282 S&P annual returns spread (Damodaran 1928-2025 + live Yahoo ^SP500TR completed years)"
       },
       "bot1/386604193": {
         "cadence": "updates weekly",
@@ -660,8 +662,9 @@
         "data": "331 Big Tech D&A per quarter (SEC XBRL + MSFT inline XBRL)"
       },
       "bot1/399190070": {
-        "cadence": "updates quarterly",
-        "data": "Committed quarterly company filings or industry data; updated separately"
+        "cadence": "not on a schedule",
+        "manual": true,
+        "data": "Manual: SpaceX is private; revenue by segment comes from private/investor disclosures"
       },
       "bot1/406126240": {
         "cadence": "updates quarterly",
@@ -680,8 +683,9 @@
         "data": "83 TSLA drawdown (Yahoo TSLA, ^NDX)"
       },
       "bot1/467293370": {
-        "cadence": "updates quarterly",
-        "data": "Committed quarterly company filings or industry data; updated separately"
+        "cadence": "not on a schedule",
+        "manual": true,
+        "data": "Manual: SpaceX is private; free cash flow comes from private/investor disclosures"
       },
       "bot1/473417358": {
         "cadence": "updates monthly",
@@ -693,11 +697,12 @@
       },
       "bot1/496113047": {
         "cadence": "updates quarterly",
-        "data": "Annual or semiannual source data; quarterly is the slowest available label"
+        "data": "296 Stocks vs bonds, 10-yr (derived from live 281 $1 invested since 1928 series)"
       },
       "bot1/501922147": {
-        "cadence": "updates quarterly",
-        "data": "Committed quarterly company filings or industry data; updated separately"
+        "cadence": "not on a schedule",
+        "manual": true,
+        "data": "Manual: SpaceX is private; capex by segment comes from private/investor disclosures"
       },
       "bot1/539321674": {
         "cadence": "updates monthly",
@@ -784,28 +789,32 @@
         "data": "172 Job openings per jobless (JTSJOL, UNEMPLOY)"
       },
       "bot1/877453467": {
-        "cadence": "updates quarterly",
-        "data": "Committed quarterly company filings or industry data; updated separately"
+        "cadence": "not on a schedule",
+        "manual": true,
+        "data": "Manual: Tesla energy storage GWh & deliveries from quarterly IR press releases (not in XBRL)"
       },
       "bot1/881312954": {
         "cadence": "updates quarterly",
         "data": "244 E-commerce share of retail (ECOMPCTSA)"
       },
       "bot1/884128402": {
-        "cadence": "updates quarterly",
-        "data": "Committed quarterly company filings or industry data; updated separately"
+        "cadence": "not on a schedule",
+        "manual": true,
+        "data": "Manual: SpaceX/Starlink is private; subscriber counts come from ad-hoc announcements"
       },
       "bot1/900897940": {
         "cadence": "updates quarterly",
         "data": "257 Federal debt % of GDP (FYGFGDQ188S)"
       },
       "bot1/906159148": {
-        "cadence": "updates quarterly",
-        "data": "Committed quarterly company filings or industry data; updated separately"
+        "cadence": "not on a schedule",
+        "manual": true,
+        "data": "Manual: SpaceX is private; segment operating profit comes from private/investor disclosures"
       },
       "bot1/919949704": {
-        "cadence": "updates quarterly",
-        "data": "Annual or semiannual source data; quarterly is the slowest available label"
+        "cadence": "not on a schedule",
+        "manual": true,
+        "data": "Manual: employee headcount is in 10-K Item 1 prose, not SEC XBRL companyfacts"
       },
       "bot1/925046515": {
         "cadence": "updates weekly",
@@ -828,8 +837,8 @@
         "data": "FRED Indeed job postings, plotted weekly"
       },
       "bot1/1097159598": {
-        "cadence": "updates quarterly",
-        "data": "Annual or semiannual source data; quarterly is the slowest available label"
+        "cadence": "updates monthly",
+        "data": "300 Real returns by decade (Damodaran history + live Yahoo ^SP500TR/GC=F/BTC-USD & FRED DGS10/CPIAUCSL)"
       },
       "bot1/1133267954": {
         "cadence": "updates quarterly",
@@ -852,8 +861,9 @@
         "data": "236 Temp jobs lead payrolls (TEMPHELPS, PAYEMS)"
       },
       "bot1/1214530761": {
-        "cadence": "updates quarterly",
-        "data": "Committed quarterly company filings or industry data; updated separately"
+        "cadence": "not on a schedule",
+        "manual": true,
+        "data": "Manual: SpaceX is private; R&D by segment comes from private/investor disclosures"
       },
       "bot1/1220281045": {
         "cadence": "updates monthly",
@@ -876,8 +886,9 @@
         "data": "234 Part-time & second jobs (LNS12032194, LNS12026619, CE16OV)"
       },
       "bot1/1413634477": {
-        "cadence": "updates quarterly",
-        "data": "Annual or semiannual source data; quarterly is the slowest available label"
+        "cadence": "not on a schedule",
+        "manual": true,
+        "data": "Manual: Falcon booster reuse share & flight record not structured in GCAT launchlog"
       },
       "bot1/1415455632": {
         "cadence": "updates monthly",
@@ -896,8 +907,9 @@
         "data": "171 Money funds vs deposits (MMMFFAQ027S, DPSACBW027SBOG)"
       },
       "bot1/1522447490": {
-        "cadence": "updates quarterly",
-        "data": "Committed quarterly company filings or industry data; updated separately"
+        "cadence": "not on a schedule",
+        "manual": true,
+        "data": "Manual: Tesla auto vs energy segment gross margins are in earnings decks/footnotes, not standard XBRL"
       },
       "bot1/1527784059": {
         "cadence": "updates monthly",
@@ -928,8 +940,9 @@
         "data": "312 Tesla inventory days (SEC EDGAR XBRL TTM)"
       },
       "bot1/1763497571": {
-        "cadence": "updates quarterly",
-        "data": "Committed quarterly company filings or industry data; updated separately"
+        "cadence": "not on a schedule",
+        "manual": true,
+        "data": "Manual: SpaceX/Starlink is private; ARPU is estimated from private disclosures"
       },
       "bot1/1786290992": {
         "cadence": "updates weekly",
@@ -984,8 +997,8 @@
         "data": "264 Diesel premium (GASDESW, GASREGW)"
       },
       "bot1/1959457920": {
-        "cadence": "updates quarterly",
-        "data": "Annual or semiannual source data; quarterly is the slowest available label"
+        "cadence": "updates monthly",
+        "data": "281 $1 invested since 1928 (Damodaran history + live Yahoo ^SP500TR/GC=F & FRED DGS10/DGS3MO/CSUSHPINSA)"
       },
       "bot1/1973681990": {
         "cadence": "updates quarterly",
@@ -1020,8 +1033,9 @@
         "data": "5 MSTR USD reserve vs dividends (Strategy MCP get_credit_risk)"
       },
       "bot2/54674006": {
-        "cadence": "updates monthly",
-        "data": "Committed tracker or registry snapshot updated manually; monthly is the closest label"
+        "cadence": "not on a schedule",
+        "manual": true,
+        "data": "Manual: US robotaxi fleets by state from community trackers & regulatory filings"
       },
       "bot2/63526413": {
         "cadence": "updates weekly",
@@ -1032,12 +1046,14 @@
         "data": "93 BTC treasury buys vs sales (canonical CSV + native JSON)"
       },
       "bot2/82966268": {
-        "cadence": "updates quarterly",
-        "data": "Committed quarterly company filings or industry data; updated separately"
+        "cadence": "not on a schedule",
+        "manual": true,
+        "data": "Manual: 16 global automakers include non-US/IFRS filers (Toyota, VW, BYD, Ferrari) without SEC XBRL"
       },
       "bot2/184640583": {
-        "cadence": "updates quarterly",
-        "data": "Committed quarterly company filings or industry data; updated separately"
+        "cadence": "not on a schedule",
+        "manual": true,
+        "data": "Manual: Ford Model e EBIT per wholesale EV comes from earnings decks, not standard XBRL"
       },
       "bot2/247483864": {
         "cadence": "updates monthly",
@@ -1064,32 +1080,38 @@
         "data": "Company Bitcoin disclosures plus btctop100.json holdings"
       },
       "bot2/617854800": {
-        "cadence": "updates quarterly",
-        "data": "37 Waymo paid rides per week (canonical Waymo/Alphabet CSV)"
+        "cadence": "not on a schedule",
+        "manual": true,
+        "data": "Manual: Waymo paid rides per week from ad-hoc Waymo blog/X announcements"
       },
       "bot2/746117712": {
-        "cadence": "updates monthly",
-        "data": "Committed tracker or registry snapshot updated manually; monthly is the closest label"
+        "cadence": "not on a schedule",
+        "manual": true,
+        "data": "Manual: Starship flight test outcome/catch history table maintained per flight"
       },
       "bot2/751548644": {
-        "cadence": "updates monthly",
-        "data": "Committed tracker or registry snapshot updated manually; monthly is the closest label"
+        "cadence": "not on a schedule",
+        "manual": true,
+        "data": "Manual: Texas robotaxi fleet counts by vehicle model from community trackers"
       },
       "bot2/757276361": {
         "cadence": "updates weekly",
         "data": "Company Bitcoin disclosures plus btctop100.json holdings"
       },
       "bot2/790116244": {
-        "cadence": "updates quarterly",
-        "data": "Committed quarterly company filings or industry data; updated separately"
+        "cadence": "not on a schedule",
+        "manual": true,
+        "data": "Manual: 12 global automakers mix US GAAP with HKEX/TSE/XETRA/IFRS filers"
       },
       "bot2/817552047": {
-        "cadence": "updates weekly",
-        "data": "Committed snapshot of issuer ETF holdings; no automatic feed updates this CSV"
+        "cadence": "not on a schedule",
+        "manual": true,
+        "data": "Manual: US spot ETF BTC holdings across 12 issuers have no unified primary API"
       },
       "bot2/818663135": {
-        "cadence": "updates monthly",
-        "data": "96 SpaceX revenue by year (canonical SpaceX actuals + estimates CSV)"
+        "cadence": "not on a schedule",
+        "manual": true,
+        "data": "Manual: SpaceX is private; annual revenue actuals & estimates come from private/analyst disclosures"
       },
       "bot2/855902063": {
         "cadence": "updates monthly",
@@ -1104,20 +1126,23 @@
         "data": "Public-company holdings from the weekdays btctop100.json sync plus committed ETF holdings"
       },
       "bot2/978808662": {
-        "cadence": "updates weekly",
-        "data": "Strategy weekly 8-K data stored in committed CSV"
+        "cadence": "not on a schedule",
+        "manual": true,
+        "data": "Manual: weekly STRC buybacks share of volume requires 8-K buyback disclosures"
       },
       "bot2/1078237833": {
         "cadence": "updates weekly",
         "data": "13 BTC cost basis by holder, 2 charts (same pipeline)"
       },
       "bot2/1082237727": {
-        "cadence": "updates monthly",
-        "data": "Committed tracker or registry snapshot updated manually; monthly is the closest label"
+        "cadence": "not on a schedule",
+        "manual": true,
+        "data": "Manual: BTC address balance distribution snapshot (no free official primary API)"
       },
       "bot2/1095486377": {
-        "cadence": "updates quarterly",
-        "data": "Committed quarterly company filings or industry data; updated separately"
+        "cadence": "not on a schedule",
+        "manual": true,
+        "data": "Manual: Strategy quarterly capital raised breakdown by instrument requires 10-Q/8-K footnote parsing"
       },
       "bot2/1135406116": {
         "cadence": "updates monthly",
@@ -1132,40 +1157,48 @@
         "data": "4 MSTR preferred stack (Strategy MCP get_credit_risk)"
       },
       "bot2/1193697114": {
-        "cadence": "updates quarterly",
-        "data": "Committed quarterly company filings or industry data; updated separately"
+        "cadence": "not on a schedule",
+        "manual": true,
+        "data": "Manual: global operational data center capacity (GW) by country from industry report snapshot"
       },
       "bot2/1285597519": {
         "cadence": "updates weekly",
         "data": "12 ETF vs company BTC cost basis (canonical weekly + Yahoo/Farside/8-K)"
       },
       "bot2/1457451809": {
-        "cadence": "updates weekly",
-        "data": "Strategy weekly 8-K data stored in committed CSV"
+        "cadence": "not on a schedule",
+        "manual": true,
+        "data": "Manual: weekly MSTR vs STRC ATM proceeds breakdown requires 8-K prose/table parsing"
       },
       "bot2/1479637352": {
-        "cadence": "updates quarterly",
-        "data": "Committed quarterly company filings or industry data; updated separately"
+        "cadence": "not on a schedule",
+        "manual": true,
+        "data": "Manual: Neocloud debt vs cash includes foreign private issuer Nebius and non-standard debt tags"
       },
       "bot2/1601417155": {
-        "cadence": "updates monthly",
-        "data": "Committed tracker or registry snapshot updated manually; monthly is the closest label"
+        "cadence": "not on a schedule",
+        "manual": true,
+        "data": "Manual: Cybercab registrations from state DMV / community trackers"
       },
       "bot2/1670158709": {
-        "cadence": "updates monthly",
-        "data": "Committed tracker or registry snapshot updated manually; monthly is the closest label"
+        "cadence": "not on a schedule",
+        "manual": true,
+        "data": "Manual: qualitative US robotaxi metro coverage status table"
       },
       "bot2/1793142140": {
-        "cadence": "updates quarterly",
-        "data": "Committed quarterly company filings or industry data; updated separately"
+        "cadence": "not on a schedule",
+        "manual": true,
+        "data": "Manual: Neocloud capex vs revenue includes foreign private issuer Nebius (no quarterly us-gaap XBRL)"
       },
       "bot2/1913607487": {
-        "cadence": "updates monthly",
-        "data": "Committed tracker or registry snapshot updated manually; monthly is the closest label"
+        "cadence": "not on a schedule",
+        "manual": true,
+        "data": "Manual: 5Y AI borrower CDS spreads require paid Markit/Bloomberg feeds"
       },
       "bot2/1936535169": {
-        "cadence": "updates quarterly",
-        "data": "Committed quarterly company filings or industry data; updated separately"
+        "cadence": "not on a schedule",
+        "manual": true,
+        "data": "Manual: Tesla active FSD subscriptions come from earnings call remarks & JPM estimate"
       },
       "bot2/2038679142": {
         "cadence": "updates weekly",
@@ -1240,8 +1273,9 @@
         "data": "Foreign Holders of US Treasuries (Treasury TIC)"
       },
       "bot3/708256804": {
-        "cadence": "updates monthly",
-        "data": "Committed monthly miner production data"
+        "cadence": "not on a schedule",
+        "manual": true,
+        "data": "Manual: monthly BTC miner balance sheets from individual company press releases"
       },
       "bot3/723768963": {
         "cadence": "updates quarterly",
@@ -1328,8 +1362,9 @@
         "data": "MSTR vs IBIT (canonical CSV + native JSON)"
       },
       "bot3/1408701012": {
-        "cadence": "updates monthly",
-        "data": "Committed tracker or registry snapshot updated manually; monthly is the closest label"
+        "cadence": "not on a schedule",
+        "manual": true,
+        "data": "Manual: Texas robotaxi fleet counts from community/crowdsourced trackers"
       },
       "bot3/1428522791": {
         "cadence": "updates quarterly",
@@ -1356,8 +1391,9 @@
         "data": "Tesla Delivery Growth (canonical CSV)"
       },
       "bot3/1648750130": {
-        "cadence": "updates monthly",
-        "data": "Committed monthly miner production data"
+        "cadence": "not on a schedule",
+        "manual": true,
+        "data": "Manual: monthly BTC miner hash rates from individual company press releases"
       },
       "bot3/1802341250": {
         "cadence": "updates quarterly",

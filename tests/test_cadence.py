@@ -257,8 +257,10 @@ class NativeCadenceTest(unittest.TestCase):
             doc = json.load(f)
         registry = cadence.native_registry(ROOT)
         catalog = {"%s/%d" % (t["book"], int(t["gid"])) for t in cadence.catalog_tabs(ROOT)}
+        native_cfg = cadence.load_native(ROOT)
         for key in sorted(registry & catalog):
-            self.assertNotEqual(doc["tabs"][key]["c"], "not on a schedule", key)
+            if native_cfg.get(key, ("",))[0] != "not on a schedule":
+                self.assertNotEqual(doc["tabs"][key]["c"], "not on a schedule", key)
             self.assertTrue(doc["tabs"][key]["s"].startswith("native Python refresh"), key)
         self.assertEqual(doc["tabs"]["bot3/426970761"]["c"], "updates daily")
         self.assertEqual(doc["tabs"]["bot1/1796631140"]["c"], "updates weekly")

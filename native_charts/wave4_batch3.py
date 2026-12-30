@@ -49,6 +49,7 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker as mticker
 import numpy as np
 
+from native_charts.live_fetchers import fetch_annual_asset_factors_since_2025
 from native_charts.pipeline import (
     LineSeries,
     build_thumbnail,
@@ -664,7 +665,29 @@ def run_sp500_missing_best_days(repo: str) -> dict:
 # 4. 1959457920 — 281 $1 invested since 1928 (Canonical Damodaran CSV, log scale)
 def run_one_dollar_since_1928(repo: str) -> dict:
     gid = 1959457920
-    _, rows = _read_csv_rows(_csv_p(repo, gid))
+    csv_path = _csv_p(repo, gid)
+    _, rows = _read_csv_rows(csv_path)
+    try:
+        factors = fetch_annual_asset_factors_since_2025()
+        if factors and rows:
+            base_rows = [r for r in rows if int(r[0][:4]) <= 2025]
+            if base_rows and base_rows[-1][0].startswith("2025"):
+                cur = [float(base_rows[-1][i]) for i in range(1, 6)]
+                new_rows = list(base_rows)
+                for yr in sorted(factors.keys()):
+                    f = factors[yr]
+                    cur = [
+                        round(cur[0] * f["sp500"], 3),
+                        round(cur[1] * f["t10"], 3),
+                        round(cur[2] * f["tbill"], 3),
+                        round(cur[3] * f["gold"], 3),
+                        round(cur[4] * f["re"], 3),
+                    ]
+                    new_rows.append([f["date"]] + [f"{v:g}" for v in cur])
+                rows = new_rows
+                write_csv(csv_path, ["date", "sp500_total_return", "treasury_10y", "tbill_3m", "gold", "us_real_estate"], rows)
+    except Exception:
+        pass
     dates = [r[0] for r in rows]
     names_colors = [
         ("S&P 500 incl. dividends", "#1F77B4"),
@@ -692,16 +715,38 @@ def run_one_dollar_since_1928(repo: str) -> dict:
 # 5. 370876757 — 282 S&P annual returns spread (Canonical Damodaran CSV)
 def run_sp500_annual_spread(repo: str) -> dict:
     gid = 370876757
-    _, rows = _read_csv_rows(_csv_p(repo, gid))
+    csv_path = _csv_p(repo, gid)
+    _, rows = _read_csv_rows(csv_path)
     cats = [r[0] for r in rows]
     vals = [float(r[1]) for r in rows]
-    title = "How often stocks return X% in a year: S&P 500 annual total returns, 1928\u20132025"
-    src = "Source: Aswath Damodaran (NYU Stern) S&P 500 annual total returns (1928\u20132025)"
+    end_yr = 2025
+    try:
+        factors = fetch_annual_asset_factors_since_2025()
+        cur_yr = dt.date.today().year
+        if factors:
+            completed = [yr for yr in sorted(factors) if yr < cur_yr]
+            expected_total = 98 + len(completed)
+            if completed and int(sum(vals)) < expected_total:
+                edges = [(-100, -40), (-40, -30), (-30, -20), (-20, -10), (-10, 0), (0, 10), (10, 20), (20, 30), (30, 40), (40, 50), (50, 1000)]
+                already = int(sum(vals)) - 98
+                for yr in completed[already:]:
+                    pct = (factors[yr]["sp500"] - 1.0) * 100.0
+                    for idx_b, (lo, hi) in enumerate(edges):
+                        if lo <= pct < hi:
+                            vals[idx_b] += 1
+                            break
+                write_csv(csv_path, ["return_bucket", "num_years"], [[c, f"{v:.0f}"] for c, v in zip(cats, vals)])
+            if completed:
+                end_yr = completed[-1]
+    except Exception:
+        pass
+    title = f"How often stocks return X% in a year: S&P 500 annual total returns, 1928\u2013{end_yr}"
+    src = f"Source: Aswath Damodaran (NYU Stern) S&P 500 annual total returns (1928\u2013{end_yr})"
     _render_bars(
         out_png=_png_p(repo, gid),
         title=title,
         categories=cats,
-        series=[("Number of years, 1928\u20132025", vals, "#1F77B4")],
+        series=[(f"Number of years, 1928\u2013{end_yr}", vals, "#1F77B4")],
         y_title="Number of years",
         source_line=src,
         x_title="Annual total return",
@@ -712,7 +757,7 @@ def run_sp500_annual_spread(repo: str) -> dict:
     )
     build_thumbnail(_png_p(repo, gid), _thumb_p(repo, gid))
     _update_existing_json(repo, gid, cats, [vals], src, title=title, x_title="Annual total return")
-    return {"key": f"{BOOK}/{gid}", "latest": "2025-12-31", "rows": len(cats)}
+    return {"key": f"{BOOK}/{gid}", "latest": f"{end_yr}-12-31", "rows": len(cats)}
 
 
 # 6. 88726790 — 284 Bitcoin bear markets (Live Yahoo BTC-USD daily)
@@ -773,7 +818,29 @@ def run_btc_bear_markets(repo: str) -> dict:
 # 7. 496113047 — 296 Stocks vs bonds, 10-yr (Canonical Damodaran CSV)
 def run_stocks_vs_bonds_10yr(repo: str) -> dict:
     gid = 496113047
-    _, rows = _read_csv_rows(_csv_p(repo, gid))
+    csv_path = _csv_p(repo, gid)
+    _, rows = _read_csv_rows(csv_path)
+    try:
+        _, p_rows = _read_csv_rows(_csv_p(repo, 1959457920))
+        by_yr = {int(r[0][:4]): (float(r[1]), float(r[2])) for r in p_rows if r and r[1] and r[2]}
+        existing = {int(r[0]): float(r[1]) for r in rows if r}
+        changed = False
+        for yr in sorted(by_yr.keys()):
+            if yr >= 2026 and (yr - 10) in by_yr:
+                sp_now, tb_now = by_yr[yr]
+                sp_10, tb_10 = by_yr[yr - 10]
+                if sp_10 > 0 and tb_10 > 0:
+                    sp_cagr = ((sp_now / sp_10) ** 0.1 - 1.0) * 100.0
+                    tb_cagr = ((tb_now / tb_10) ** 0.1 - 1.0) * 100.0
+                    spread = round(sp_cagr - tb_cagr, 2)
+                    if existing.get(yr) != spread:
+                        existing[yr] = spread
+                        changed = True
+        if changed:
+            rows = [[str(y), f"{existing[y]:.2f}"] for y in sorted(existing)]
+            write_csv(csv_path, ["year", "sp500_minus_tbond_10y_pp"], rows)
+    except Exception:
+        pass
     years = [r[0] for r in rows]
     dates = [f"{y}-12-31" for y in years]
     vals = [float(r[1]) for r in rows]
@@ -797,7 +864,32 @@ def run_stocks_vs_bonds_10yr(repo: str) -> dict:
 # 8. 1097159598 — 300 Real returns by decade (Canonical Damodaran/CPI/BTC CSV)
 def run_real_returns_by_decade(repo: str) -> dict:
     gid = 1097159598
-    _, rows = _read_csv_rows(_csv_p(repo, gid))
+    csv_path = _csv_p(repo, gid)
+    _, rows = _read_csv_rows(csv_path)
+    latest_date = "2025-12-31"
+    try:
+        factors = fetch_annual_asset_factors_since_2025()
+        if factors and rows and rows[-1][0].startswith("2020"):
+            base_cagr = [10.59, -4.37, 14.58, 45.99]
+            cum = [(1.0 + r / 100.0) ** 6.0 for r in base_cagr]
+            total_yrs = 6.0
+            last_yr = 2025
+            for yr in sorted(factors):
+                f = factors[yr]
+                cpi = f["cpi"] if f["cpi"] > 0 else 1.0
+                cum[0] *= f["sp500"] / cpi
+                cum[1] *= f["t10"] / cpi
+                cum[2] *= f["gold"] / cpi
+                cum[3] *= f["btc"] / cpi
+                total_yrs += f["frac"]
+                last_yr = yr
+                latest_date = f["date"]
+            new_cagr = [round((c ** (1.0 / total_yrs) - 1.0) * 100.0, 2) for c in cum]
+            lbl = f"2020\u2013{str(last_yr)[2:]}"
+            rows[-1] = [lbl] + [f"{v:.2f}" for v in new_cagr]
+            write_csv(csv_path, ["decade", "sp500_real_pct", "treasury_10y_real_pct", "gold_real_pct", "btc_real_pct"], rows)
+    except Exception:
+        pass
     cats = [r[0] for r in rows]
     specs = [
         ("Stocks (S&P 500)", "#1F77B4"),
@@ -807,7 +899,7 @@ def run_real_returns_by_decade(repo: str) -> dict:
     ]
     svals = [[_opt_float(r[i + 1]) for r in rows] for i in range(4)]
     title = "Real (after-inflation) annualized returns by decade: stocks, bonds, gold & Bitcoin"
-    src = "Source: Aswath Damodaran (NYU Stern), BLS CPI-U, Yahoo Finance BTC-USD"
+    src = "Source: Aswath Damodaran (NYU Stern), BLS CPI-U"
     _render_bars(
         out_png=_png_p(repo, gid),
         title=title,
@@ -820,7 +912,7 @@ def run_real_returns_by_decade(repo: str) -> dict:
     )
     build_thumbnail(_png_p(repo, gid), _thumb_p(repo, gid))
     _update_existing_json(repo, gid, cats, svals, src, title=title, x_title="")
-    return {"key": f"{BOOK}/{gid}", "latest": "2025-12-31", "rows": len(cats)}
+    return {"key": f"{BOOK}/{gid}", "latest": latest_date, "rows": len(cats)}
 
 
 # 9. 239048982 — 301 Tesla regulatory credits (Canonical Tesla SEC 10-Q/10-K CSV)

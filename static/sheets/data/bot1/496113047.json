@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generated": "2026-12-30T12:14:36Z",
+  "generated": "2026-12-30T19:16:14Z",
   "supported": true,
   "book": "bot1",
   "gid": 496113047,
   "n": 1,
   "chartId": 560060558,
-  "title": "Do stocks always beat bonds? Rolling 10-year return of the S&P 500 minus Treasuries, 1937\u20132025",
+  "title": "Do stocks always beat bonds? Rolling 10-year return of the S&P 500 minus Treasuries, 1937\u20132026",
   "subtitle": "",
   "type": "line",
   "horizontal": false,
@@ -102,7 +102,8 @@
     "2022",
     "2023",
     "2024",
-    "2025"
+    "2025",
+    "2026"
   ],
   "x": {
     "title": ""
@@ -209,14 +210,15 @@
         12.32,
         10.44,
         12.71,
-        13.79
+        13.79,
+        13.71
       ],
       "labels": false,
       "smooth": false,
       "step": false
     }
   ],
-  "source": "Source: Aswath Damodaran (NYU Stern) annual returns (1937\u20132025)",
+  "source": "Source: Aswath Damodaran (NYU Stern) annual returns (1937\u20132026)",
   "tab": "296 Stocks vs bonds, 10-yr",
   "workbook": "Bot experiments"
 }

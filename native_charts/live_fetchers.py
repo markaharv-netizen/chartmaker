@@ -546,3 +546,111 @@ def fetch_tesla_annual_revenue_bn() -> Optional[Dict[int, float]]:
             if val_bn > 0.05 and (yr not in out or filed > out[yr][0]):
                 out[yr] = (filed, val_bn)
     return {yr: v[1] for yr, v in out.items()} if out else None
+
+
+def _fetch_fred_csv_series(series_id: str) -> Optional[List[Tuple[str, float]]]:
+    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
+    raw = _curl_text(url, timeout=25)
+    if not raw:
+        return None
+    out: List[Tuple[str, float]] = []
+    for line in raw.splitlines()[1:]:
+        parts = line.split(",")
+        if len(parts) < 2 or not parts[1] or parts[1] == ".":
+            continue
+        try:
+            out.append((parts[0].strip(), float(parts[1].strip())))
+        except ValueError:
+            continue
+    return out if len(out) >= 10 else None
+
+
+def _fetch_yahoo_closes_by_year(symbol: str, start_year: int = 2019) -> Optional[Dict[int, Tuple[str, float]]]:
+    """Return {year: (last_date_iso, last_close)} from Yahoo chart API."""
+    start_ts = int(dt.datetime(start_year, 1, 1, tzinfo=dt.timezone.utc).timestamp())
+    end_ts = int(dt.datetime.now(dt.timezone.utc).timestamp()) + 86400
+    enc = symbol.replace("^", "%5E").replace("=", "%3D")
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{enc}?period1={start_ts}&period2={end_ts}&interval=1d"
+    raw = _curl_text(url, headers=["User-Agent: Mozilla/5.0"], timeout=25)
+    if not raw:
+        return None
+    try:
+        res = json.loads(raw)["chart"]["result"][0]
+        ts = res["timestamp"]
+        closes = res["indicators"]["quote"][0]["close"]
+    except Exception:
+        return None
+    by_yr: Dict[int, Tuple[str, float]] = {}
+    for t, c in zip(ts, closes):
+        if c is None or c <= 0:
+            continue
+        d = dt.datetime.fromtimestamp(t, tz=dt.timezone.utc).strftime("%Y-%m-%d")
+        yr = int(d[:4])
+        if yr not in by_yr or d > by_yr[yr][0]:
+            by_yr[yr] = (d, float(c))
+    return by_yr if by_yr else None
+
+
+def _fred_last_in_year(series: List[Tuple[str, float]], year: int) -> Optional[Tuple[str, float]]:
+    best = None
+    prefix = f"{year}-"
+    for d, v in series:
+        if d.startswith(prefix):
+            if best is None or d > best[0]:
+                best = (d, v)
+    return best
+
+
+def fetch_annual_asset_factors_since_2025() -> Optional[Dict[int, Dict[str, float]]]:
+    """Compute annual/YTD gross return factors (e.g. 1.08 for +8%) for years >= 2026
+    using Yahoo ^SP500TR, GC=F, BTC-USD and FRED DGS10, DGS3MO, CSUSHPINSA, CPIAUCSL."""
+    sp = _fetch_yahoo_closes_by_year("^SP500TR", start_year=2019)
+    gold = _fetch_yahoo_closes_by_year("GC=F", start_year=2019)
+    btc = _fetch_yahoo_closes_by_year("BTC-USD", start_year=2019)
+    dgs10 = _fetch_fred_csv_series("DGS10")
+    dgs3m = _fetch_fred_csv_series("DGS3MO")
+    hpi = _fetch_fred_csv_series("CSUSHPINSA")
+    cpi = _fetch_fred_csv_series("CPIAUCSL")
+    if not sp or not gold or not dgs10 or not dgs3m or not cpi:
+        return None
+    cur_yr = dt.date.today().year
+    out: Dict[int, Dict[str, float]] = {}
+    for yr in range(2026, cur_yr + 1):
+        if yr not in sp or (yr - 1) not in sp or yr not in gold or (yr - 1) not in gold:
+            continue
+        sp_ret = sp[yr][1] / sp[yr - 1][1]
+        gold_ret = gold[yr][1] / gold[yr - 1][1]
+        btc_ret = (btc[yr][1] / btc[yr - 1][1]) if (btc and yr in btc and (yr - 1) in btc) else None
+        # 10Y Treasury annual total return approx: coupon + modified duration (~7.5) * (-delta_y)
+        y_prev = _fred_last_in_year(dgs10, yr - 1)
+        y_curr = _fred_last_in_year(dgs10, yr)
+        if not y_prev or not y_curr:
+            continue
+        yp, yc = y_prev[1] / 100.0, y_curr[1] / 100.0
+        # Fraction of year elapsed for YTD coupon accrual
+        d_curr = dt.date.fromisoformat(y_curr[0])
+        frac = min(1.0, max(0.05, d_curr.timetuple().tm_yday / 365.25))
+        t10_ret = max(0.5, 1.0 + yp * frac + 7.5 * (yp - yc))
+        # 3M T-bill total return approx: average rate * frac
+        tb_vals = [v / 100.0 for d, v in dgs3m if d.startswith(f"{yr}-")]
+        tb_ret = 1.0 + (sum(tb_vals) / len(tb_vals)) * frac if tb_vals else 1.0
+        # US real estate (Case-Shiller)
+        h_prev = _fred_last_in_year(hpi, yr - 1) if hpi else None
+        h_curr = _fred_last_in_year(hpi, yr) if hpi else None
+        re_ret = (h_curr[1] / h_prev[1]) if (h_prev and h_curr and h_prev[1] > 0) else 1.0
+        # CPI inflation factor
+        c_prev = _fred_last_in_year(cpi, yr - 1)
+        c_curr = _fred_last_in_year(cpi, yr)
+        cpi_ret = (c_curr[1] / c_prev[1]) if (c_prev and c_curr and c_prev[1] > 0) else 1.0
+        out[yr] = {
+            "date": sp[yr][0],
+            "sp500": sp_ret,
+            "t10": t10_ret,
+            "tbill": tb_ret,
+            "gold": gold_ret,
+            "re": re_ret,
+            "btc": btc_ret if btc_ret is not None else 1.0,
+            "cpi": cpi_ret,
+            "frac": frac,
+        }
+    return out if out else None

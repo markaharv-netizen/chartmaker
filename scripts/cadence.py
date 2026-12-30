@@ -189,8 +189,9 @@ def load_native(repo):
     overrides = cfg.get("overrides") or {}
     daily = cfg.get("daily_data") or {}
     for key, value in [("default", default)] + list(overrides.items()):
-        if value.get("cadence") not in LABELS or value.get("cadence") == NONE:
-            raise ValueError("bad native cadence %r for %s in %s" % (value.get("cadence"), key, RULES_REL))
+        cad = value.get("cadence")
+        if cad not in LABELS or (cad == NONE and (key == "default" or not value.get("manual"))):
+            raise ValueError("bad native cadence %r for %s in %s" % (cad, key, RULES_REL))
     overlap = set(overrides) & set(daily)
     if overlap:
         raise ValueError("native cadence claimed twice: %s" % ", ".join(sorted(overlap)))
@@ -310,7 +311,7 @@ def check(repo=ROOT):
             continue
         for n in chart_numbers(t):
             res = resolve(doc, t["book"], t["gid"], n)
-            if res and res[0] == NONE:
+            if res and res[0] == NONE and native[key][0] != NONE:
                 problems.append("%s/%s (%s): native Python chart is not on a schedule" % (key, n, t.get("tab")))
     for sect in ("tabs", "charts"):
         for k, e in (doc.get(sect) or {}).items():

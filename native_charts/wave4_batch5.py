@@ -937,7 +937,7 @@ def build_coreweave_backlog_vs_revenue(repo: str) -> dict:
     cats = [r[0] for r in rows]
     backlog = [float(r[1]) for r in rows]
     rev = [float(r[2]) for r in rows]
-    title = f"CoreWeave: backlog (\${backlog[-1]:.1f}B) vs quarterly revenue (\${rev[-1]:.2f}B)"
+    title = rf"CoreWeave: backlog (\${backlog[-1]:.1f}B) vs quarterly revenue (\${rev[-1]:.2f}B)"
     src = "Source: CoreWeave SEC 10-Q/10-K filings & earnings releases (USD billions)"
     _render_column_chart(
         _png_p(repo, gid),
