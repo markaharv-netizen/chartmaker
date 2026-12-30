@@ -290,7 +290,8 @@ def build(repo: str) -> dict:
         for i, series in enumerate(doc["series"]):
             series["name"] = NAMES[i]
             series["color"] = COLORS[i]
-            series["data"] = [round(growth[y][i], 6) for y in years]
+            # The interactive viewer displays these values directly as percentages.
+            series["data"] = [round(growth[y][i] * 100.0, 4) for y in years]
         doc["y"][0]["title"] = "% growth since FY1971"
         doc["y"][0].pop("min", None)
         doc["x"] = {"title": ""}
@@ -299,6 +300,22 @@ def build(repo: str) -> dict:
         doc["generated"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         with open(json_path, "w", encoding="utf-8") as f:
             json.dump(doc, f, indent=2)
+            f.write("\n")
+
+    secondary_path = os.path.join(repo, "static", "sheets", "data", "bot3", f"{GID}_2.json")
+    if os.path.isfile(secondary_path):
+        import json
+        with open(secondary_path, encoding="utf-8") as f:
+            secondary = json.load(f)
+        names = [series.get("name") for series in secondary.get("series", [])]
+        if names != ["Federal Tax Receipts", "Defense"]:
+            raise ValueError("Unexpected secondary interactive federal budget series")
+        secondary["categories"] = [_fiscal_date(y) for y in years]
+        for i, series in enumerate(secondary["series"]):
+            series["data"] = [round(growth[y][i] * 100.0, 4) for y in years]
+        secondary["generated"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        with open(secondary_path, "w", encoding="utf-8") as f:
+            json.dump(secondary, f, indent=2)
             f.write("\n")
 
     return {"key": f"bot3/{GID}", "tab": "US Income vs Outlays", "latest": _fiscal_date(years[-1]),

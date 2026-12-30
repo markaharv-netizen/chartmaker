@@ -85,7 +85,8 @@ def test_committed_data_starts_at_zero_and_matches_dollars():
             expected = float(level[key]) / float(levels[0][key]) - 1
             assert row["date"][:4] == level["fiscal_year"]
             assert float(row[key]) == pytest.approx(expected, abs=0.000001)
-            assert doc["series"][i]["data"][n] == pytest.approx(expected, abs=0.000001)
+            # Interactive charts display percentage points without converting them.
+            assert doc["series"][i]["data"][n] == pytest.approx(expected * 100, abs=0.0001)
         assert float(growth[0][key]) == 0
 
 
@@ -127,3 +128,33 @@ def test_repeated_refresh_and_offline_fallback(tmp_path, monkeypatch):
     years = [int(r["date"][:4]) for r in read_csv(csv_path)]
     assert 900 < receipts[years.index(2004)] < 910
     assert 1050 < receipts[years.index(2005)] < 1052
+
+
+def test_both_interactive_views_use_percentage_points_after_refresh(tmp_path, monkeypatch):
+    levels = read_csv(ROOT / f"data/charts/bot3/{f.GID}_omb_millions.csv")
+    data = {int(r["fiscal_year"]): [float(r[c]) for c in f.COLUMNS] for r in levels}
+    for folder in ("data/charts/bot3", "static/sheets/data/bot3"):
+        (tmp_path / folder).mkdir(parents=True)
+    paths = [f"static/sheets/data/bot3/{f.GID}{suffix}.json" for suffix in ("", "_2")]
+    for path in paths:
+        shutil.copy(ROOT / path, tmp_path / path)
+
+    def check(root):
+        for path in paths:
+            doc = json.loads((root / path).read_text())
+            assert doc["categories"] == [f._fiscal_date(int(r["fiscal_year"])) for r in levels]
+            for i, series in enumerate(doc["series"]):
+                key = f.COLUMNS[i]
+                expected = [(float(r[key]) / float(levels[0][key]) - 1) * 100 for r in levels]
+                assert series["data"] == pytest.approx(expected, abs=0.0001)
+                assert series["data"][-1] == pytest.approx(
+                    [2698.1452, 1061.5529, 4306.4256, 14951.6158, 14199.4447][i], abs=0.01)
+
+    check(ROOT)
+    monkeypatch.setattr(f, "fetch_omb", lambda: data)
+    monkeypatch.setattr(f, "build_thumbnail", lambda *args: None)
+    monkeypatch.setattr(f, "_render", lambda *args: None)
+    f.build(str(tmp_path))
+    check(tmp_path)
+    f.build(str(tmp_path))
+    check(tmp_path)
