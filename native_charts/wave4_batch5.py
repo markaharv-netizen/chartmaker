@@ -55,7 +55,9 @@ import matplotlib.ticker as mticker
 import numpy as np
 
 from native_charts.live_fetchers import (
+    fetch_coreweave_quarterly_rpo_rev,
     fetch_fda_novel_drug_approvals,
+    fetch_tesla_annual_revenue_bn,
     fetch_treasury_interest_expense_by_fy,
 )
 from native_charts.pipeline import (
@@ -912,11 +914,30 @@ def build_us_etf_btc_holdings(repo: str) -> dict:
 # ---------------------------------------------------------------------------
 def build_coreweave_backlog_vs_revenue(repo: str) -> dict:
     gid = 530554790
-    _, rows = _read_csv_rows(_csv_p(repo, gid))
+    csv_path = _csv_p(repo, gid)
+    _, rows = _read_csv_rows(csv_path)
+    try:
+        live = fetch_coreweave_quarterly_rpo_rev()
+        if live and rows:
+            def _qk(q: str) -> Tuple[int, int]:
+                p = q.split()
+                return (int(p[1]), int(p[0][1:]))
+            by_q = {r[0]: r for r in rows}
+            last_k = _qk(rows[-1][0])
+            changed = False
+            for ql, rpo_b, rev_b in live:
+                if _qk(ql) > last_k:
+                    by_q[ql] = [ql, f"{rpo_b:g}", f"{rev_b:g}"]
+                    changed = True
+            if changed:
+                rows = [by_q[q] for q in sorted(by_q, key=_qk)]
+                write_csv(csv_path, ["quarter", "backlog_rpo_usd_b", "quarterly_revenue_usd_b"], rows)
+    except Exception:
+        pass
     cats = [r[0] for r in rows]
     backlog = [float(r[1]) for r in rows]
     rev = [float(r[2]) for r in rows]
-    title = f"CoreWeave: backlog (${backlog[-1]:.1f}B) vs quarterly revenue (${rev[-1]:.2f}B)"
+    title = f"CoreWeave: backlog (\${backlog[-1]:.1f}B) vs quarterly revenue (\${rev[-1]:.2f}B)"
     src = "Source: CoreWeave SEC 10-Q/10-K filings & earnings releases (USD billions)"
     _render_column_chart(
         _png_p(repo, gid),
@@ -932,7 +953,7 @@ def build_coreweave_backlog_vs_revenue(repo: str) -> dict:
         legend=True,
     )
     build_thumbnail(_png_p(repo, gid), _thumb_p(repo, gid))
-    _update_existing_json(repo, gid, cats, [backlog, rev], src, title=title)
+    _update_existing_json(repo, gid, cats, [backlog, rev], src, title=title.replace("\\$", "$"))
     return {"gid": gid, "tab": "75 CoreWeave backlog vs revenue", "mode": "canonical", "latest": f"RPO=${backlog[-1]}B"}
 
 
@@ -1577,7 +1598,22 @@ def build_vix_vs_sp500(repo: str) -> dict:
 # ---------------------------------------------------------------------------
 def build_tesla_revenue_by_year(repo: str) -> dict:
     gid = 572335799
-    _, rows = _read_csv_rows(_csv_p(repo, gid))
+    csv_path = _csv_p(repo, gid)
+    _, rows = _read_csv_rows(csv_path)
+    try:
+        live = fetch_tesla_annual_revenue_bn()
+        if live and rows:
+            changed = False
+            for r in rows:
+                yr = int(float(r[0]))
+                if yr in live and (r[1] == "" or abs(float(r[1]) - live[yr]) > 0.05):
+                    r[1] = f"{live[yr]:g}"
+                    r[2] = ""
+                    changed = True
+            if changed:
+                write_csv(csv_path, ["year", "actual_usd_b", "estimate_usd_b"], rows)
+    except Exception:
+        pass
     cats = [r[0] for r in rows]
     disp_cats = [str(int(float(c))) for c in cats]
     actual = [_opt_float(r[1]) for r in rows]

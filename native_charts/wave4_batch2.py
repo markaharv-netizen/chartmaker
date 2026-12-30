@@ -48,6 +48,12 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker as mticker
 import numpy as np
 
+from native_charts.live_fetchers import (
+    fetch_big_tech_latest_debt,
+    fetch_gcat_spacex_launches_by_year,
+    fetch_gcat_spacex_mass_by_year,
+    fetch_gcat_starlink_by_year,
+)
 from native_charts.pipeline import (
     LineSeries,
     build_thumbnail,
@@ -790,9 +796,33 @@ def _seed_from_json_if_missing(repo: str, gid: int, headers: List[str]) -> Tuple
 # 8. 1913133592 — 103 SpaceX vs world launches
 def run_spacex_vs_world(repo: str) -> dict:
     gid = 1913133592
-    cats, cols = _seed_from_json_if_missing(repo, gid, ["year", "spacex_launches", "row_launches", "spacex_share_pct"])
+    headers = ["year", "spacex_launches", "row_launches", "spacex_share_pct"]
+    cats, cols = _seed_from_json_if_missing(repo, gid, headers)
+    try:
+        live = fetch_gcat_spacex_launches_by_year(min_year=2010)
+        if live:
+            cur_yr = dt.date.today().year
+            rows = [[cats[i], cols[0][i], cols[1][i], cols[2][i]] for i in range(len(cats))]
+            changed = False
+            if cur_yr in live:
+                sx, rw = live[cur_yr]
+                sh = round(sx / (sx + rw) * 100.0, 1) if (sx + rw) > 0 else 0.0
+                ytd_lbl = f"{cur_yr} YTD"
+                if rows and rows[-1][0].startswith(str(cur_yr)):
+                    if sx + rw >= (rows[-1][1] + rows[-1][2]):
+                        rows[-1] = [ytd_lbl, sx, rw, sh]
+                        changed = True
+                else:
+                    rows.append([ytd_lbl, sx, rw, sh])
+                    changed = True
+            if changed:
+                write_csv(_csv_p(repo, gid), headers, [[r[0], f"{r[1]:.0f}", f"{r[2]:.0f}", f"{r[3]:g}"] for r in rows])
+                cats = [r[0] for r in rows]
+                cols = [[float(r[j]) for r in rows] for j in range(1, 4)]
+    except Exception:
+        pass
     title = "SpaceX vs the rest of the world: orbital launch attempts per year"
-    src = "Source: Jonathan McDowell / Space Stats canonical tracker (2010\u20132026 YTD)"
+    src = f"Source: Jonathan McDowell GCAT orbital launch tracker ({cats[0]}\u2013{cats[-1]})"
     _render_combo_chart(
         _png_p(repo, gid),
         title,
@@ -835,9 +865,32 @@ def run_falcon_booster_reuse(repo: str) -> dict:
 # 10. 1438475208 — 105 Starlink sats in orbit
 def run_starlink_sats(repo: str) -> dict:
     gid = 1438475208
-    cats, cols = _seed_from_json_if_missing(repo, gid, ["year", "launched", "reentered", "in_orbit_eop"])
+    headers = ["year", "launched", "reentered", "in_orbit_eop"]
+    cats, cols = _seed_from_json_if_missing(repo, gid, headers)
+    try:
+        live = fetch_gcat_starlink_by_year(min_year=2019)
+        if live:
+            cur_yr = dt.date.today().year
+            rows = [[cats[i], cols[0][i], cols[1][i], cols[2][i]] for i in range(len(cats))]
+            changed = False
+            if cur_yr in live:
+                l_n, r_n, orb = live[cur_yr]
+                ytd_lbl = f"{cur_yr} YTD"
+                if rows and rows[-1][0].startswith(str(cur_yr)):
+                    if l_n >= rows[-1][1]:
+                        rows[-1] = [ytd_lbl, l_n, r_n, orb]
+                        changed = True
+                else:
+                    rows.append([ytd_lbl, l_n, r_n, orb])
+                    changed = True
+            if changed:
+                write_csv(_csv_p(repo, gid), headers, [[r[0], f"{r[1]:.0f}", f"{r[2]:.0f}", f"{r[3]:.0f}"] for r in rows])
+                cats = [r[0] for r in rows]
+                cols = [[float(r[j]) for r in rows] for j in range(1, 4)]
+    except Exception:
+        pass
     title = "Starlink: satellites launched, re-entered and still in orbit each year"
-    src = "Source: Jonathan McDowell Starlink orbital tracker canonical CSV (2019\u20132026 YTD)"
+    src = f"Source: Jonathan McDowell GCAT Starlink catalog ({cats[0]}\u2013{cats[-1]})"
     _render_combo_chart(
         _png_p(repo, gid),
         title,
@@ -858,9 +911,33 @@ def run_starlink_sats(repo: str) -> dict:
 # 11. 418716759 — 106 SpaceX share of mass
 def run_spacex_mass_share(repo: str) -> dict:
     gid = 418716759
-    cats, cols = _seed_from_json_if_missing(repo, gid, ["year", "spacex_tonnes", "row_tonnes", "spacex_share_pct"])
+    headers = ["year", "spacex_tonnes", "row_tonnes", "spacex_share_pct"]
+    cats, cols = _seed_from_json_if_missing(repo, gid, headers)
+    try:
+        live = fetch_gcat_spacex_mass_by_year(min_year=2012)
+        if live:
+            cur_yr = dt.date.today().year
+            rows = [[cats[i], cols[0][i], cols[1][i], cols[2][i]] for i in range(len(cats))]
+            changed = False
+            if cur_yr in live:
+                sx_t, rw_t = live[cur_yr]
+                sh = round(sx_t / (sx_t + rw_t) * 100.0, 1) if (sx_t + rw_t) > 0 else 0.0
+                ytd_lbl = f"{cur_yr} YTD"
+                if rows and rows[-1][0].startswith(str(cur_yr)):
+                    if sx_t + rw_t >= (rows[-1][1] + rows[-1][2]):
+                        rows[-1] = [ytd_lbl, sx_t, rw_t, sh]
+                        changed = True
+                else:
+                    rows.append([ytd_lbl, sx_t, rw_t, sh])
+                    changed = True
+            if changed:
+                write_csv(_csv_p(repo, gid), headers, [[r[0], f"{r[1]:g}", f"{r[2]:g}", f"{r[3]:g}"] for r in rows])
+                cats = [r[0] for r in rows]
+                cols = [[float(r[j]) for r in rows] for j in range(1, 4)]
+    except Exception:
+        pass
     title = "SpaceX share of all payload mass launched to space each year"
-    src = "Source: BryceTech / Jonathan McDowell payload mass canonical CSV (2012\u20132026 YTD)"
+    src = f"Source: Jonathan McDowell GCAT payload mass catalog ({cats[0]}\u2013{cats[-1]})"
     _render_combo_chart(
         _png_p(repo, gid),
         title,
@@ -1362,6 +1439,27 @@ def run_big_tech_debt(repo: str) -> dict:
             rows.append([c] + ["" if doc["series"][s]["data"][i] is None else doc["series"][s]["data"][i] for s in range(6)])
         write_csv(csv_path, headers, rows)
     _, raw = _read_csv_rows(csv_path)
+    try:
+        live = fetch_big_tech_latest_debt()
+        if live and raw:
+            latest_lbl, dmap = live
+            key_order = headers[1:]
+            prev_latest = raw[-1] if raw[-1][0].startswith("Latest") else None
+            new_row = [latest_lbl]
+            for j, col_k in enumerate(key_order):
+                if col_k in dmap:
+                    new_row.append(f"{dmap[col_k]:g}")
+                elif prev_latest is not None:
+                    new_row.append(prev_latest[j + 1])
+                else:
+                    new_row.append("")
+            if prev_latest is not None:
+                raw[-1] = new_row
+            else:
+                raw.append(new_row)
+            write_csv(csv_path, headers, raw)
+    except Exception:
+        pass
     cats = [r[0] for r in raw]
     cols = [[None if r[j] == "" else float(r[j]) for r in raw] for j in range(1, 7)]
 

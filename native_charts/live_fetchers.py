@@ -309,3 +309,240 @@ def fetch_mstr_quarterly_btc_pnl() -> Optional[Dict[str, float]]:
             if q_label not in out or filed > out[q_label][0]:
                 out[q_label] = (filed, val_bn)
     return {k: v[1] for k, v in out.items()} if out else None
+
+
+_GCAT_LAUNCHLOG_CACHE: Optional[List[str]] = None
+_GCAT_SATCAT_CACHE: Optional[Tuple[Dict[str, int], List[str]]] = None
+
+
+def _fetch_gcat_launchlog() -> Optional[List[str]]:
+    global _GCAT_LAUNCHLOG_CACHE
+    if _GCAT_LAUNCHLOG_CACHE is not None:
+        return _GCAT_LAUNCHLOG_CACHE
+    raw = _curl_text("https://planet4589.org/space/gcat/tsv/derived/launchlog.tsv", timeout=35)
+    if not raw:
+        return None
+    lines = [l for l in raw.splitlines() if l and not l.startswith("#")]
+    if len(lines) < 5000:
+        return None
+    _GCAT_LAUNCHLOG_CACHE = lines
+    return lines
+
+
+def _fetch_gcat_satcat() -> Optional[Tuple[Dict[str, int], List[str]]]:
+    global _GCAT_SATCAT_CACHE
+    if _GCAT_SATCAT_CACHE is not None:
+        return _GCAT_SATCAT_CACHE
+    raw = _curl_text("https://planet4589.org/space/gcat/tsv/cat/satcat.tsv", timeout=40)
+    if not raw:
+        return None
+    all_lines = raw.splitlines()
+    if len(all_lines) < 10000:
+        return None
+    hdr = all_lines[0].split("\t")
+    idx = {h.lstrip("#"): i for i, h in enumerate(hdr)}
+    if "Name" not in idx or "LDate" not in idx or "Mass" not in idx:
+        return None
+    rows = [l for l in all_lines[1:] if l and not l.startswith("#")]
+    _GCAT_SATCAT_CACHE = (idx, rows)
+    return _GCAT_SATCAT_CACHE
+
+
+def fetch_gcat_spacex_launches_by_year(min_year: int = 2010) -> Optional[Dict[int, Tuple[int, int]]]:
+    """Return {year: (spacex_falcon_launches, row_launches)} from Jonathan McDowell's GCAT."""
+    lines = _fetch_gcat_launchlog()
+    if not lines:
+        return None
+    seen = set()
+    by_yr: Dict[int, List[int]] = {}
+    for line in lines:
+        cols = line.split("\t")
+        if len(cols) < 12:
+            continue
+        tag = cols[0].strip()
+        if tag in seen:
+            continue
+        seen.add(tag)
+        m = re.match(r"^(\d{4})\b", cols[1].strip())
+        if not m:
+            continue
+        yr = int(m.group(1))
+        if yr < min_year:
+            continue
+        lv = cols[9].strip()
+        if lv.startswith("Starship"):
+            continue
+        is_spx = lv.startswith("Falcon 9") or lv.startswith("Falcon Heavy")
+        by_yr.setdefault(yr, [0, 0])[0 if is_spx else 1] += 1
+    return {yr: (v[0], v[1]) for yr, v in by_yr.items()} if by_yr else None
+
+
+def fetch_gcat_starlink_by_year(min_year: int = 2019) -> Optional[Dict[int, Tuple[int, int, int]]]:
+    """Return {year: (launched, reentered, in_orbit_eop)} from GCAT satcat.tsv."""
+    sc = _fetch_gcat_satcat()
+    if not sc:
+        return None
+    idx, rows = sc
+    launched: Dict[int, int] = {}
+    reentered: Dict[int, int] = {}
+    i_name, i_type, i_ld, i_dd = idx["Name"], idx["Type"], idx["LDate"], idx["DDate"]
+    need = max(i_name, i_type, i_ld, i_dd)
+    for line in rows:
+        cols = line.split("\t")
+        if len(cols) <= need:
+            continue
+        if not cols[i_name].strip().startswith("Starlink"):
+            continue
+        if not cols[i_type].strip().startswith("P"):
+            continue
+        ld = cols[i_ld].strip()[:4]
+        if ld.isdigit() and int(ld) >= min_year:
+            launched[int(ld)] = launched.get(int(ld), 0) + 1
+        dd = cols[i_dd].strip()[:4]
+        if dd.isdigit() and int(dd) >= min_year:
+            reentered[int(dd)] = reentered.get(int(dd), 0) + 1
+    if not launched:
+        return None
+    out: Dict[int, Tuple[int, int, int]] = {}
+    in_orbit = 0
+    for yr in range(min_year, max(launched.keys()) + 1):
+        l_n = launched.get(yr, 0)
+        r_n = reentered.get(yr, 0)
+        in_orbit += l_n - r_n
+        out[yr] = (l_n, r_n, in_orbit)
+    return out
+
+
+def fetch_gcat_spacex_mass_by_year(min_year: int = 2012) -> Optional[Dict[int, Tuple[float, float]]]:
+    """Return {year: (spacex_tonnes, row_tonnes)} from GCAT launchlog + satcat."""
+    ll = _fetch_gcat_launchlog()
+    sc = _fetch_gcat_satcat()
+    if not ll or not sc:
+        return None
+    spx_tags = set()
+    for line in ll:
+        c = line.split("\t")
+        if len(c) > 9 and (c[9].startswith("Falcon 9") or c[9].startswith("Falcon Heavy")):
+            spx_tags.add(c[0].strip())
+    idx, rows = sc
+    i_tag, i_type, i_ld, i_mass = idx["Launch_Tag"], idx["Type"], idx["LDate"], idx["Mass"]
+    need = max(i_tag, i_type, i_ld, i_mass)
+    by_yr: Dict[int, List[float]] = {}
+    for line in rows:
+        c = line.split("\t")
+        if len(c) <= need:
+            continue
+        if not c[i_type].strip().startswith("P"):
+            continue
+        ld = c[i_ld].strip()[:4]
+        if not ld.isdigit() or int(ld) < min_year:
+            continue
+        ms = c[i_mass].strip()
+        if not ms or ms == "-":
+            continue
+        try:
+            m_t = float(ms) / 1000.0
+        except ValueError:
+            continue
+        yr = int(ld)
+        by_yr.setdefault(yr, [0.0, 0.0])[0 if c[i_tag].strip() in spx_tags else 1] += m_t
+    return {yr: (round(v[0], 1), round(v[1], 1)) for yr, v in by_yr.items()} if by_yr else None
+
+
+def fetch_big_tech_latest_debt() -> Optional[Tuple[str, Dict[str, float]]]:
+    """Fetch latest quarterly total debt ($B) from SEC EDGAR XBRL for Big Tech + CoreWeave."""
+    specs = [
+        ("oracle_bn", "0001341439", ["LongTermNotesAndLoans", "LongTermDebtNoncurrent"], ["NotesPayableCurrent", "LongTermDebtCurrent", "DebtCurrent"]),
+        ("meta_bn", "0001326801", ["LongTermDebtNoncurrent"], ["LongTermDebtCurrent"]),
+        ("amazon_bn", "0001018724", ["LongTermDebtNoncurrent"], ["LongTermDebtCurrent"]),
+        ("microsoft_bn", "0000789019", ["LongTermDebtNoncurrent"], ["LongTermDebtCurrent"]),
+        ("alphabet_bn", "0001652044", ["LongTermDebtNoncurrent"], ["LongTermDebtCurrent"]),
+        ("coreweave_bn", "0001769628", ["DebtInstrumentCarryingAmount", "LongTermDebtNoncurrent"], []),
+    ]
+    out: Dict[str, float] = {}
+    dates: List[str] = []
+    for col, cik, lt_tags, st_tags in specs:
+        facts = fetch_sec_companyfacts(cik)
+        if not facts:
+            continue
+        lt_hit = sec_latest_instant_usd(facts, lt_tags, min_end="2026-01-01")
+        if not lt_hit:
+            continue
+        end_d, lt_val = lt_hit
+        st_val = sec_instant_on_date_usd(facts, st_tags, end_d) if st_tags else 0.0
+        tot_bn = round((lt_val + (st_val or 0.0)) / 1e9, 1)
+        if 1.0 <= tot_bn <= 500.0:
+            out[col] = tot_bn
+            dates.append(end_d)
+    if len(out) < 5:
+        return None
+    # Label based on median/mode latest quarter (e.g. Sep 2026)
+    dates.sort()
+    rep = dates[len(dates) // 2]
+    d_obj = dt.date.fromisoformat(rep)
+    label = f"Latest ({d_obj.strftime('%b %Y')})"
+    return label, out
+
+
+def fetch_coreweave_quarterly_rpo_rev() -> Optional[List[Tuple[str, float, float]]]:
+    """Fetch CoreWeave quarterly RPO backlog ($B) and revenue ($B) from SEC XBRL."""
+    facts = fetch_sec_companyfacts("0001769628")
+    if not facts:
+        return None
+    gaap = (facts.get("facts") or {}).get("us-gaap") or {}
+    rpo_by_q: Dict[str, Tuple[str, float]] = {}
+    for row in ((gaap.get("RevenueRemainingPerformanceObligation") or {}).get("units") or {}).get("USD") or []:
+        if row.get("form") not in ("10-Q", "10-K") or "start" in row or row.get("val") is None:
+            continue
+        end = str(row.get("end") or "")
+        m = re.match(r"^(\d{4})-(\d{2})-", end)
+        if not m:
+            continue
+        yr, mo = int(m.group(1)), int(m.group(2))
+        q = (mo - 1) // 3 + 1
+        ql = f"Q{q} {yr}"
+        filed = str(row.get("filed") or "")
+        if ql not in rpo_by_q or filed > rpo_by_q[ql][0]:
+            rpo_by_q[ql] = (filed, round(float(row["val"]) / 1e9, 1))
+    rev_by_q: Dict[str, Tuple[str, float]] = {}
+    for tag in ("RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues"):
+        for row in ((gaap.get(tag) or {}).get("units") or {}).get("USD") or []:
+            if row.get("form") not in ("10-Q", "10-K") or row.get("val") is None:
+                continue
+            frame = str(row.get("frame") or "")
+            m = re.match(r"^CY(\d{4})Q([1-4])$", frame)
+            if not m:
+                continue
+            ql = f"Q{m.group(2)} {m.group(1)}"
+            filed = str(row.get("filed") or "")
+            if ql not in rev_by_q or filed > rev_by_q[ql][0]:
+                rev_by_q[ql] = (filed, round(float(row["val"]) / 1e9, 2))
+    out = []
+    for ql in rpo_by_q:
+        if ql in rev_by_q and 1.0 <= rpo_by_q[ql][1] <= 1000.0 and 0.1 <= rev_by_q[ql][1] <= 100.0:
+            out.append((ql, rpo_by_q[ql][1], rev_by_q[ql][1]))
+    out.sort(key=lambda x: (int(x[0].split()[1]), int(x[0].split()[0][1:])))
+    return out if out else None
+
+
+def fetch_tesla_annual_revenue_bn() -> Optional[Dict[int, float]]:
+    """Fetch Tesla annual 10-K revenue ($B) by fiscal year from SEC EDGAR XBRL."""
+    facts = fetch_sec_companyfacts("0001318605")
+    if not facts:
+        return None
+    gaap = (facts.get("facts") or {}).get("us-gaap") or {}
+    out: Dict[int, Tuple[str, float]] = {}
+    for tag in ("Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax"):
+        for row in ((gaap.get(tag) or {}).get("units") or {}).get("USD") or []:
+            if row.get("form") != "10-K" or row.get("val") is None:
+                continue
+            frame = str(row.get("frame") or "")
+            m = re.match(r"^CY(\d{4})$", frame)
+            if not m:
+                continue
+            yr = int(m.group(1))
+            val_bn = round(float(row["val"]) / 1e9, 4)
+            filed = str(row.get("filed") or "")
+            if val_bn > 0.05 and (yr not in out or filed > out[yr][0]):
+                out[yr] = (filed, val_bn)
+    return {yr: v[1] for yr, v in out.items()} if out else None
