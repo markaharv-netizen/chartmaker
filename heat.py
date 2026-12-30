@@ -146,7 +146,7 @@ def quotes(syms, fresh=False, stale=None):
         for s in left:
             e = disk.get(s)
             if e: out[s] = dict(e[1], staleAt=e[0]); stale is not None and stale.append(s)
-    if need and not got and not any(s in out for s in need): raise ValueError("Yahoo quote unavailable (v7 and v8 failed, no cached copy)")
+    if need and not got and not any(s in out for s in need): raise ValueError("Quotes unavailable (no cached copy)")
     return out
 MINOR = {"GBp": ("GBP", 0.01), "GBX": ("GBP", 0.01), "ILA": ("ILS", 0.01), "ZAc": ("ZAR", 0.01), "ZAC": ("ZAR", 0.01)}
 def fx_to_usd(curs, fresh=False):
@@ -293,7 +293,7 @@ def heatmap(universe, tickers, rng, fresh=False, stables=False):
             with ThreadPoolExecutor(8) as ex: rows = list(ex.map(lambda c: crow(c, rng, fresh), cs))
         ok = [d for d in rows if d.get("chg") is not None]
         return {"rows": ok, "missing": [d["symbol"] for d in rows if d.get("chg") is None], "asOf": int(GECKO[0]), "range": rng,
-                "source": GECKO_SRC[0] + ("" if rng in GK and not (cs and cs[0].get("paprika") and rng in ("1M", "1Y")) else " · Yahoo Finance daily closes")}
+                "source": GECKO_SRC[0]}
     return _heatmap(universe, tickers, rng, fresh)
 def _heatmap(universe, tickers, rng, fresh=False):
     crypto = []
@@ -326,7 +326,7 @@ def _heatmap(universe, tickers, rng, fresh=False):
         if d.get("marketCapLocal") and r: d["marketCapUSD"] = d["marketCapLocal"] * r
         elif d.get("marketCapLocal"): notes.append(f"{s}: no {maj}/USD rate")
         elif d.get("regularMarketPrice"): d["eqSize"] = True; notes.append(f"{s}: no share count, equal-size tile")
-        else: notes.append(f"{s}: no market cap on Yahoo")
+        else: notes.append(f"{s}: no market cap available")
     known = sorted(q[s]["marketCapUSD"] for s in syms if s in q and q[s].get("marketCapUSD"))
     med = known[len(known) // 2] if known else 1e9
     rows = [dict(q[s], marketCap=q[s].get("marketCapUSD") or med) for s in syms if s in q and (q[s].get("marketCapUSD") or q[s].get("eqSize"))]
@@ -342,8 +342,8 @@ def _heatmap(universe, tickers, rng, fresh=False):
         for d, v in zip(rows, res): d["chg"] = v; d["since"] = SINCE.get((d["symbol"], rng)); d["stitched"] = STITCH.get((d["symbol"], rng)) or None
     for d in rows: assign_sector(d)
     rows = sorted(rows + crypto, key=lambda d: -(d.get("marketCap") or 0))
-    src = "Yahoo Finance" if not crypto else ("CoinGecko" if not syms else "Yahoo Finance, CoinGecko")
-    return {"notes": notes, "eq": [d["symbol"] for d in rows if d.get("eqSize")], "sharesAsOf": sorted({d["sharesAsOf"] for d in rows if d.get("sharesAsOf")}), "est": [d["symbol"] + (f" (shares via {d['sharesSrc']})" if d.get("sharesSrc") else "") for d in rows if d.get("mcapEst")], "source": src, "cryptoMixed": bool(crypto and syms), "rows": [d for d in rows if d.get("chg") is not None], "missing": errs + [d["symbol"] for d in rows if d.get("chg") is None],
+    src = "CoinGecko" if crypto else ""
+    return {"notes": notes, "eq": [d["symbol"] for d in rows if d.get("eqSize")], "sharesAsOf": sorted({d["sharesAsOf"] for d in rows if d.get("sharesAsOf")}), "est": [d["symbol"] + (f" (shares via {d['sharesSrc']})" if d.get("sharesSrc") and "yahoo" not in str(d["sharesSrc"]).lower() else "") for d in rows if d.get("mcapEst")], "source": src, "cryptoMixed": bool(crypto and syms), "rows": [dict(d, sharesSrc="") if "yahoo" in str(d.get("sharesSrc") or "").lower() else d for d in rows if d.get("chg") is not None], "missing": errs + [d["symbol"] for d in rows if d.get("chg") is None],
             "asOf": max([d.get("regularMarketTime") or 0 for d in rows] or [0]), "range": rng}
 def _safe(f, *a):
     try: return f(*a)

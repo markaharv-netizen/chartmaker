@@ -61,7 +61,7 @@ class SectorFileTest(unittest.TestCase):
         doc = _sectors()
         symbols = _shares()
         self.assertEqual(doc["unclassified"], "Unclassified")
-        self.assertEqual(doc["source"], "Yahoo Finance quoteSummary assetProfile.sector")
+        self.assertEqual(doc["source"], "")
         sectors = doc["sectors"]
         self.assertEqual(set(sectors), set(symbols))
         self.assertEqual(len(sectors), 165)

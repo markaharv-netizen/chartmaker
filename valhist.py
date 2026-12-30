@@ -119,7 +119,7 @@ def _series(sym, metric, rng):
     except Exception as e: return dict(base, nm=f"no SEC filings ({e})")
     if not f["facts"].get("us-gaap"): return dict(base, nm="no US-GAAP SEC data (foreign/IFRS filer)")
     px = heat.alt_closes(sym, prm)
-    if not px: return dict(base, nm="no Yahoo prices")
+    if not px: return dict(base, nm="no prices")
     T = fin.TAGS; sp = splits(sym); srcs = []
     need_sh = metric in ("ps", "evrev", "evebitda", "mcap", "mnav")
     if need_sh: sh, s_src = _shares(f, sp); srcs.append(s_src or "no SEC share count")
@@ -171,4 +171,7 @@ def compute(tickers, metric, rng, fresh=False):
         try: return series(s, metric, rng, fresh)
         except Exception as e: return {"symbol": s, "points": [], "nm": f"error: {e}"}
     with ThreadPoolExecutor(4) as ex: res = list(ex.map(one, syms))
+    for i, r in enumerate(res):
+        if r.get("nm") == "no Yahoo prices":
+            res[i] = dict(r, nm="no prices")
     return {"metric": metric, "label": METRICS[metric][0], "def": METRICS[metric][1], "range": rng, "series": res}

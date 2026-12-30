@@ -1,7 +1,7 @@
 {
- "_note": "GICS-style sector from Yahoo Finance quoteSummary assetProfile.sector, for the heatmap tickers in shares.json. Unclassified is the bucket for a ticker Yahoo does not classify (ETF, preferred, or no profile). Bitcoin-treasury names use the sector Yahoo reports. Refreshed by scripts/refresh_sectors.py.",
+ "_note": "GICS-style sector for the heatmap tickers in shares.json. Unclassified is the bucket for a ticker without a sector classification (ETF, preferred, or no profile). Refreshed by scripts/refresh_sectors.py.",
  "asof": "2026-11-22",
- "source": "Yahoo Finance quoteSummary assetProfile.sector",
+ "source": "",
  "unclassified": "Unclassified",
  "sectors": {
   "3350.T": "Financial Services",

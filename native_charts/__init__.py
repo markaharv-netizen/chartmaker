@@ -5,3 +5,7 @@
 from native_charts import yahoo_source as _yahoo_source
 
 _yahoo_source.install()
+
+from native_charts import rendered_titles as _rendered_titles
+
+_rendered_titles.install()

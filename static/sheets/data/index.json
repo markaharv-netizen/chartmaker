@@ -37,7 +37,7 @@
       "gid": 1070970002,
       "n": 1,
       "type": "line",
-      "title": "Silver in today's dollars: monthly average price, CPI-adjusted to Oct 2026",
+      "title": "Silver in today's dollars: monthly average price, CPI-adjusted to Nov 2026",
       "tab": "269 Silver in today's dollars",
       "supported": true,
       "file": "sheets/data/bot1/1070970002.json"
@@ -77,7 +77,7 @@
       "gid": 1121141532,
       "n": 1,
       "type": "combo",
-      "title": "Seasonality: S&P 500 average return by calendar month and how often each month is positive, 1971\u20132025",
+      "title": "Seasonality: S&P 500 average return by calendar month and % positive, 1971\u20132026",
       "tab": "273 S&P 500 by calendar month",
       "supported": true,
       "file": "sheets/data/bot1/1121141532.json"
@@ -327,7 +327,7 @@
       "gid": 1642110491,
       "n": 1,
       "type": "column",
-      "title": "Bitcoin vs S&P 500: calendar-year returns (2026 YTD to Oct 2)",
+      "title": "Bitcoin vs S&P 500: calendar-year returns (2026 YTD to Dec 29)",
       "tab": "31 BTC vs S&P by year",
       "supported": true,
       "file": "sheets/data/bot1/1642110491.json"
@@ -377,7 +377,7 @@
       "gid": 1778759744,
       "n": 1,
       "type": "column",
-      "title": "Crypto majors vs stocks and gold: 2026 YTD and 1-year returns (to Oct 2 2026)",
+      "title": "Crypto majors vs stocks and gold: 2026 YTD and 1-year returns (to Dec 30 2026)",
       "tab": "142 Crypto vs stocks scoreboard",
       "supported": true,
       "file": "sheets/data/bot1/1778759744.json"
@@ -397,7 +397,7 @@
       "gid": 1788831373,
       "n": 1,
       "type": "column",
-      "title": "Bitcoin's average return by calendar month (2015\u2013Sep 2026)",
+      "title": "Bitcoin's average return by calendar month (2015\u2013Dec 2026)",
       "tab": "03 BTC by month",
       "supported": true,
       "file": "sheets/data/bot1/1788831373.json"
@@ -437,7 +437,7 @@
       "gid": 1802447792,
       "n": 1,
       "type": "column",
-      "title": "Currencies vs the US dollar: 2026 YTD and 1-year change (to Sep 25 2026)",
+      "title": "Currencies vs the US dollar: 2026 YTD and 1-year change (to Dec 30 2026)",
       "tab": "180 FX vs dollar scoreboard",
       "supported": true,
       "file": "sheets/data/bot1/1802447792.json"
@@ -677,7 +677,7 @@
       "gid": 300951275,
       "n": 1,
       "type": "column",
-      "title": "Bitcoin by day of week: average daily return (2016\u2013Oct 2026)",
+      "title": "Bitcoin by day of week: average daily return (2016\u2013Dec 2026)",
       "tab": "23 BTC by weekday",
       "supported": true,
       "file": "sheets/data/bot1/300951275.json"
@@ -707,7 +707,7 @@
       "gid": 322752733,
       "n": 1,
       "type": "bar",
-      "title": "Nvidia's market value ($5.6tn) vs annual GDP of the largest economies (2025, excluding the US)",
+      "title": "Nvidia's market value ($3.36tn) vs annual GDP of the largest economies (2025, excluding the US)",
       "tab": "229 Nvidia vs country GDPs",
       "supported": true,
       "file": "sheets/data/bot1/322752733.json"
@@ -1107,7 +1107,7 @@
       "gid": 860374575,
       "n": 1,
       "type": "column",
-      "title": "The cost of missing the best days: $10,000 in the S&P 500, Oct 2006 \u2013 Oct 2026 (price only)",
+      "title": "The cost of missing the best days: $10,000 in the S&P 500, Dec 2006 \u2013 Dec 2026 (price only)",
       "tab": "274 Missing the best days",
       "supported": true,
       "file": "sheets/data/bot1/860374575.json"
@@ -1147,7 +1147,7 @@
       "gid": 884128402,
       "n": 1,
       "type": "line",
-      "title": "Starlink subscribers (millions): 2.3m at end-2023, 12.0m by June 2026",
+      "title": "Starlink subscribers (millions): 2.3m at end-2023, 13.6m by Sep 2026",
       "tab": "313 Starlink subscribers",
       "supported": true,
       "file": "sheets/data/bot1/884128402.json"
@@ -1217,7 +1217,7 @@
       "gid": 1048971421,
       "n": 1,
       "type": "line",
-      "title": "Since the COVID low (16 Mar 2020): Bitcoin up, altcoins down in BTC (16 Mar 2020 = 100)",
+      "title": "Since the COVID low (Mar 2020): Bitcoin up, altcoins down in BTC",
       "tab": "64 BTC vs altcoins in BTC",
       "supported": true,
       "file": "sheets/data/bot2/1048971421.json"
@@ -1257,7 +1257,7 @@
       "gid": 1135406116,
       "n": 1,
       "type": "column",
-      "title": "US interest expense on federal debt ($B, fiscal year)",
+      "title": "US interest expense on federal debt: $1,360B in FY2026",
       "tab": "89 US interest expense",
       "supported": true,
       "file": "sheets/data/bot2/1135406116.json"
@@ -1267,7 +1267,7 @@
       "gid": 1146906291,
       "n": 1,
       "type": "line",
-      "title": "Price changes since Jan. 2000 (%)",
+      "title": "US price changes since Jan. 2000 (%)",
       "tab": "91 Price changes since 2000",
       "supported": true,
       "file": "sheets/data/bot2/1146906291.json"
@@ -1277,7 +1277,7 @@
       "gid": 1172553519,
       "n": 1,
       "type": "area",
-      "title": "Strategy's preferred stock, Feb 2025\u2013Oct 2026: $15.5B peak, $13.9B after STRC buybacks",
+      "title": "Strategy's preferred stock (2025-02\u20132026-12): $15.5B peak, $11.9B current",
       "tab": "4 MSTR preferred stack",
       "supported": true,
       "file": "sheets/data/bot2/1172553519.json"
@@ -1287,7 +1287,7 @@
       "gid": 1193697114,
       "n": 1,
       "type": "bar",
-      "title": "Data Center Capacity (operational, GW)",
+      "title": "Operational data center capacity by country (US: 32.0 GW)",
       "tab": "92 Data center capacity",
       "supported": true,
       "file": "sheets/data/bot2/1193697114.json"
@@ -1307,7 +1307,7 @@
       "gid": 1268488619,
       "n": 1,
       "type": "line",
-      "title": "Strategy's preferreds yield 9.7\u201313.7% vs 8.1% for US junk bonds (Feb 2025\u2013Oct 2026)",
+      "title": "Strategy preferreds yield 10.6\u201315.2% vs 8.4% US HY",
       "tab": "7 MSTR preferred yields",
       "supported": true,
       "file": "sheets/data/bot2/1268488619.json"
@@ -1337,7 +1337,7 @@
       "gid": 1373480110,
       "n": 1,
       "type": "line",
-      "title": "VIX vs S&P 500 (10Y)",
+      "title": "VIX (15.6) vs S&P 500 (7,393), trailing 10 years",
       "tab": "VIX vs S&P 500",
       "supported": true,
       "file": "sheets/data/bot2/1373480110.json"
@@ -1347,7 +1347,7 @@
       "gid": 1379690938,
       "n": 1,
       "type": "line",
-      "title": "Bitcoin on exchanges: 13.3% of supply, down from 16.8% in Aug 2021 (Apr 2026 low was the lowest since May 2018)",
+      "title": "Bitcoin on exchanges: 11.8% of supply (peak 16.8%)",
       "tab": "29 BTC on exchanges",
       "supported": true,
       "file": "sheets/data/bot2/1379690938.json"
@@ -1377,7 +1377,7 @@
       "gid": 1457451809,
       "n": 1,
       "type": "column",
-      "title": "MSTR and STRC ATM proceeds",
+      "title": "MSTR and STRC weekly ATM proceeds ($M)",
       "tab": "70 MSTR and STRC ATM proceeds",
       "supported": true,
       "file": "sheets/data/bot2/1457451809.json"
@@ -1397,7 +1397,7 @@
       "gid": 1497466824,
       "n": 1,
       "type": "line",
-      "title": "Bitcoin in midterm years",
+      "title": "Bitcoin in midterm years (prior year-end close = 100)",
       "tab": "1 BTC midterm year",
       "supported": true,
       "file": "sheets/data/bot2/1497466824.json"
@@ -1407,7 +1407,7 @@
       "gid": 1543869427,
       "n": 1,
       "type": "column",
-      "title": "Who holds the 20.1M bitcoin: ETFs 1.30M and public companies 1.30M nearly match exchanges' 2.66M combined (Oct 2026)",
+      "title": "Who holds the 20.1M BTC: ETFs (1.30M) + public cos (1.23M) vs exchanges (2.38M)",
       "tab": "30 Who holds bitcoin",
       "supported": true,
       "file": "sheets/data/bot2/1543869427.json"
@@ -1417,7 +1417,7 @@
       "gid": 1601417155,
       "n": 1,
       "type": "column",
-      "title": "Tesla Cybercabs on the Texas robotaxi registry: 45 \u2192 319 in 38 days",
+      "title": "Tesla Cybercabs on the Texas robotaxi registry: 45 \u2192 1,561 (Dec 17 2026)",
       "tab": "25 Cybercab registrations",
       "supported": true,
       "file": "sheets/data/bot2/1601417155.json"
@@ -1427,7 +1427,7 @@
       "gid": 1639210623,
       "n": 1,
       "type": "area",
-      "title": "Bitcoin Dominance (ex-Stablecoins)",
+      "title": "Bitcoin dominance ex-stablecoins (63.6%)",
       "tab": "72 BTC dominance ex-stables",
       "supported": true,
       "file": "sheets/data/bot2/1639210623.json"
@@ -1437,7 +1437,7 @@
       "gid": 1690294676,
       "n": 1,
       "type": "line",
-      "title": "Strategy vs Strive leverage: Strategy 31% of its bitcoin, Strive 65%",
+      "title": "Strategy (44%) vs Strive (99%) BTC leverage",
       "tab": "6 MSTR vs ASST leverage",
       "supported": true,
       "file": "sheets/data/bot2/1690294676.json"
@@ -1457,7 +1457,7 @@
       "gid": 184640583,
       "n": 1,
       "type": "column",
-      "title": "Ford's EV unit lost about $33K per vehicle shipped in Q2 2026, tying its worst quarter (Q4 2025) as volumes fell to 28K",
+      "title": "Ford's EV unit lost $32.8K per vehicle shipped in Q2 2026",
       "tab": "51 Ford Model e loss per EV",
       "supported": true,
       "file": "sheets/data/bot2/184640583.json"
@@ -1467,7 +1467,7 @@
       "gid": 185222515,
       "n": 1,
       "type": "bar",
-      "title": "Neocloud debt as % of market cap",
+      "title": "Neocloud debt as % of market cap (Dec 29, 2026)",
       "tab": "87 Neocloud debt vs market cap",
       "supported": true,
       "file": "sheets/data/bot2/185222515.json"
@@ -1477,7 +1477,7 @@
       "gid": 1913607487,
       "n": 1,
       "type": "bar",
-      "title": "Cost to insure AI borrowers' debt: 5-year CDS (bps), late Sep\u2013Oct 9 2026",
+      "title": "Cost to insure AI borrowers' debt: 5-year CDS (bps)",
       "tab": "61 AI borrower CDS",
       "supported": true,
       "file": "sheets/data/bot2/1913607487.json"
@@ -1487,7 +1487,7 @@
       "gid": 1936535169,
       "n": 1,
       "type": "column",
-      "title": "Tesla's active FSD subscriptions: 1.74M, up 67% in a year (Q3 2026)",
+      "title": "Tesla's active FSD subscriptions: 1.74M, up 67% YoY (Q3 2026)",
       "tab": "26 Tesla FSD subscriptions",
       "supported": true,
       "file": "sheets/data/bot2/1936535169.json"
@@ -1507,7 +1507,7 @@
       "gid": 1953355223,
       "n": 1,
       "type": "column",
-      "title": "Bitcoin treasury amplification",
+      "title": "Bitcoin treasury amplification (Dec 30, 2026)",
       "tab": "88 BTC treasury amplification",
       "supported": true,
       "file": "sheets/data/bot2/1953355223.json"
@@ -1527,7 +1527,7 @@
       "gid": 2117483213,
       "n": 1,
       "type": "column",
-      "title": "Every EV stock is down in 2026: Tesla \u221215% is among the best; XPeng \u221251%, Lucid \u221264%, Polestar \u221275% (to Oct 9)",
+      "title": "Every EV stock is down in 2026: VinFast \u22126% is the best; XPeng \u221254%, Lucid \u221273%, Polestar \u221291% (to Dec 29)",
       "tab": "49 EV stocks 2026 YTD",
       "supported": true,
       "file": "sheets/data/bot2/2117483213.json"
@@ -1577,7 +1577,7 @@
       "gid": 49428948,
       "n": 1,
       "type": "line",
-      "title": "Strategy's USD reserve covers 37 months of dividends, vs 6 in May (Dec 2025\u2013Oct 2026)",
+      "title": "Strategy USD reserve covers 33 mo of dividends",
       "tab": "5 MSTR USD reserve vs dividends",
       "supported": true,
       "file": "sheets/data/bot2/49428948.json"
@@ -1587,7 +1587,7 @@
       "gid": 530554790,
       "n": 1,
       "type": "column",
-      "title": "CoreWeave: backlog vs quarterly revenue ($B)",
+      "title": "CoreWeave: backlog ($103.7B) vs quarterly revenue ($2.58B)",
       "tab": "75 CoreWeave backlog vs revenue",
       "supported": true,
       "file": "sheets/data/bot2/530554790.json"
@@ -1607,7 +1607,7 @@
       "gid": 54674006,
       "n": 1,
       "type": "column",
-      "title": "US robotaxi fleets by state, Oct 2026",
+      "title": "US robotaxi fleets by state",
       "tab": "65 US robotaxi fleets by state",
       "supported": true,
       "file": "sheets/data/bot2/54674006.json"
@@ -1617,7 +1617,7 @@
       "gid": 549787515,
       "n": 1,
       "type": "line",
-      "title": "IBIT 30-day average daily trading volume ($)",
+      "title": "IBIT 30-day average daily trading volume ($2.29B)",
       "tab": "85 IBIT 30d avg dollar volume",
       "supported": true,
       "file": "sheets/data/bot2/549787515.json"
@@ -1627,7 +1627,7 @@
       "gid": 557289630,
       "n": 1,
       "type": "column",
-      "title": "Strategy's bitcoin profit/loss by quarter: +$20.9B est. in Q3 2026, its best ever, after 3 losing quarters (\u2212$40.2B)",
+      "title": "Strategy's bitcoin profit/loss by quarter (Q1 2025\u2013Q3 2026): +20.9B in Q3 2026",
       "tab": "14 MSTR quarterly BTC gains",
       "supported": true,
       "file": "sheets/data/bot2/557289630.json"
@@ -1637,7 +1637,7 @@
       "gid": 560255331,
       "n": 1,
       "type": "column",
-      "title": "Strategy's weekly bitcoin buys vs sales, Jan 2025\u2013Oct 2026: 6,948 BTC sold",
+      "title": "Strategy's weekly bitcoin buys vs sales (2025-01\u20132026-12): 6,948 BTC sold",
       "tab": "2 MSTR BTC buys & sales",
       "supported": true,
       "file": "sheets/data/bot2/560255331.json"
@@ -1647,7 +1647,7 @@
       "gid": 572335799,
       "n": 1,
       "type": "column",
-      "title": "Tesla revenue by year",
+      "title": "Tesla revenue by year: actuals (2010\u20132025) & estimates (2026\u20132028)",
       "tab": "95 Tesla revenue by year",
       "supported": true,
       "file": "sheets/data/bot2/572335799.json"
@@ -1657,7 +1657,7 @@
       "gid": 591025300,
       "n": 1,
       "type": "column",
-      "title": "Metaplanet's bitcoin stack: 1,762 \u2192 44,000 BTC since Dec 2024 (Q3 2026: sold 10,000, bought 11,000)",
+      "title": "Metaplanet's bitcoin stack: 1,762 \u2192 44,000 BTC since Dec 23 2024",
       "tab": "15 Metaplanet BTC holdings",
       "supported": true,
       "file": "sheets/data/bot2/591025300.json"
@@ -1667,7 +1667,7 @@
       "gid": 617854800,
       "n": 1,
       "type": "column",
-      "title": "Waymo paid rides per week: 10,000 (May 2023) to 925,000 (Dec 2026); target 1 million by end-2026",
+      "title": "Waymo paid rides per week: 10,000 (May 2023) to 925,000 (Dec 2026)",
       "tab": "37 Waymo paid rides per week",
       "supported": true,
       "file": "sheets/data/bot2/617854800.json"
@@ -1697,7 +1697,7 @@
       "gid": 711535746,
       "n": 1,
       "type": "column",
-      "title": "Strategy balance sheet ($B): May 31 (gray) vs Nov 22, 2026 (orange)",
+      "title": "Strategy balance sheet ($B): May 31 vs Dec 30, 2026",
       "tab": "97 MSTR position Jun 1 vs now",
       "supported": true,
       "file": "sheets/data/bot2/711535746.json"
@@ -1727,7 +1727,7 @@
       "gid": 751548644,
       "n": 1,
       "type": "column",
-      "title": "Texas robotaxi registrations: Tesla 1,080 (573 Cybercabs) vs Waymo 1,207 (Oct 28 2026)",
+      "title": "Texas robotaxi registrations: Tesla 1,841 (1,107 Cybercabs) vs Waymo 1,409",
       "tab": "24 Texas robotaxi fleets",
       "supported": true,
       "file": "sheets/data/bot2/751548644.json"
@@ -1737,7 +1737,7 @@
       "gid": 757276361,
       "n": 1,
       "type": "column",
-      "title": "Strategy owns 65% of all bitcoin held by public companies: 848,000 of 1.30M BTC (Oct 7 2026)",
+      "title": "Strategy owns 70% of top-100 public company BTC: 855,000 of 1.23M (Dec 27 2026)",
       "tab": "16 Strategy vs other corp BTC",
       "supported": true,
       "file": "sheets/data/bot2/757276361.json"
@@ -1747,7 +1747,7 @@
       "gid": 758746387,
       "n": 1,
       "type": "column",
-      "title": "Bitcoin's daily active addresses: 636K in 2026, the lowest yearly average since 2016 (peak 990K in 2021)",
+      "title": "Bitcoin's daily active addresses: 640K in 2026 YTD (peak 990K in 2021)",
       "tab": "31 BTC active addresses",
       "supported": true,
       "file": "sheets/data/bot2/758746387.json"
@@ -1757,7 +1757,7 @@
       "gid": 817552047,
       "n": 1,
       "type": "bar",
-      "title": "U.S. ETF BTC Holdings",
+      "title": "U.S. spot Bitcoin ETF holdings (1.17M BTC total)",
       "tab": "73 US ETF BTC holdings",
       "supported": true,
       "file": "sheets/data/bot2/817552047.json"
@@ -1767,7 +1767,7 @@
       "gid": 818663135,
       "n": 1,
       "type": "column",
-      "title": "SpaceX revenue by year",
+      "title": "SpaceX revenue by year: actuals (2023\u20132025) & estimates (2026\u20132028)",
       "tab": "96 SpaceX revenue by year",
       "supported": true,
       "file": "sheets/data/bot2/818663135.json"
@@ -1777,7 +1777,7 @@
       "gid": 820312065,
       "n": 1,
       "type": "line",
-      "title": "SATA vs STRC: ratio of 30-day average volume",
+      "title": "SATA vs STRC: ratio of 30-day average dollar volume (0.13x)",
       "tab": "68 SATA-STRC volume ratio",
       "supported": true,
       "file": "sheets/data/bot2/820312065.json"
@@ -1787,7 +1787,7 @@
       "gid": 82966268,
       "n": 1,
       "type": "column",
-      "title": "EBITDA margin: BYD 15.2%, BMW and Toyota 10.8%, Tesla 10.4%; Rivian \u221246%, Polestar \u221236% (Lucid \u2212232% not shown)",
+      "title": "EBITDA margin: BYD 15.2%, BMW & Toyota 10.8%, Tesla 10.4%; Rivian \u221246%",
       "tab": "57 EBITDA margin Tesla vs peers",
       "supported": true,
       "file": "sheets/data/bot2/82966268.json"
@@ -1807,7 +1807,7 @@
       "gid": 847213730,
       "n": 1,
       "type": "combo",
-      "title": "What Strategy paid for its bitcoin, by year: 2025's $99,819 average is 14% underwater",
+      "title": "What Strategy paid for its bitcoin, by year: 2025's $99,819 avg is 51% underwater",
       "tab": "8 MSTR BTC cost by year",
       "supported": true,
       "file": "sheets/data/bot2/847213730.json"
@@ -1827,7 +1827,7 @@
       "gid": 947227357,
       "n": 1,
       "type": "column",
-      "title": "FDA novel drug approvals by year",
+      "title": "FDA novel drug approvals by year (2026 YTD: 47)",
       "tab": "86 FDA novel drug approvals",
       "supported": true,
       "file": "sheets/data/bot2/947227357.json"
@@ -1847,7 +1847,7 @@
       "gid": 978808662,
       "n": 1,
       "type": "column",
-      "title": "Strategy's STRC buybacks as a share of weekly STRC volume",
+      "title": "Strategy's STRC buybacks as a share of weekly STRC volume (latest: 28.2%)",
       "tab": "84 STRC buybacks share of volume",
       "supported": true,
       "file": "sheets/data/bot2/978808662.json"
@@ -1907,7 +1907,7 @@
       "gid": 1096550447,
       "n": 1,
       "type": "column",
-      "title": "Sharpe Ratio (12/02/26)",
+      "title": "Sharpe Ratio (12/29/26)",
       "tab": "Pref sharpes",
       "supported": true,
       "file": "sheets/data/bot3/1096550447.json"
@@ -2267,7 +2267,7 @@
       "gid": 1757954198,
       "n": 1,
       "type": "bar",
-      "title": "Mag7 + SPCX + Bitcoin = $27.36T combined (Sep 11, 2026)",
+      "title": "Mag7 + SPCX + Bitcoin = $23.03T combined (Dec 30, 2026)",
       "tab": "Mag7 Plus",
       "supported": true,
       "file": "sheets/data/bot3/1757954198.json"
@@ -2357,7 +2357,7 @@
       "gid": 1832638460,
       "n": 2,
       "type": "line",
-      "title": "France 10 Year Bond: 5.07%",
+      "title": "France 10 Year Bond: 4.46%",
       "tab": "Global 10-Year Bonds",
       "supported": true,
       "file": "sheets/data/bot3/1832638460_2.json"
@@ -2567,7 +2567,7 @@
       "gid": 2096217393,
       "n": 1,
       "type": "column",
-      "title": "The cost of missing the best days: $10,000 in Bitcoin, Nov 2016 \u2013 Nov 2026",
+      "title": "Cost of missing the best days: $10,000 in Bitcoin (Dec 2016 \u2013 Dec 2026)",
       "tab": "BTC Missing Best Days",
       "supported": true,
       "file": "sheets/data/bot3/2096217393.json"

@@ -44,6 +44,10 @@ def main() -> None:
     results.extend(foreign_treasury_holdings.run_all(REPO))
     results.extend(sp500_forward_pe.run_all(REPO))
     results.extend(sp500_returns_by_year.run_all(REPO))
+    from native_charts import rendered_titles
+    rendered_titles.flush()
+    subprocess.run([sys.executable, os.path.join(REPO, "scripts", "catalog_titles.py"), "--repo", REPO], cwd=REPO, check=True,
+                   stdout=sys.stderr)
     subprocess.run([sys.executable, os.path.join(REPO, "scripts", "chart_dates.py"), "update"], cwd=REPO, check=True)
     subprocess.run([sys.executable, os.path.join(REPO, "scripts", "cadence.py"), "sync", "--repo", REPO], cwd=REPO, check=True,
                    stdout=sys.stderr)

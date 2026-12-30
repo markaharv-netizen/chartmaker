@@ -214,6 +214,28 @@ def consensus_label(sources):
         if lab not in labs: labs.append(lab)
     return " · ".join(labs) if labs else "mean analyst target"
 
+def clean_price_asof(value):
+    text = " ".join(str(value or "").split())
+    if not re.search(r"yahoo", text, re.I):
+        return text
+
+    def paren(m):
+        inner = m.group(1)
+        if not re.search(r"yahoo", inner, re.I):
+            return m.group(0)
+        rest = re.sub(r"\s*/\s*Yahoo(?: Finance)?|Yahoo(?: Finance)?\s*/\s*", "", inner, flags=re.I)
+        rest = re.sub(r"Yahoo(?: Finance)?", "", rest, flags=re.I)
+        rest = re.sub(r"^\s*[,;]\s*|\s*[,;]\s*$", "", rest).strip()
+        rest = re.sub(r"\s*([,;])\s*[,;]\s*", r"\1 ", rest)
+        return (" (" + rest + ")") if rest else ""
+
+    text = re.sub(r"\s*\(([^()]*)\)", paren, text)
+    if re.search(r"yahoo", text, re.I):
+        parts = [p.strip() for p in re.split(r"\s*[;,]\s*", text)]
+        text = ", ".join(p for p in parts if not re.search(r"yahoo", p, re.I))
+    return text.strip()
+
+
 def price_label(asofs):
     labs = []
     for s in asofs:
@@ -268,7 +290,7 @@ def parse_csv(text):
             "analysts": parse_int(raw[6]),
             "consensusSource": " ".join(str(raw[7] or "").split()),
             "price": q2(price),
-            "priceAsOf": " ".join(str(raw[9] or "").split()),
+            "priceAsOf": clean_price_asof(raw[9]),
             "baseVsPrice": q6(parse_pct(raw[10])),
             "consensusVsPrice": q6(parse_pct(raw[11])),
             "baseVsConsensus": q6(parse_pct(raw[12])),
@@ -309,6 +331,7 @@ def editorial(old):
     return out
 
 def build_doc(rows, old, seeded=False):
+    rows = [dict(r, priceAsOf=clean_price_asof(r.get("priceAsOf"))) if re.search(r"yahoo", str(r.get("priceAsOf") or ""), re.I) else r for r in rows]
     ed = editorial(old if isinstance(old, dict) else {})
     missing = apply_why(rows, (old or {}).get("rows") if isinstance(old, dict) else None)
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -359,7 +382,7 @@ def seed_rows():
             "ticker": t, "base": q2(base), "bear": None, "bull": None, "rating": rating,
             "consensus": q2(cons), "analysts": None,
             "consensusSource": "StockAnalysis (S&P Global), fetched Oct 21, 2026",
-            "price": q2(px), "priceAsOf": "Oct 21, 2026 close, 4:00 PM ET (Yahoo Finance)",
+            "price": q2(px), "priceAsOf": "Oct 21, 2026 close, 4:00 PM ET",
             "baseVsPrice": q6(bup), "consensusVsPrice": q6(sup), "baseVsConsensus": None,
             "notes": "", "baseChange": q2(base if zero else base - prev),
             "baseChangePct": None if zero else q6(pct), "baseChangedAt": parse_change_date(detail),

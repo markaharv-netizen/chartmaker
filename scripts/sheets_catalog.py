@@ -32,6 +32,8 @@ The three workbooks, and the names Charts of the day already uses:
   My Bot's Sheets      1BiV5QZti6uHTK1xBFDrTxcY9pimy0tR9o5YZb2fIqNU
 
 Refresh: save those three responses, re-run this script, commit static/sheets/catalog.json.
+For native charts (native_charts/registry.py), scripts/catalog_titles.py keeps the
+rendered chart title instead of the older title stored in Google Sheets.
 All three known workbooks must be present unless --allow-partial is set.
 
 This script does not copy chart images. An existing tab thumbnail (static/sheets/thumbs/<book>/<gid>.jpg)
@@ -1052,6 +1054,12 @@ def build_catalog(dumps, repo, allow_partial):
     grouped = apply_pinned_flags(grouped)
     grouped, extra_warns = apply_tab_extra_items(grouped)
     warnings.extend(extra_warns)
+    # Native charts keep their rendered titles; Google Sheets names are only a fallback.
+    scripts_dir = os.path.dirname(os.path.abspath(__file__))
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    import catalog_titles
+    catalog_titles.apply_native_titles(grouped, repo)
     for w in warnings:
         print("warning: " + w)
     kept, stamp = load_thumb_index(repo)

@@ -38,14 +38,14 @@ class ChartsSourceFootnoteTest(unittest.TestCase):
 
     def test_other_tabs_keep_source_footnotes(self):
         src = html()
-        self.assertIn("src||'Source: Yahoo Finance'", fn(src, "function base(", "function hoverTip("))
+        self.assertNotIn("Yahoo", fn(src, "function base(", "function hoverTip("))
         self.assertIn("Source: SEC filings", fn(src, "async function frender()", "function hrender("))
         heat = fn(src, "function hrender(", "async function trender(")
-        self.assertIn("Source: ${j.source||'Yahoo Finance'}", heat)
+        self.assertIn("withoutYahoo(j.source)?'Source: '+withoutYahoo(j.source)", heat)
         val = fn(src, "async function vhrender()", "function wdraw(")
-        self.assertIn("Source: Yahoo Finance closes × SEC XBRL", val)
+        self.assertIn("Source: SEC XBRL, each value used from its filing date", val)
         self.assertIn("Source: ${srcs}", val)
-        self.assertIn("const src='Source: '+WSRC", fn(src, "function wdraw(", "function ptMoney("))
+        self.assertIn("withoutYahoo(WSRC)?'Source: '+withoutYahoo(WSRC)", fn(src, "function wdraw(", "function ptMoney("))
 
 
 if __name__ == "__main__":

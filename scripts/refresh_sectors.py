@@ -147,11 +147,11 @@ def merge(symbols, previous, found, failed_syms):
 
 def document(sectors, asof=None):
     return {
-        "_note": "GICS-style sector from Yahoo Finance quoteSummary assetProfile.sector, for the heatmap tickers in shares.json. "
-                 "Unclassified is the bucket for a ticker Yahoo does not classify (ETF, preferred, or no profile). "
-                 "Bitcoin-treasury names use the sector Yahoo reports. Refreshed by scripts/refresh_sectors.py.",
+        "_note": "GICS-style sector for the heatmap tickers in shares.json. "
+                 "Unclassified is the bucket for a ticker without a sector classification (ETF, preferred, or no profile). "
+                 "Refreshed by scripts/refresh_sectors.py.",
         "asof": asof or time.strftime("%Y-%m-%d"),
-        "source": "Yahoo Finance quoteSummary assetProfile.sector",
+        "source": "",
         "unclassified": UNCLASSIFIED,
         "sectors": {k: sectors[k] for k in sorted(sectors)},
     }

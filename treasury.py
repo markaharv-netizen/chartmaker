@@ -53,7 +53,7 @@ def compute(fresh=False):
     if not price:
         flags.append("no BTC-USD quote, so USD value is blank")
     elif stale:
-        flags.append("BTC price is a cached Yahoo quote (live quote unavailable)")
+        flags.append("BTC price is a cached quote (live quote unavailable)")
     return {
         "metric": "btctop100",
         "label": "BTCTC top 100",

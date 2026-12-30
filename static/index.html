@@ -596,9 +596,15 @@ function barAxisLayout(labels,gridW){const n=Math.max(1,labels.length),slot=grid
   const mx=Math.max(...full.map(l=>tw(l,f)));return{data:full,fontSize:f,lineHeight:f+4,rotate:40,bottom:Math.min(300,50+mx*Math.sin(40*Math.PI/180)+f)}}
 // short history: series whose first point is >6 calendar days after the expected base date (YTD base = last close of prior year)
 const fmtD=t=>new Date(t).toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'});
+function withoutYahoo(src){
+  src=String(src||'');if(!/yahoo/i.test(src))return src;
+  if(src==='SEC filings + Yahoo price')return 'SEC filings';
+  const m=src.match(/^(.*?)\s+·\s+Yahoo Finance daily closes$/i);if(m)return m[1];
+  return src.split(/,\s*/).filter(x=>x&&!/yahoo/i.test(x)).join(', ');
+}
 function shortNote(list){if(!list.length)return'';const by={};list.forEach(x=>(by[x.date]=by[x.date]||[]).push(x.sym));const ks=Object.keys(by);
-  if(list.length===1)return` · * since ${ks[0]} (no earlier Yahoo data)`;
-  return' · * no earlier Yahoo data: '+ks.map(k=>by[k].join(', ')+' since '+k).join('; ')}
+  if(list.length===1)return` · * since ${ks[0]} (no earlier data)`;
+  return' · * no earlier data: '+ks.map(k=>by[k].join(', ')+' since '+k).join('; ')}
 function stitchNote(list){const parts=[];list.forEach(d=>(d.stitched||[]).forEach(x=>parts.push(`${d.symbol} before ${fmtD(x.until*1000)} = ${x.from}`)));
   return parts.length?' · spliced earlier listing: '+[...new Set(parts)].join('; '):''}
 function star(lbl){return /\)$/.test(lbl)&&lbl.includes(' (')?lbl.replace(/ \(/,'* ('):lbl+'*'}
@@ -615,7 +621,7 @@ function finish(type,data,p,titleAuto){
   p.asOf=asOf; last={opt:buildOpt(type,data,$('title').value||titleAuto,p),asOf};
   if(p.drawnMarkers) $('status').textContent+=` · ${p.drawnMarkers} marker`+(p.drawnMarkers>1?'s':'');
   if(p.earnErr) $('status').textContent+=' · earnings unavailable ('+String(p.earnErr).slice(0,90)+')';
-  else if(p.earnFetched&&!p.earnCount) $('status').textContent+=' · no earnings from Yahoo for '+data[0].symbol;
+  else if(p.earnFetched&&!p.earnCount) $('status').textContent+=' · no earnings data for '+data[0].symbol;
   else if(p.earnFetched&&p.earnCount&&!p.earnDrawn) $('status').textContent+=' · earnings dates are outside this range';
   last.opt.graphic[0].style.text+=stitchNote(data);if(flagged.length){last.opt.graphic[0].style.text+=shortNote(flagged);$('status').textContent+=' · ⚠ short history: '+flagged.map(x=>x.sym+' starts '+x.date).join(', ')+' (measured from first available day)'}
   chart.setOption(last.opt,true)}
@@ -638,7 +644,7 @@ function base(title,src,wmId){
   const wm=$(wmId||'wm').checked;
   return {backgroundColor:T.bg,animation:false,textStyle:{fontFamily:'Inter, Arial, sans-serif',fontSize:16},
     title:{text:title,left:60,top:30,textStyle:{fontSize:36,fontWeight:'bold',color:T.title}},
-    graphic:[{type:'text',left:60,bottom:24,style:{text:src||'Source: Yahoo Finance',fontSize:16,fill:T.src}},
+    graphic:[{type:'text',left:60,bottom:24,style:{text:src||'\u00a0',fontSize:16,fill:T.src}},
       ...(wm?[{type:'text',right:50,top:40,style:{text:'@thepowerfulHRV',fontSize:18,fill:T.wm}}]:[])],
     grid:{left:90,right:190,top:120,bottom:80}};
 }
@@ -1453,6 +1459,30 @@ async function cotdenter(){const el=$('cotd'),E=escHtml;
     el.innerHTML=`<h2>Charts of the day · ${E(d)}</h2>${theme}${note}<p data-favmsg class="local"></p>`+body;
     favPaint();
   }catch(e){el.innerHTML='<p style="color:#EF4444">Could not load today\'s charts ('+E(e.message)+').</p>'}}
+function briefWithoutYahoo(text){
+  text=String(text||'');if(!/yahoo/i.test(text))return text;
+  text=text.replace(/(\s*)\(([^()<>]*yahoo[^()<>]*)\)/ig,(whole,lead,inner)=>{
+    let s=inner;
+    s=s.replace(/\s+via\s+Yahoo(?:\s+Finance)?(?:\s+DE)?\b/ig,'');
+    s=s.replace(/,\s*per\s+Yahoo(?:\s+Finance)?\b/ig,'');
+    s=s.replace(/\bYahoo(?:\s+Finance)?(?:\s+DE)?\s*\/\s*(?=https?:)/ig,'');
+    if(!/https?:/i.test(s)){
+      s=s.replace(/\bYahoo(?:\s+Finance)?(?:\s+DE)?\s*\/\s*/ig,'');
+      s=s.replace(/\s*\/\s*Yahoo(?:\s+Finance)?(?:\s+DE)?\b/ig,'');
+      s=s.replace(/\bYahoo(?:\s+Finance)?(?:\s+DE)?\b/ig,'');
+    }
+    s=s.replace(/^\s*(?:data|price data|sources?)\s*:\s*$/i,'').replace(/^\s*[,;]\s*|\s*[,;]\s*$/g,'');
+    s=s.replace(/,\s*,+/g,',').trim();
+    return s?lead+'('+s+')':'';
+  });
+  text=text.replace(/(^|\n)[ \t]*(?:(?:price\s+)?data|sources?|price)\s*:\s*Yahoo(?:\s+Finance)?[ \t]*(?=\n|$)/ig,'$1');
+  return text.trim();
+}
+function cleanBriefPart(part){
+  if(!/yahoo/i.test(part))return part;
+  const a=part.match(/^\s*/)[0],z=part.match(/\s*$/)[0];
+  return a+briefWithoutYahoo(part)+z;
+}
 // ---------- Bangers: static/bangers/today.json (scripts/bangers_build.py) ----------
 // Screenshots of Mark's popular X posts. Same two sections as Charts of the day:
 // "Today's picks" (5, with description and reason), then "Random from the library" (20).
@@ -1466,7 +1496,7 @@ function bangersCard(x,i,pick){
   const dims=(Number(x.width)>0&&Number(x.height)>0)?` width="${Number(x.width)}" height="${Number(x.height)}"`:'';
   const img=imgPath?`<img src="${E(imgPath)}" alt="${E(alt)}" loading="lazy" decoding="async"${dims}>`:'';
   const shot=img?(url?`<a href="${E(url)}" target="_blank" rel="noopener noreferrer">${img}</a>`:img):'';
-  const snippet=(!img&&x.text)?`<p class="text">${E(x.text)}</p>`:'';
+  const snippet=(!img&&x.text)?`<p class="text">${E(briefWithoutYahoo(x.text))}</p>`:'';
   const about=pick?`${x.description?`<p class="desc">${E(x.description)}</p>`:''}${x.reason?`<p class="why"><b>Why it was picked</b>${E(x.reason)}</p>`:''}`:'';
   const meta=`<div class="meta"><span>${E(bangersDate(x.date))}</span><span>${E(bangersNum(x.impressions))} impressions</span><span>${E(bangersNum(x.likes))} likes</span>${url?`<a href="${E(url)}" target="_blank" rel="noopener noreferrer">View on X</a>`:''}</div>`;
   return `<div class="card${pick?' pick':''}">${shot}${snippet}${about}${meta}</div>`;
@@ -1752,7 +1782,7 @@ async function hrender(){
   const st=$('status'),my=++HSEQ;st.className='';st.textContent='Loading quotes…';
   try{const rng=$('hrange').value,uni=$('huni').value;
     const r=await fetch(`/api/heatmap?universe=${uni}&range=${rng}&tickers=${encodeURIComponent($('htickers').value)}${HFRESH?'&fresh=1':''}${$('hstable').checked?'&stables=1':''}`,{cache:'no-store'});
-    const j=await r.json();if(!r.ok||j.error)throw Error(j.error||r.status);if(!j.rows.length)throw Error(j.notes&&j.notes.length?'No market caps available (Yahoo quote endpoint may be rate-limited): '+j.notes.join('; '):'No quotes returned');
+    const j=await r.json();if(!r.ok||j.error)throw Error(j.error||r.status);if(!j.rows.length)throw Error(j.notes&&j.notes.length?'No market caps available (quote endpoint may be rate-limited): '+j.notes.join('; '):'No quotes returned');
     await Promise.all(j.rows.map(async d=>d.logo=await circLogo(d.logoKey||d.symbol)));
     if(my!==HSEQ)return;hlast=j;hdraw()}
   catch(e){if(my!==HSEQ)return;st.className='err';st.textContent='Error: '+e.message+' — nothing rendered, no data invented.';chart.clear();hlast=null}}
@@ -1777,7 +1807,7 @@ function hdraw(){const j=hlast,rng=j.range,cap={'1D':3,'5D':6,'1M':10,'6M':25,YT
     levels:grp?[{upperLabel:{show:true,height:24,fontSize:15,fontWeight:'bold',color:T.title,backgroundColor:T.bg,overflow:'truncate',ellipsis:'…'},itemStyle:{borderColor:T.bg,borderWidth:0,gapWidth:4}},{itemStyle:{borderColor:T.bg,borderWidth:1,gapWidth:1}}]:[{itemStyle:{borderColor:T.bg,borderWidth:1,gapWidth:1}}],
     tooltip:{formatter:q=>q.data.d?`${q.data.d.shortName||q.name}<br>${pct2(q.data.d.chg)} · mcap $${(q.data.d.marketCap/1e9).toFixed(0)}B`:q.name}}];
   o.tooltip={};
-  const footBase=`Source: ${j.source||'Yahoo Finance'} · as of ${etTime(j.asOf)} · size = ${SZ==='eq'?'equal':SZ==='sqrt'?'√ market cap (USD)':'market cap (USD)'}${j.eq&&j.eq.length?' ('+j.eq.join(', ')+' equal-size: no share count)':''} · ${rng==='1D'?(/^Coin/.test(j.source)?'change over 24h':j.cryptoMixed?'stocks vs previous close, crypto over 24h':'change vs previous close'):rng+' % change'}${grp?' · grouped by sector':''}${shN?` · ${shN} only (${rows.length} of ${j.rows.length})`:''}`+shortNote(j.rows.filter(d=>d.since).map(d=>({sym:d.symbol,date:fmtD(d.since*1000)})))+stitchNote(j.rows);
+  const footBase=`${withoutYahoo(j.source)?'Source: '+withoutYahoo(j.source)+' · ':''}as of ${etTime(j.asOf)} · size = ${SZ==='eq'?'equal':SZ==='sqrt'?'√ market cap (USD)':'market cap (USD)'}${j.eq&&j.eq.length?' ('+j.eq.join(', ')+' equal-size: no share count)':''} · ${rng==='1D'?(!j.cryptoMixed&&/^Coin/.test(j.source||'')?'change over 24h':j.cryptoMixed?'stocks vs previous close, crypto over 24h':'change vs previous close'):rng+' % change'}${grp?' · grouped by sector':''}${shN?` · ${shN} only (${rows.length} of ${j.rows.length})`:''}`+shortNote(j.rows.filter(d=>d.since).map(d=>({sym:d.symbol,date:fmtD(d.since*1000)})))+stitchNote(j.rows);
   const foot=hFoot(footBase,hNet(rows,j.eq));
   o.graphic[0].style.text=foot.text;
   if(foot.line2){o.graphic.push({type:'text',left:60,bottom:8,style:{text:foot.line2,fontSize:16,fill:T.src,fontFamily:'Inter, Arial, sans-serif'}});o.graphic[0].bottom=34;o.series[0].bottom=82}
@@ -1898,7 +1928,7 @@ function vhdraw(){const j=vhlast,m=j.metric;
   o.series.forEach(x=>{x.connectNulls=false;x.endLabel.formatter=q=>`${q.seriesName} ${fmt(q.value[1])}`});
   const late=ok.filter(s=>s.firstValid&&s.firstValid>s.points[0][0]+30*DAY*1000).map(s=>`${s.symbol} from ${fmtD(s.firstValid)}`);
   const ssrc=[...new Set(ok.map(s=>s.sharesSrc).filter(Boolean))];
-  o.graphic[0].style.text=`${j.label} = ${j.def} · Source: Yahoo Finance closes × SEC XBRL, each value used from its filing date (no lookahead)`+(ssrc.length?' · SEC shares':'');o.graphic[0].bottom=26;
+  o.graphic[0].style.text=`${j.label} = ${j.def} · Source: SEC XBRL, each value used from its filing date (no lookahead)`+(ssrc.length?' · SEC shares':'');o.graphic[0].bottom=26;
   const foot=[nm.length?'n/m: '+nm.map(s=>s.symbol+' ('+(s.nm||'').split(' (')[0]+')').join('; '):'',late.length?'data starts: '+late.join(', '):'',m==='pe'||m==='evebitda'?'gaps = negative or missing earnings':''].filter(Boolean).join(' · ');
   if(foot)o.graphic.push({type:'text',left:60,bottom:4,style:{text:foot,fontSize:15,fill:T.src}});
   chart.setOption(o,true);last={opt:o,asOf:Date.now()/1000};vlast=j;
@@ -1926,11 +1956,11 @@ function vdraw(){const j=vlast,m=j.metric,col=lineColor('vcolor'),asc=$('vsort')
   o.yAxis={type:'value',...headroom(rows.map(r=>r.v)),axisLabel:{...axLabel,formatter:v=>m==='mcap'||m==='dy'?vfmt(m,v):(+v.toFixed(2))+(m==='peg'?'':'x')},splitLine:split};
   o.series=[{type:'bar',barMaxWidth:120,data:rows.map(r=>({value:r.v,itemStyle:{color:bc(col)}})),
     label:{show:true,position:'top',fontSize:Math.max(15,Math.min(20,AX.fontSize+2)),fontWeight:'bold',color:T.title,formatter:q=>vfmt(m,q.value)}}];
-  const secs=j.rows.filter(r=>r.secThrough).map(r=>r.secThrough).sort(),srcs=[...new Set(j.rows.map(r=>r.src))].join(' / ')+(secs.length?` (filings through ${secs[0]}${secs.at(-1)!==secs[0]?'–'+secs.at(-1):''})`:''),oldest=Math.min(...j.rows.map(r=>r.t)),stale=j.rows.filter(r=>r.stale).map(r=>r.symbol);
-  o.graphic[0].style.text=`${j.label} = ${j.def} · Source: ${srcs} · as of ${etTime(oldest)}`+(stale.length?` · cached copy (Yahoo unavailable): ${stale.join(', ')}`:'');o.graphic[0].bottom=26;
+  const secs=j.rows.filter(r=>r.secThrough).map(r=>r.secThrough).sort(),srcs=[...new Set(j.rows.map(r=>withoutYahoo(r.src)).filter(Boolean))].join(' / ')+(secs.length?` (filings through ${secs[0]}${secs.at(-1)!==secs[0]?'–'+secs.at(-1):''})`:''),oldest=Math.min(...j.rows.map(r=>r.t)),stale=j.rows.filter(r=>r.stale).map(r=>r.symbol);
+  o.graphic[0].style.text=`${j.label} = ${j.def}${srcs?` · Source: ${srcs}`:''} · as of ${etTime(oldest)}`+(stale.length?` · cached copy (live data unavailable): ${stale.join(', ')}`:'');o.graphic[0].bottom=26;
   if(j.nm.length)o.graphic.push({type:'text',left:60,bottom:4,style:{text:'n/m (negative or not available, excluded): '+j.nm.map(x=>x.symbol).join(', '),fontSize:15,fill:T.src}});
   chart.setOption(o,true);last={opt:o,asOf:oldest/1000};
-  $('status').className='';$('status').textContent=`${rows.length} ranked · ${srcs} · as of ${etTime(oldest)}`+(j.nm.length?' · n/m: '+j.nm.map(x=>x.symbol+' ('+x.why+')').join(', '):'')+(j.errors.length?' · ⚠ '+j.errors.join('; '):'')}
+  $('status').className='';$('status').textContent=`${rows.length} ranked${srcs?' · '+srcs:''} · as of ${etTime(oldest)}`+(j.nm.length?' · n/m: '+j.nm.map(x=>x.symbol+' ('+x.why+')').join(', '):'')+(j.errors.length?' · ⚠ '+j.errors.join('; '):'')}
 async function vrenderFresh(){VFRESH=true;try{await vrender()}finally{VFRESH=false}}
 $('vgo').onclick=vrenderFresh;$('vview').onchange=()=>{vsync();vrender()};$('vrange').onchange=vrender;$('vcsv').onclick=vcsv;vsync();$('vmetric').onchange=vrender;['vsort','vcolor'].forEach(id=>$(id).onchange=()=>$('vview').value==='time'?vhlast&&vhdraw():vlast&&vdraw());
 $('vdl').onclick=()=>{if(!vlast)return;const a=document.createElement('a');a.href=chart.getDataURL({type:'png',pixelRatio:1,backgroundColor:T.bg});a.download=($('vtitle').value||'valuation').replace(/[^\w]+/g,'_')+'.png';a.click()};
@@ -1948,7 +1978,7 @@ window.__hrender=hrender;
 // ---------- Watchlist mode: /api/watch (one batched call); data updates only on Refresh (plus once on first open / new tickers) ----------
 const WDEF=['MSTR','BTC-USD','TSLA','NVDA','COIN','SPY'],WLS='chartmaker_watchlist';
 let WL=(()=>{try{const a=JSON.parse(localStorage.getItem(WLS));if(Array.isArray(a)&&a.length)return a}catch(e){}return WDEF.slice()})();
-let WROWS={},WAT=0,WSRC='Yahoo Finance',WSORT={k:null,d:-1},WBUSY=false;
+let WROWS={},WAT=0,WSRC='',WSORT={k:null,d:-1},WBUSY=false;
 let WLUP='';try{WLUP=localStorage.getItem(WLS+'_updated')||''}catch(e){}
 // Watchlist is cached in this browser and, when views are server-stored, synced to the server (newest wins).
 const wsave=(sync=true)=>{localStorage.setItem(WLS,JSON.stringify(WL));if(sync){WLUP=new Date().toISOString();localStorage.setItem(WLS+'_updated',WLUP);
@@ -1961,7 +1991,7 @@ $('wchips').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefa
   wsave();if(MODE==='watch')wdraw()};
 async function wfetch(list,fresh){const st=$('status');st.className='';st.textContent='Loading '+list.length+' ticker'+(list.length>1?'s':'')+'…';WBUSY=true;
   try{const r=await fetch(`/api/watch?tickers=${encodeURIComponent(list.join(','))}${fresh?'&fresh=1':''}`,{cache:'no-store'});const j=await r.json();
-    if(j.error)throw Error(j.error);j.rows.forEach(x=>WROWS[x.symbol]=x);WAT=j.asOf;WSRC=j.source||WSRC}
+    if(j.error)throw Error(j.error);j.rows.forEach(x=>WROWS[x.symbol]=x);WAT=j.asOf;WSRC=withoutYahoo(j.source)||WSRC}
   catch(e){st.className='err';st.textContent='Error: '+e.message+' — showing last data, nothing invented.';WBUSY=false;wdraw(true);return}
   WBUSY=false;wdraw()}
 function wenter(){wchips();const need=WL.filter(t=>!WROWS[t]);if(need.length&&!WBUSY)wfetch(need,false);else wdraw()}
@@ -2015,7 +2045,7 @@ function wdraw(keepStatus){wtipHide();if(MODE!=='watch')return;
     ['r1d','r5d','r1m','rytd'].forEach((k,j)=>{const v=r[k];cell(WCOLS[4+j],v==null?'—':pct2(v),v==null?T.src:v>0?up:v<0?dn:T.text,{fontWeight:'bold'})});
     cell(WCOLS[8],wcap(r.mcap)+(r.mcapEst?'*':''))});
   const bad=WL.filter(t=>WROWS[t]&&WROWS[t].error),est=WL.some(t=>WROWS[t]&&WROWS[t].mcapEst),cr=WL.some(t=>WROWS[t]&&WROWS[t].crypto);
-  const src='Source: '+WSRC+(WAT?' · As of '+wTime(WAT):'')+' · 1D vs previous close'+(cr?' (crypto: 24h)':'')+' · %Vol = volume ÷ 30D avg (tick = 100%)'+(est?' · *mkt cap = price × shares':'');
+  const src=(withoutYahoo(WSRC)?'Source: '+withoutYahoo(WSRC)+' · ':'')+(WAT?'As of '+wTime(WAT)+' · ':'')+'1D vs previous close'+(cr?' (crypto: 24h)':'')+' · %Vol = volume ÷ 30D avg (tick = 100%)'+(est?' · *mkt cap = price × shares':'');
   const o=base($('wtitle').value||'Watchlist',src,'wwm');o.graphic.push(...G);chart.clear();chart.setOption(o,true);
   if(!keepStatus){const st=$('status');st.className=bad.length?'err':'';st.textContent=(WAT?'Last updated '+wTime(WAT)+' · ':'')+'Data updates only when you press Refresh. Click a column header to sort, a name/ticker to chart it.'+(bad.length?' No data for: '+bad.join(', '):'')}}
 $('waddb').onclick=wadd;$('wadd').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();wadd()}});
@@ -2089,15 +2119,26 @@ function ptDrawCell(ctx,cell,x,y,maxW){
   let text=parts.map(p=>p.text).join('');
   while(text.length>1&&ctx.measureText(text+'…').width>maxW)text=text.slice(0,-1);
   ctx.fillText((text||'')+'…',x,y)}
+function withoutYahooPrice(value){
+  let s=String(value||'');if(!/yahoo/i.test(s))return s;
+  s=s.replace(/\s*\(([^()]*)\)/g,(whole,inner)=>{
+    if(!/yahoo/i.test(inner))return whole;
+    let rest=inner.replace(/\s*\/\s*Yahoo(?: Finance)?/ig,'').replace(/Yahoo(?: Finance)?\s*\/\s*/ig,'').replace(/Yahoo(?: Finance)?/ig,'');
+    rest=rest.replace(/^\s*[,;]\s*|\s*[,;]\s*$/g,'').trim();
+    return rest?' ('+rest+')':'';
+  });
+  if(/yahoo/i.test(s))s=s.split(/\s*[;,]\s*/).filter(x=>!/yahoo/i.test(x)).join(', ');
+  return s.trim();
+}
 function ptLiveLabel(ts,clock){
-  if(!ts)return 'latest (Yahoo Finance)';
+  if(!ts)return 'latest';
   const tz='America/New_York',d=new Date(ts*1000);
   const part=new Intl.DateTimeFormat('en-US',{timeZone:tz,weekday:'short',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',hourCycle:'h23'}).formatToParts(d);
   const g=k=>{const p=part.find(x=>x.type===k);return p?p.value:''};
   const date=g('month')+' '+g('day')+', '+g('year'),wd=g('weekday');
   const hh=parseInt(g('hour'),10)||0,mm=parseInt(g('minute'),10)||0,mins=hh*60+mm;
-  if(!clock||wd==='Sat'||wd==='Sun'||mins<9*60+30||mins>=16*60)return date+' close (Yahoo Finance)';
-  return date+', '+new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'numeric',minute:'2-digit'}).format(d)+' ET (Yahoo Finance)'}
+  if(!clock||wd==='Sat'||wd==='Sun'||mins<9*60+30||mins>=16*60)return date+' close';
+  return date+', '+new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'numeric',minute:'2-digit'}).format(d)+' ET'}
 function ptViews(doc,live){
   return (doc.rows||[]).map(r=>{
     const q=live[r.ticker],ok=q&&isFinite(q.price)&&q.price>0;
@@ -2111,7 +2152,7 @@ function ptPricePhrase(views){
   const snapLabel=(PTDOC&&PTDOC.priceLabel)||'snapshot';
   if(!snap.length&&labels.length===1)return labels[0];
   if(!live.length)return snapLabel+' (snapshot)';
-  const livePart=labels.length===1?labels[0]:'mixed live dates (Yahoo Finance)';
+  const livePart=labels.length===1?labels[0]:'mixed live dates';
   return livePart+'; snapshot '+snapLabel+' for '+snap.map(v=>v.ticker).join(', ')}
 function ptTextWidth(ctx,cell){
   const parts=(cell.parts&&cell.parts.length)?cell.parts:[{text:cell.text||'',font:cell.font}];
@@ -2193,7 +2234,7 @@ async function ptquotes(fresh){
 async function ptenter(){
   const st=$('status');st.className='';st.textContent='Loading price targets…';
   try{
-    if(!PTDOC){const r=await fetch('price_targets.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);PTDOC=await r.json();if(!Array.isArray(PTDOC.rows))throw Error('no rows')}
+    if(!PTDOC){const r=await fetch('price_targets.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);PTDOC=await r.json();if(PTDOC&&typeof PTDOC==='object'){if(PTDOC.priceLabel)PTDOC.priceLabel=withoutYahooPrice(PTDOC.priceLabel);if(Array.isArray(PTDOC.rows))PTDOC.rows.forEach(x=>{if(x&&x.priceAsOf)x.priceAsOf=withoutYahooPrice(x.priceAsOf);if(x&&x.consensusSource)x.consensusSource=withoutYahooPrice(x.consensusSource)})}if(!Array.isArray(PTDOC.rows))throw Error('no rows')}
   }catch(e){if(MODE==='pt'){st.className='err';st.textContent='Could not load price targets ('+e.message+').'}}
   if(MODE!=='pt'||!PTDOC)return;
   ptdraw();ptquotes(false)}
@@ -2337,12 +2378,26 @@ window.__vapply=vapply;window.__snap=snap;
 })();
 // ---------- Daily briefing: GET /api/briefing, Lloyd's 9 AM ET archive. ----------
 let BRIEFSEQ=0;
+function cleanBriefHtml(html){
+  html=String(html||'');
+  if(!/yahoo/i.test(html))return html;
+  html=html.replace(/(^|<br\s*\/?>|<p[^>]*>|<li[^>]*>)(\s*)([^<>\n]{1,120})\s*\(([^()<>]*Yahoo(?:\s+Finance)?[^()<>]*)\)\s*:\s*<a\b([^>]*)>(.*?)<\/a>([ \t]*<br\s*\/?>)?/ig,
+    (whole,start,lead,label,sources,attrs,link,end)=>{
+      const parts=sources.split(/\s*[\/,]\s*/);
+      const rest=parts.filter(x=>!/^Yahoo(?:\s+Finance)?(?:\s+DE)?$/i.test(x.trim()));
+      if(rest.length===parts.length)return whole;
+      if(!rest.length)return start;
+      const a='<a'+attrs+'>'+(/yahoo/i.test(link)?'source link':link)+'</a>';
+      return start+lead+label.trim()+' ('+rest.join(' / ')+'): '+a+(end||'');
+    });
+  return html.split(/(<[^>]*>)/g).map((part,i)=>i%2?part:cleanBriefPart(part)).join('');
+}
 function briefRender(doc){const E=escHtml,items=doc.briefings||[];
   const lede=E(doc.lede||"Lloyd's 9 AM ET news briefing, newest first.");
   if(!items.length)return `<h2>Daily briefing</h2><p class="lede">${lede}</p><div class="empty">No briefings have been archived yet.</div>`;
   const cards=items.map((b,i)=>{
     const open=i===0?' open':'';
-    return `<details class="lloyd"${open}><summary><span class="when">${E(b.sentAtEt||b.date||'')}</span><span class="subj">${E(b.subject||'')}</span></summary><div class="lloydbody">${b.bodyHtml||''}</div></details>`;
+    return `<details class="lloyd"${open}><summary><span class="when">${E(b.sentAtEt||b.date||'')}</span><span class="subj">${E(b.subject||'')}</span></summary><div class="lloydbody">${cleanBriefHtml(b.bodyHtml)}</div></details>`;
   }).join('');
   return `<h2>Daily briefing</h2><p class="lede">${lede}</p>`+cards;
 }

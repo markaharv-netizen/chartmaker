@@ -10,7 +10,7 @@ METRICS = {  # id: (label, definition)
  "pe": ("Trailing P/E", "price / trailing 12-month EPS"), "fpe": ("Forward P/E", "price / analysts' next-fiscal-year EPS estimate"),
  "ps": ("Price/Sales (TTM)", "market cap / trailing 12-month revenue"), "evebitda": ("EV/EBITDA", "enterprise value / trailing 12-month EBITDA"),
  "evrev": ("EV/Revenue", "enterprise value / trailing 12-month revenue"), "pb": ("Price/Book", "price / book value per share"),
- "peg": ("PEG", "P/E / expected EPS growth (Yahoo, 5y)"), "mcap": ("Market cap (USD)", "price × shares, converted to USD"),
+ "peg": ("PEG", "P/E / expected EPS growth (5y)"), "mcap": ("Market cap (USD)", "price × shares, converted to USD"),
  "dy": ("Dividend yield", "forward annual dividend / price")}
 def _disk():
     try:
@@ -84,5 +84,17 @@ def compute(tickers, metric, fresh=False):
         x = r["v"].get(metric)
         if x is None or x <= 0: nm.append({"symbol": r["symbol"], "why": "error" if r.get("error") else "negative" if x is not None else "n/a"}); continue
         rows.append({"symbol": r["symbol"], "name": r["name"], "value": x, "src": r["src"], "secThrough": r.get("secThrough"), "t": r["t"], "stale": bool(r.get("stale"))})
+    # Clean display metadata after reading the cache, so older cached records are covered too.
+    for r in rows:
+        src = r.get("src")
+        if src and "yahoo" in str(src).lower():
+            r["src"] = "SEC filings" if src == "SEC filings + Yahoo price" else ""
+    errors = []
+    for r in recs:
+        if r.get("error"):
+            e = str(r["error"])
+            if e.startswith("Yahoo: "):
+                e = "Prices unavailable" + ("; SEC: " + e.split("; SEC: ", 1)[1] if "; SEC: " in e else "")
+            errors.append(f"{r['symbol']}: {e}")
     return {"metric": metric, "label": METRICS[metric][0], "def": METRICS[metric][1], "rows": rows, "nm": nm,
-            "errors": [f"{r['symbol']}: {r['error']}" for r in recs if r.get("error")], "all": {r["symbol"]: r["v"] for r in recs}}
+            "errors": errors, "all": {r["symbol"]: r["v"] for r in recs}}

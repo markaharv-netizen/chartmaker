@@ -379,7 +379,7 @@ def yahoo(sym, p1, p2, interval, rng=None, prepost=False, fresh=False):
 _EARN = {}
 _EOP = None
 _ECR = [None, 0]
-EARN_COV = "Yahoo quoteSummary: last 4 reported quarters plus the next date. Older earnings are not in this free feed."
+EARN_COV = "Last 4 reported quarters plus the next date. Older earnings are not in this free feed."
 def _sym_ok(sym):
     return bool(sym) and len(sym) <= 24 and all(c.isalnum() or c in ".-^=" for c in sym)
 def _earn_opener():
@@ -447,7 +447,7 @@ def yahoo_earnings(sym):
             if not d or d in seen: continue
             seen.add(d)
             qlabel = _qshort(chart.get("currentQuarterEstimateDate"))
-            note = "Next earnings" + (" (Yahoo estimates the date)" if chart.get("isEarningsDateEstimate") else "")
+            note = "Next earnings" + (" (estimated date)" if chart.get("isEarningsDateEstimate") else "")
             est = (chart.get("currentQuarterEstimate") or {}).get("fmt")
             if est: note += f" · est EPS {est}"
             events.append({"date": d, "quarter": qlabel or "Next", "note": note, "kind": "earn", "upcoming": True})

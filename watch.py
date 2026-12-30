@@ -101,5 +101,5 @@ def compute(tickers, fresh=False):
         try: pts = daily(hs, fresh); r.update(rets(pts, r.get("price"), r.get("crypto"))); r.update(relvol(hs, pts, r.get("crypto")))
         except Exception as e: r["histError"] = str(e)[:80]
     with ThreadPoolExecutor(8) as ex: list(ex.map(hist, rows))
-    src = "Yahoo Finance" + (", " + heat.GECKO_SRC[0] if any(r.get("crypto") for r in rows) else "")
+    src = heat.GECKO_SRC[0] if any(r.get("crypto") for r in rows) else ""
     return {"rows": rows, "asOf": int(time.time()), "source": src}
