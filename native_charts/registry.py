@@ -330,4 +330,8 @@ NATIVE_CHARTS = {
     ("bot3", 9000000029),    # S&P 500 Forward P/E
     # S&P 500 returns by year (2026-12-30, Mark) - sheetless bot3
     ("bot3", 9000000030),    # S&P 500 Returns By Year
+    ("bot3", 9000000032),  # Gold Returns By Year
+    ("bot3", 9000000033),  # Days to Add Each $1 Trillion of U.S. National Debt
+    ("bot3", 9000000039),  # U.S. Treasury General Account (TGA) Cash Balance
+    ("bot3", 9000000040),  # Tesla ($TSLA) Returns By Year
 }

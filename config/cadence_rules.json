@@ -1458,6 +1458,14 @@
       "bot3/9000000029": {
         "cadence": "updates weekly",
         "data": "S&P 500 Forward P/E (History of Market forward P/E, fetched on the native refresh; weekly cadence)"
+      },
+      "bot3/9000000033": {
+        "cadence": "updates weekly",
+        "data": "Days to Add Each $1 Trillion of U.S. National Debt (U.S. Treasury Fiscal Data, Debt to the Penny)"
+      },
+      "bot3/9000000039": {
+        "cadence": "updates weekly",
+        "data": "U.S. Treasury General Account (TGA) Cash Balance (Federal Reserve Board H.4.1 via FRED WTREGEN)"
       }
     },
     "daily_data": {
@@ -1549,7 +1557,9 @@
       "bot3/9000000023": "Strategy (MSTR) BTC Hurdle, Breakeven & Floor ARR",
       "bot3/9000000024": "Bitcoin's realized volatility vs. Semiconductors, Nasdaq-100 & Gold",
       "bot3/9000000025": "US spot Bitcoin ETFs: weekly & cumulative net flows",
-      "bot3/9000000027": "Bitcoin vs. Nasdaq-100: 90-day correlation of daily returns"
+      "bot3/9000000027": "Bitcoin vs. Nasdaq-100: 90-day correlation of daily returns",
+      "bot3/9000000032": "Gold Returns By Year (native Python table of GC=F daily closes)",
+      "bot3/9000000040": "Tesla ($TSLA) Returns By Year (native Python table of TSLA daily closes)"
     },
     "recorded_inventory_conflicts": {
       "bot1/1934181206": {
