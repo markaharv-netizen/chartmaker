@@ -1410,10 +1410,31 @@ def run_bot3_2036086117(repo: str, cache: dict) -> dict:
         rounded = int(round(v))
         return "{:,.0f}".format(0 if rounded == 0 else rounded)
 
+    def fsd_compact_value(v):
+        rounded = int(round(v))
+        if rounded == 0:
+            return "0"
+        magnitude = abs(rounded)
+        sign = "-" if rounded < 0 else ""
+        if magnitude < 1000:
+            return sign + str(magnitude)
+        if magnitude >= 999_995_000:
+            scaled, suffix, decimals = magnitude / 1e9, "B", 2
+        elif magnitude >= 999_500:
+            scaled, suffix, decimals = magnitude / 1e6, "M", 2
+        else:
+            scaled, suffix, decimals = magnitude / 1e3, "K", 0
+        number = "%.*f" % (decimals, scaled)
+        if "." in number:
+            number = number.rstrip("0").rstrip(".")
+        return sign + number + suffix
+
     if not pending and len(labels) > 8:
         extra["stacked_period_labels"] = True
+    # Shorter labels sit directly above their own bars without crowding the estimate.
     render_period_columns(png, meta["title"], "Active FSD subscriptions", labels, rendered_vals,
-                          "#F4331E", source, y_fmt=fsd_axis, end_fmt=fsd_value, **extra)
+                          "#F4331E", source, y_fmt=fsd_axis,
+                          end_fmt=fsd_compact_value if pending else fsd_value, **extra)
     _thumb(repo, book, gid)
     _update_json(repo, book, gid, json_labels, [_r(rendered_vals, 0)], json_source)
 

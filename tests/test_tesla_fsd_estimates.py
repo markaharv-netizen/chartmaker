@@ -101,6 +101,8 @@ class TeslaFSDEstimatesTest(unittest.TestCase):
                     if min(pb.x1, tb.x1) - max(pb.x0, tb.x0) > 1 and min(pb.y1, tb.y1) - max(pb.y0, tb.y0) > 1:
                         bar_overlaps.append((t.get_text(), i))
             captured["bar_overlaps"] = bar_overlaps
+            captured["bar_boxes"] = [patch.get_window_extent(renderer) for patch in ax.patches]
+            captured["annotation_boxes"] = {t.get_text(): t.get_window_extent(renderer) for t in ax.texts}
             return result
 
         Figure.savefig = capture
@@ -135,8 +137,8 @@ class TeslaFSDEstimatesTest(unittest.TestCase):
         self.assertEqual(chart["ticks"][-1].replace("\n", " "), "Q4 2026E")
         self.assertIn("J.P. Morgan estimate", chart["legend"])
         text = " ".join(chart["text"])
-        self.assertIn("1,740,000", text)
-        self.assertIn("~1,900,000", text)
+        self.assertIn("1.74M", chart["text"])
+        self.assertIn("~1.9M", chart["text"])
         self.assertIn("Q4 2026E: J.P. Morgan estimate (Dec 21, 2026)", text)
         self.assertEqual(doc["categories"][-1], "Q4 2026E")
         self.assertEqual(doc["series"][0]["data"][-1], 1900000)
@@ -149,6 +151,14 @@ class TeslaFSDEstimatesTest(unittest.TestCase):
             before = f.read()
         chart = self.assert_estimate()
         self.assertEqual(chart["bar_overlaps"], [])
+        q3, q4 = chart["bar_boxes"][-2:]
+        label = chart["annotation_boxes"]["1.74M"]
+        estimate_label = chart["annotation_boxes"]["~1.9M"]
+        self.assertAlmostEqual((label.x0 + label.x1) / 2, (q3.x0 + q3.x1) / 2, delta=1)
+        self.assertGreater(label.y0, q3.y1)
+        # At least 10 pt between the latest actual label and the estimate bar.
+        self.assertGreaterEqual(q4.x0 - label.x1, 10 * 150 / 72)
+        self.assertGreaterEqual(estimate_label.x0 - label.x1, 10 * 150 / 72)
         with open(self.actual, "rb") as f:
             self.assertEqual(f.read(), before)
 
