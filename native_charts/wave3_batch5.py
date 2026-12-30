@@ -1248,8 +1248,8 @@ def hc_render(cfg: dict, csv_path, dests) -> None:
         hc_draw_right_mid(d, x_val_r, name_cy, r["hc_value_label"], f_val, accent)
 
     d.line([(mx, y_foot_line), (HC_W - mx, y_foot_line)], fill=HC_HAIRLINE, width=2)
-    src = ("Source: SEC EDGAR 13F-HR filings, US spot bitcoin ETF shares only  ·  Price: Yahoo Finance"
-          if btc_mode else "Source: SEC EDGAR 13F-HR filings, common shares only  ·  Price: Yahoo Finance")
+    src = ("Source: SEC EDGAR 13F-HR filings, US spot bitcoin ETF shares only"
+          if btc_mode else "Source: SEC EDGAR 13F-HR filings, common shares only")
     foot_cy = y_foot_line + (HC_H - y_foot_line) / 2 + 4
     hc_draw_left_mid(d, mx, foot_cy, src, f_foot, HC_FOOTER)
 

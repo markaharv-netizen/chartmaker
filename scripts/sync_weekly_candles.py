@@ -99,6 +99,42 @@ ASPECT_TOL = 0.02
 GIT_ID = ["-c", "user.name=Grok Bot", "-c", "user.email=marksgrokbot@gmail.com"]
 
 
+# Mark, 2026-12-30: "if the source is yahoo finance please drop it". Steve's
+# MSTR/SPCX/TSLA candle renders print "Source: Yahoo Finance" at the bottom
+# right of the legend row (black background). Blank that spot on sync so the
+# weekly refresh cannot bring the Yahoo footer back. The BTC chart cites
+# Coinbase and is left alone.
+YAHOO_FOOTER_KEYS = {"mstr", "spcx", "tsla"}
+
+
+def drop_yahoo_footer(data):
+    try:
+        from PIL import Image, ImageDraw
+    except ImportError:
+        return data
+    with Image.open(io.BytesIO(data)) as im:
+        im.load()
+        w, h = im.size
+        mode = im.mode
+        rgb = im.convert("RGB")
+    # Scale the box with the image (designed at 2400x1350).
+    sx, sy = w / 2400.0, h / 1350.0
+    box = [int(1960 * sx), int(1195 * sy), w - 1, int(1300 * sy)]
+    region = rgb.crop(tuple(box))
+    colors = region.getcolors(region.size[0] * region.size[1]) or []
+    if not colors:
+        return data
+    bg = max(colors)[1]
+    if sum(bg) > 60:
+        return data  # not the black candle style; leave untouched
+    ImageDraw.Draw(rgb).rectangle(box, fill=bg)
+    if mode != "RGB":
+        rgb = rgb.convert(mode)
+    buf = io.BytesIO()
+    rgb.save(buf, format="PNG")
+    return buf.getvalue()
+
+
 def full_rel(gid):
     return "static/sheets/full/%s/%d.png" % (BOOK, gid)
 
@@ -283,6 +319,8 @@ def main(argv=None):
         mtime_ns = os.stat(c["source"]).st_mtime_ns
         with open(c["source"], "rb") as f:
             data = f.read()
+        if c["key"] in YAHOO_FOOTER_KEYS:
+            data = drop_yahoo_footer(data)
         digest = sha256(data)
         old = origin_png(c["gid"])
         r0 = rec.get(c["key"], {})

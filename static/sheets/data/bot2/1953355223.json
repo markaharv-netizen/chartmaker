@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-30T12:15:02Z",
+  "generated": "2026-12-30T14:03:46Z",
   "supported": true,
   "book": "bot2",
   "gid": 1953355223,
@@ -36,17 +36,17 @@
       "axis": "left",
       "color": "#F7931A",
       "data": [
-        99.01,
-        44.28,
-        41.9,
-        13.22
+        98.87,
+        44.22,
+        41.84,
+        13.2
       ],
       "labels": false,
       "smooth": false,
       "step": false
     }
   ],
-  "source": "Source: SEC/TSE/RNS filings, btctop100.json & Yahoo BTC-USD ($48,653); formula: (debt + pref) \u00f7 BTC value",
+  "source": "Source: SEC/TSE/RNS filings, btctop100.json & Yahoo BTC-USD ($48,724); formula: (debt + pref) \u00f7 BTC value",
   "tab": "88 BTC treasury amplification",
   "workbook": "bot experiments 2"
 }
