@@ -326,4 +326,6 @@ NATIVE_CHARTS = {
     ("bot3", 9000000027),    # Bitcoin vs. Nasdaq-100: 90-day correlation of daily returns
     # Foreign holdings of U.S. Treasuries in $B (2026-12-29, Mark via Steve) - sheetless bot3, live Treasury TIC
     ("bot3", 9000000028),    # Foreign Holdings of U.S. Treasuries ($B)
+    # S&P 500 forward P/E (2026-12-30, Mark) - sheetless bot3, History of Market forward P/E
+    ("bot3", 9000000029),    # S&P 500 Forward P/E
 }
