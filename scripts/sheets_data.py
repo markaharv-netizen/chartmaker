@@ -961,6 +961,9 @@ def _public_chart(chart, generated):
     for key in keep:
         if key in chart and key not in out:
             out[key] = chart[key]
+    if "source" in out:
+        from interactive_sources import clean_interactive_source
+        out["source"] = clean_interactive_source(out["source"])
     return out
 
 

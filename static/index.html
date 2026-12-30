@@ -1288,7 +1288,8 @@ function liveNum(v,fmt){
   return n.toLocaleString('en-US',{maximumFractionDigits:d});
 }
 function liveCaption(doc){
-  const src=doc.source?('Source: '+doc.source+'. '):'';
+  const source=String(doc.source||'').trim();
+  const src=source&&!/^Sources?:?$/i.test(source)?('Source: '+doc.source+'. '):'';
   const sub=doc.subtitle?(doc.subtitle+' '):'';
   const axes=(doc.y||[]).map(a=>a&&a.title).filter(t=>t&&t.length>32);
   const axisNote=axes.length?axes.join(' · ')+'. ':'';

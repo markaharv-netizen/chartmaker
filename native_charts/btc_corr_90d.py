@@ -147,7 +147,8 @@ def _write_json(repo: str, spec: dict, dates: List[str], vals: List[Optional[flo
         "name": spec["series"], "type": "line", "axis": "left", "color": spec["color"],
         "data": [None if v is None else round(v, 3) for v in vals],
     }]
-    doc["source"] = source
+    from scripts.interactive_sources import clean_interactive_source
+    doc["source"] = clean_interactive_source(source)
     doc["generated"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p, "w", encoding="utf-8") as f:

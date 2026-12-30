@@ -304,6 +304,8 @@ def write_interactive_json(
     y_log: bool = False,
 ) -> str:
     """Write static/sheets/data/<book>/<gid>[_<n>].json matching sheets_data.py schema."""
+    from scripts.interactive_sources import clean_interactive_source
+
     now_iso = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     fname = f"{gid}.json" if n <= 1 else f"{gid}_{n}.json"
     rel = f"sheets/data/{book}/{fname}"
@@ -333,7 +335,7 @@ def write_interactive_json(
         "x": {"title": ""},
         "y": [y_entry],
         "series": list(series_list),
-        "source": source,
+        "source": clean_interactive_source(source),
         "tab": tab,
         "workbook": workbook,
     }

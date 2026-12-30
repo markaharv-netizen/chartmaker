@@ -54,6 +54,7 @@ RULES: list[tuple[str, str | None]] = [
     (r"^(?P<r>company filings \(BTC held, shares outstanding\)), Yahoo Finance closes (?P<d>.+?), BTC \$[\d,]+$", r"\g<r>, closes \g<d>"),
     (r"^(?P<r>SEC EDGAR 13F-HR filings, .*?only)\s+·\s+Price: Yahoo Finance$", r"\g<r>"),
     (r"^(?P<r>Nasdaq\.com option chains & prices); market caps: Yahoo Finance \(MSTR: Strategy\.com\)(?P<t> .*)$", r"\g<r>; market caps: Strategy.com (MSTR)\g<t>"),
+    (r"^Coinbase and Yahoo Finance\. Bitcoin over 90 calendar days;\nETFs(?P<t> .*)$", r"Coinbase. Bitcoin over 90 calendar days.\nETFs\g<t>"),
     (r"^Coinbase and Yahoo Finance\.(?P<t>\n?.*)$", r"Coinbase.\g<t>"),
     # ---- Yahoo only, with a non-source note to keep ----
     (r"^Yahoo Finance \(MSTR, split-adjusted\); (?P<note>red dots = Mark's buys \(\d+ buys\)), through .*$", None),

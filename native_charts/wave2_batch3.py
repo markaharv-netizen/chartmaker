@@ -125,7 +125,8 @@ def _update_json(repo: str, book: str, gid: int, categories: Sequence[str],
         s["data"] = list(data)
     doc["x"] = {"title": ""}
     doc["subtitle"] = ""
-    doc["source"] = source
+    from scripts.interactive_sources import clean_interactive_source
+    doc["source"] = clean_interactive_source(source)
     if title:
         doc["title"] = title
     doc["generated"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")

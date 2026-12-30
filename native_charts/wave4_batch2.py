@@ -109,7 +109,8 @@ def _update_existing_json(
         doc["title"] = title
     doc["x"] = {"title": x_title}
     doc["subtitle"] = ""
-    doc["source"] = source
+    from scripts.interactive_sources import clean_interactive_source
+    doc["source"] = clean_interactive_source(source)
     doc["generated"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     with open(p, "w", encoding="utf-8") as f:
         json.dump(doc, f, indent=2)
@@ -1132,6 +1133,12 @@ def run_nasdaq_dotcom_vs_ai(repo: str, force: bool = False) -> dict:
             src_prev = ""
         if "through " in src_prev:
             latest_date = src_prev.rsplit("through ", 1)[-1].rstrip(")")
+        else:
+            try:
+                with open(_nasdaq_weekly_state_path(repo), encoding="utf-8") as f:
+                    latest_date = str(json.load(f).get("ai_era_through") or "")
+            except (OSError, ValueError):
+                latest_date = ""
 
     write_csv(
         csv_path,

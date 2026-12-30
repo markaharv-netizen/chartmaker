@@ -296,7 +296,8 @@ def build(repo: str) -> dict:
         doc["y"][0].pop("min", None)
         doc["x"] = {"title": ""}
         doc["subtitle"] = ""
-        doc["source"] = source
+        from scripts.interactive_sources import clean_interactive_source
+        doc["source"] = clean_interactive_source(source)
         doc["generated"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         with open(json_path, "w", encoding="utf-8") as f:
             json.dump(doc, f, indent=2)
