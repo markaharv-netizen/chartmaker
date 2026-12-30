@@ -433,6 +433,8 @@ def render_period_columns(
     vals: Sequence[Optional[float]], color: str, source_line: str,
     y_fmt: Optional[Callable[[float], str]] = None, end_fmt: Optional[Callable[[float], str]] = None,
     neg_color: Optional[str] = None,
+    estimates: Optional[Dict[int, dict]] = None,
+    stacked_period_labels: bool = False,
 ) -> None:
     """Single column series on evenly spaced periods, with an end label beside the last column."""
     os.makedirs(os.path.dirname(os.path.abspath(out_png)), exist_ok=True)
@@ -442,18 +444,37 @@ def render_period_columns(
     n = len(labels)
     xs = list(range(n))
     cols = [neg_color if (neg_color and v is not None and v < 0) else color for v in vals]
-    ax.bar(xs, [0 if v is None else v for v in vals], width=0.66, color=cols, zorder=3)
+    bars = ax.bar(xs, [0 if v is None else v for v in vals], width=0.66, color=cols, zorder=3)
+    if estimates:
+        from matplotlib.colors import to_rgb
+        fg, back = to_rgb(color), to_rgb("#FFFFFF")
+        faded = tuple(b + 0.40 * (f - b) for f, b in zip(fg, back))
+        for i in estimates:
+            edge = cols[i]
+            ef = to_rgb(edge)
+            bars[i].set_facecolor(tuple(b + 0.40 * (f - b) for f, b in zip(ef, back)))
+            bars[i].set_edgecolor(edge)
+            bars[i].set_linewidth(1.5)
+            bars[i].set_linestyle((0, (4, 2)))
     allv = [0.0] + [float(v) for v in vals if v is not None]
     lo, hi = min(allv), max(allv)
     rng = (hi - lo) or 1.0
     ax.set_ylim(lo - rng * 0.10 if lo < 0 else 0.0, hi + rng * 0.12 if hi > 0 else rng * 0.05)
+    if estimates:
+        ax.set_ylim(top=hi + rng * (0.25 if hi > 0 else 0.35))
     if lo < 0:
         ax.axhline(0, color="#6B7280", linewidth=1.1, zorder=2)
     if y_fmt:
         ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: y_fmt(v)))
     _style_axes(ax)
     ax.set_xlim(-0.7, n - 0.3 + 2.2)
-    _period_ticks(ax, n, labels, rotate=n > 24)
+    if estimates:
+        ax.set_xlim(-0.7, n - 0.3 + 1.8)
+        _period_ticks(ax, n, [str(l).replace(" ", chr(10), 1) for l in labels], rotate=n > 24)
+    elif stacked_period_labels:
+        _period_ticks(ax, n, [str(l).replace(" ", chr(10), 1) for l in labels], rotate=n > 24)
+    else:
+        _period_ticks(ax, n, labels, rotate=n > 24)
     ax.tick_params(axis="y", labelsize=15, colors="#374151", length=0, pad=8)
     ax.tick_params(axis="x", length=4, color="#9CA3AF")
     if y_title:
@@ -462,10 +483,36 @@ def render_period_columns(
     li = max(i for i, v in enumerate(vals) if v is not None)
     lv = float(vals[li])
     txt = end_fmt(lv) if end_fmt else ("%.1f" % lv)
+    if estimates and estimates.get(li, {}).get("approximate"):
+        txt = (txt + " (approx.)") if lv < 0 else "~" + txt
     ax.annotate(txt, xy=(li + 0.36, lv), xytext=(6, 0), textcoords="offset points", va="center", ha="left",
                 fontsize=15, fontweight="bold", color="#111827", annotation_clip=False)
+    if estimates:
+        from matplotlib.patches import Patch
+        fmt = end_fmt or (lambda v: "%.1f" % v)
+        for i, est in estimates.items():
+            if i > 0 and (i - 1) not in estimates and vals[i - 1] is not None:
+                prev = float(vals[i - 1])
+                ax.annotate(fmt(prev), xy=(i - 1, prev), xytext=(0, 7 if prev >= 0 else -7),
+                            textcoords="offset points", ha="center", va="bottom" if prev >= 0 else "top",
+                            fontsize=15, fontweight="bold", color="#111827", zorder=6)
+            if i != li:
+                v = float(vals[i])
+                txt_i = fmt(v)
+                if est.get("approximate"):
+                    txt_i = txt_i + " (approx.)" if v < 0 else "~" + txt_i
+                ax.annotate(txt_i, xy=(i, v), xytext=(0, 7 if v >= 0 else -7),
+                            textcoords="offset points", ha="center", va="bottom" if v >= 0 else "top",
+                            fontsize=15, fontweight="bold", color="#111827", zorder=6)
+        names = list(dict.fromkeys(e.get("legend", "Consensus estimate") for e in estimates.values()))
+        ax.legend(handles=[
+            Patch(facecolor=color, label="Actual subscriptions"),
+            Patch(facecolor=faded, edgecolor=color, linewidth=1.5, linestyle=(0, (4, 2)),
+                  label=" / ".join(names)),
+        ], loc="upper left", frameon=True, facecolor="#FFFFFF", edgecolor="none",
+                  framealpha=1, fontsize=15, labelcolor="#374151")
     fig.text(0.06, 0.03, source_line, fontsize=15, color="#6B7280", ha="left", va="bottom")
-    fig.subplots_adjust(left=0.10, right=0.97, top=0.88, bottom=0.17 if n > 24 else 0.14)
+    fig.subplots_adjust(left=0.10, right=0.97, top=0.88, bottom=0.22 if (estimates or stacked_period_labels) else (0.17 if n > 24 else 0.14))
     fig.savefig(out_png, dpi=150, facecolor="#FFFFFF")
     plt.close(fig)
 
@@ -1298,27 +1345,97 @@ def run_bot3_1828716508(repo: str, cache: dict) -> dict:
 def run_bot3_2036086117(repo: str, cache: dict) -> dict:
     """TSLA FSD Subscriptions."""
     book, gid = "bot3", 2036086117
+    _guard_layout()
+    _fit_text()
     csvp = _csv_path(repo, book, "%d.csv" % gid)
     if not os.path.exists(csvp):
         d = _read_json(repo, book, gid)
         os.makedirs(os.path.dirname(csvp), exist_ok=True)
         write_csv(csvp, ["quarter_end", "quarter_label", "active_fsd_subscriptions"],
                   [[dt.datetime.strptime(l, "%m/%d/%Y").date().isoformat(), l, _f(v, 0)]
-                   for l, v in zip(d["categories"], d["series"][0]["data"])])
+                   for l, v in zip(d["categories"], d["series"][0]["data"])
+                   if not str(l).endswith("E")])
     rows = _read_csv(csvp)
+    est_path = _csv_path(repo, book, "%d_estimates.json" % gid)
+    estimates = {}
+    if os.path.exists(est_path):
+        with open(est_path, encoding="utf-8") as f:
+            estimates = json.load(f)
+    # A blank placeholder is not a reported actual; zero is a reported actual.
+    rows = [r for r in rows if (r.get("active_fsd_subscriptions") or "").strip()
+            or _qlabel_short(r["quarter_end"]) not in estimates]
+    actual = {_qlabel_short(r["quarter_end"]) for r in rows}
+    pending = {q: e for q, e in estimates.items() if q not in actual}
     dates = [r["quarter_end"] for r in rows]
     vals = [float(r["active_fsd_subscriptions"]) for r in rows]
     meta = _read_json(repo, book, gid)
     png = _full_png(repo, book, gid)
-    render_period_columns(png, meta["title"], "Active FSD subscriptions", [_qlabel_short(d) for d in dates], vals,
-                          "#F4331E",
-                          "Source: Tesla quarterly shareholder update decks (8-K Ex. 99.1), through %s" % _qlabel(dates[-1]),
-                          y_fmt=lambda v: "%.1fM" % (v / 1e6), end_fmt=lambda v: "{:,.0f}".format(v))
+
+    labels = [_qlabel_short(d) for d in dates]
+    json_labels = [r["quarter_label"] for r in rows]
+    rendered_vals = list(vals)
+    source = "Source: Tesla quarterly shareholder update decks (8-K Ex. 99.1), through %s" % _qlabel(dates[-1])
+    json_source = "Tesla quarterly update decks (canonical CSV in git) · native Python pipeline"
+    extra = {}
+    if pending:
+        import math
+        points = [(d, l, jl, v, None) for d, l, jl, v in zip(dates, labels, json_labels, vals)]
+        notes = []
+        for quarter, est in pending.items():
+            m = re.fullmatch(r"Q([1-4]) (\d{4})", quarter)
+            if not m:
+                raise ValueError("Invalid FSD estimate quarter: %r" % quarter)
+            q, year = int(m.group(1)), int(m.group(2))
+            month = q * 3
+            day = 31 if q in (1, 4) else 30
+            value = float(est["active_fsd_subscriptions"])
+            if not math.isfinite(value):
+                raise ValueError("Invalid FSD estimate value for %s" % quarter)
+            published = dt.date.fromisoformat(est["published"])
+            notes.append("%sE: %s (%s)" % (quarter, est["source"], published.strftime("%b %-d, %Y")))
+            points.append(("%04d-%02d-%02d" % (year, month, day), quarter + "E", quarter + "E", value, est))
+        points.sort(key=lambda pt: pt[0])
+        labels = [pt[1] for pt in points]
+        json_labels = [pt[2] for pt in points]
+        rendered_vals = [pt[3] for pt in points]
+        extra["estimates"] = {i: pt[4] for i, pt in enumerate(points) if pt[4] is not None}
+        note = "; ".join(notes)
+        source += "\n" + note
+        json_source += " · " + note
+
+    def fsd_axis(v):
+        return "%.1fM" % (0.0 if abs(v) < 0.5 else v / 1e6)
+
+    def fsd_value(v):
+        rounded = int(round(v))
+        return "{:,.0f}".format(0 if rounded == 0 else rounded)
+
+    if not pending and len(labels) > 8:
+        extra["stacked_period_labels"] = True
+    render_period_columns(png, meta["title"], "Active FSD subscriptions", labels, rendered_vals,
+                          "#F4331E", source, y_fmt=fsd_axis, end_fmt=fsd_value, **extra)
     _thumb(repo, book, gid)
-    _update_json(repo, book, gid, [r["quarter_label"] for r in rows], [_r(vals, 0)],
-                 "Tesla quarterly update decks (canonical CSV in git) · native Python pipeline")
+    _update_json(repo, book, gid, json_labels, [_r(rendered_vals, 0)], json_source)
+
+    # Keep the interactive chart's fixed axis wide enough for new highs or lows.
+    doc = _read_json(repo, book, gid)
+    axis = doc.get("y", [{}])[0]
+    import math
+    changed = False
+    finite = [v for v in rendered_vals if math.isfinite(v)]
+    if finite:
+        if axis.get("max") is not None and max(finite) > axis["max"]:
+            axis["max"] = float(math.ceil(max(finite) * 1.1 / 100000.0) * 100000)
+            changed = True
+        if axis.get("min") is not None and min(finite) < axis["min"]:
+            axis["min"] = float(math.floor(min(finite) / 100000.0) * 100000)
+            changed = True
+    if changed:
+        with open(_json_path(repo, book, gid), "w", encoding="utf-8") as f:
+            json.dump(doc, f, indent=2)
+            f.write("\n")
     return {"key": "%s/%d" % (book, gid), "tab": "TSLA FSD Subscriptions", "latest": dates[-1],
-            "val": "{:,.0f}".format(vals[-1]), "rows": len(dates), "mode": "canonical CSV in git (Tesla quarterly decks)"}
+            "val": fsd_value(vals[-1]), "rows": len(dates), "mode": "canonical CSV in git (Tesla quarterly decks)"}
 
 
 RUNNERS = [
