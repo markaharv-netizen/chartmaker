@@ -215,16 +215,20 @@ def _guard_layout() -> None:
     def adjust(self, *a, **k):
         r = orig_adj(self, *a, **k)
         if state["labels"]:
-            self.canvas.draw()
-            rend = self.canvas.get_renderer()
-            right_px = max(an.get_window_extent(rend).x1 for an in state["labels"])
-            limit = self.bbox.width * 0.985
-            if right_px > limit:
-                cur = self.subplotpars.right
-                axes_right_px = cur * self.bbox.width
-                over = right_px - limit
-                orig_adj(self, right=max(0.6, (axes_right_px - over) / self.bbox.width))
+            # Consume before drawing: drawing can itself call subplots_adjust.
+            # Ignore labels left over from previously rendered figures.
+            labels = [an for an in state["labels"] if an.axes is not None and an.axes.figure is self]
             state["labels"] = []
+            if labels:
+                self.canvas.draw()
+                rend = self.canvas.get_renderer()
+                right_px = max(an.get_window_extent(rend).x1 for an in labels)
+                limit = self.bbox.width * 0.985
+                if right_px > limit:
+                    cur = self.subplotpars.right
+                    axes_right_px = cur * self.bbox.width
+                    over = right_px - limit
+                    orig_adj(self, right=max(0.6, (axes_right_px - over) / self.bbox.width))
         return r
 
     Axes.set_title = set_title

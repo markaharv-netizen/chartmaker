@@ -346,7 +346,13 @@ def _render_column_chart(
 
     _style_ax(ax, "y")
     wrapped = _wrap_title(title, 58)
-    ax.set_title(wrapped, loc="left", fontsize=19, fontweight="bold", color="#111827", pad=16)
+    escaped_dollar = '\\$'
+    if escaped_dollar in wrapped:
+        # Render currency as literal text even when wrapping separates dollar signs.
+        ax.set_title(wrapped.replace(escaped_dollar, "$"), loc="left", fontsize=19,
+                     fontweight="bold", color="#111827", pad=16, parse_math=False)
+    else:
+        ax.set_title(wrapped, loc="left", fontsize=19, fontweight="bold", color="#111827", pad=16)
     if y_title:
         ax.set_ylabel(y_title, fontsize=16, color="#374151", labelpad=10)
     if y_formatter is not None:
