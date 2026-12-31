@@ -34,6 +34,7 @@ import csv
 import datetime as dt
 import json
 import os
+import re
 import subprocess
 import sys
 import textwrap
@@ -333,12 +334,13 @@ def _render_bar_chart(
     if (n - 1) not in tick_idx:
         tick_idx.append(n - 1)
     ax.set_xticks(tick_idx)
-    ax.set_xticklabels([categories[i] for i in tick_idx], fontsize=15, rotation=x_rot, ha="right" if x_rot else "center")
+    ax.set_xticklabels([categories[i] for i in tick_idx], fontsize=15, rotation=x_rot, ha="center" if x_rot == 90 else ("right" if x_rot else "center"))
 
     if legend and len(series_list) > 1:
         ax.legend(frameon=False, fontsize=15, loc="upper left", ncol=min(len(series_list), 3))
 
-    fig.text(0.06, 0.025, source_line, fontsize=15, color="#6B7280", ha="left", va="bottom")
+    if source_line:
+        fig.text(0.06, 0.025, source_line, fontsize=15, color="#6B7280", ha="left", va="bottom")
     top = 0.84 if "\n" in wrapped else 0.88
     bot = 0.21 if x_rot else 0.15
     fig.subplots_adjust(left=0.125, right=0.96, top=top, bottom=bot)
@@ -1160,6 +1162,15 @@ def build_metaplanet_btc_holdings(repo: str) -> dict:
 # ---------------------------------------------------------------------------
 # 12. 757276361 — 16 Strategy vs other corp BTC (Hybrid LIVE: canonical + btctop100.json)
 # ---------------------------------------------------------------------------
+def _short_quarter_label(period: str) -> str:
+    """Display label only; stored CSV periods retain their original values."""
+    m = re.fullmatch(r"Q([1-4])\s+(\d{4})", period)
+    if m:
+        return f"Q{m.group(1)} '{m.group(2)[-2:]}"
+    d = dt.datetime.strptime(period, "%b %d %Y")
+    return f"Q{(d.month - 1) // 3 + 1} '{d.year % 100:02d}"
+
+
 def build_strategy_vs_other_corp_btc(repo: str) -> dict:
     gid = 757276361
     csv_p = _csv_p(repo, gid)
@@ -1184,25 +1195,26 @@ def build_strategy_vs_other_corp_btc(repo: str) -> dict:
 
     tot_latest = mstr_s[-1] + other_s[-1]
     share = mstr_s[-1] / tot_latest * 100.0 if tot_latest else 0.0
-    title = f"Strategy owns {share:.0f}% of top-100 public company BTC: {mstr_s[-1]:,.0f} of {tot_latest / 1e6:.2f}M ({cats[-1]})"
-    src = f"Source: SEC 8-K filings & Chartmaker btctop100.json (through {cats[-1]})"
+    title = "Strategy vs. Other Public Companies: Bitcoin Held"
+    src = ""
+    display_cats = [_short_quarter_label(c) for c in cats]
     _render_bar_chart(
         _png_p(repo, gid),
         title,
         "Bitcoin held",
-        cats,
+        display_cats,
         [("Strategy BTC", mstr_s, "#F7931A"), ("All other public companies", other_s, "#8B5CF6")],
         src,
         stacked=True,
         y_formatter=lambda v, _: f"{v / 1e6:.1f}M" if v >= 1e6 else f"{v / 1e3:.0f}K",
         y_min=0.0,
         y_max=max(a + b for a, b in zip(mstr_s, other_s)) * 1.18,
-        x_tick_step=4,
-        x_rot=30,
+        x_tick_step=1,
+        x_rot=90,
         legend=True,
     )
     build_thumbnail(_png_p(repo, gid), _thumb_p(repo, gid))
-    _update_existing_json(repo, gid, cats, [mstr_s, other_s], src, title=title)
+    _update_existing_json(repo, gid, display_cats, [mstr_s, other_s], src, title=title)
     return {"gid": gid, "tab": "16 Strategy vs other corp BTC", "mode": "hybrid_live", "latest": f"{share:.1f}% ({mstr_s[-1]:,.0f})"}
 
 
