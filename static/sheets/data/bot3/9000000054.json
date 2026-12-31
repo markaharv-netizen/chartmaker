@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "generated": "2026-12-31T03:15:50Z",
+  "supported": true,
+  "book": "bot3",
+  "gid": 9000000054,
+  "n": 1,
+  "chartId": 9000000054,
+  "title": "Coinbase Annual Revenue",
+  "subtitle": "",
+  "type": "column",
+  "horizontal": false,
+  "stacked": null,
+  "connectNulls": false,
+  "legend": true,
+  "categories": [
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+  ],
+  "x": {
+    "title": ""
+  },
+  "y": [
+    {
+      "title": "Revenue ($)",
+      "format": "number",
+      "log": false
+    }
+  ],
+  "series": [
+    {
+      "name": "Revenue ($)",
+      "type": "column",
+      "axis": "left",
+      "color": "#1A365D",
+      "data": [
+        533735000.0,
+        1277481000.0,
+        7839444000.0,
+        3194208000.0,
+        3108383000.0,
+        6564028000.0,
+        7181325000.0
+      ],
+      "labels": false,
+      "smooth": false,
+      "step": false
+    }
+  ],
+  "source": "",
+  "tab": "Coinbase Annual Revenue",
+  "workbook": "My Bot's Sheets"
+}

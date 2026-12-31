@@ -1466,6 +1466,78 @@
       "bot3/9000000039": {
         "cadence": "updates weekly",
         "data": "U.S. Treasury General Account (TGA) Cash Balance (Federal Reserve Board H.4.1 via FRED WTREGEN)"
+      },
+      "bot3/9000000045": {
+        "cadence": "updates weekly",
+        "data": "Bitcoin Mining Pool Concentration (native Python)"
+      },
+      "bot3/9000000046": {
+        "cadence": "updates weekly",
+        "data": "Bitcoin Difficulty Adjustments (native Python)"
+      },
+      "bot3/9000000048": {
+        "cadence": "updates weekly",
+        "data": "CME Bitcoin Futures Open Interest (native Python)"
+      },
+      "bot3/9000000050": {
+        "cadence": "updates weekly",
+        "data": "Corporate Bitcoin Holdings by Country (native Python)"
+      },
+      "bot3/9000000051": {
+        "cadence": "updates weekly",
+        "data": "Tesla vs. SpaceX Bitcoin Holdings (native Python)"
+      },
+      "bot3/9000000052": {
+        "cadence": "updates weekly",
+        "data": "Strategy Insider Open-Market Trades (native Python)"
+      },
+      "bot3/9000000053": {
+        "cadence": "updates quarterly",
+        "data": "Strategy Software Revenue by Year (native Python)"
+      },
+      "bot3/9000000054": {
+        "cadence": "updates quarterly",
+        "data": "Coinbase Annual Revenue (native Python)"
+      },
+      "bot3/9000000055": {
+        "cadence": "updates monthly",
+        "data": "Autonomous Vehicle Crash Reports by Company (native Python)"
+      },
+      "bot3/9000000057": {
+        "cadence": "updates weekly",
+        "data": "SpaceX Launches by Launch Site (native Python)"
+      },
+      "bot3/9000000058": {
+        "cadence": "updates quarterly",
+        "data": "SpaceX Cash vs. Long-Term Debt (native Python)"
+      },
+      "bot3/9000000059": {
+        "cadence": "updates quarterly",
+        "data": "Big Tech Quarterly Interest Expense (native Python)"
+      },
+      "bot3/9000000060": {
+        "cadence": "updates quarterly",
+        "data": "Big Tech Investments in Private Companies (native Python)"
+      },
+      "bot3/9000000061": {
+        "cadence": "updates monthly",
+        "data": "Debt Ceiling Headroom (native Python)"
+      },
+      "bot3/9000000062": {
+        "cadence": "updates monthly",
+        "data": "U.S. Treasury Debt Maturing by Year (native Python)"
+      },
+      "bot3/9000000063": {
+        "cadence": "updates weekly",
+        "data": "Federal Debt per US Resident (native Python)"
+      },
+      "bot3/9000000064": {
+        "cadence": "updates monthly",
+        "data": "US Customs Duty Collections (native Python)"
+      },
+      "bot3/9000000065": {
+        "cadence": "updates weekly",
+        "data": "Federal Funds Target Rate (Upper Bound) (native Python)"
       }
     },
     "daily_data": {
@@ -1559,7 +1631,15 @@
       "bot3/9000000025": "US spot Bitcoin ETFs: weekly & cumulative net flows",
       "bot3/9000000027": "Bitcoin vs. Nasdaq-100: 90-day correlation of daily returns",
       "bot3/9000000032": "Gold Returns By Year (native Python table of GC=F daily closes)",
-      "bot3/9000000040": "Tesla ($TSLA) Returns By Year (native Python table of TSLA daily closes)"
+      "bot3/9000000040": "Tesla ($TSLA) Returns By Year (native Python table of TSLA daily closes)",
+      "bot3/9000000041": "Bitcoin's Returns After a Down Year (native Python, daily data)",
+      "bot3/9000000042": "Bitcoin's 10 Worst Days Since 2014 (native Python, daily data)",
+      "bot3/9000000043": "Bitcoin 14-Day RSI (native Python, daily data)",
+      "bot3/9000000044": "Bitcoin's 2026 Return by Currency (native Python, daily data)",
+      "bot3/9000000047": "Crypto Fear & Greed Index (native Python, daily data)",
+      "bot3/9000000049": "Strategy ($MSTR) Returns By Year (native Python, daily data)",
+      "bot3/9000000056": "Uber ($UBER) Returns By Year (native Python, daily data)",
+      "bot3/9000000066": "S&P 500 Maximum Drawdown Each Year (native Python, daily data)"
     },
     "recorded_inventory_conflicts": {
       "bot1/1934181206": {

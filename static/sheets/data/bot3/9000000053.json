@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "generated": "2026-12-31T03:15:50Z",
+  "supported": true,
+  "book": "bot3",
+  "gid": 9000000053,
+  "n": 1,
+  "chartId": 9000000053,
+  "title": "Strategy Software Revenue by Year",
+  "subtitle": "",
+  "type": "column",
+  "horizontal": false,
+  "stacked": null,
+  "connectNulls": false,
+  "legend": true,
+  "categories": [
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+  ],
+  "x": {
+    "title": ""
+  },
+  "y": [
+    {
+      "title": "Revenue ($)",
+      "format": "number",
+      "log": false
+    }
+  ],
+  "series": [
+    {
+      "name": "Revenue ($)",
+      "type": "column",
+      "axis": "left",
+      "color": "#1A365D",
+      "data": [
+        565724000.0,
+        575888000.0,
+        579830000.0,
+        529869000.0,
+        513589000.0,
+        503843000.0,
+        497638000.0,
+        486327000.0,
+        480735000.0,
+        510762000.0,
+        499264000.0,
+        496261000.0,
+        463456000.0,
+        477233000.0
+      ],
+      "labels": false,
+      "smooth": false,
+      "step": false
+    }
+  ],
+  "source": "",
+  "tab": "Strategy Software Revenue by Year",
+  "workbook": "My Bot's Sheets"
+}

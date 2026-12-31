@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "generated": "2026-12-31T03:15:49Z",
+  "supported": true,
+  "book": "bot3",
+  "gid": 9000000050,
+  "n": 1,
+  "chartId": 9000000050,
+  "title": "Corporate Bitcoin Holdings by Country",
+  "subtitle": "",
+  "type": "column",
+  "horizontal": true,
+  "stacked": null,
+  "connectNulls": false,
+  "legend": true,
+  "categories": [
+    "US",
+    "JP",
+    "CN",
+    "HK",
+    "CA",
+    "BR",
+    "SG",
+    "SE",
+    "FR",
+    "UK",
+    "NL",
+    "IL",
+    "NO",
+    "KR",
+    "AE",
+    "DE",
+    "GI",
+    "TR",
+    "AU",
+    "TH",
+    "ES",
+    "PL"
+  ],
+  "x": {
+    "title": ""
+  },
+  "y": [
+    {
+      "title": "Bitcoin held",
+      "format": "number",
+      "log": false
+    }
+  ],
+  "series": [
+    {
+      "name": "Bitcoin held",
+      "type": "column",
+      "axis": "left",
+      "color": "#1A365D",
+      "data": [
+        1132687.0,
+        49035.0,
+        8464.0,
+        6476.0,
+        5465.0,
+        4557.0,
+        3723.0,
+        3651.0,
+        3571.0,
+        2606.0,
+        1111.0,
+        1047.0,
+        922.0,
+        833.0,
+        559.0,
+        458.0,
+        426.0,
+        353.0,
+        283.0,
+        240.0,
+        223.0,
+        202.0
+      ],
+      "labels": false,
+      "smooth": false,
+      "step": false
+    }
+  ],
+  "source": "",
+  "tab": "Corporate Bitcoin Holdings by Country",
+  "workbook": "My Bot's Sheets"
+}

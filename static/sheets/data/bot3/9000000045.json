@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "generated": "2026-12-31T03:15:47Z",
+  "supported": true,
+  "book": "bot3",
+  "gid": 9000000045,
+  "n": 1,
+  "chartId": 9000000045,
+  "title": "Bitcoin Mining Pool Concentration",
+  "subtitle": "",
+  "type": "column",
+  "horizontal": true,
+  "stacked": null,
+  "connectNulls": false,
+  "legend": true,
+  "categories": [
+    "Foundry USA",
+    "AntPool",
+    "F2Pool",
+    "ViaBTC",
+    "SpiderPool",
+    "MARA Pool",
+    "Luxor",
+    "SECPOOL",
+    "OCEAN",
+    "Braiins Pool",
+    "All other pools"
+  ],
+  "x": {
+    "title": ""
+  },
+  "y": [
+    {
+      "title": "Share of blocks (%)",
+      "format": "number",
+      "log": false
+    }
+  ],
+  "series": [
+    {
+      "name": "Share of blocks (%)",
+      "type": "column",
+      "axis": "left",
+      "color": "#1A365D",
+      "data": [
+        25.15,
+        20.79,
+        16.39,
+        9.01,
+        7.42,
+        5.29,
+        4.75,
+        3.97,
+        3.3,
+        1.52,
+        2.4
+      ],
+      "labels": false,
+      "smooth": false,
+      "step": false
+    }
+  ],
+  "source": "",
+  "tab": "Bitcoin Mining Pool Concentration",
+  "workbook": "My Bot's Sheets"
+}

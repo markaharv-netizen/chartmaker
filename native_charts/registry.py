@@ -334,4 +334,30 @@ NATIVE_CHARTS = {
     ("bot3", 9000000033),  # Days to Add Each $1 Trillion of U.S. National Debt
     ("bot3", 9000000039),  # U.S. Treasury General Account (TGA) Cash Balance
     ("bot3", 9000000040),  # Tesla ($TSLA) Returns By Year
+    ("bot3", 9000000041),  # Bitcoin's Returns After a Down Year
+    ("bot3", 9000000042),  # Bitcoin's 10 Worst Days Since 2014
+    ("bot3", 9000000043),  # Bitcoin 14-Day RSI
+    ("bot3", 9000000044),  # Bitcoin's 2026 Return by Currency
+    ("bot3", 9000000045),  # Bitcoin Mining Pool Concentration
+    ("bot3", 9000000046),  # Bitcoin Difficulty Adjustments
+    ("bot3", 9000000047),  # Crypto Fear & Greed Index
+    ("bot3", 9000000048),  # CME Bitcoin Futures Open Interest
+    ("bot3", 9000000049),  # Strategy ($MSTR) Returns By Year
+    ("bot3", 9000000050),  # Corporate Bitcoin Holdings by Country
+    ("bot3", 9000000051),  # Tesla vs. SpaceX Bitcoin Holdings
+    ("bot3", 9000000052),  # Strategy Insider Open-Market Trades
+    ("bot3", 9000000053),  # Strategy Software Revenue by Year
+    ("bot3", 9000000054),  # Coinbase Annual Revenue
+    ("bot3", 9000000055),  # Autonomous Vehicle Crash Reports by Company
+    ("bot3", 9000000056),  # Uber ($UBER) Returns By Year
+    ("bot3", 9000000057),  # SpaceX Launches by Launch Site
+    ("bot3", 9000000058),  # SpaceX Cash vs. Long-Term Debt
+    ("bot3", 9000000059),  # Big Tech Quarterly Interest Expense
+    ("bot3", 9000000060),  # Big Tech Investments in Private Companies
+    ("bot3", 9000000061),  # Debt Ceiling Headroom
+    ("bot3", 9000000062),  # U.S. Treasury Debt Maturing by Year
+    ("bot3", 9000000063),  # Federal Debt per US Resident
+    ("bot3", 9000000064),  # US Customs Duty Collections
+    ("bot3", 9000000065),  # Federal Funds Target Rate (Upper Bound)
+    ("bot3", 9000000066),  # S&P 500 Maximum Drawdown Each Year
 }

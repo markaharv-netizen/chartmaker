@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "generated": "2026-12-31T03:15:53Z",
+  "supported": true,
+  "book": "bot3",
+  "gid": 9000000058,
+  "n": 1,
+  "chartId": 9000000058,
+  "title": "SpaceX Cash vs. Long-Term Debt",
+  "subtitle": "",
+  "type": "line",
+  "horizontal": false,
+  "stacked": null,
+  "connectNulls": false,
+  "legend": true,
+  "categories": [
+    "2024-12-31",
+    "2025-12-31",
+    "2026-03-31",
+    "2026-06-30",
+    "2026-09-30"
+  ],
+  "x": {
+    "title": ""
+  },
+  "y": [
+    {
+      "title": "$ billions",
+      "format": "number",
+      "log": false
+    }
+  ],
+  "series": [
+    {
+      "name": "Cash ($B)",
+      "type": "line",
+      "axis": "left",
+      "color": "#1A365D",
+      "data": [
+        11.385,
+        24.747,
+        15.852,
+        93.522,
+        51.294
+      ],
+      "labels": false,
+      "smooth": false,
+      "step": false
+    },
+    {
+      "name": "Long-term debt ($B)",
+      "type": "line",
+      "axis": "left",
+      "color": "#B23A48",
+      "data": [
+        12.262,
+        21.659,
+        29.111,
+        38.285,
+        37.861
+      ],
+      "labels": false,
+      "smooth": false,
+      "step": false
+    }
+  ],
+  "source": "",
+  "tab": "SpaceX Cash vs. Long-Term Debt",
+  "workbook": "My Bot's Sheets"
+}

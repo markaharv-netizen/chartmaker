@@ -473,6 +473,32 @@ STYLE_LOCKED_PNGS = {
     ("bot3", 9000000033),  # Days to Add Each $1 Trillion of U.S. National Debt
     ("bot3", 9000000039),  # U.S. Treasury General Account (TGA) Cash Balance
     ("bot3", 9000000040),  # Tesla ($TSLA) Returns By Year
+    ("bot3", 9000000041),  # Bitcoin's Returns After a Down Year
+    ("bot3", 9000000042),  # Bitcoin's 10 Worst Days Since 2014
+    ("bot3", 9000000043),  # Bitcoin 14-Day RSI
+    ("bot3", 9000000044),  # Bitcoin's 2026 Return by Currency
+    ("bot3", 9000000045),  # Bitcoin Mining Pool Concentration
+    ("bot3", 9000000046),  # Bitcoin Difficulty Adjustments
+    ("bot3", 9000000047),  # Crypto Fear & Greed Index
+    ("bot3", 9000000048),  # CME Bitcoin Futures Open Interest
+    ("bot3", 9000000049),  # Strategy ($MSTR) Returns By Year
+    ("bot3", 9000000050),  # Corporate Bitcoin Holdings by Country
+    ("bot3", 9000000051),  # Tesla vs. SpaceX Bitcoin Holdings
+    ("bot3", 9000000052),  # Strategy Insider Open-Market Trades
+    ("bot3", 9000000053),  # Strategy Software Revenue by Year
+    ("bot3", 9000000054),  # Coinbase Annual Revenue
+    ("bot3", 9000000055),  # Autonomous Vehicle Crash Reports by Company
+    ("bot3", 9000000056),  # Uber ($UBER) Returns By Year
+    ("bot3", 9000000057),  # SpaceX Launches by Launch Site
+    ("bot3", 9000000058),  # SpaceX Cash vs. Long-Term Debt
+    ("bot3", 9000000059),  # Big Tech Quarterly Interest Expense
+    ("bot3", 9000000060),  # Big Tech Investments in Private Companies
+    ("bot3", 9000000061),  # Debt Ceiling Headroom
+    ("bot3", 9000000062),  # U.S. Treasury Debt Maturing by Year
+    ("bot3", 9000000063),  # Federal Debt per US Resident
+    ("bot3", 9000000064),  # US Customs Duty Collections
+    ("bot3", 9000000065),  # Federal Funds Target Rate (Upper Bound)
+    ("bot3", 9000000066),  # S&P 500 Maximum Drawdown Each Year
 }
 
 def style_locked(book, gid):
@@ -570,6 +596,32 @@ PINNED_TABS = {
     ("bot3", 9000000033): "Days to Add Each $1 Trillion of U.S. National Debt",
     ("bot3", 9000000039): "U.S. Treasury General Account (TGA) Cash Balance",
     ("bot3", 9000000040): "Tesla ($TSLA) Returns By Year",
+    ("bot3", 9000000041): "Bitcoin's Returns After a Down Year",
+    ("bot3", 9000000042): "Bitcoin's 10 Worst Days Since 2014",
+    ("bot3", 9000000043): "Bitcoin 14-Day RSI",
+    ("bot3", 9000000044): "Bitcoin's 2026 Return by Currency",
+    ("bot3", 9000000045): "Bitcoin Mining Pool Concentration",
+    ("bot3", 9000000046): "Bitcoin Difficulty Adjustments",
+    ("bot3", 9000000047): "Crypto Fear & Greed Index",
+    ("bot3", 9000000048): "CME Bitcoin Futures Open Interest",
+    ("bot3", 9000000049): "Strategy ($MSTR) Returns By Year",
+    ("bot3", 9000000050): "Corporate Bitcoin Holdings by Country",
+    ("bot3", 9000000051): "Tesla vs. SpaceX Bitcoin Holdings",
+    ("bot3", 9000000052): "Strategy Insider Open-Market Trades",
+    ("bot3", 9000000053): "Strategy Software Revenue by Year",
+    ("bot3", 9000000054): "Coinbase Annual Revenue",
+    ("bot3", 9000000055): "Autonomous Vehicle Crash Reports by Company",
+    ("bot3", 9000000056): "Uber ($UBER) Returns By Year",
+    ("bot3", 9000000057): "SpaceX Launches by Launch Site",
+    ("bot3", 9000000058): "SpaceX Cash vs. Long-Term Debt",
+    ("bot3", 9000000059): "Big Tech Quarterly Interest Expense",
+    ("bot3", 9000000060): "Big Tech Investments in Private Companies",
+    ("bot3", 9000000061): "Debt Ceiling Headroom",
+    ("bot3", 9000000062): "U.S. Treasury Debt Maturing by Year",
+    ("bot3", 9000000063): "Federal Debt per US Resident",
+    ("bot3", 9000000064): "US Customs Duty Collections",
+    ("bot3", 9000000065): "Federal Funds Target Rate (Upper Bound)",
+    ("bot3", 9000000066): "S&P 500 Maximum Drawdown Each Year",
 }
 # Google Sheets sheetId is a non-negative int32 (max 2,147,483,647). A library
 # gid at or above this value is synthetic and can never collide with a real tab.
@@ -612,6 +664,32 @@ SHEETLESS_TABS = {
     ("bot3", 9000000033): "Days to Add Each $1 Trillion of U.S. National Debt",
     ("bot3", 9000000039): "U.S. Treasury General Account (TGA) Cash Balance",
     ("bot3", 9000000040): "Tesla ($TSLA) Returns By Year",
+    ("bot3", 9000000041): "Bitcoin's Returns After a Down Year",
+    ("bot3", 9000000042): "Bitcoin's 10 Worst Days Since 2014",
+    ("bot3", 9000000043): "Bitcoin 14-Day RSI",
+    ("bot3", 9000000044): "Bitcoin's 2026 Return by Currency",
+    ("bot3", 9000000045): "Bitcoin Mining Pool Concentration",
+    ("bot3", 9000000046): "Bitcoin Difficulty Adjustments",
+    ("bot3", 9000000047): "Crypto Fear & Greed Index",
+    ("bot3", 9000000048): "CME Bitcoin Futures Open Interest",
+    ("bot3", 9000000049): "Strategy ($MSTR) Returns By Year",
+    ("bot3", 9000000050): "Corporate Bitcoin Holdings by Country",
+    ("bot3", 9000000051): "Tesla vs. SpaceX Bitcoin Holdings",
+    ("bot3", 9000000052): "Strategy Insider Open-Market Trades",
+    ("bot3", 9000000053): "Strategy Software Revenue by Year",
+    ("bot3", 9000000054): "Coinbase Annual Revenue",
+    ("bot3", 9000000055): "Autonomous Vehicle Crash Reports by Company",
+    ("bot3", 9000000056): "Uber ($UBER) Returns By Year",
+    ("bot3", 9000000057): "SpaceX Launches by Launch Site",
+    ("bot3", 9000000058): "SpaceX Cash vs. Long-Term Debt",
+    ("bot3", 9000000059): "Big Tech Quarterly Interest Expense",
+    ("bot3", 9000000060): "Big Tech Investments in Private Companies",
+    ("bot3", 9000000061): "Debt Ceiling Headroom",
+    ("bot3", 9000000062): "U.S. Treasury Debt Maturing by Year",
+    ("bot3", 9000000063): "Federal Debt per US Resident",
+    ("bot3", 9000000064): "US Customs Duty Collections",
+    ("bot3", 9000000065): "Federal Funds Target Rate (Upper Bound)",
+    ("bot3", 9000000066): "S&P 500 Maximum Drawdown Each Year",
 }
 # Optional library notes / credit file for sheetless rows. apply_pinned_flags
 # writes these onto the catalog row so a rebuild cannot drop the attribution.
@@ -1607,6 +1685,32 @@ def self_test():
     assert ("bot3", 9000000033) in live  # Days to Add Each $1 Trillion of U.S. National Debt
     assert ("bot3", 9000000039) in live  # U.S. Treasury General Account (TGA) Cash Balance
     assert ("bot3", 9000000040) in live  # Tesla ($TSLA) Returns By Year
+    assert ("bot3", 9000000041) in live  # Bitcoin's Returns After a Down Year
+    assert ("bot3", 9000000042) in live  # Bitcoin's 10 Worst Days Since 2014
+    assert ("bot3", 9000000043) in live  # Bitcoin 14-Day RSI
+    assert ("bot3", 9000000044) in live  # Bitcoin's 2026 Return by Currency
+    assert ("bot3", 9000000045) in live  # Bitcoin Mining Pool Concentration
+    assert ("bot3", 9000000046) in live  # Bitcoin Difficulty Adjustments
+    assert ("bot3", 9000000047) in live  # Crypto Fear & Greed Index
+    assert ("bot3", 9000000048) in live  # CME Bitcoin Futures Open Interest
+    assert ("bot3", 9000000049) in live  # Strategy ($MSTR) Returns By Year
+    assert ("bot3", 9000000050) in live  # Corporate Bitcoin Holdings by Country
+    assert ("bot3", 9000000051) in live  # Tesla vs. SpaceX Bitcoin Holdings
+    assert ("bot3", 9000000052) in live  # Strategy Insider Open-Market Trades
+    assert ("bot3", 9000000053) in live  # Strategy Software Revenue by Year
+    assert ("bot3", 9000000054) in live  # Coinbase Annual Revenue
+    assert ("bot3", 9000000055) in live  # Autonomous Vehicle Crash Reports by Company
+    assert ("bot3", 9000000056) in live  # Uber ($UBER) Returns By Year
+    assert ("bot3", 9000000057) in live  # SpaceX Launches by Launch Site
+    assert ("bot3", 9000000058) in live  # SpaceX Cash vs. Long-Term Debt
+    assert ("bot3", 9000000059) in live  # Big Tech Quarterly Interest Expense
+    assert ("bot3", 9000000060) in live  # Big Tech Investments in Private Companies
+    assert ("bot3", 9000000061) in live  # Debt Ceiling Headroom
+    assert ("bot3", 9000000062) in live  # U.S. Treasury Debt Maturing by Year
+    assert ("bot3", 9000000063) in live  # Federal Debt per US Resident
+    assert ("bot3", 9000000064) in live  # US Customs Duty Collections
+    assert ("bot3", 9000000065) in live  # Federal Funds Target Rate (Upper Bound)
+    assert ("bot3", 9000000066) in live  # S&P 500 Maximum Drawdown Each Year
     assert ("bot3", 1088933824) in live  # SPCX Largest Shareholders
     assert ("bot3", 573914758) in live  # TSLA Quarterly Deliveries
     assert ("bot3", 514941984) in live  # TSLA CapEx
