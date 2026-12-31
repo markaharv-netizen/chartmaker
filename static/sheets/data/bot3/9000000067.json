@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "generated": "2026-12-31T17:23:26Z",
+  "supported": true,
+  "book": "bot3",
+  "gid": 9000000067,
+  "n": 1,
+  "chartId": 9000000067,
+  "title": "SpaceX revenue vs. capex ($bn)",
+  "subtitle": "",
+  "type": "column",
+  "horizontal": false,
+  "stacked": null,
+  "connectNulls": false,
+  "legend": true,
+  "categories": [
+    "2023",
+    "2024",
+    "2025",
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030"
+  ],
+  "x": {
+    "title": ""
+  },
+  "y": [
+    {
+      "title": "USD bn",
+      "format": "number",
+      "log": false,
+      "min": 0
+    }
+  ],
+  "series": [
+    {
+      "name": "Revenue",
+      "type": "column",
+      "axis": "left",
+      "color": "#2563EB",
+      "data": [
+        10.387,
+        14.015,
+        18.674,
+        48.378,
+        227.997,
+        367.745,
+        396.438,
+        412.894
+      ],
+      "labels": false,
+      "smooth": false,
+      "step": false
+    },
+    {
+      "name": "Capex",
+      "type": "column",
+      "axis": "left",
+      "color": "#7A5195",
+      "data": [
+        4.42,
+        11.16,
+        20.74,
+        85.76,
+        398.16,
+        205.14,
+        182.37,
+        174.42
+      ],
+      "labels": false,
+      "smooth": false,
+      "step": false
+    }
+  ],
+  "source": "",
+  "tab": "SpaceX revenue vs. capex ($bn)",
+  "workbook": "My Bot's Sheets"
+}

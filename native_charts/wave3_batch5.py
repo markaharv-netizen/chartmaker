@@ -153,6 +153,9 @@ def render_columns(
     delivery_quarters: Optional[Sequence[str]] = None,
     hide_footer: bool = False,
     auto_rotate: bool = False,
+    grouped_width: float = 0.72,
+    legend_above: bool = False,
+    tight_bottom: bool = False,
 ) -> None:
     os.makedirs(os.path.dirname(os.path.abspath(out_png)), exist_ok=True)
     plt.rcParams.update({"font.family": "DejaVu Sans", "axes.linewidth": 1.0})
@@ -161,7 +164,7 @@ def render_columns(
     n = len(labels)
     k = len(series)
     xs = list(range(n))
-    width = 0.72 / k if k > 1 else 0.66
+    width = grouped_width / k if k > 1 else 0.66
     allv: List[float] = [0.0]
     bars_info = []
     for j, (name, vals, color) in enumerate(series):
@@ -255,7 +258,12 @@ def render_columns(
         ax.set_ylabel(y_title, fontsize=16, color=tick, labelpad=12)
     ax.set_title(title, loc="left", fontsize=21, fontweight="bold", color=ink, pad=22)
     if legend and k > 1:
-        ax.legend(loc="upper left", ncol=k, frameon=False, fontsize=15, labelcolor=tick)
+        if legend_above:
+            ax.legend(loc="lower left", bbox_to_anchor=(0, 1.005), ncol=k, frameon=False,
+                      fontsize=15, labelcolor=tick, borderaxespad=0, borderpad=0)
+            ax.set_title(title, loc="left", fontsize=21, fontweight="bold", color=ink, pad=58)
+        else:
+            ax.legend(loc="upper left", ncol=k, frameon=False, fontsize=15, labelcolor=tick)
     if delivery_estimates:
         from matplotlib.colors import to_rgb
         from matplotlib.patches import Patch
@@ -288,6 +296,12 @@ def render_columns(
     if any("\n" in str(l) for l in labels):
         bottom = max(bottom, 0.24)
     fig.subplots_adjust(left=0.09 if y_axis_visible else 0.04, right=0.97, top=0.88, bottom=bottom)
+    if tight_bottom:
+        fig.canvas.draw()
+        rend = fig.canvas.get_renderer()
+        lowest = min(t.get_window_extent(rend).y0 for t in ax.get_xticklabels() if t.get_visible() and t.get_text())
+        tight = (ax.bbox.y0 - lowest + 24 * dpi / 150.0) / fig.bbox.height
+        fig.subplots_adjust(bottom=tight)
     if auto_rotate and n:
         fig.canvas.draw()
         rend = fig.canvas.get_renderer()
@@ -1386,6 +1400,113 @@ def run_bot3_1027111563(repo: str, cache: dict) -> dict:
             "val": "2030e %.1f USD bn" % vals[-1], "rows": len(years), "mode": "canonical CSV (S-1 actuals + Steve estimates)"}
 
 
+def preview_spacex_revenue(repo: str, png: str) -> dict:
+    """Unregistered preview; do not add to Chartmaker until approved."""
+    rows = _read_csv(os.path.join(repo, "data", "previews", "spacex_revenue.csv"))
+    years = [r["year"] for r in rows]
+    vals = [float(r["spacex_revenue_usd_bn"]) for r in rows]
+    est = next(i for i, r in enumerate(rows) if r["type"].lower().startswith("estimate"))
+    render_columns(png, "SpaceX revenue ($bn)", "Revenue (USD bn)", years,
+                   [("SpaceX Revenue ($bn)", vals, SPCX_PURPLE)],
+                   "Source: SpaceX S-1/424(b)(4) prospectus (Jun 2026), incl. xAI and X; 2026–2030 Steve SPCX DCF base case",
+                   label_fmt=lambda v: "{:,.1f}".format(v), bg=SPCX_BG, grid="#CCC1B7", estimates_from=est)
+    return {"tab": "SpaceX Revenue", "latest": years[-1], "rows": len(rows), "png": png}
+
+
+def _fetch_spacex_dcf(cache: dict):
+    """Read Steve's SPCX DCF base case. Render itself only serves saved assets."""
+    import math
+    import urllib.request
+
+    if cache.get("spcx_dcf") is not None:
+        table = cache["spcx_dcf"]
+    elif os.environ.get("SPCX_DCF_CSV"):
+        with open(os.environ["SPCX_DCF_CSV"], encoding="utf-8-sig", newline="") as f:
+            table = list(csv.reader(f))
+    else:
+        from scripts.refresh_btctop100 import access_token
+        token, _ = access_token()
+        sid = "1wZ83RNrxyRbHUs6xJ0mxFbgowzVyQgV4LwxFL12QLQk"
+        if token:
+            url = ("https://sheets.googleapis.com/v4/spreadsheets/%s/values/DCF!A1:J25"
+                   "?valueRenderOption=UNFORMATTED_VALUE" % sid)
+            req = urllib.request.Request(url, headers={"Authorization": "Bearer " + token})
+            with urllib.request.urlopen(req, timeout=30) as res:
+                table = json.load(res).get("values", [])
+        else:
+            url = "https://docs.google.com/spreadsheets/d/%s/export?format=csv&gid=611259194" % sid
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=15) as res:
+                table = list(csv.reader(io.StringIO(res.read().decode("utf-8-sig"))))
+
+    if not any("Scenario: Base." in str(c) for row in table[:4] for c in row):
+        raise ValueError("SPCX DCF is not the base-case scenario")
+    header = next(row for row in table if row and str(row[0]).strip() == "Free cash flow build")
+    revenue = next(row for row in table if row and str(row[0]).strip() == "Revenue")
+    capex = next(row for row in table if row and str(row[0]).strip() == "Less: capex")
+    if revenue[1] != "$M" or capex[1] != "$M":
+        raise ValueError("Unexpected SPCX DCF units")
+    out = {}
+    for year in range(2026, 2031):
+        label = "FY%dE" % year if year == 2026 else "%dE" % year
+        col = [str(c).strip() for c in header].index(label)
+        pair = []
+        for row in (revenue, capex):
+            v = float(str(row[col]).replace(",", "")) / 1000.0
+            if not math.isfinite(v) or v < 0:
+                raise ValueError("Invalid SPCX DCF value")
+            pair.append(v)
+        out[str(year)] = ("%.3f" % pair[0], "%.2f" % pair[1])
+    return out
+
+
+def run_bot3_9000000067(repo: str, cache: dict) -> dict:
+    from native_charts.pipeline import write_interactive_json
+
+    gid = 9000000067
+    title = "SpaceX revenue vs. capex ($bn)"
+    path = _csv_path(repo, BOOK, "%d.csv" % gid)
+    rows = _read_csv(path)
+    try:
+        dcf = _fetch_spacex_dcf(cache)
+        updated = [dict(r) for r in rows]
+        for r in updated:
+            if r["type"].lower().startswith("estimate"):
+                rev, cap = dcf[r["year"]]
+                if (float(r["spacex_revenue_usd_bn"]), float(r["spacex_capex_usd_bn"])) != (float(rev), float(cap)):
+                    r["spacex_revenue_usd_bn"] = rev
+                    r["spacex_capex_usd_bn"] = cap
+                    r["source"] = "Steve SPCX DCF base case"
+        if updated != rows:
+            write_csv(path, list(updated[0].keys()), [list(r.values()) for r in updated])
+        rows = updated
+        mode = "Steve SPCX DCF base case + S-1 actuals"
+    except Exception as exc:
+        print("SpaceX revenue vs. capex: DCF unavailable (%s); using saved CSV" % type(exc).__name__, file=sys.stderr)
+        mode = "saved CSV fallback (S-1 actuals + Steve SPCX DCF base case)"
+
+    years = [r["year"] for r in rows]
+    rev = [float(r["spacex_revenue_usd_bn"]) for r in rows]
+    cap = [float(r["spacex_capex_usd_bn"]) for r in rows]
+    est = next(i for i, r in enumerate(rows) if r["type"].lower().startswith("estimate"))
+    png = _full_png(repo, BOOK, gid)
+    render_columns(png, title, "USD bn", years,
+                   [("Revenue", rev, "#2563EB"), ("Capex", cap, SPCX_PURPLE)],
+                   "",
+                   label_fmt=lambda v: "{:,.1f}".format(v), bg=SPCX_BG, grid="#CCC1B7", estimates_from=est,
+                   label_colors=["#111827"] * len(years), figsize=(16, 9),
+                   grouped_width=0.88, legend_above=True, hide_footer=True, tight_bottom=True)
+    _thumb(repo, BOOK, gid)
+    series = [{"name": name, "type": "column", "axis": "left", "color": color, "data": vals,
+               "labels": False, "smooth": False, "step": False}
+              for name, color, vals in [("Revenue", "#2563EB", rev), ("Capex", SPCX_PURPLE, cap)]]
+    write_interactive_json(repo, BOOK, gid, 1, gid, title, title, WORKBOOK, "",
+                           years, "USD bn", "number", series, chart_type="column")
+    return {"key": "%s/%d" % (BOOK, gid), "tab": title, "latest": years[-1],
+            "val": "2030e revenue %.1f / capex %.1f USD bn" % (rev[-1], cap[-1]),
+            "rows": len(rows), "mode": mode}
+
+
 # ===========================================================================
 # Options OI % of Market Cap (dark X-ready bars, MSTR in orange)
 # ===========================================================================
@@ -1548,6 +1669,7 @@ RUNNERS = [
     run_bot3_943655962,
     run_bot3_318084443,
     run_bot3_1027111563,
+    run_bot3_9000000067,
     run_bot3_19854586,
     run_bot3_1642407363,
     run_bot3_573914758,

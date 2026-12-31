@@ -301,7 +301,8 @@
         943655962,
         9000000003,
         1027111563,
-        318084443
+        318084443,
+        9000000067
       ],
       "cadence": "updates quarterly",
       "source": "Hyperscaler FCF routine, 20th of Feb/May/Aug/Nov (Steve); quarterly renders"
@@ -1319,6 +1320,10 @@
       "bot3/1027111563": {
         "cadence": "updates quarterly",
         "data": "SpaceX Capex (canonical CSV)"
+      },
+      "bot3/9000000067": {
+        "cadence": "updates quarterly",
+        "data": "SpaceX revenue vs. capex ($bn) (Steve SPCX DCF base case with CSV fallback)"
       },
       "bot3/1088933824": {
         "cadence": "updates quarterly",
