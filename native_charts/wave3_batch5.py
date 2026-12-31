@@ -156,6 +156,7 @@ def render_columns(
     grouped_width: float = 0.72,
     legend_above: bool = False,
     tight_bottom: bool = False,
+    hatch_estimates: bool = False,
 ) -> None:
     os.makedirs(os.path.dirname(os.path.abspath(out_png)), exist_ok=True)
     plt.rcParams.update({"font.family": "DejaVu Sans", "axes.linewidth": 1.0})
@@ -190,6 +191,11 @@ def render_columns(
                 bars[i].set_edgecolor(cols[i])
                 bars[i].set_linewidth(1.5)
                 bars[i].set_linestyle((0, (4, 2)))
+        if hatch_estimates and estimates_from is not None:
+            for i in range(estimates_from, n):
+                bars[i].set_hatch("///")
+                bars[i].set_edgecolor("#FFFFFF")
+                bars[i].set_linewidth(0)
         bars_info.append((offs, vals, cols))
         allv.extend(float(v) for v in vals if v is not None)
     lo, hi = min(allv), max(allv)
@@ -261,6 +267,13 @@ def render_columns(
         if legend_above:
             ax.legend(loc="lower left", bbox_to_anchor=(0, 1.005), ncol=k, frameon=False,
                       fontsize=15, labelcolor=tick, borderaxespad=0, borderpad=0)
+            if hatch_estimates:
+                from matplotlib.patches import Patch
+                handles = [Patch(facecolor=color, label=name) for name, _, color in series]
+                handles.append(Patch(facecolor="#6B7280", edgecolor="#FFFFFF", hatch="///",
+                                     linewidth=0, label="Estimate (hatched)"))
+                ax.legend(handles=handles, loc="lower right", bbox_to_anchor=(1, 1.005), ncol=3,
+                          frameon=False, fontsize=15, labelcolor=tick, borderaxespad=0, borderpad=0)
             ax.set_title(title, loc="left", fontsize=21, fontweight="bold", color=ink, pad=58)
         else:
             ax.legend(loc="upper left", ncol=k, frameon=False, fontsize=15, labelcolor=tick)
@@ -1505,6 +1518,88 @@ def run_bot3_9000000067(repo: str, cache: dict) -> dict:
     return {"key": "%s/%d" % (BOOK, gid), "tab": title, "latest": years[-1],
             "val": "2030e revenue %.1f / capex %.1f USD bn" % (rev[-1], cap[-1]),
             "rows": len(rows), "mode": mode}
+
+
+# ===========================================================================
+# Tesla revenue vs. capex — reserved ID bot3/9000000068 (preview only)
+# ===========================================================================
+TESLA_REV_CAPEX_RESERVED_KEY = "bot3/9000000068"
+
+
+def _fetch_tesla_dcf(cache: dict):
+    """Read Steve's TSLA DCF base case; return revenue and capex in USD bn."""
+    import math
+    import urllib.request
+
+    if cache.get("tsla_dcf") is not None:
+        table = cache["tsla_dcf"]
+    elif os.environ.get("TSLA_DCF_CSV"):
+        with open(os.environ["TSLA_DCF_CSV"], encoding="utf-8-sig", newline="") as f:
+            table = list(csv.reader(f))
+    else:
+        from scripts.refresh_btctop100 import access_token
+        token, _ = access_token()
+        if not token:
+            raise RuntimeError("No Google Sheets access token")
+        sid = "1NXwofKbDLXQ1xJTCWYM2pFrgONyasB02oDlRvOSsKvQ"
+        url = ("https://sheets.googleapis.com/v4/spreadsheets/%s/values/DCF!A1:J30"
+               "?valueRenderOption=UNFORMATTED_VALUE" % sid)
+        req = urllib.request.Request(url, headers={"Authorization": "Bearer " + token})
+        with urllib.request.urlopen(req, timeout=30) as res:
+            table = json.load(res).get("values", [])
+
+    if not any("Scenario: Base." in str(c) for row in table[:4] for c in row):
+        raise ValueError("TSLA DCF is not the base-case scenario")
+    header = next(row for row in table if row and str(row[0]).strip() == "Free cash flow build")
+    revenue = next(row for row in table if row and str(row[0]).strip() == "Revenue")
+    capex = next(row for row in table if row and str(row[0]).strip() == "Less: capex (core + weighted optionality)")
+    if revenue[1] != "$M" or capex[1] != "$M":
+        raise ValueError("Unexpected TSLA DCF units")
+    out = {}
+    for year in range(2026, 2031):
+        label = "FY%dE" % year if year == 2026 else "%dE" % year
+        col = [str(c).strip() for c in header].index(label)
+        pair = []
+        for row in (revenue, capex):
+            v = float(str(row[col]).replace(",", "")) / 1000.0
+            if not math.isfinite(v) or v < 0:
+                raise ValueError("Invalid TSLA DCF value")
+            pair.append("%.6f" % v)
+        out[str(year)] = tuple(pair)
+    return out
+
+
+def preview_tesla_revenue_vs_capex(repo: str, png: str, cache: Optional[dict] = None) -> dict:
+    """Unregistered preview reserved as bot3/9000000068; do not publish until approved."""
+    path = os.path.join(repo, "data", "previews", "tesla_revenue_vs_capex.csv")
+    rows = _read_csv(path)
+    mode = "saved CSV snapshot"
+    if cache is not None:
+        try:
+            dcf = _fetch_tesla_dcf(cache)
+            for r in rows:
+                if r["type"].lower().startswith("estimate"):
+                    r["tesla_revenue_usd_bn"], r["tesla_capex_usd_bn"] = dcf[r["year"]]
+                    r["source"] = "Steve TSLA DCF base case; capex = core + weighted optionality"
+            mode = "Steve TSLA DCF base case + SEC actuals"
+        except Exception as exc:
+            print("Tesla revenue vs. capex: DCF unavailable (%s); using saved CSV" % type(exc).__name__, file=sys.stderr)
+            mode = "saved CSV fallback"
+
+    est = next((i for i, r in enumerate(rows) if r["type"].lower().startswith("estimate")), None)
+    years = [r["year"] + ("E" if r["type"].lower().startswith("estimate") else "") for r in rows]
+    rev = [float(r["tesla_revenue_usd_bn"]) for r in rows]
+    cap = [float(r["tesla_capex_usd_bn"]) for r in rows]
+    red, charcoal = "#E82127", "#30343B"
+    render_columns(png, "Tesla revenue vs. capex ($bn)", "USD bn", years,
+                   [("Revenue", rev, red), ("Capex", cap, charcoal)],
+                   "",
+                   label_fmt=lambda v: "{:,.1f}".format(v), bg="#FFFFFF", grid="#DEE1E6",
+                   estimates_from=est, estimates_color="#DCE7F3",
+                   figsize=(16, 9), grouped_width=0.88, legend_above=True, hide_footer=True,
+                   tight_bottom=True, hatch_estimates=True)
+    return {"key": TESLA_REV_CAPEX_RESERVED_KEY, "tab": "Tesla revenue vs. capex ($bn)",
+            "latest": rows[-1]["year"], "rows": len(rows), "png": png, "mode": mode}
 
 
 # ===========================================================================
