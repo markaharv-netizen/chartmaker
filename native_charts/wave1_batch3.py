@@ -1199,8 +1199,11 @@ def run_bot3_1099402183(repo: str, cache: dict) -> dict:
     ax.plot(xs10, lo10, color="#16A34A", linewidth=1.6, linestyle="--", label="Lower (0.5x)")
     ax.plot(xs10, c10, color="#F7931A", linewidth=2.0, label="Bitcoin", zorder=4)
     ax.set_yscale("log")
-    ax.annotate(f"BTC ${c10[-1]:,.0f}", xy=(xs10[-1], c10[-1]), xytext=(8, 0), textcoords="offset points", fontsize=15, fontweight="bold", color="#D97706", va="center")
-    ax.annotate(f"Trend ${tr10[-1]:,.0f}", xy=(xs10[-1], tr10[-1]), xytext=(8, 0), textcoords="offset points", fontsize=15, fontweight="bold", color="#2563EB", va="center")
+    end_labels = []
+    end_labels.append((c10[-1], ax.annotate(f"BTC ${c10[-1]:,.0f}", xy=(xs10[-1], c10[-1]), xytext=(8, 0), textcoords="offset points", fontsize=15, fontweight="bold", color="#D97706", va="center")))
+    end_labels.append((tr10[-1], ax.annotate(f"Trend ${tr10[-1]:,.0f}", xy=(xs10[-1], tr10[-1]), xytext=(8, 0), textcoords="offset points", fontsize=15, fontweight="bold", color="#2563EB", va="center")))
+    end_labels.append((up10[-1], ax.annotate(f"Upper band ${up10[-1]:,.0f}", xy=(xs10[-1], up10[-1]), xytext=(8, 0), textcoords="offset points", fontsize=15, fontweight="bold", color="#EF4444", va="center")))
+    end_labels.append((lo10[-1], ax.annotate(f"Lower band ${lo10[-1]:,.0f}", xy=(xs10[-1], lo10[-1]), xytext=(8, 0), textcoords="offset points", fontsize=15, fontweight="bold", color="#16A34A", va="center")))
     ax.set_title(t2, loc="left", fontsize=21, fontweight="bold", color="#111827", pad=18)
     ax.set_ylabel("Price (USD, log scale)", fontsize=15, color="#374151", labelpad=10)
     ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: f"${v:,.0f}"))
@@ -1214,6 +1217,42 @@ def run_bot3_1099402183(repo: str, cache: dict) -> dict:
     ax.tick_params(axis="both", labelsize=15, colors="#374151")
     fig.text(0.11, 0.015, f"Source: Yahoo Finance (BTC-USD). Latest {latest_d}: BTC ${latest_c:,.0f} ({dev[-1]:+.1f}% vs trend)", fontsize=15, color="#6B7280", ha="left", va="bottom")
     fig.subplots_adjust(left=0.145, right=0.96, top=0.88, bottom=0.13)
+    # Leave enough room for the longest end label and separate nearby labels.
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    end_x = ax.transData.transform((mdates.date2num(xs10[-1]), c10[-1]))[0]
+    boxes = [label.get_window_extent(renderer) for _, label in end_labels]
+    edge = fig.bbox.width - 16 * fig.dpi / 100.0
+    overflow = max(box.x1 for box in boxes) - edge
+    if overflow > 0:
+        target_x = end_x - overflow - 8 * fig.dpi / 100.0
+        fraction = (target_x - ax.bbox.x0) / ax.bbox.width
+        span = (xs10[-1] - xs10[0]).total_seconds() / 86400.0
+        ax.set_xlim(xs10[0], xs10[0] + dt.timedelta(days=span / fraction))
+        fig.canvas.draw()
+        renderer = fig.canvas.get_renderer()
+
+    ordered = sorted(end_labels, key=lambda item: item[0], reverse=True)
+    gap = max(label.get_window_extent(renderer).height for _, label in ordered) + 5 * fig.dpi / 72.0
+    clusters = []
+    for i, (value, label) in enumerate(ordered):
+        y = ax.transData.transform((mdates.date2num(xs10[-1]), value))[1]
+        clusters.append({"indices": [i], "total": y + i * gap})
+        while len(clusters) > 1:
+            prev, cur = clusters[-2], clusters[-1]
+            if prev["total"] / len(prev["indices"]) >= cur["total"] / len(cur["indices"]):
+                break
+            clusters.pop()
+            prev["indices"].extend(cur["indices"])
+            prev["total"] += cur["total"]
+    for cluster in clusters:
+        adjusted = cluster["total"] / len(cluster["indices"])
+        for i in cluster["indices"]:
+            value, label = ordered[i]
+            y = ax.transData.transform((mdates.date2num(xs10[-1]), value))[1]
+            shift = adjusted - i * gap - y
+            if abs(shift) > 0.01:
+                label.xyann = (8, shift * 72.0 / fig.dpi)
     fig.savefig(png2, dpi=150, facecolor="#FFFFFF")
     plt.close(fig)
 
