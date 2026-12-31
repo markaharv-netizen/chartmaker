@@ -592,7 +592,7 @@ def chart_09():
         ed, e = ends[y]
         pct = (e / s - 1) * 100
         rows.append([y, sd, s, ed, e, round(pct, 4)])
-        lab = f"{y} YTD" if y == today.year else str(y)
+        lab = f"{y} YTD" if (y == today.year and not ed.endswith("-12-31")) else str(y)
         cells.append([lab, f"${s:,.2f}", f"${e:,.2f}", pct_label(pct)])
     _render_btc_returns_by_year(out_png=out_png(gid), title=title,
                                 col_labels=["Year", "Year Start", "Year End", "% Change"], cell_rows=cells)

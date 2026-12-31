@@ -205,7 +205,7 @@ def _render_a_from_csv(a, repo: str, gid: int) -> None:
                        [0.22, 0.24, 0.26, 0.28], pct_cols=(1, 3))
     elif gid == 9000000049:
         cur = pd.Timestamp.now(tz="America/New_York").year
-        cells = [[f"{int(r.year)} YTD" if int(r.year) == cur else str(int(r.year)), f"${r.year_start:,.2f}",
+        cells = [[f"{int(r.year)} YTD" if (int(r.year) == cur and not str(r.end_date).endswith("-12-31")) else str(int(r.year)), f"${r.year_start:,.2f}",
                   f"${r.year_end:,.2f}", a.pct_label((r.year_end / r.year_start - 1) * 100)] for r in df.itertuples()]
         a._render_btc_returns_by_year(out_png=png, title=TITLES[gid],
                                       col_labels=["Year", "Year Start", "Year End", "% Change"], cell_rows=cells)
