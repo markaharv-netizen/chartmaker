@@ -22,12 +22,11 @@
     {
       "book": "bot3",
       "gids": [
-        1863510679,
         996995418,
         247561209
       ],
       "cadence": "updates weekdays",
-      "source": "Steve weekday evening combined run ~8:20 PM ET (S&P 500 caps, STRC ATM, SATA Volume Over 100)"
+      "source": "Steve weekday evening combined run ~8:20 PM ET (STRC ATM, SATA Volume Over 100)"
     },
     {
       "book": "bot3",
@@ -1414,10 +1413,6 @@
       "bot3/1843894178": {
         "cadence": "updates monthly",
         "data": "US Rents (Apartment List)"
-      },
-      "bot3/1863510679": {
-        "cadence": "updates weekdays",
-        "data": "S&P 500 Market Caps (table-only: canonical CSV, no PNG)"
       },
       "bot3/1898460187": {
         "cadence": "updates quarterly",

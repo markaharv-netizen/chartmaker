@@ -9,7 +9,7 @@ Live-API automated (6):
   5. bot3/1757954198 — Mag7 Plus (live Yahoo prices scaled from calibrated shares + BTC-USD + SpaceX)
   6. bot3/1832638460 — Global 10-Year Bonds (canonical 6-country weekly CSV + live FRED DGS10; 2 charts)
 
-Canonical CSV/JSON-in-git (9):
+Canonical CSV/JSON-in-git (8):
   7. bot3/73825060   — BTCTC Top 100 (from btctop100.json -> centered table PNG + CSV)
   8. bot3/1469908655 — M0 by country and Bitcoin (from CSV -> centered table PNG)
   9. bot3/564771202  — mNAV Comparisons (from CSV -> centered table PNG)
@@ -18,7 +18,6 @@ Canonical CSV/JSON-in-git (9):
  12. bot3/1358850029 — SATA ATM (from CSV -> centered table PNG)
  13. bot3/771002940  — SATA BTC Purchase Estimates (from CSV -> centered table PNG)
  14. bot3/996995418  — STRC ATM (table-only: canonical CSV in git, NO PNG/thumb)
- 15. bot3/1863510679 — S&P 500 Market Caps (table-only: canonical CSV in git, NO PNG/thumb)
 """
 from __future__ import annotations
 
@@ -1535,7 +1534,7 @@ def run_bot3_771002940(repo: str, _cache: dict) -> dict:
 
 
 # =====================================================================
-# 14 & 15. TABLE-ONLY tabs (NO PNG / NO thumb per Mark's Dec 3 rule)
+# 14. TABLE-ONLY tabs (NO PNG / NO thumb per Mark's Dec 3 rule)
 # =====================================================================
 def run_bot3_996995418(repo: str, _cache: dict) -> dict:
     gid = 996995418
@@ -1548,19 +1547,6 @@ def run_bot3_996995418(repo: str, _cache: dict) -> dict:
         if os.path.exists(p):
             os.remove(p)
     return {"key": f"bot3/{gid}", "tab": tab, "mode": "canonical-csv-table-only", "latest": "2026-12-18", "rows": len(rows)}
-
-
-def run_bot3_1863510679(repo: str, _cache: dict) -> dict:
-    gid = 1863510679
-    tab = "S&P 500 Market Caps"
-    csv_path = os.path.join(repo, "data", "charts", "bot3", f"{gid}.csv")
-    with open(csv_path, encoding="utf-8") as f:
-        rows = list(csv.reader(f))[1:]
-    for rel in (f"static/sheets/full/bot3/{gid}.png", f"static/sheets/thumbs/bot3/{gid}.jpg"):
-        p = os.path.join(repo, rel)
-        if os.path.exists(p):
-            os.remove(p)
-    return {"key": f"bot3/{gid}", "tab": tab, "mode": "canonical-csv-table-only", "latest": "2026-12-15", "rows": len(rows)}
 
 
 def run_all(repo: str = REPO_DEFAULT) -> List[dict]:
@@ -1580,7 +1566,6 @@ def run_all(repo: str = REPO_DEFAULT) -> List[dict]:
         run_bot3_1358850029,
         run_bot3_771002940,
         run_bot3_996995418,
-        run_bot3_1863510679,
     ]
     return [fn(repo, cache) for fn in runners]
 

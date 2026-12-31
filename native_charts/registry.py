@@ -48,7 +48,7 @@ NATIVE_CHARTS = {
     ("bot3", 1913107481),  # ASST BTC per share (canonical CSV + 2 charts)
     ("bot3", 1396309136),  # MSTR vs IBIT (canonical CSV + native JSON)
     ("bot3", 564681563),   # GPU Rental Prices (canonical CSV + native JSON)
-    # Wave 1 Batch 4 — final 15 bot3 tabs (6 live/hybrid + 7 canonical CSV/JSON + 2 table-only)
+    # Wave 1 Batch 4 — 14 bot3 tabs (6 live/hybrid + 7 canonical CSV/JSON + 1 table-only)
     ("bot3", 1770358701),  # STRC Volume (Yahoo Finance STRC 4 charts)
     ("bot3", 1608508815),  # SATA Volume (Yahoo Finance SATA 5 charts)
     ("bot3", 349949205),   # Cash on Balance Sheets (canonical CSV + live BTC-USD)
@@ -63,7 +63,6 @@ NATIVE_CHARTS = {
     ("bot3", 1358850029),  # SATA ATM (canonical CSV -> table PNG)
     ("bot3", 771002940),   # SATA BTC Purchase Estimates (canonical CSV -> table PNG)
     ("bot3", 996995418),   # STRC ATM (table-only: canonical CSV, no PNG)
-    ("bot3", 1863510679),  # S&P 500 Market Caps (table-only: canonical CSV, no PNG)
     # Wave 2 Batch 1 — 12 bot1 weekly charts (Bot experiments), live FRED / Yahoo Finance
     ("bot1", 1169775304),  # 02 ETH-BTC ratio (FRED CBETHUSD / CBBTCUSD)
     ("bot1", 1810821762),  # 04 BTC vs 200-week MA (FRED CBBTCUSD)

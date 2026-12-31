@@ -515,15 +515,11 @@ def style_locked(book, gid):
 # ("bot3", 996995418) is "STRC ATM" in My Bot's Sheets. Mark asked on
 # 2026-12-03 that Chartmaker show it table-only, no image; the old library
 # PNG was a one-off week-of-10/26-10/30 snapshot.
-# ("bot3", 1863510679) is "S&P 500 Market Caps" in My Bot's Sheets. Same
-# rule; there was never a library PNG.
 TABLE_ONLY_TABS = {
     ("bot3", 996995418),  # STRC ATM
-    ("bot3", 1863510679),  # S&P 500 Market Caps
 }
 TABLE_ONLY_NOTES = {
     ("bot3", 996995418): "Table only — no Chartmaker image. Open this tab in Sheets.",
-    ("bot3", 1863510679): "Table only — no Chartmaker image. Open this tab in Sheets.",
 }
 
 def table_only(book, gid):
@@ -1391,6 +1387,7 @@ def self_test():
     assert tab_excluded("bot1", 1226066028)  # 169 Non-mortgage interest (retired 2026-12-29)
     assert tab_excluded("bot1", 1925440514)  # 278 Defense stocks vs S&P (retired 2026-12-30)
     assert tab_excluded("bot2", 1938278543)  # 42 NASA lunar lander contracts (retired 2026-12-30)
+    assert tab_excluded("bot3", 1863510679)  # S&P 500 Market Caps (retired 2026-12-31)
     assert tab_excluded("bot2", 749256220)  # 47 EV market cap per car (retired 2026-12-25)
     assert not tab_excluded("bot1", 1798867607)  # 08 Real home prices (kept)
     assert not tab_excluded("bot1", 639374194)  # 13 Real oil price (kept)
@@ -1507,6 +1504,7 @@ def self_test():
     assert tab_excluded("bot1", 1226066028)  # 169 Non-mortgage interest (retired 2026-12-29)
     assert tab_excluded("bot1", 1925440514)  # 278 Defense stocks vs S&P (retired 2026-12-30)
     assert tab_excluded("bot2", 1938278543)  # 42 NASA lunar lander contracts (retired 2026-12-30)
+    assert tab_excluded("bot3", 1863510679)  # S&P 500 Market Caps (retired 2026-12-31)
     assert tab_excluded("bot2", 749256220)  # 47 EV market cap per car (retired 2026-12-25)
     assert not tab_excluded("bot3", 1828716508)  # Meta Active Users (kept)
     assert not tab_excluded("bot1", 868062827)  # 172 Job openings per jobless (kept)
@@ -1614,6 +1612,7 @@ def self_test():
     assert tab_excluded("bot1", 1226066028)  # 169 Non-mortgage interest (retired 2026-12-29)
     assert tab_excluded("bot1", 1925440514)  # 278 Defense stocks vs S&P (retired 2026-12-30)
     assert tab_excluded("bot2", 1938278543)  # 42 NASA lunar lander contracts (retired 2026-12-30)
+    assert tab_excluded("bot3", 1863510679)  # S&P 500 Market Caps (retired 2026-12-31)
     assert tab_excluded("bot2", 749256220)  # 47 EV market cap per car (retired 2026-12-25)
     assert tab_excluded("bot1", 1538787023)  # 238 Health care job gains (retired 2026-11-30)
     assert tab_excluded("bot1", 1358538622)  # 208 Depreciation vs revenue (retired 2026-11-30)
@@ -1811,6 +1810,7 @@ def self_test():
     assert ("bot1", 1226066028) not in live  # 169 Non-mortgage interest (retired 2026-12-29)
     assert ("bot1", 1925440514) not in live  # 278 Defense stocks vs S&P (retired 2026-12-30)
     assert ("bot2", 1938278543) not in live  # 42 NASA lunar lander contracts (retired 2026-12-30)
+    assert ("bot3", 1863510679) not in live  # S&P 500 Market Caps (retired 2026-12-31)
     assert ("bot2", 749256220) not in live  # 47 EV market cap per car (retired 2026-12-25)
     blob = json.dumps(cat)
     assert "09 Real S&P 500" not in blob
@@ -2405,10 +2405,11 @@ def self_test():
         assert by_gid2[1145735379].get("thumb") == thumb_rel
     finally:
         shutil.rmtree(order_repo, ignore_errors=True)
-    assert table_only("bot3", 996995418) and table_only("bot3", 1863510679)
+    assert table_only("bot3", 996995418)
+    assert ("bot3", 1863510679) not in {(t.get("book"), int(t.get("gid"))) for t in cat["tabs"]}
     assert not table_only("bot3", 1096550447)
     by_gid = {(t.get("book"), int(t.get("gid"))): t for t in cat["tabs"]}
-    for gid in (996995418, 1863510679):
+    for gid in (996995418,):
         row = by_gid[("bot3", gid)]
         assert row.get("tableOnly") is True, gid
         assert not row.get("thumb"), gid
