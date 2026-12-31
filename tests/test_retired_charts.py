@@ -176,6 +176,7 @@ LIBRARY = {
     ("bot1", 426431229),  # 308 Tesla revenue per car (retired 2026-12-28)
     ("bot1", 1226066028),  # 169 Non-mortgage interest (retired 2026-12-29)
     ("bot1", 1925440514),  # 278 Defense stocks vs S&P (retired 2026-12-30)
+    ("bot2", 1938278543),  # 42 NASA lunar lander contracts (retired 2026-12-30)
     ("bot2", 749256220),  # 47 EV market cap per car (retired 2026-12-25)
 }
 DATED_2026_11_17 = {

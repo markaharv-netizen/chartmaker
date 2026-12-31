@@ -156,7 +156,6 @@
   "bot2/185222515": {"c":"updates daily","s":"native Python refresh: 87 Neocloud debt vs market cap (canonical debt + Yahoo neocloud prices)"},
   "bot2/1913607487": {"c":"not on a schedule","s":"native Python refresh: Manual: 5Y AI borrower CDS spreads require paid Markit/Bloomberg feeds"},
   "bot2/1936535169": {"c":"not on a schedule","s":"native Python refresh: Manual: Tesla active FSD subscriptions come from earnings call remarks & JPM estimate"},
-  "bot2/1938278543": {"c":"not on a schedule","s":"no refresh job found"},
   "bot2/1953355223": {"c":"updates daily","s":"native Python refresh: 88 BTC treasury amplification (canonical oblig + btctop100.json & Yahoo BTC-USD) (overrides conflicting updates twice a month from 88 BTC treasury amplification: Steve twice-monthly filings refresh (1st & 15th ~10:00 AM ET) for debt+pref; BTC price & btctop100.json refresh daily in wave4_batch5.py)"},
   "bot2/2038679142": {"c":"updates weekly","s":"native Python refresh: 98 ETF buyers paper losses (canonical CSV + native JSON)"},
   "bot2/2117483213": {"c":"updates daily","s":"native Python refresh: 49 EV stocks 2026 YTD (Yahoo) (overrides conflicting updates weekly from Chief Monday sweep: PNG changed in each of the last four weeks (71 and 93 are named weekly items in the Monday prompt))"},
