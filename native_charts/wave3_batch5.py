@@ -156,7 +156,6 @@ def render_columns(
     grouped_width: float = 0.72,
     legend_above: bool = False,
     tight_bottom: bool = False,
-    hatch_estimates: bool = False,
 ) -> None:
     os.makedirs(os.path.dirname(os.path.abspath(out_png)), exist_ok=True)
     plt.rcParams.update({"font.family": "DejaVu Sans", "axes.linewidth": 1.0})
@@ -191,11 +190,6 @@ def render_columns(
                 bars[i].set_edgecolor(cols[i])
                 bars[i].set_linewidth(1.5)
                 bars[i].set_linestyle((0, (4, 2)))
-        if hatch_estimates and estimates_from is not None:
-            for i in range(estimates_from, n):
-                bars[i].set_hatch("///")
-                bars[i].set_edgecolor("#FFFFFF")
-                bars[i].set_linewidth(0)
         bars_info.append((offs, vals, cols))
         allv.extend(float(v) for v in vals if v is not None)
     lo, hi = min(allv), max(allv)
@@ -267,13 +261,6 @@ def render_columns(
         if legend_above:
             ax.legend(loc="lower left", bbox_to_anchor=(0, 1.005), ncol=k, frameon=False,
                       fontsize=15, labelcolor=tick, borderaxespad=0, borderpad=0)
-            if hatch_estimates:
-                from matplotlib.patches import Patch
-                handles = [Patch(facecolor=color, label=name) for name, _, color in series]
-                handles.append(Patch(facecolor="#6B7280", edgecolor="#FFFFFF", hatch="///",
-                                     linewidth=0, label="Estimate (hatched)"))
-                ax.legend(handles=handles, loc="lower right", bbox_to_anchor=(1, 1.005), ncol=3,
-                          frameon=False, fontsize=15, labelcolor=tick, borderaxespad=0, borderpad=0)
             ax.set_title(title, loc="left", fontsize=21, fontweight="bold", color=ink, pad=58)
         else:
             ax.legend(loc="upper left", ncol=k, frameon=False, fontsize=15, labelcolor=tick)
@@ -1587,17 +1574,17 @@ def preview_tesla_revenue_vs_capex(repo: str, png: str, cache: Optional[dict] = 
             mode = "saved CSV fallback"
 
     est = next((i for i, r in enumerate(rows) if r["type"].lower().startswith("estimate")), None)
-    years = [r["year"] + ("E" if r["type"].lower().startswith("estimate") else "") for r in rows]
+    years = [r["year"] for r in rows]
     rev = [float(r["tesla_revenue_usd_bn"]) for r in rows]
     cap = [float(r["tesla_capex_usd_bn"]) for r in rows]
-    red, charcoal = "#E82127", "#30343B"
+    red, charcoal = "#E31937", "#33373D"
     render_columns(png, "Tesla revenue vs. capex ($bn)", "USD bn", years,
                    [("Revenue", rev, red), ("Capex", cap, charcoal)],
                    "",
-                   label_fmt=lambda v: "{:,.1f}".format(v), bg="#FFFFFF", grid="#DEE1E6",
-                   estimates_from=est, estimates_color="#DCE7F3",
-                   figsize=(16, 9), grouped_width=0.88, legend_above=True, hide_footer=True,
-                   tight_bottom=True, hatch_estimates=True)
+                   label_fmt=lambda v: "{:,.1f}".format(v), bg="#F2F3F5", grid="#C5CAD1",
+                   estimates_from=est, estimates_color="#D3D9E2",
+                   label_colors=["#111827"] * len(years), figsize=(16, 9),
+                   grouped_width=0.88, legend_above=True, hide_footer=True, tight_bottom=True)
     return {"key": TESLA_REV_CAPEX_RESERVED_KEY, "tab": "Tesla revenue vs. capex ($bn)",
             "latest": rows[-1]["year"], "rows": len(rows), "png": png, "mode": mode}
 
