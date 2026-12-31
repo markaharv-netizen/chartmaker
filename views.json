@@ -1007,18 +1007,8 @@
   "updated": "2026-11-18T19:28:56.890Z"
  },
  "favorites": {
-  "rev": 12,
+  "rev": 15,
   "items": [
-   {
-    "k": "bot2/751548644/1",
-    "title": "Texas robotaxi registrations: Tesla 1,080 (573 Cybercabs) vs Waymo 1,207 (Oct 28 2026)",
-    "rev": 1
-   },
-   {
-    "k": "bot1/1628691761/1",
-    "title": "SpaceX vs other listed space stocks since the SPCX IPO (rebased to 100)",
-    "rev": 2
-   },
    {
     "k": "bot1/1810821762/1",
     "title": "Bitcoin vs its 200-week moving average",
@@ -1045,22 +1035,24 @@
     "rev": 7
    },
    {
-    "k": "bot2/1373480110/1",
-    "title": "VIX vs S&P 500 (10Y)",
-    "rev": 8
-   },
-   {
     "k": "bot3/1638568075/2",
     "title": "10-Year U.S. Treasury Yield",
     "rev": 9
-   },
-   {
-    "k": "bot2/1048971421/1",
-    "title": "Since the COVID low (16 Mar 2020): Bitcoin up, altcoins down in BTC (16 Mar 2020 = 100)",
-    "rev": 11
    }
   ],
   "removed": [
+   {
+    "k": "bot2/1048971421/1",
+    "rev": 15
+   },
+   {
+    "k": "bot2/1373480110/1",
+    "rev": 14
+   },
+   {
+    "k": "bot2/751548644/1",
+    "rev": 13
+   },
    {
     "k": "bot2/1397281632/1",
     "rev": 12
