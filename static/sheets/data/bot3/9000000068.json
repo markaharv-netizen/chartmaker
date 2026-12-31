@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "generated": "2026-12-31T17:37:11Z",
+  "supported": true,
+  "book": "bot3",
+  "gid": 9000000068,
+  "n": 1,
+  "chartId": 9000000068,
+  "title": "Tesla revenue vs. capex ($bn)",
+  "subtitle": "",
+  "type": "column",
+  "horizontal": false,
+  "stacked": null,
+  "connectNulls": false,
+  "legend": true,
+  "categories": [
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030"
+  ],
+  "x": {
+    "title": ""
+  },
+  "y": [
+    {
+      "title": "USD bn",
+      "format": "number",
+      "log": false,
+      "min": 0
+    }
+  ],
+  "series": [
+    {
+      "name": "Revenue",
+      "type": "column",
+      "axis": "left",
+      "color": "#E31937",
+      "data": [
+        31.536,
+        53.823,
+        81.462,
+        96.773,
+        97.69,
+        94.827,
+        107.502713,
+        119.16972,
+        132.341295,
+        147.378467,
+        164.259433
+      ],
+      "labels": false,
+      "smooth": false,
+      "step": false
+    },
+    {
+      "name": "Capex",
+      "type": "column",
+      "axis": "left",
+      "color": "#33373D",
+      "data": [
+        3.157,
+        6.482,
+        7.158,
+        8.899,
+        11.342,
+        8.527,
+        19.98325,
+        30.855104,
+        31.945833,
+        27.383333,
+        23.427083
+      ],
+      "labels": false,
+      "smooth": false,
+      "step": false
+    }
+  ],
+  "source": "",
+  "tab": "Tesla revenue vs. capex ($bn)",
+  "workbook": "My Bot's Sheets"
+}

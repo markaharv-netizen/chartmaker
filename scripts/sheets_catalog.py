@@ -500,6 +500,7 @@ STYLE_LOCKED_PNGS = {
     ("bot3", 9000000065),  # Federal Funds Target Rate (Upper Bound)
     ("bot3", 9000000066),  # S&P 500 Maximum Drawdown Each Year
     ("bot3", 9000000067),  # SpaceX revenue vs. capex ($bn)
+    ("bot3", 9000000068),  # Tesla revenue vs. capex ($bn)
 }
 
 def style_locked(book, gid):
@@ -620,6 +621,7 @@ PINNED_TABS = {
     ("bot3", 9000000065): "Federal Funds Target Rate (Upper Bound)",
     ("bot3", 9000000066): "S&P 500 Maximum Drawdown Each Year",
     ("bot3", 9000000067): "SpaceX revenue vs. capex ($bn)",
+    ("bot3", 9000000068): "Tesla revenue vs. capex ($bn)",
 }
 # Google Sheets sheetId is a non-negative int32 (max 2,147,483,647). A library
 # gid at or above this value is synthetic and can never collide with a real tab.
@@ -689,6 +691,7 @@ SHEETLESS_TABS = {
     ("bot3", 9000000065): "Federal Funds Target Rate (Upper Bound)",
     ("bot3", 9000000066): "S&P 500 Maximum Drawdown Each Year",
     ("bot3", 9000000067): "SpaceX revenue vs. capex ($bn)",
+    ("bot3", 9000000068): "Tesla revenue vs. capex ($bn)",
 }
 # Optional library notes / credit file for sheetless rows. apply_pinned_flags
 # writes these onto the catalog row so a rebuild cannot drop the attribution.
@@ -1714,6 +1717,7 @@ def self_test():
     assert ("bot3", 9000000065) in live  # Federal Funds Target Rate (Upper Bound)
     assert ("bot3", 9000000066) in live  # S&P 500 Maximum Drawdown Each Year
     assert ("bot3", 9000000067) in live  # SpaceX revenue vs. capex ($bn)
+    assert ("bot3", 9000000068) in live  # Tesla revenue vs. capex ($bn)
     assert ("bot3", 1088933824) in live  # SPCX Largest Shareholders
     assert ("bot3", 573914758) in live  # TSLA Quarterly Deliveries
     assert ("bot3", 514941984) in live  # TSLA CapEx

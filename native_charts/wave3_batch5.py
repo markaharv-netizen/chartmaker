@@ -1508,11 +1508,8 @@ def run_bot3_9000000067(repo: str, cache: dict) -> dict:
 
 
 # ===========================================================================
-# Tesla revenue vs. capex — reserved ID bot3/9000000068 (preview only)
+# Tesla revenue vs. capex — bot3/9000000068
 # ===========================================================================
-TESLA_REV_CAPEX_RESERVED_KEY = "bot3/9000000068"
-
-
 def _fetch_tesla_dcf(cache: dict):
     """Read Steve's TSLA DCF base case; return revenue and capex in USD bn."""
     import math
@@ -1556,37 +1553,114 @@ def _fetch_tesla_dcf(cache: dict):
     return out
 
 
-def preview_tesla_revenue_vs_capex(repo: str, png: str, cache: Optional[dict] = None) -> dict:
-    """Unregistered preview reserved as bot3/9000000068; do not publish until approved."""
-    path = os.path.join(repo, "data", "previews", "tesla_revenue_vs_capex.csv")
+def _fetch_tesla_sec_actuals(cache: dict) -> dict:
+    """Return annual Tesla 10-K revenue and cash capex; only complete year pairs."""
+    import math
+    from native_charts.live_fetchers import fetch_sec_companyfacts
+
+    facts = cache.get("tsla_sec_facts")
+    if facts is None:
+        facts = fetch_sec_companyfacts("0001318605")
+    if not facts:
+        raise RuntimeError("SEC company facts unavailable")
+    gaap = facts["facts"]["us-gaap"]
+    today = _today()
+    out = {}
+    for year in range(2020, today.year + 1):
+        start, end = "%d-01-01" % year, "%d-12-31" % year
+        if dt.date(year, 12, 31) >= today:
+            continue
+
+        def latest(concepts):
+            vals = []
+            for concept in concepts:
+                for v in gaap.get(concept, {}).get("units", {}).get("USD", []):
+                    if (v.get("start") == start and v.get("end") == end
+                            and v.get("form") in ("10-K", "10-K/A")):
+                        # Prefer total Revenues when both concepts were filed on the same day.
+                        vals.append((v["filed"], concept == "Revenues", v))
+            if not vals:
+                return None
+            vals.sort(key=lambda x: (x[0], x[1]))
+            return vals[-1][2]
+
+        r = latest(("Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax"))
+        c = latest(("PaymentsToAcquirePropertyPlantAndEquipment",))
+        if r is None or c is None:
+            continue
+        rv, cv = float(r["val"]) / 1e9, float(c["val"]) / 1e9
+        if not all(math.isfinite(v) and v >= 0 for v in (rv, cv)):
+            raise ValueError("Invalid SEC value for Tesla %d" % year)
+        src = ("SEC EDGAR 10-K; revenue accession %s (filed %s); capex accession %s (filed %s)"
+               % (r["accn"], r["filed"], c["accn"], c["filed"]))
+        out[str(year)] = {
+            "year": str(year), "tesla_revenue_usd_bn": "%.3f" % rv,
+            "tesla_capex_usd_bn": "%.3f" % cv, "type": "Actual", "source": src,
+        }
+    if not out:
+        raise ValueError("No annual Tesla SEC actuals found")
+    return out
+
+
+def run_bot3_9000000068(repo: str, cache: dict) -> dict:
+    from native_charts.pipeline import write_interactive_json
+
+    gid = 9000000068
+    title = "Tesla revenue vs. capex ($bn)"
+    path = _csv_path(repo, BOOK, "%d.csv" % gid)
     rows = _read_csv(path)
-    mode = "saved CSV snapshot"
-    if cache is not None:
-        try:
-            dcf = _fetch_tesla_dcf(cache)
-            for r in rows:
-                if r["type"].lower().startswith("estimate"):
-                    r["tesla_revenue_usd_bn"], r["tesla_capex_usd_bn"] = dcf[r["year"]]
+    updated = [dict(r) for r in rows]
+    modes = []
+    try:
+        dcf = _fetch_tesla_dcf(cache)
+        for r in updated:
+            if r["type"].lower().startswith("estimate"):
+                rev_s, cap_s = dcf[r["year"]]
+                if (float(r["tesla_revenue_usd_bn"]), float(r["tesla_capex_usd_bn"])) != (float(rev_s), float(cap_s)):
+                    r["tesla_revenue_usd_bn"] = rev_s
+                    r["tesla_capex_usd_bn"] = cap_s
                     r["source"] = "Steve TSLA DCF base case; capex = core + weighted optionality"
-            mode = "Steve TSLA DCF base case + SEC actuals"
-        except Exception as exc:
-            print("Tesla revenue vs. capex: DCF unavailable (%s); using saved CSV" % type(exc).__name__, file=sys.stderr)
-            mode = "saved CSV fallback"
+        modes.append("Steve TSLA DCF base case")
+    except Exception as exc:
+        print("Tesla revenue vs. capex: DCF unavailable (%s); using saved CSV" % type(exc).__name__, file=sys.stderr)
+        modes.append("saved CSV fallback for estimates")
+
+    try:
+        actuals = _fetch_tesla_sec_actuals(cache)
+        for i, r in enumerate(updated):
+            if r["year"] in actuals:
+                updated[i] = dict(actuals[r["year"]])
+        modes.append("SEC EDGAR XBRL actuals")
+    except Exception as exc:
+        print("Tesla revenue vs. capex: SEC unavailable (%s); using saved CSV" % type(exc).__name__, file=sys.stderr)
+        modes.append("saved CSV fallback for actuals")
+
+    if updated != rows:
+        write_csv(path, list(updated[0].keys()), [list(r.values()) for r in updated])
+    rows = updated
 
     est = next((i for i, r in enumerate(rows) if r["type"].lower().startswith("estimate")), None)
     years = [r["year"] for r in rows]
     rev = [float(r["tesla_revenue_usd_bn"]) for r in rows]
     cap = [float(r["tesla_capex_usd_bn"]) for r in rows]
+    png = _full_png(repo, BOOK, gid)
     red, charcoal = "#E31937", "#33373D"
-    render_columns(png, "Tesla revenue vs. capex ($bn)", "USD bn", years,
+    render_columns(png, title, "USD bn", years,
                    [("Revenue", rev, red), ("Capex", cap, charcoal)],
                    "",
                    label_fmt=lambda v: "{:,.1f}".format(v), bg="#F2F3F5", grid="#C5CAD1",
                    estimates_from=est, estimates_color="#D3D9E2",
                    label_colors=["#111827"] * len(years), figsize=(16, 9),
                    grouped_width=0.88, legend_above=True, hide_footer=True, tight_bottom=True)
-    return {"key": TESLA_REV_CAPEX_RESERVED_KEY, "tab": "Tesla revenue vs. capex ($bn)",
-            "latest": rows[-1]["year"], "rows": len(rows), "png": png, "mode": mode}
+    _thumb(repo, BOOK, gid)
+    series = [{"name": name, "type": "column", "axis": "left", "color": color, "data": vals,
+               "labels": False, "smooth": False, "step": False}
+              for name, color, vals in [("Revenue", red, rev), ("Capex", charcoal, cap)]]
+    write_interactive_json(repo, BOOK, gid, 1, gid, title, title, WORKBOOK, "",
+                           years, "USD bn", "number", series, chart_type="column")
+    return {"key": "%s/%d" % (BOOK, gid), "tab": title, "latest": rows[-1]["year"],
+            "val": "%s revenue %.1f / capex %.1f USD bn" % (rows[-1]["year"], rev[-1], cap[-1]),
+            "rows": len(rows), "mode": " + ".join(modes)}
 
 
 # ===========================================================================
@@ -1752,6 +1826,7 @@ RUNNERS = [
     run_bot3_318084443,
     run_bot3_1027111563,
     run_bot3_9000000067,
+    run_bot3_9000000068,
     run_bot3_19854586,
     run_bot3_1642407363,
     run_bot3_573914758,

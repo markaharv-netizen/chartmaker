@@ -360,4 +360,5 @@ NATIVE_CHARTS = {
     ("bot3", 9000000065),  # Federal Funds Target Rate (Upper Bound)
     ("bot3", 9000000066),  # S&P 500 Maximum Drawdown Each Year
     ("bot3", 9000000067),  # SpaceX revenue vs. capex ($bn)
+    ("bot3", 9000000068),  # Tesla revenue vs. capex ($bn)
 }
