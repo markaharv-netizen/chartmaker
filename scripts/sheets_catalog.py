@@ -481,7 +481,7 @@ STYLE_LOCKED_PNGS = {
     ("bot3", 9000000046),  # Bitcoin Difficulty Adjustments
     ("bot3", 9000000047),  # Crypto Fear & Greed Index
     ("bot3", 9000000048),  # CME Bitcoin Futures Open Interest
-    ("bot3", 9000000049),  # Strategy ($MSTR) Returns By Year
+    ("bot3", 9000000049),  # Strategy (MSTR) Returns By Year
     ("bot3", 9000000050),  # Corporate Bitcoin Holdings by Country
     ("bot3", 9000000051),  # Tesla vs. SpaceX Bitcoin Holdings
     ("bot3", 9000000052),  # Strategy Insider Open-Market Trades
@@ -600,7 +600,7 @@ PINNED_TABS = {
     ("bot3", 9000000046): "Bitcoin Difficulty Adjustments",
     ("bot3", 9000000047): "Crypto Fear & Greed Index",
     ("bot3", 9000000048): "CME Bitcoin Futures Open Interest",
-    ("bot3", 9000000049): "Strategy ($MSTR) Returns By Year",
+    ("bot3", 9000000049): "Strategy (MSTR) Returns By Year",
     ("bot3", 9000000050): "Corporate Bitcoin Holdings by Country",
     ("bot3", 9000000051): "Tesla vs. SpaceX Bitcoin Holdings",
     ("bot3", 9000000052): "Strategy Insider Open-Market Trades",
@@ -668,7 +668,7 @@ SHEETLESS_TABS = {
     ("bot3", 9000000046): "Bitcoin Difficulty Adjustments",
     ("bot3", 9000000047): "Crypto Fear & Greed Index",
     ("bot3", 9000000048): "CME Bitcoin Futures Open Interest",
-    ("bot3", 9000000049): "Strategy ($MSTR) Returns By Year",
+    ("bot3", 9000000049): "Strategy (MSTR) Returns By Year",
     ("bot3", 9000000050): "Corporate Bitcoin Holdings by Country",
     ("bot3", 9000000051): "Tesla vs. SpaceX Bitcoin Holdings",
     ("bot3", 9000000052): "Strategy Insider Open-Market Trades",
@@ -1692,7 +1692,7 @@ def self_test():
     assert ("bot3", 9000000046) in live  # Bitcoin Difficulty Adjustments
     assert ("bot3", 9000000047) in live  # Crypto Fear & Greed Index
     assert ("bot3", 9000000048) in live  # CME Bitcoin Futures Open Interest
-    assert ("bot3", 9000000049) in live  # Strategy ($MSTR) Returns By Year
+    assert ("bot3", 9000000049) in live  # Strategy (MSTR) Returns By Year
     assert ("bot3", 9000000050) in live  # Corporate Bitcoin Holdings by Country
     assert ("bot3", 9000000051) in live  # Tesla vs. SpaceX Bitcoin Holdings
     assert ("bot3", 9000000052) in live  # Strategy Insider Open-Market Trades

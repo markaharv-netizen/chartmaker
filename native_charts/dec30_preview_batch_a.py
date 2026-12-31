@@ -579,7 +579,7 @@ def chart_08():
 
 def chart_09():
     gid = 9000000049
-    title = "Strategy ($MSTR) Returns By Year"
+    title = "Strategy (MSTR) Returns By Year"
     raw = _fetch_yahoo_period("MSTR", start_year=2009)
     now = dt.datetime.now(NY)
     today = now.date()
@@ -587,7 +587,7 @@ def chart_09():
     series = {d: round(v["c"], 2) for d, v in raw.items() if d <= cutoff}
     ends = year_end_closes(series)
     rows, cells = [], []
-    for y in range(2011, max(ends) + 1):
+    for y in range(2020, max(ends) + 1):
         sd, s = ends[y - 1]
         ed, e = ends[y]
         pct = (e / s - 1) * 100

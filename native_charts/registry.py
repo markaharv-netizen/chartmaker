@@ -341,7 +341,7 @@ NATIVE_CHARTS = {
     ("bot3", 9000000046),  # Bitcoin Difficulty Adjustments
     ("bot3", 9000000047),  # Crypto Fear & Greed Index
     ("bot3", 9000000048),  # CME Bitcoin Futures Open Interest
-    ("bot3", 9000000049),  # Strategy ($MSTR) Returns By Year
+    ("bot3", 9000000049),  # Strategy (MSTR) Returns By Year
     ("bot3", 9000000050),  # Corporate Bitcoin Holdings by Country
     ("bot3", 9000000051),  # Tesla vs. SpaceX Bitcoin Holdings
     ("bot3", 9000000052),  # Strategy Insider Open-Market Trades

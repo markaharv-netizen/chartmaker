@@ -39,7 +39,7 @@ TITLES = {
     9000000046: "Bitcoin Difficulty Adjustments",
     9000000047: "Crypto Fear & Greed Index",
     9000000048: "CME Bitcoin Futures Open Interest",
-    9000000049: "Strategy ($MSTR) Returns By Year",
+    9000000049: "Strategy (MSTR) Returns By Year",
     9000000050: "Corporate Bitcoin Holdings by Country",
     9000000051: "Tesla vs. SpaceX Bitcoin Holdings",
     9000000052: "Strategy Insider Open-Market Trades",
