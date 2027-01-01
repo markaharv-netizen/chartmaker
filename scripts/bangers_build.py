@@ -2,7 +2,7 @@
 """Build a "Bangers" edition for Chartmaker. Runs on the box, not on Render.
 
 Bangers mirrors Charts of the day (scripts/cotd_build.py), but the library is
-screenshots of Mark Harvey's popular X posts (@thepowerfulHRV, 20K+ impressions),
+screenshots of Mark Harvey's popular X posts (@thepowerfulHRV, 10K+ impressions),
 listed in static/bangers/manifest.json with one shared image per post in
 static/bangers/img/<post id>.webp. Editions reference those shared images; nothing
 is copied per day.

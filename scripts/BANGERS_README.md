@@ -1,8 +1,8 @@
 # Bangers: daily refresh (for Flash)
 
-The Chartmaker tab **Bangers** (`?tab=bangers`) reads `static/bangers/today.json` (fetched with no-cache). It works like Charts of the day, but the cards are screenshots of Mark's popular X posts (@thepowerfulHRV, past four years, 20K+ impressions).
+The Chartmaker tab **Bangers** (`?tab=bangers`) reads `static/bangers/today.json` (fetched with no-cache). It works like Charts of the day, but the cards are screenshots of Mark's popular X posts (@thepowerfulHRV, past four years, 10K+ impressions).
 
-- Library: `static/bangers/manifest.json` lists all 692 posts (rank, id, date, impressions, likes, text, url, image, width, height, filename).
+- Library: `static/bangers/manifest.json` lists all 1,340 posts (rank, id, date, impressions, likes, text, url, image, width, height, filename).
 - Images: one shared WebP per post in `static/bangers/img/<post id>.webp`. Editions only reference these paths; no images are copied per day.
 - Updating the tab means committing a new edition to `main`. Render redeploys on push.
 

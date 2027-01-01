@@ -153,7 +153,11 @@ class BangersRepoTest(unittest.TestCase):
         root = os.path.join(ROOT, "static", "bangers")
         manifest = load(os.path.join(root, "manifest.json"))
         posts = manifest["posts"]
-        self.assertEqual(len(posts), 692)
+        self.assertEqual(len(posts), manifest["count"])
+        self.assertGreater(len(posts), 0)
+        self.assertEqual(len({p["id"] for p in posts}), len(posts))
+        self.assertEqual(len({p["rank"] for p in posts}), len(posts))
+        self.assertEqual([p["rank"] for p in posts], list(range(1, len(posts) + 1)))
         for p in posts:
             for k in ("rank", "date", "impressions", "likes", "text", "url", "image"):
                 self.assertIn(k, p)
