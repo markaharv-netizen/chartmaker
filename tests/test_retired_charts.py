@@ -179,6 +179,7 @@ LIBRARY = {
     ("bot2", 1938278543),  # 42 NASA lunar lander contracts (retired 2026-12-30)
     ("bot3", 1863510679),  # S&P 500 Market Caps (retired 2026-12-31)
     ("bot1", 1121141532),  # 273 S&P 500 by calendar month (retired 2026-12-31)
+    ("bot1", 1836327978),  # 85 TSLA deliveries vs price (retired 2026-12-31)
     ("bot2", 749256220),  # 47 EV market cap per car (retired 2026-12-25)
 }
 DATED_2026_11_17 = {

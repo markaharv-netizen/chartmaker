@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wave 4 Batch 2 native Python chart generators: first 21 live-metric bot1 tabs.
+"""Wave 4 Batch 2 native Python chart generators: first 20 live-metric bot1 tabs.
 
 bot1 (Bot experiments):
   1.  1788831373  03 BTC by month                Live Yahoo Finance BTC-USD (2015-present)
@@ -7,7 +7,6 @@ bot1 (Bot experiments):
   3.  1642110491  31 BTC vs S&P by year          Live Yahoo Finance BTC-USD & ^GSPC (2017-present)
   4.  192458593   33 BTC daily move distribution Live Yahoo Finance BTC-USD (2017, 2021, trailing 365d)
   5.  1070995885  76 Software job postings       Live FRED IPv4 (IHLIDXUSTPSOFTDEVE, IHLIDXUS)
-  6.  1836327978  85 TSLA deliveries vs price    Live Yahoo Finance TSLA + canonical deliveries CSV
   7.  877453467   91 TSLA storage vs cars        Canonical Tesla IR quarterly CSV (trailing 4Q)
   8.  1913133592  103 SpaceX vs world launches   Canonical orbital launch tracker CSV
   9.  1413634477  104 Falcon booster reuse       Canonical SpaceX booster reuse CSV
@@ -691,55 +690,6 @@ def run_software_job_postings(repo: str) -> dict:
     build_thumbnail(_png_p(repo, gid), _thumb_p(repo, gid))
     _update_existing_json(repo, gid, weekly, [sw_vals, tot_vals], src, title=title)
     return {"key": f"{BOOK}/{gid}", "latest": weekly[-1], "rows": len(weekly)}
-
-
-# 6. 1836327978 — 85 TSLA deliveries vs price (Live Yahoo TSLA + canonical deliveries)
-def run_tsla_deliveries_vs_price(repo: str) -> dict:
-    gid = 1836327978
-    csv_path = _csv_p(repo, gid)
-    if os.path.isfile(csv_path):
-        _, rows = _read_csv_rows(csv_path)
-        deliv_by_q = {r[0]: float(r[2]) for r in rows}
-    else:
-        with open(_json_p(repo, gid), encoding="utf-8") as f:
-            doc = json.load(f)
-        deliv_by_q = {c: float(v) for c, v in zip(doc["categories"], doc["series"][1]["data"]) if v is not None}
-
-    tsla = _fetch_yahoo_period("TSLA", 1577836800)
-    q_prices: Dict[str, List[float]] = {}
-    for d, p in tsla.items():
-        y = int(d[:4])
-        m = int(d[5:7])
-        qm = ((m - 1) // 3) * 3 + 1
-        qk = f"{y:04d}-{qm:02d}-01"
-        q_prices.setdefault(qk, []).append(p)
-
-    qs = sorted(deliv_by_q.keys())
-    avg_prices = [round(statistics.mean(q_prices[q]), 2) if q in q_prices else 0.0 for q in qs]
-    delivs = [round(deliv_by_q[q], 2) for q in qs]
-
-    write_csv(
-        csv_path,
-        ["quarter_start", "tsla_avg_price_usd", "deliveries_thousands"],
-        [(qs[i], avg_prices[i], delivs[i]) for i in range(len(qs))],
-    )
-    title = "Tesla quarterly deliveries vs its share price"
-    src = f"Source: Tesla IR & Yahoo Finance TSLA (through {qs[-1]})"
-    _render_combo_chart(
-        _png_p(repo, gid),
-        title,
-        qs,
-        [("Vehicle deliveries (thousands)", delivs, "#93C5FD")],
-        ("TSLA avg share price (USD)", avg_prices, "#DC2626"),
-        "Deliveries (thousands)",
-        "TSLA avg share price (USD)",
-        src,
-        rotate_x=30,
-        right_fmt=lambda v, _: "$" + f"{v:,.0f}",
-    )
-    build_thumbnail(_png_p(repo, gid), _thumb_p(repo, gid))
-    _update_existing_json(repo, gid, qs, [avg_prices, delivs], src, title=title)
-    return {"key": f"{BOOK}/{gid}", "latest": qs[-1], "rows": len(qs)}
 
 
 # 7. 877453467 — 91 TSLA storage vs cars (Canonical Tesla IR CSV)
@@ -1646,7 +1596,6 @@ def run_all(repo: str = REPO_DEFAULT) -> List[dict]:
         run_btc_vs_sp_by_year,
         run_btc_daily_moves,
         run_software_job_postings,
-        run_tsla_deliveries_vs_price,
         run_tsla_storage_vs_cars,
         run_spacex_vs_world,
         run_falcon_booster_reuse,
