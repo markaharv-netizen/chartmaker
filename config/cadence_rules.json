@@ -122,7 +122,7 @@
         9000000010
       ],
       "cadence": "updates weekly",
-      "source": "Tesla Robotaxi miles: weekly reading in Steve's Sunday run (Dec 2); manifest"
+      "source": "Tesla Robotaxi miles: canonical CSV; append a sourced tesla.com/robotaxi reading and run native_charts.tesla_robotaxi_miles. Steve's former Sunday combined update was paused on 2026-12-22."
     },
     {
       "book": "bot3",
@@ -584,6 +584,10 @@
       "data": "daily or live data"
     },
     "overrides": {
+      "bot3/9000000010": {
+        "cadence": "updates weekly",
+        "data": "Tesla Robotaxi miles: canonical CSV; append a sourced tesla.com/robotaxi reading and run native_charts.tesla_robotaxi_miles. Steve's former Sunday combined update was paused on 2026-12-22."
+      },
       "bot1/29052839": {
         "cadence": "updates quarterly",
         "data": "167 Interest vs defense (A091RC1Q027SBEA, FDEFX)"

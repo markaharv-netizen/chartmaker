@@ -300,7 +300,7 @@
   "bot3/9000000007": {"c":"updates monthly","s":"NICS charts: Steve, 3rd of each month"},
   "bot3/9000000008": {"c":"updates weekly","s":"Waymo vs Tesla fleets + Robotaxi service area sync, Saturday 11:15 AM ET (Chief) from Steve's Saturday robotaxi refresh"},
   "bot3/9000000009": {"c":"updates weekly","s":"Waymo vs Tesla fleets + Robotaxi service area sync, Saturday 11:15 AM ET (Chief) from Steve's Saturday robotaxi refresh"},
-  "bot3/9000000010": {"c":"updates weekly","s":"Tesla Robotaxi miles: weekly reading in Steve's Sunday run (Dec 2); manifest"},
+  "bot3/9000000010": {"c":"updates weekly","s":"native Python refresh: Tesla Robotaxi miles: canonical CSV; append a sourced tesla.com/robotaxi reading and run native_charts.tesla_robotaxi_miles. Steve's former Sunday combined update was paused on 2026-12-22."},
   "bot3/9000000011": {"c":"updates monthly","s":"AI borrower 5-year CDS chart: Steve re-renders /workspace/ai_cds/ai_cds_line_chart.png on the 12th of each month ~10:47 AM ET; Chartmaker sync scripts/sync_ai_cds.py"},
   "bot3/9000000012": {"c":"not on a schedule","s":"US interest expense chart (FY18-FY26 actuals + OMB FY27-FY31 estimates): Steve overwrites /workspace/us_interest/steve/us_interest_latest.png rarely, next when OMB's FY2028 budget comes out in early 2027; Chartmaker sync scripts/sync_us_interest.py"},
   "bot3/9000000013": {"c":"updates weekly","s":"Weekly candles charts (BTC Coinbase; MSTR/SPCX/TSLA Yahoo Finance): Steve's routine 'BTC weekly candlestick chart' overwrites /workspace/btc_weekly_candles/*_weekly_candles.png every Sunday ~8:15-8:35 PM ET; Chartmaker sync scripts/sync_weekly_candles.py"},

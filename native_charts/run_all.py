@@ -47,6 +47,8 @@ def main() -> None:
     results.extend(dec30_new_charts.run_all(REPO))
     results.extend(dec30_approved_charts.run_all(REPO))
     results.extend(us_debt_yoy.run_all(REPO))
+    from native_charts import tesla_robotaxi_miles
+    results.extend(tesla_robotaxi_miles.run_all(REPO))
     from native_charts import rendered_titles
     rendered_titles.flush()
     subprocess.run([sys.executable, os.path.join(REPO, "scripts", "catalog_titles.py"), "--repo", REPO], cwd=REPO, check=True,

@@ -1,8 +1,8 @@
 """Tesla Robotaxi miles driven autonomously must show in the Sheets library.
 
-This is a PNG-only library chart: there is no Google Sheet tab. The reserved
+This is a sheetless native CSV library chart: there is no Google Sheet tab. The reserved
 synthetic gid 9000000010 sits in bot3 above Google's int32 sheetId max, so it
-cannot collide with a real tab. The library PNG is Steve's weekly Python render
+cannot collide with a real tab. The library PNG is the repo's native Python render
 of Tesla's "Miles Driven Autonomously" figures from 1 Jan 2026, with the
 safety-report/prior live counter kept separate from the 2 Dec 2026 re-base.
 Pin the tab so a catalog rebuild cannot drop it, list it
@@ -37,11 +37,6 @@ CAPTION = (
     "safety-report/prior live counter kept separate from the 2 Dec 2026 "
     "re-base (10,175,060 that afternoon, then 11,093,574 on December 6)."
 )
-PNG_SHA256 = "b540ecbe22f4649f1c93b2f0376f6908c7b7c1414e3144514db4eaaa41b8290a"
-PNG_SIZE = 171370
-THUMB_SIZE = 8788
-
-
 def _dump(path, sheets, spreadsheet_id=BOT3, title="My Bot's Sheets"):
     with open(path, "w", encoding="utf-8") as f:
         json.dump({
@@ -119,9 +114,11 @@ class TeslaRobotaxiMilesTest(unittest.TestCase):
         with open(full, "rb") as f:
             data = f.read()
         self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
-        self.assertEqual(len(data), PNG_SIZE)
-        self.assertEqual(hashlib.sha256(data).hexdigest(), PNG_SHA256)
-        self.assertEqual(os.path.getsize(thumb), THUMB_SIZE)
+        # The native renderer reruns whenever readings are appended to the CSV.
+        from PIL import Image
+        with Image.open(full) as im:
+            self.assertEqual(im.size, (2240, 1344))
+        self.assertGreater(len(data), 20_000)
         self.assertLessEqual(os.path.getsize(thumb), 20_000)
         self.assertFalse(cotd_build.file_is_blank(full))
         with open(sources, encoding="utf-8") as f:
@@ -205,8 +202,8 @@ class TeslaRobotaxiMilesTest(unittest.TestCase):
         tabs = [{"book": "bot3", "gid": GID, "chartList": [{"n": 1, "title": CHART}]}]
         self.assertTrue(import_full_pngs.skip_chart_image(tabs, "bot3", GID, 1))
         self.assertTrue(import_full_pngs.skip_chart_image(tabs, "bot3", str(GID), 1))
-        other = [{"book": "bot3", "gid": 1618426207, "chartList": [{"n": 1, "title": "ASST 30-Day Average Daily Trading Volume"}]}]
-        self.assertFalse(import_full_pngs.skip_chart_image(other, "bot3", 1618426207, 1))
+        other = [{"book": "bot3", "gid": 42, "chartList": [{"n": 1, "title": "Solo"}]}]
+        self.assertFalse(import_full_pngs.skip_chart_image(other, "bot3", 42, 1))
 
     def test_charts_of_the_day_pool_includes_the_python_png(self):
         cat = _catalog()
@@ -248,6 +245,47 @@ class TeslaRobotaxiMilesTest(unittest.TestCase):
         blob = (TAB + " " + CHART + " My Bot's Sheets").lower()
         for word in ("tesla", "robotaxi", "miles", "autonomously"):
             self.assertIn(word, blob)
+
+
+    def test_native_chart_data_matches_canonical_csv(self):
+        import csv
+        if ROOT not in sys.path:
+            sys.path.insert(0, ROOT)
+        from native_charts.registry import NATIVE_CHARTS
+        self.assertIn(("bot3", GID), NATIVE_CHARTS)
+        with open(os.path.join(ROOT, "data", "charts", "bot3", "%d.csv" % GID), newline="", encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+        shown = [r for r in rows if (r.get("plot") or "y").lower() in ("y", "yes", "1", "true")]
+        with open(os.path.join(ROOT, "static", "sheets", "data", "bot3", "%d.json" % GID), encoding="utf-8") as f:
+            doc = json.load(f)
+        self.assertFalse(doc["connectNulls"])
+        self.assertEqual(len(doc["series"]), 2)
+        for series, key in zip(doc["series"], ("prior_counter", "live_counter")):
+            expected = sorted(
+                (r["date"], int(r["miles"])) for r in shown
+                if ((r.get("series") or "live_counter") == "prior_counter") == (key == "prior_counter")
+            )
+            actual = [(d, v) for d, v in zip(doc["categories"], series["data"]) if v is not None]
+            self.assertEqual(actual, expected)
+        live = sorted(
+            (r for r in shown if (r.get("series") or "live_counter") != "prior_counter"),
+            key=lambda r: r["date"],
+        )
+        self.assertTrue(all(r["date"] >= "2026-12-02" for r in live))
+        values = [int(r["miles"]) for r in live]
+        self.assertEqual(values, sorted(values))
+
+        # The old external CSV must never erase readings already in the repo,
+        # nor cause stale external data to be imported again.
+        from native_charts import tesla_robotaxi_miles
+        with tempfile.TemporaryDirectory() as tmp:
+            external = os.path.join(tmp, "data.csv")
+            with open(external, "w", newline="", encoding="utf-8") as f:
+                writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+                writer.writeheader()
+                writer.writerows(rows[:3])
+            _, additions = tesla_robotaxi_miles.merge_external(ROOT, external)
+            self.assertEqual(additions, [])
 
 
 if __name__ == "__main__":

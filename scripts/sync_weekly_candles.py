@@ -17,10 +17,11 @@ Also covered since 2026-12-13 (key "robotaxi_miles"):
 
   bot3 9000000010  Tesla Robotaxi miles driven autonomously
                    /workspace/robotaxi_miles/robotaxi_miles.png (2240x1344),
-                   which Steve's Sunday combined update (~2:30 PM ET) rewrites
-                   in place. Its test pins the PNG sha256/size and thumbnail
-                   size, so a refresh also updates those in
-                   tests/test_tesla_robotaxi_miles.py.
+                   previously Steve's external render. The canonical data is now
+                   data/charts/bot3/9000000010.csv. This sync merges new readings
+                   from the adjacent external data.csv and renders with
+                   native_charts/tesla_robotaxi_miles.py; it never copies the
+                   external PNG.
 
 Run it Sunday evening, after about 9 PM ET:
 
@@ -63,6 +64,8 @@ import os
 import subprocess
 import sys
 import time
+import tempfile
+from pathlib import Path
 
 CLONE = "/workspace/chartmaker"  # only for git fetch + worktree add/remove
 SRC_DIR = "/workspace/btc_weekly_candles"
@@ -82,8 +85,7 @@ CHARTS = [
      "source": os.path.join(SRC_DIR, "tsla_weekly_candles.png")},
     {"key": "robotaxi_miles", "gid": 9000000010,
      "title": "Tesla Robotaxi miles driven autonomously",
-     "source": ROBOTAXI_SRC, "size": (2240, 1344),
-     "pin_test": "tests/test_tesla_robotaxi_miles.py"},
+     "source": ROBOTAXI_SRC, "size": (2240, 1344)},
 ]
 CATALOG_REL = "static/sheets/catalog.json"
 UPDATED_REL = "static/sheets/updated.json"
@@ -314,6 +316,29 @@ def main(argv=None):
     run(["git", "fetch", "-q", "origin", "main"], cwd=CLONE)
     todo, state_dirty = [], False
     for c in charts:
+        if c["key"] == "robotaxi_miles":
+            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            from native_charts import tesla_robotaxi_miles as robotaxi
+            external_csv = os.path.join(os.path.dirname(c["source"]), "data.csv")
+            if not os.path.isfile(external_csv):
+                log("unchanged: Tesla Robotaxi miles; no external CSV, native repo data retained")
+                continue
+            published = run(["git", "show", "origin/main:data/charts/bot3/9000000010.csv"],
+                            cwd=CLONE, capture=True, check=False)
+            if published.returncode != 0:
+                raise SystemExit("native Robotaxi CSV missing from origin/main")
+            with tempfile.TemporaryDirectory(prefix="robotaxi-sync-") as tmp:
+                cp = os.path.join(tmp, "data", "charts", "bot3", "9000000010.csv")
+                os.makedirs(os.path.dirname(cp))
+                with open(cp, "w", encoding="utf-8", newline="") as f:
+                    f.write(published.stdout)
+                _, additions = robotaxi.merge_external(tmp, external_csv)
+            if not additions:
+                log("unchanged: Tesla Robotaxi miles; no new CSV readings")
+                continue
+            log("changed: Tesla Robotaxi miles; %d new CSV reading(s)" % len(additions))
+            todo.append((c, None, os.stat(external_csv).st_mtime_ns, sha256(Path(external_csv).read_bytes())))
+            continue
         if not os.path.isfile(c["source"]):
             raise SystemExit("source PNG missing: %s" % c["source"])
         mtime_ns = os.stat(c["source"]).st_mtime_ns
@@ -356,8 +381,26 @@ def main(argv=None):
         sys.path.insert(0, os.path.join(wt, "scripts"))
         import sheets_thumbs  # noqa: E402
         paths = [CATALOG_REL, UPDATED_REL]
-        for c, data, _, _ in todo:
+        for i, (c, data, mtime_ns, digest) in enumerate(todo):
             fp = os.path.join(wt, full_rel(c["gid"]))
+            if c["key"] == "robotaxi_miles":
+                external_csv = os.path.join(os.path.dirname(c["source"]), "data.csv")
+                render_code = (
+                    "import sys; "
+                    "from native_charts import tesla_robotaxi_miles as r; "
+                    "r.append_external(sys.argv[1], sys.argv[2]); "
+                    "r.run(sys.argv[1]); "
+                    "from native_charts import rendered_titles; rendered_titles.flush()"
+                )
+                run([sys.executable, "-c", render_code, wt, external_csv], cwd=wt)
+                with open(fp, "rb") as f:
+                    data = f.read()
+                todo[i] = (c, data, mtime_ns, digest)
+                paths += [
+                    "data/charts/bot3/9000000010.csv", "static/sheets/data/bot3/9000000010.json",
+                    "static/sheets/data/index.json", full_rel(c["gid"]), thumb_rel(c["gid"]),
+                ]
+                continue
             os.makedirs(os.path.dirname(fp), exist_ok=True)
             with open(fp, "wb") as f:
                 f.write(data)
