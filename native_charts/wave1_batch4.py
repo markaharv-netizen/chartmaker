@@ -1417,17 +1417,63 @@ def run_bot3_1145735379(repo: str, _cache: dict) -> dict:
 
 # =====================================================================
 # 11. bot3/729377719 — MSTR Debt recording (3 charts + 3 JSONs)
+#     Mark, 2026-12-31: use Strategy's own published Amplification (and Net BTC
+#     per share and mNAV) instead of the homemade daily log, which stopped on
+#     2026-12-17. Same pattern as native_charts/strategy_mcp_charts.py: fresh
+#     Strategy MCP pull (get_history dataset=treasury, daily, 4:00 PM ET) ->
+#     canonical CSV -> PNG + thumb + interactive JSON, so the 7:15 AM ET daily
+#     native refresh adds new points. Falls back to the committed CSV if the
+#     MCP is unreachable. Official history starts 2024-01-01, well before this
+#     chart's 2026-07-27 start, so no homemade points are kept.
 # =====================================================================
+DEBT_REC_START = "2026-07-27"
+DEBT_REC_FIELDS = ["amplification", "net_btc_per_share_sats", "mnav"]
+DEBT_REC_HEADER = ["date", "mstr_price", "mstr_market_cap", "btc_reserve", "net_reserve",
+                   "amplification", "net_btc_per_share_sats", "mnav"]
+
+
+def _refresh_729377719_from_strategy(csv_path: str) -> str:
+    """Rewrite the canonical CSV from Strategy's official daily treasury history."""
+    from native_charts.strategy_mcp_charts import fetch_treasury_fields
+    try:
+        from zoneinfo import ZoneInfo
+        today = dt.datetime.now(ZoneInfo("America/New_York")).date()  # ET calendar date, so a UTC "tomorrow" row is never plotted
+        raw = fetch_treasury_fields(dt.date.fromisoformat(DEBT_REC_START), DEBT_REC_FIELDS, today=today, min_rows=60)
+        dates = sorted(d for d in raw if DEBT_REC_START <= d <= today.isoformat()
+                       and all(raw[d].get(f) is not None for f in DEBT_REC_FIELDS))
+        if len(dates) < 60:
+            raise RuntimeError("Strategy MCP returned only %d complete rows" % len(dates))
+        old = {}
+        if os.path.isfile(csv_path):
+            with open(csv_path, encoding="utf-8") as f:
+                old = {r["date"]: r for r in csv.DictReader(f)}
+        out = []
+        for d in dates:
+            o = old.get(d, {})
+            out.append([d, o.get("mstr_price", ""), o.get("mstr_market_cap", ""),
+                        o.get("btc_reserve", ""), o.get("net_reserve", ""),
+                        "%.4f" % float(raw[d]["amplification"]),
+                        "%.4f" % float(raw[d]["net_btc_per_share_sats"]),
+                        "%.4f" % float(raw[d]["mnav"])])
+        write_csv(csv_path, DEBT_REC_HEADER, out)
+        return "live Strategy MCP get_history treasury"
+    except Exception as e:  # noqa: BLE001 - fall back to committed CSV
+        if not os.path.isfile(csv_path):
+            raise
+        return "fallback canonical CSV (MCP error: %s)" % e
+
+
 def run_bot3_729377719(repo: str, _cache: dict) -> dict:
     gid = 729377719
     tab = "MSTR Debt recording"
     csv_path = os.path.join(repo, "data", "charts", "bot3", f"{gid}.csv")
+    mode = _refresh_729377719_from_strategy(csv_path)
     rows = list(csv.DictReader(open(csv_path, encoding="utf-8")))
     dates = [r["date"] for r in rows]
     amp = [float(r["amplification"]) if r["amplification"] != "" else None for r in rows]
     sats = [float(r["net_btc_per_share_sats"]) if r["net_btc_per_share_sats"] != "" else None for r in rows]
     mnav = [float(r["mnav"]) if r["mnav"] != "" else None for r in rows]
-    src = f"Source: Strategy filings & daily MSTR/BTC recording · through {dates[-1]}"
+    src = f"Source: Strategy (strategy.com) · through {dates[-1]}"
 
     p1 = os.path.join(repo, "static", "sheets", "full", "bot3", f"{gid}.png")
     render_minimalist_line_chart(
@@ -1480,7 +1526,7 @@ def run_bot3_729377719(repo: str, _cache: dict) -> dict:
         [{"name": "mNAV = MSTR market price / Net BTC per share ($)", "type": "area", "color": "#000000", "data": mnav}],
         chart_type="area",
     )
-    return {"key": f"bot3/{gid}", "tab": tab, "mode": "canonical-csv", "latest": dates[-1], "charts": 3, "rows": len(rows)}
+    return {"key": f"bot3/{gid}", "tab": tab, "mode": mode, "latest": dates[-1], "charts": 3, "rows": len(rows)}
 
 
 # =====================================================================
