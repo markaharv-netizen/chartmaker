@@ -1286,6 +1286,129 @@ def render_mstr_mcap_vs_btc(png: str, dates, mcap, btc_res, ratio, source_line: 
     return [t.get_text() for t in texts]
 
 
+def _strategy_btc_label(value: float) -> str:
+    """Compact holdings label: 0, 38k, 253k, 1M, 1.25M."""
+    from decimal import Decimal, ROUND_HALF_UP
+
+    def rounded(v: float, places: int) -> Decimal:
+        return Decimal(str(abs(v))).quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP)
+
+    a = abs(float(value))
+    sign = "-" if value < 0 else ""
+    if a < 1000:
+        whole = rounded(a, 0)
+        if whole < 1000:
+            return "0" if whole == 0 else f"{sign}{whole:.0f}"
+    thousands = rounded(a / 1000, 0)
+    if thousands < 1000:
+        return f"{sign}{thousands:.0f}k"
+    millions = f"{rounded(a / 1e6, 2):.2f}".rstrip("0").rstrip(".")
+    return f"{sign}{millions}M"
+
+
+def _strategy_btc_axis(v: float) -> str:
+    if abs(v) < 0.5:
+        return "0k"
+    sign = "-" if v < 0 else ""
+    return f"{sign}{abs(v) / 1e3:,.0f}k"
+
+
+def _strategy_quarter_label(iso: str) -> str:
+    """Derive the quarter from the date, including partial quarters marked QTD in the CSV."""
+    d = dt.date.fromisoformat(str(iso)[:10])
+    return f"Q{(d.month - 1) // 3 + 1} '{d.year % 100:02d}"
+
+
+def render_strategy_btc_balance_sheet(out_png: str, dates: Sequence[str], values: Sequence[Optional[float]],
+                                      source_line: str) -> None:
+    """Strategy BTC holdings with a value label and quarter label for every column."""
+    n = len(dates)
+    if n == 0:
+        raise ValueError("Strategy bitcoin balance sheet chart needs at least one data point")
+    ys = [0.0 if v is None else float(v) for v in values]
+    if not all(math.isfinite(v) for v in ys):
+        raise ValueError("Strategy bitcoin holdings must be finite numbers")
+
+    # Keep the familiar proportions and grow with the number of quarters so 15pt labels still fit.
+    fig_w = max(14.0, 1.6 + 0.46 * (n + 0.2))
+    fig, ax = plt.subplots(figsize=(fig_w, 7.8), dpi=130)
+    fig.patch.set_facecolor("white")
+    ax.set_facecolor("white")
+    x = np.arange(n)
+    ax.bar(x, ys, color="#F7931A", width=0.66, edgecolor="none")
+    ax.set_xlim(-0.6, n - 0.4)
+
+    quarters = [_strategy_quarter_label(d) for d in dates]
+    ax.set_xticks(x)
+    ax.set_xticklabels([q.replace(" ", "\n") for q in quarters], fontsize=15,
+                       ha="center", color="#333333", linespacing=1.15)
+    ax.tick_params(axis="x", length=0, pad=7)
+    ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: _strategy_btc_axis(v)))
+    ax.tick_params(axis="y", labelsize=15, colors="#444444")
+    ax.set_ylabel("BTC Holdings", fontsize=16, color="#333333", labelpad=8)
+    ax.set_title("Strategy bitcoin on balance sheet", fontsize=22, fontweight="bold",
+                 color="#111111", loc="left", pad=16)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.spines["left"].set_color("#CCCCCC")
+    ax.spines["bottom"].set_color("#CCCCCC")
+    ax.yaxis.grid(True, linestyle="-", alpha=0.22, color="#AAAAAA")
+    ax.set_axisbelow(True)
+    if min(ys) < 0:
+        ax.axhline(0, color="#666666", linewidth=1.0)
+
+    fig.text(0.01, 0.012, source_line, fontsize=15, color="#666666", ha="left", va="bottom")
+
+    lo = min(0.0, min(ys))
+    hi = max(0.0, max(ys))
+    if lo == hi:
+        hi = 1.0
+    ax.set_ylim(lo, hi)
+    fig.tight_layout(rect=[0.0, 0.05, 1.0, 1.0])
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+
+    # Use horizontal value labels when they fit; otherwise rotate them upward within each column.
+    slot = ax.get_window_extent(renderer).width / (n + 0.2)
+    labels = [None if v is None else _strategy_btc_label(float(v)) for v in values]
+    widths = []
+    for label in labels:
+        if label is not None:
+            probe = fig.text(0, 0, label, fontsize=15, fontweight="bold")
+            widths.append(probe.get_window_extent(renderer).width)
+            probe.remove()
+    vertical = bool(widths) and max(widths) + 6 > slot
+
+    annotations = []
+    for i, label in enumerate(labels):
+        if label is None:
+            continue
+        v = ys[i]
+        positive = v >= 0
+        annotations.append(ax.annotate(
+            label, (x[i], v), xytext=(0, 5 if positive else -5),
+            textcoords="offset points", ha="center", va="bottom" if positive else "top",
+            rotation=90 if vertical else 0,
+            fontsize=15, fontweight="bold",
+            color="#111111", zorder=5, annotation_clip=False,
+            bbox=dict(boxstyle="square,pad=0.05", facecolor="white", edgecolor="none", alpha=0.85),
+        ))
+
+    # Reserve enough room in pixels for the labels, including a new high in the latest column.
+    height = ax.get_window_extent(renderer).height
+    label_extent = max((t.get_window_extent(renderer).height for t in annotations), default=0.0)
+    pad_px = (5 + 8) * fig.dpi / 72.0
+    top_frac = (label_extent + pad_px) / height
+    bottom_frac = top_frac if min(ys) < 0 else 0.0
+    span = (hi - lo) / max(0.2, 1.0 - top_frac - bottom_frac)
+    ax.set_ylim(lo - bottom_frac * span if lo < 0 else 0.0, hi + top_frac * span)
+
+    fig.tight_layout(rect=[0.0, 0.05, 1.0, 1.0])
+    os.makedirs(os.path.dirname(out_png) or ".", exist_ok=True)
+    fig.savefig(out_png, dpi=130, facecolor="white")
+    plt.close(fig)
+
+
 # =====================================================================
 # 10. bot3/1145735379 — MSTR Debt (5 charts + 5 JSONs from canonical CSV)
 # =====================================================================
@@ -1310,12 +1433,7 @@ def run_bot3_1145735379(repo: str, _cache: dict) -> dict:
     src = f"Source: Strategy SEC filings (10-Q/10-K/8-K) · through {dates[-1]}"
 
     p1 = os.path.join(repo, "static", "sheets", "full", "bot3", f"{gid}.png")
-    _render_column_chart(
-        p1, "Strategy bitcoin on balance sheet",
-        dates, btc_bal, "#F7931A",
-        y_label="BTC Holdings", y_formatter=lambda v: f"{v/1e3:,.0f}k",
-        source_line=src, rotate_x=40, max_xticks=10,
-    )
+    render_strategy_btc_balance_sheet(p1, dates, btc_bal, source_line=src)
     build_thumbnail(p1, os.path.join(repo, "static", "sheets", "thumbs", "bot3", f"{gid}.jpg"))
     _write_json_full(
         repo, "bot3", gid, 1, _read_existing_chart_id(repo, "bot3", gid, 1),
