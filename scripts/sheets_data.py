@@ -1053,6 +1053,9 @@ def export_bundles(bundles, repo):
             clear_gid(repo, book, gid)
             touched.add(key)
             for chart in group:
+                if (str(book), int(gid), int(chart.get("n") or 1)) == ("bot3", 729377719, 1):
+                    skipped.append("bot3/729377719/1")
+                    continue
                 if not chart.get("supported"):
                     skipped.append("%s/%s/%s" % (book, gid, chart.get("n")))
                     continue
@@ -1692,7 +1695,7 @@ def live_chart_response(book, gid, n, fetch=None):
         return {"error": "gid and n must be integers"}, 400
     if not BOOK_RE.fullmatch(book) or n_i < 1 or n_i > 99:
         return {"error": "book or chart number is not valid"}, 400
-    if tab_skipped(book, gid_i):
+    if tab_skipped(book, gid_i) or (book, gid_i, n_i) == ("bot3", 729377719, 1):
         return {"live": False, "error": "retired tab", "fallback": "png"}, 410
     sid = _sid_for(book)
     if not sid:

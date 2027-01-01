@@ -59,7 +59,7 @@ NATIVE_CHARTS = {
     ("bot3", 1469908655),  # M0 by country and Bitcoin (canonical CSV -> table PNG)
     ("bot3", 564771202),   # mNAV Comparisons (canonical CSV -> table PNG)
     ("bot3", 1145735379),  # MSTR Debt (canonical CSV -> 5 charts + 5 JSONs)
-    ("bot3", 729377719),   # MSTR Debt recording (canonical CSV -> 3 charts + 3 JSONs)
+    ("bot3", 729377719),   # MSTR Debt recording (canonical CSV -> charts 2 and 3 + 2 JSONs)
     ("bot3", 1358850029),  # SATA ATM (canonical CSV -> table PNG)
     ("bot3", 771002940),   # SATA BTC Purchase Estimates (canonical CSV -> table PNG)
     ("bot3", 996995418),   # STRC ATM (table-only: canonical CSV, no PNG)

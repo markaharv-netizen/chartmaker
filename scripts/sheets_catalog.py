@@ -1139,6 +1139,18 @@ def build_catalog(dumps, repo, allow_partial):
     grouped = apply_pinned_flags(grouped)
     grouped, extra_warns = apply_tab_extra_items(grouped)
     warnings.extend(extra_warns)
+    # The Google Sheets tab stays, but its first chart was removed from Chartmaker.
+    # Keep the original numbers of the remaining charts.
+    for t in grouped:
+        if t.get("book") == "bot3" and t.get("gid") == 729377719:
+            t["chartList"] = [c for c in (t.get("chartList") or [])
+                              if c.get("n") != 1 and c.get("title") != "MSTR Amplification"]
+            t["charts"] = [c["title"] for c in t["chartList"] if c.get("title")][:6]
+    if os.path.isdir(os.path.join(repo, "static", "sheets")):
+        for rel in ("static/sheets/full/bot3/729377719.png", "static/sheets/data/bot3/729377719.json"):
+            path = os.path.join(repo, rel)
+            if os.path.isfile(path):
+                os.remove(path)
     # Native charts keep their rendered titles; Google Sheets names are only a fallback.
     scripts_dir = os.path.dirname(os.path.abspath(__file__))
     if scripts_dir not in sys.path:
@@ -2235,10 +2247,10 @@ def self_test():
     assert debt["charts"] == [c["title"] for c in debt["chartList"]]
     rec = next(t for t in cat["tabs"] if t["book"] == "bot3" and t["gid"] == 729377719)
     assert [c["title"] for c in rec["chartList"]] == [
-        "MSTR Amplification",
         "MSTR Net BTC per share (sats)",
         "mNAV = MSTR market price / Net BTC per share ($)",
     ]
+    assert [c["n"] for c in rec["chartList"]] == [2, 3]
     assert rec["charts"] == [c["title"] for c in rec["chartList"]]
     # That Q/Q chart was in the 2026-11-12 edition. Skip once that edition has been pruned.
     cards_path = os.path.join(repo, "static", "cotd", "2026-11-12", "cards.json")
@@ -2388,7 +2400,7 @@ def self_test():
         built, warns = build_catalog([bare_path], order_repo, allow_partial=True)
         by_gid = {t["gid"]: t for t in built["tabs"]}
         assert [c["title"] for c in by_gid[1145735379]["chartList"]] == debt_titles
-        assert [c["title"] for c in by_gid[729377719]["chartList"]] == rec_titles
+        assert by_gid[729377719]["chartList"] == rec_list[1:]
         assert by_gid[1145735379].get("thumb") == thumb_rel
         assert by_gid[42]["tab"] == "Solo"
         assert by_gid[42]["chartList"] == [{"n": 1, "title": "Only chart"}]
@@ -2405,7 +2417,7 @@ def self_test():
         assert [c["title"] for c in by_gid2[1145735379]["chartList"]] == debt_titles
         assert [c["n"] for c in by_gid2[1145735379]["chartList"]] == [1, 2, 3, 4]
         assert by_gid2[1145735379]["charts"] == debt_titles
-        assert [c["title"] for c in by_gid2[729377719]["chartList"]] == rec_titles
+        assert by_gid2[729377719]["chartList"] == rec_list[1:]
         assert [c["title"] for c in by_gid2[77]["chartList"]] == ["Left", "Right"]
         # The fixture dump is bot3-only and does not include the pinned tabs.
         # Restoring them warns; that is the pinned-tab behavior, not a bad rebuild.

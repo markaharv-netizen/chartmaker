@@ -96,6 +96,9 @@ def scan(repo):
                 m = rx.match(book + "/" + name)
                 if not m:
                     continue
+                # This tab's thumbnail now comes from chart 2; chart 1 was removed.
+                if kind == "t" and book == "bot3" and name == "729377719.jpg":
+                    continue
                 n = int(m.group(3) or 1) if kind != "t" else 1
                 key = "%s/%d/%d" % (m.group(1), int(m.group(2)), n)
                 found.setdefault(key, {})[kind] = rel + "/" + book + "/" + name

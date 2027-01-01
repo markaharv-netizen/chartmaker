@@ -14,7 +14,7 @@ Canonical CSV/JSON-in-git (8):
   8. bot3/1469908655 — M0 by country and Bitcoin (from CSV -> centered table PNG)
   9. bot3/564771202  — mNAV Comparisons (from CSV -> centered table PNG)
  10. bot3/1145735379 — MSTR Debt (5 charts + 5 interactive JSONs from canonical CSVs)
- 11. bot3/729377719  — MSTR Debt recording (3 charts + 3 interactive JSONs from canonical CSV)
+ 11. bot3/729377719  — MSTR Debt recording (charts 2 and 3 + 2 interactive JSONs from canonical CSV)
  12. bot3/1358850029 — SATA ATM (from CSV -> centered table PNG)
  13. bot3/771002940  — SATA BTC Purchase Estimates (from CSV -> centered table PNG)
  14. bot3/996995418  — STRC ATM (table-only: canonical CSV in git, NO PNG/thumb)
@@ -1416,7 +1416,7 @@ def run_bot3_1145735379(repo: str, _cache: dict) -> dict:
 
 
 # =====================================================================
-# 11. bot3/729377719 — MSTR Debt recording (3 charts + 3 JSONs)
+# 11. bot3/729377719 — MSTR Debt recording (charts 2 and 3 + 2 JSONs)
 #     Mark, 2026-12-31: use Strategy's own published Amplification (and Net BTC
 #     per share and mNAV) instead of the homemade daily log, which stopped on
 #     2026-12-17. Same pattern as native_charts/strategy_mcp_charts.py: fresh
@@ -1470,29 +1470,16 @@ def run_bot3_729377719(repo: str, _cache: dict) -> dict:
     mode = _refresh_729377719_from_strategy(csv_path)
     rows = list(csv.DictReader(open(csv_path, encoding="utf-8")))
     dates = [r["date"] for r in rows]
-    amp = [float(r["amplification"]) if r["amplification"] != "" else None for r in rows]
     sats = [float(r["net_btc_per_share_sats"]) if r["net_btc_per_share_sats"] != "" else None for r in rows]
     mnav = [float(r["mnav"]) if r["mnav"] != "" else None for r in rows]
     src = f"Source: Strategy (strategy.com) · through {dates[-1]}"
 
-    p1 = os.path.join(repo, "static", "sheets", "full", "bot3", f"{gid}.png")
-    render_minimalist_line_chart(
-        out_png=p1,
-        title="MSTR Amplification",
-        series=[LineSeries("Amplification", dates, amp, "#2563EB", lambda v: f"{v:.2f}x")],
-        y_title="BTC Reserve / Net Reserve",
-        source_line=src,
-        y_min=1.2,
-        y_tick_formatter=lambda v, _: f"{v:.2f}x",
-    )
-    build_thumbnail(p1, os.path.join(repo, "static", "sheets", "thumbs", "bot3", f"{gid}.jpg"))
-    _write_json_full(
-        repo, "bot3", gid, 1, _read_existing_chart_id(repo, "bot3", gid, 1),
-        "MSTR Amplification", tab,
-        dates, [{"title": "BTC Reserve / Net Reserve", "format": "number", "log": False, "min": 1.2}],
-        [{"name": "Amplification = BTC Reserve / Net Reserve", "type": "line", "color": "#4285F4", "data": amp}],
-        chart_type="line",
-    )
+    # Mark, 2026-12-31: remove chart 1 (MSTR Amplification), a duplicate of
+    # bot3/9000000021. Keep charts 2 and 3 and their numbers for favorites and COTD.
+    for rel in (f"static/sheets/full/bot3/{gid}.png", f"static/sheets/data/bot3/{gid}.json"):
+        stale = os.path.join(repo, rel)
+        if os.path.exists(stale):
+            os.remove(stale)
 
     p2 = os.path.join(repo, "static", "sheets", "full", "bot3", f"{gid}_2.png")
     render_minimalist_line_chart(
@@ -1504,6 +1491,7 @@ def run_bot3_729377719(repo: str, _cache: dict) -> dict:
         y_min=100000,
         y_tick_formatter=lambda v, _: f"{v:,.0f}",
     )
+    build_thumbnail(p2, os.path.join(repo, "static", "sheets", "thumbs", "bot3", f"{gid}.jpg"))
     _write_json_full(
         repo, "bot3", gid, 2, _read_existing_chart_id(repo, "bot3", gid, 2),
         "MSTR Net BTC per share (sats)", tab,
@@ -1526,7 +1514,7 @@ def run_bot3_729377719(repo: str, _cache: dict) -> dict:
         [{"name": "mNAV = MSTR market price / Net BTC per share ($)", "type": "area", "color": "#000000", "data": mnav}],
         chart_type="area",
     )
-    return {"key": f"bot3/{gid}", "tab": tab, "mode": mode, "latest": dates[-1], "charts": 3, "rows": len(rows)}
+    return {"key": f"bot3/{gid}", "tab": tab, "mode": mode, "latest": dates[-1], "charts": 2, "rows": len(rows)}
 
 
 # =====================================================================

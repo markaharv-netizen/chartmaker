@@ -1579,7 +1579,7 @@ async function sheetsEnter(){const el=$('sheets'),E=escHtml;
         if(!q)return true;const blob=(t.tab+' '+(t.charts||[]).join(' ')+' '+sheetCharts(t).map(c=>c.label+' '+c.title).join(' ')+' '+(t.notes||'')+' '+(bookBy[t.book]||{}).name).toLowerCase();return blob.includes(q)});
       const withThumb=q?rows.filter(t=>sheetThumb(t)).length:0;
       $('shcount').textContent=rows.length+' tab'+(rows.length===1?'':'s')+(q?(withThumb?` · ${withThumb} with a preview`:' · no previews'):'');
-      const ready=await Promise.all(rows.map(async t=>{const im=q?sheetThumb(t):'';const full=im?sheetFull(t):'';const useFull=!!(full&&await sheetFullOk(full));
+      const ready=await Promise.all(rows.map(async t=>{const im=q?sheetThumb(t):'';const first=sheetCharts(t)[0];const full=im?sheetFull(t,first?first.n:1):'';const useFull=!!(full&&await sheetFullOk(full));
         const list=im?sheetChartList(t):[];const pairs=[];
         if(list.length>1){for(const c of list){const p=sheetFull(t,c.n);if(p&&await sheetFullOk(p))pairs.push({label:c.label,href:p,ext:'.png',n:c.n});else if(c.n===1)pairs.push({label:c.label,href:im,ext:'.jpg',n:1})}}
         return {t,im,href:useFull?full:im,ext:useFull?'.png':'.jpg',pairs}}));
