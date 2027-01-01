@@ -5,7 +5,8 @@ Canonical data: data/charts/bot3/9000000010.csv.
 Columns: date,miles,source_type,source_url,note,series,plot,precision.
 Append a sourced live_counter reading and run:
     python3 -m native_charts.tesla_robotaxi_miles
-The prior counter and the live counter after the 2 Dec 2026 re-base are separate.
+The CSV retains the two historical series; the chart joins them into one line
+and annotates the 2 Dec 2026 counter re-base.
 """
 from pathlib import Path
 import sys
@@ -35,11 +36,7 @@ GID = 9000000010
 TAB = "Tesla Robotaxi miles driven autonomously"
 TEAL = "#0F766E"
 PRIOR, PRIOR_FILL = "#334155", "#CBD5E1"
-SOURCE = (
-    "Source: tesla.com/robotaxi/safety official weekly totals (through 18 Oct); "
-    "tesla.com/robotaxi live counter (from 2 Dec re-base); "
-    "third-party dated readings of the prior live counter."
-)
+SOURCE = ""  # Source text removed at Mark's request (2027-01-01).
 
 
 def _render(csv_path, out_png):
@@ -75,81 +72,47 @@ def _render(csv_path, out_png):
         print("only", len(shown), "plotted reading(s); chart needs 2+")
         raise ValueError("at least two plotted readings are required")
 
-    prior = shown[shown["series"] == "prior_counter"]
-    live = shown[shown["series"] == "live_counter"]
-    # Any other series name is treated as live_counter so a typo in a weekly
-    # append still draws on the post-re-base line.
-    if live.empty:
-        live = shown[shown["series"] != "prior_counter"]
-
     fig, ax = plt.subplots(figsize=(14, 8.4), dpi=160)
     fig.patch.set_facecolor("white")
     ax.set_axisbelow(True)
     ax.grid(axis="y", color=GRID, lw=0.9)
     ax.grid(axis="x", visible=False)
-    for s in ("top", "right", "left"):
-        ax.spines[s].set_visible(False)
+    for spine in ("top", "right", "left"):
+        ax.spines[spine].set_visible(False)
     ax.spines["bottom"].set_color("black")
 
-    rebase = pd.Timestamp("2026-12-02")
-
-    if not prior.empty:
-        ax.fill_between(prior["date"], prior["miles"], 0, color=PRIOR_FILL, alpha=0.65, lw=0, zorder=2)
-        ax.plot(prior["date"], prior["miles"], color=PRIOR, lw=2.4, zorder=3,
-                label="Safety report and prior live counter")
-        exact = prior[prior["precision"] != "approx"]
-        approx = prior[prior["precision"] == "approx"]
-        if not exact.empty:
-            ax.plot(exact["date"], exact["miles"], "o", color=PRIOR, ms=5.5, zorder=4)
-        if not approx.empty:
-            ax.plot(approx["date"], approx["miles"], "o", color=PRIOR, ms=7, zorder=5,
-                    markerfacecolor="white", markeredgecolor=PRIOR, markeredgewidth=1.6)
-
-    if not live.empty:
-        ax.plot(live["date"], live["miles"], color=TEAL, lw=3, zorder=3,
-                label="Live counter (from 2 Dec re-base)")
-        ax.plot(live["date"], live["miles"], "o", color=TEAL, ms=7, zorder=5)
-        last = live.iloc[-1]
-        ax.annotate(
-            f"{last.miles/1e6:.2f}M",
-            (last.date, last.miles),
-            xytext=(8, 8),
-            textcoords="offset points",
-            color=TEAL,
-            fontsize=18,
-            fontweight="bold",
-            va="bottom",
-            ha="left",
-            clip_on=False,
-        )
-
-    if not prior.empty:
-        last_p = prior.iloc[-1]
-        label = f"{last_p.miles/1e6:.1f}M" if last_p.precision != "approx" else f"~{last_p.miles/1e6:.1f}M"
-        ax.annotate(
-            label,
-            (last_p.date, last_p.miles),
-            xytext=(-10, 8),
-            textcoords="offset points",
-            color=PRIOR,
-            fontsize=FONT,
-            fontweight="bold",
-            va="bottom",
-            ha="right",
-            clip_on=False,
-        )
-
-    ax.axvline(rebase, color=RULE, lw=1.2, ls=(0, (4, 3)), zorder=1)
+    # One continuous line through every plotted reading, in chronological order.
+    ax.fill_between(shown["date"], shown["miles"], 0, color=TEAL, alpha=0.12, lw=0, zorder=2)
+    ax.plot(shown["date"], shown["miles"], color=TEAL, lw=3, marker="o", ms=5.5,
+            markerfacecolor=TEAL, markeredgecolor=TEAL, zorder=3)
+    last = shown.iloc[-1]
     ax.annotate(
-        "2 Dec: counter re-based",
-        xy=(rebase, 8_200_000),
-        xytext=(-12, 0),
+        f"{last.miles/1e6:.2f}M",
+        (last.date, last.miles),
+        xytext=(8, 8),
         textcoords="offset points",
-        color=MUTED,
-        fontsize=FONT,
-        ha="right",
-        va="center",
+        color=TEAL,
+        fontsize=18,
+        fontweight="bold",
+        va="bottom",
+        ha="left",
+        clip_on=False,
     )
+
+    rebase = pd.Timestamp("2026-12-02")
+    at_rebase = shown[shown["date"] == rebase]
+    if not at_rebase.empty:
+        midpoint = (at_rebase["miles"].min() + at_rebase["miles"].max()) / 2
+        ax.annotate(
+            "Dec 2: Tesla re-based counter",
+            xy=(rebase, midpoint),
+            xytext=(-12, 18),
+            textcoords="offset points",
+            color=MUTED,
+            fontsize=FONT,
+            ha="right",
+            va="center",
+        )
 
     ax.set_title(
         "Tesla Robotaxi miles driven autonomously",
@@ -178,32 +141,7 @@ def _render(csv_path, out_png):
     ax.xaxis.set_minor_locator(NullLocator())
     ax.tick_params(axis="both", colors=MUTED, labelsize=FONT, length=0)
 
-    leg = ax.legend(
-        loc="upper left",
-        frameon=False,
-        fontsize=FONT,
-        borderpad=0,
-        labelspacing=0.4,
-        bbox_to_anchor=(0.0, 0.98),
-    )
-    for t in leg.get_texts():
-        t.set_color(TEXT)
-        t.set_fontsize(FONT)
-
-    fig.subplots_adjust(left=0.08, right=0.92, top=0.88, bottom=0.14)
-    fig.text(
-        0.08, 0.035,
-        "Source: tesla.com/robotaxi/safety official weekly totals (through 18 Oct);  "
-        "tesla.com/robotaxi live counter (from 2 Dec re-base);\n"
-        "third-party dated readings of the prior live counter.  "
-        "Wayback Machine HTML stores the static 3.1M total, not the JS-updated live figure.",
-        color=MUTED,
-        fontsize=FONT,
-        ha="left",
-        va="bottom",
-        linespacing=1.35,
-    )
-
+    fig.subplots_adjust(left=0.08, right=0.92, top=0.88, bottom=0.065)
 
     buf = io.BytesIO()
     fig.savefig(buf, format="png", facecolor="white")
@@ -237,24 +175,13 @@ def run(repo=REPO_ROOT):
     if not thumb.is_file() or before != png.read_bytes():
         build_thumbnail(str(png), str(thumb))
 
-    # Both series have a reading on 2 Dec 2026; separate series keep them apart.
-    categories = sorted({d.strftime("%Y-%m-%d") for d in shown["date"]})
-    index = {d: i for i, d in enumerate(categories)}
-    series = []
-    for key, name, color in (
-        ("prior_counter", "Safety report and prior live counter", PRIOR),
-        ("live_counter", "Live counter (from 2 Dec re-base)", TEAL),
-    ):
-        values = [None] * len(categories)
-        mask = shown["series"] == "prior_counter"
-        if key == "live_counter":
-            mask = ~mask
-        for row in shown[mask].itertuples():
-            values[index[row.date.strftime("%Y-%m-%d")]] = int(row.miles)
-        series.append({
-            "name": name, "type": "line", "axis": "left", "color": color,
-            "data": values, "labels": False, "smooth": False, "step": False,
-        })
+    # One category per reading preserves both readings on the 2 Dec re-base day.
+    categories = [d.strftime("%Y-%m-%d") for d in shown["date"]]
+    series = [{
+        "name": "Miles driven autonomously", "type": "area", "axis": "left",
+        "color": TEAL, "data": [int(v) for v in shown["miles"]],
+        "labels": False, "smooth": False, "step": False,
+    }]
 
     json_path = repo / "static" / "sheets" / "data" / BOOK / f"{GID}.json"
     index_path = repo / "static" / "sheets" / "data" / "index.json"
@@ -264,8 +191,13 @@ def run(repo=REPO_ROOT):
         repo=str(repo), book=BOOK, gid=GID, n=1, chart_id=GID,
         title=TAB, tab=TAB, workbook="My Bot's Sheets", source=SOURCE,
         categories=categories, y_title="Miles driven autonomously",
-        y_format="integer", series_list=series, chart_type="line", y_min=0,
+        y_format="integer", series_list=series, chart_type="area", y_min=0,
     )
+    doc = json.loads(json_path.read_text())
+    doc["legend"] = False
+    with open(json_path, "w", encoding="utf-8") as f:
+        json.dump(doc, f, indent=2)
+        f.write("\n")
     if old_json is not None:
         old_doc = json.loads(old_json)
         new_doc = json.loads(json_path.read_text())

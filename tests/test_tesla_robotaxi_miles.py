@@ -259,14 +259,13 @@ class TeslaRobotaxiMilesTest(unittest.TestCase):
         with open(os.path.join(ROOT, "static", "sheets", "data", "bot3", "%d.json" % GID), encoding="utf-8") as f:
             doc = json.load(f)
         self.assertFalse(doc["connectNulls"])
-        self.assertEqual(len(doc["series"]), 2)
-        for series, key in zip(doc["series"], ("prior_counter", "live_counter")):
-            expected = sorted(
-                (r["date"], int(r["miles"])) for r in shown
-                if ((r.get("series") or "live_counter") == "prior_counter") == (key == "prior_counter")
-            )
-            actual = [(d, v) for d, v in zip(doc["categories"], series["data"]) if v is not None]
-            self.assertEqual(actual, expected)
+        self.assertEqual(len(doc["series"]), 1)
+        self.assertFalse(doc["legend"])
+        self.assertEqual(doc["source"], "")
+        expected = sorted((r["date"], int(r["miles"])) for r in shown)
+        actual = list(zip(doc["categories"], doc["series"][0]["data"]))
+        self.assertEqual(actual, expected)
+        self.assertNotIn(None, doc["series"][0]["data"])
         live = sorted(
             (r for r in shown if (r.get("series") or "live_counter") != "prior_counter"),
             key=lambda r: r["date"],
