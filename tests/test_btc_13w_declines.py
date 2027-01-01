@@ -29,9 +29,9 @@ GID = 1231662205
 TAB = "BTC Quarterly Declines"
 TITLE = "Worst Bitcoin Quarters"
 SOURCES = "sheets/full/bot3/1231662205.SOURCES.md"
-PNG_SHA256 = "167d561772279c1d4cd96c83934117eb66b107f37e1307e855082aa300b61e3f"
-PNG_SIZE = 692736
-THUMB_SIZE = 19741
+PNG_SHA256 = "a83cd07b0b65020b29ca3b679d566af61ee5ccf3ffc906da8f99a79d1786e472"
+PNG_SIZE = 720006
+THUMB_SIZE = 17884
 
 
 def _dump(path, sheets, spreadsheet_id=BOT3, title="My Bot's Sheets"):
@@ -203,7 +203,7 @@ class Btc13wDeclinesTest(unittest.TestCase):
             w, h = im.size
         self.assertGreater(w, h)
         self.assertGreaterEqual(w, 2000)
-        self.assertEqual((w, h), (3200, 2230))
+        self.assertEqual((w, h), (3200, 2502))
 
 
     def test_rebuild_from_original_sheet_name_keeps_library_title(self):

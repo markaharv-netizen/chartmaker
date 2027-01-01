@@ -233,7 +233,7 @@ def render(res, out):
     lines += [dict(kind="stat", label="Average", s=res["avg"]),
               dict(kind="stat", label="Median", s=res["median"])]
 
-    W, RH = 3200, 100
+    W, RH = 3200, 116
     top, hdr = 360, 100
     H = top + hdr + len(lines) * RH + 70
     fig = plt.figure(figsize=(W / 200, H / 200), dpi=200, facecolor=BG)
@@ -269,12 +269,12 @@ def render(res, out):
 
     ax.text((xs[5][0] + xs[9][1]) / 2, top - 22,
             "FORWARD BITCOIN RETURNS AFTER THE QUARTER",
-            ha="center", fontproperties=F["SemiBold"], fontsize=11.5, color=DIM)
+            ha="center", fontproperties=F["SemiBold"], fontsize=15, color=DIM)
     ax.plot([xs[5][0] + 20, xs[9][1] - 20], [top - 2, top - 2], color="#2a3d6e", lw=1.5)
     for (n, w_, al), (a, b) in zip(cols, xs):
         px = {"c": (a + b) / 2, "r": b - 40}[al]
         ax.text(px, top + hdr / 2 + 8, n, ha={"c": "center", "r": "right"}[al], va="center",
-                fontproperties=F["SemiBold"], fontsize=12.5, color=TXT)
+                fontproperties=F["SemiBold"], fontsize=15, color=TXT)
     ax.plot([x0, W - x0], [top + hdr - 6, top + hdr - 6], color="#2a3d6e", lw=1.5)
 
     y, i = top + hdr, 0
@@ -293,7 +293,7 @@ def render(res, out):
             ax.text((xs[0][0] + xs[1][1]) / 2, y + RH / 2, ln["label"].upper(),
                     ha="center", va="center", fontproperties=F["Bold"], fontsize=15, color=TXT)
             ax.text((xs[2][0] + xs[3][1]) / 2 + 60, y + RH / 2, f"n = {n_decl} quarters",
-                    ha="center", va="center", fontproperties=F["Light"], fontsize=11.5, color=DIM)
+                    ha="center", va="center", fontproperties=F["Light"], fontsize=15, color=DIM)
             v = s["decline"][0]
             ax.add_patch(Rectangle((xs[4][0] + 6, y + 6), xs[4][1] - xs[4][0] - 12, RH - 12,
                                    color=cell_color(v, base), lw=0))
@@ -307,7 +307,7 @@ def render(res, out):
                 ax.text((a + b) / 2 - 14, y + RH / 2, pct(v), ha="center", va="center",
                         fontproperties=F["Bold"], fontsize=16, color="white")
                 if n != n_decl:
-                    ax.text(b - 22, y + RH - 17, f"n={n}", ha="right", va="center",
+                    if False: ax.text(b - 22, y + RH - 17, f"n={n}", ha="right", va="center",
                             fontproperties=F["Light"], fontsize=8.5, color="#dfe8ff")
             y += RH
             i += 1
@@ -323,13 +323,13 @@ def render(res, out):
                 color=ACC if is_cur else DIM)
         # two-line quarter label
         q_color = ACC if is_cur else tc
-        ax.text((xs[1][0] + xs[1][1]) / 2, y + RH / 2 - 20, r["label"],
+        ax.text((xs[1][0] + xs[1][1]) / 2, y + RH / 2 - 22, r["label"],
                 ha="center", va="center",
                 fontproperties=F["SemiBold"] if is_cur else F["Medium"],
                 fontsize=15, color=q_color)
         date_label = mdy(r["used_end"]) + ("  QTD" if is_qtd_row else "")
-        ax.text((xs[1][0] + xs[1][1]) / 2, y + RH / 2 + 22, date_label,
-                ha="center", va="center", fontproperties=F["Regular"], fontsize=11,
+        ax.text((xs[1][0] + xs[1][1]) / 2, y + RH / 2 + 26, date_label,
+                ha="center", va="center", fontproperties=F["Regular"], fontsize=15,
                 color=ACC if is_cur else DIM)
         ax.text(xs[2][1] - 40, y + RH / 2, usd(r["start_btc"]), ha="right", va="center",
                 fontproperties=F["Regular"], fontsize=15, color=tc)
