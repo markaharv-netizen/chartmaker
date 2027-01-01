@@ -991,6 +991,7 @@ def self_test():
     assert pick_excluded({"spreadsheetId": bot1, "gid": 1925440514})  # 278 Defense stocks vs S&P (retired 2026-12-30)
     assert pick_excluded({"spreadsheetId": bot2, "gid": 1938278543})  # 42 NASA lunar lander contracts (retired 2026-12-30)
     assert pick_excluded({"spreadsheetId": bot3, "gid": 1863510679})  # S&P 500 Market Caps (retired 2026-12-31)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 1121141532})  # 273 S&P 500 by calendar month (retired 2026-12-31)
     assert not pick_excluded({"spreadsheetId": bot1, "gid": 1798867607})  # 08 Real home prices (kept)
     assert not pick_excluded({"spreadsheetId": bot1, "gid": 639374194})  # 13 Real oil price (kept)
     assert not pick_excluded({"spreadsheetId": bot1, "gid": 1220281045})  # 192 S&P 10-yr real returns (kept)
@@ -1124,6 +1125,7 @@ def self_test():
     assert pick_excluded({"spreadsheetId": bot1, "gid": 1925440514})  # 278 Defense stocks vs S&P (retired 2026-12-30)
     assert pick_excluded({"spreadsheetId": bot2, "gid": 1938278543})  # 42 NASA lunar lander contracts (retired 2026-12-30)
     assert pick_excluded({"spreadsheetId": bot3, "gid": 1863510679})  # S&P 500 Market Caps (retired 2026-12-31)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 1121141532})  # 273 S&P 500 by calendar month (retired 2026-12-31)
     assert pick_excluded({"spreadsheetId": bot2, "gid": 749256220})  # 47 EV market cap per car (retired 2026-12-25)
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 530554790})  # 75 CoreWeave backlog vs revenue
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 817552047})  # 73 US ETF BTC holdings

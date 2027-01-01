@@ -3,7 +3,6 @@
 
 bot1 (Bot experiments):
   1.  2073191161  261 Fertility rates              Live World Bank API (SP.DYN.TFRT.IN) + canonical CSV fallback
-  2.  1121141532  273 S&P 500 by calendar month    Live Yahoo Finance ^GSPC (1971-present)
   3.  860374575   274 Missing the best days        Live Yahoo Finance ^GSPC (trailing 20y daily)
   4.  1959457920  281 $1 invested since 1928       Canonical Damodaran NYU Stern annual CSV (1927-2025, log scale)
   5.  370876757   282 S&P annual returns spread    Canonical Damodaran annual total return buckets CSV (1928-2025)
@@ -557,56 +556,6 @@ def run_fertility_rates(repo: str) -> dict:
     build_thumbnail(_png_p(repo, gid), _thumb_p(repo, gid))
     _update_existing_json(repo, gid, dates, series_vals, src, title=title, x_title="")
     return {"key": f"{BOOK}/{gid}", "latest": dates[-1], "rows": len(dates)}
-
-
-# 2. 1121141532 — 273 S&P 500 by calendar month (Live Yahoo ^GSPC, 1971-present)
-def run_sp500_by_month(repo: str) -> dict:
-    gid = 1121141532
-    gspc = _fetch_gspc_daily_full()
-    dates = sorted(gspc.keys())
-    latest = dates[-1]
-    month_end: Dict[str, float] = {}
-    for d in dates:
-        month_end[d[:7]] = gspc[d]
-    months_sorted = sorted(month_end.keys())
-    by_m: Dict[int, List[float]] = {m: [] for m in range(1, 13)}
-    for i in range(1, len(months_sorted)):
-        ym = months_sorted[i]
-        prev_ym = months_sorted[i - 1]
-        y = int(ym[:4])
-        m = int(ym[5:7])
-        if y < 1971:
-            continue
-        ret = (month_end[ym] / month_end[prev_ym] - 1.0) * 100.0
-        by_m[m].append(ret)
-
-    labels = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-    avgs = [round(statistics.mean(by_m[m]), 2) for m in range(1, 13)]
-    pos_pct = [round(100.0 * sum(1 for v in by_m[m] if v > 0) / len(by_m[m]), 2) for m in range(1, 13)]
-
-    write_csv(
-        _csv_p(repo, gid),
-        ["month", "avg_monthly_return_pct", "pct_years_positive"],
-        [(labels[i], avgs[i], pos_pct[i]) for i in range(12)],
-    )
-    end_yr = latest[:4]
-    title = f"Seasonality: S&P 500 average return by calendar month and % positive, 1971\u2013{end_yr}"
-    src = f"Source: Yahoo Finance ^GSPC (1971 through {latest})"
-    _render_combo_chart(
-        out_png=_png_p(repo, gid),
-        title=title,
-        categories=labels,
-        bar_series=("Average monthly return (%)", avgs, "#1F77B4"),
-        line_series=("% of years positive", pos_pct, "#7F7F7F"),
-        left_y_title="Average return (%)",
-        right_y_title="% of years positive",
-        source_line=src,
-        left_fmt=lambda v, _: f"{v:+.1f}%",
-        right_fmt=lambda v, _: f"{v:.0f}%",
-    )
-    build_thumbnail(_png_p(repo, gid), _thumb_p(repo, gid))
-    _update_existing_json(repo, gid, labels, [avgs, pos_pct], src, title=title, x_title="")
-    return {"key": f"{BOOK}/{gid}", "latest": latest, "rows": 12}
 
 
 # 3. 860374575 — 274 Missing the best days (Live Yahoo ^GSPC, trailing 20 years)
@@ -1278,7 +1227,6 @@ def run_sp500_pe_vs_cape(repo: str) -> dict:
 def run_all(repo: str = REPO_DEFAULT) -> List[dict]:
     runners = [
         run_fertility_rates,
-        run_sp500_by_month,
         run_sp500_missing_best_days,
         run_one_dollar_since_1928,
         run_sp500_annual_spread,
