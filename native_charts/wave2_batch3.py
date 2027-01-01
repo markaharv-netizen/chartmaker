@@ -770,11 +770,15 @@ def _ytd_bars(out_png: str, title: str, labels: List[str], vals: List[float], co
     plt.close(fig)
 
 
-def _ytd_returns(cache: dict, tickers: List[str], base_day: str = "2025-12-31") -> Tuple[str, Dict[str, Tuple[float, float, float]]]:
+def _ytd_returns(cache: dict, tickers: List[str], base_day: Optional[str] = None) -> Tuple[str, Dict[str, Tuple[float, float, float]]]:
     """Latest completed US session, and {ticker: (base close, latest close, ytd fraction)} using split-adjusted closes."""
     series = {t: _yahoo(cache, t)[0] for t in tickers}
     us = [t for t in tickers if not t.endswith(".HK")]
     latest = min(_last_completed_us_day(sorted(series[t])) for t in us)
+    if base_day is None:
+        # Use the latest completed US session so the chart keeps the finished
+        # year's returns until trading in the new year has completed.
+        base_day = f"{int(latest[:4]) - 1}-12-31"
     out = {}
     for t in tickers:
         s = series[t]
@@ -794,14 +798,15 @@ def run_bot2_2117483213(repo: str, cache: dict) -> dict:
     names = [("VinFast", "VFS"), ("Tesla", "TSLA"), ("Li Auto", "LI"), ("Rivian", "RIVN"), ("BYD (HK)", "1211.HK"),
              ("NIO", "NIO"), ("XPeng", "XPEV"), ("Lucid", "LCID"), ("Polestar", "PSNY")]
     latest, ytd = _ytd_returns(cache, [t for _, t in names])
+    year = int(latest[:4])
     rows = sorted([(n, t, *ytd[t]) for n, t in names], key=lambda r: -r[4])
-    write_csv(_csv_path(repo, book, f"{gid}.csv"), ["company", "ticker", "close_2025_12_31", f"close_{latest}", "ytd_return"],
+    write_csv(_csv_path(repo, book, f"{gid}.csv"), ["company", "ticker", f"close_{year - 1}_12_31", f"close_{latest}", "ytd_return"],
               [[n, t, _f(b, 4), _f(l, 4), _f(v, 4)] for n, t, b, l, v in rows])
     best = rows[0]
     def pc(v):
         return f"−{abs(v) * 100:.0f}%" if v < 0 else f"+{v * 100:.0f}%"
     by = {n: v for n, t, b, l, v in rows}
-    lead = "Every EV stock is down in 2026" if all(v < 0 for v in by.values()) else "EV stocks in 2026"
+    lead = f"Every EV stock is down in {year}" if all(v < 0 for v in by.values()) else f"EV stocks in {year}"
     title = (f"{lead}: {best[0]} {pc(best[4])} is {'the best' if best[4] < 0 else 'the leader'}; "
              f"XPeng {pc(by['XPeng'])}, Lucid {pc(by['Lucid'])}, Polestar {pc(by['Polestar'])} (to {_fmt_day(latest)})")
     vals = [v * 100 for *_, v in rows]
@@ -809,12 +814,21 @@ def run_bot2_2117483213(repo: str, cache: dict) -> dict:
     if "; XPeng" in title:
         png_title = title.replace("; XPeng", "\nXPeng", 1)
     _ytd_bars(_full_png(repo, book, gid), png_title, [r[0] for r in rows], vals,
-              ["#F7931A"] * len(rows), "Share price change, 2026 YTD (%)",
-              f"Source: Yahoo Finance daily closes, Dec 31 2025 vs {_fmt_day(latest)} 2026 (split-adjusted); BYD = 1211.HK. Price return only.",
+              ["#F7931A"] * len(rows), f"Share price change, {year} YTD (%)",
+              f"Source: Yahoo Finance daily closes, Dec 31 {year - 1} vs {_fmt_day(latest)} {year} (split-adjusted); BYD = 1211.HK. Price return only.",
               pct_axis=False, label_fmt=lambda v: f"{v:.1f}%")
     _thumb(repo, book, gid)
     _update_json(repo, book, gid, [r[0] for r in rows], [[round(v, 1) for v in vals]],
                  "Yahoo Finance daily closes · native Python pipeline", title=title)
+    jp = _json_path(repo, book, gid)
+    with open(jp, encoding="utf-8") as f:
+        doc = json.load(f)
+    label = f"Share price change, {year} YTD (%)"
+    doc["series"][0]["name"] = label
+    doc["y"][0]["title"] = label
+    with open(jp, "w", encoding="utf-8") as f:
+        json.dump(doc, f, indent=2)
+        f.write('\n')
     return {"key": f"{book}/{gid}", "tab": "49 EV stocks 2026 YTD", "latest": latest,
             "val": "; ".join(f"{n} {v * 100:.1f}%" for n, t, b, l, v in (rows[0], rows[-1])), "rows": len(rows),
             "mode": "live Yahoo Finance"}
@@ -825,19 +839,20 @@ def run_bot2_35106055(repo: str, cache: dict) -> dict:
     names = [("Nebius", "NBIS"), ("TeraWulf", "WULF"), ("CoreWeave", "CRWV"), ("Cipher Mining", "CIFR"),
              ("Applied Digital", "APLD"), ("IREN", "IREN")]
     latest, ytd = _ytd_returns(cache, [t for _, t in names])
+    year = int(latest[:4])
     rows = sorted([(n, t, *ytd[t]) for n, t in names], key=lambda r: -r[4])
-    write_csv(_csv_path(repo, book, f"{gid}.csv"), ["company", "ticker", "close_2025_12_31", f"close_{latest}", "ytd_return"],
+    write_csv(_csv_path(repo, book, f"{gid}.csv"), ["company", "ticker", f"close_{year - 1}_12_31", f"close_{latest}", "ytd_return"],
               [[n, t, _f(b, 4), _f(l, 4), _f(v, 4)] for n, t, b, l, v in rows])
     vals = [v for *_, v in rows]
-    _ytd_bars(_full_png(repo, book, gid), "Neocloud Stocks: 2026 Return YTD", [r[0] for r in rows], vals,
-              ["#22C55E" if v >= 0 else "#EF4444" for v in vals], "2026 YTD return",
-              f"Source: Yahoo Finance daily closes, Dec 31 2025 vs {_fmt_day(latest)} 2026. YTD = close ÷ Dec 31 2025 close − 1.",
+    _ytd_bars(_full_png(repo, book, gid), f"Neocloud Stocks: {year} Return YTD", [r[0] for r in rows], vals,
+              ["#22C55E" if v >= 0 else "#EF4444" for v in vals], f"{year} YTD return",
+              f"Source: Yahoo Finance daily closes, Dec 31 {year - 1} vs {_fmt_day(latest)} {year}. YTD = close ÷ Dec 31 {year - 1} close − 1.",
               pct_axis=True, label_fmt=lambda v: f"{v * 100:+.1f}%")
     _thumb(repo, book, gid)
     pos = [round(v, 4) if v >= 0 else None for v in vals]
     neg = [round(v, 4) if v < 0 else None for v in vals]
     _update_json(repo, book, gid, [r[0] for r in rows], [pos, neg],
-                 "Yahoo Finance daily closes · native Python pipeline")
+                 "Yahoo Finance daily closes · native Python pipeline", title=f"Neocloud Stocks: {year} Return YTD")
     return {"key": f"{book}/{gid}", "tab": "83 Neocloud stocks 2026 return YTD", "latest": latest,
             "val": "; ".join(f"{n} {v * 100:+.1f}%" for n, t, b, l, v in rows), "rows": len(rows),
             "mode": "live Yahoo Finance"}

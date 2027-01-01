@@ -167,6 +167,8 @@ def _write_json(repo: str, gid: int) -> None:
                        "color": COLORS[i % len(COLORS)], "data": [_num(v) for v in df[col]],
                        "labels": False, "smooth": False, "step": gid == 9000000065})
     title = TITLES[gid]
+    if gid == 9000000044:
+        title = f"Bitcoin's {int(str(max(df['fx_end_date']))[:4])} Return by Currency"
     out = write_interactive_json(
         repo=repo, book=BOOK, gid=gid, n=1, chart_id=gid, title=title, tab=title, workbook=WORKBOOK,
         source="", categories=cats, y_title=y_title, y_format="number", series_list=series,
@@ -241,7 +243,11 @@ def run_all(repo: str = REPO_ROOT) -> List[dict]:
             results.append({"key": f"{BOOK}/{gid}", "error": err or "no PNG rendered"})
             return
         _publish(repo, gid, src)
-        results.append({"key": f"{BOOK}/{gid}", "title": TITLES[gid], "mode": mode, **({"live_error": err} if err else {})})
+        title = TITLES[gid]
+        if gid == 9000000044:
+            with open(os.path.join(repo, "static", "sheets", "data", BOOK, f"{gid}.json"), encoding="utf-8") as f:
+                title = json.load(f).get("title", title)
+        results.append({"key": f"{BOOK}/{gid}", "title": title, "mode": mode, **({"live_error": err} if err else {})})
 
     def restore(gid: int) -> None:
         if backups[gid] is not None:

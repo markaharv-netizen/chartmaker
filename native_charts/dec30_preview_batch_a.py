@@ -439,7 +439,6 @@ def chart_03(cm):
 
 def chart_04(cm):
     gid = 9000000044
-    title = "Bitcoin's 2026 Return by Currency"
     fx = [
         ("US dollar", None, None),
         ("Euro", "DEXUSEU", "usd_per_fx"),
@@ -457,7 +456,11 @@ def chart_04(cm):
     series = {sid: fred(sid) for _, sid, _ in fx if sid}
     common_end = min(max(s) for s in series.values())
     end = max(d for d in cm if d <= common_end)
-    start = max(d for d in cm if d <= "2025-12-31")
+    # Roll over only when Bitcoin and every exchange-rate series cover a date
+    # in the new year; until then keep showing the previous year's returns.
+    year = int(end[:4])
+    title = f"Bitcoin's {year} Return by Currency"
+    start = max(d for d in cm if d <= f"{year - 1}-12-31")
 
     def fx_on(s: Dict[str, float], d: str) -> Tuple[str, float]:
         k = max(x for x in s if x <= d)
@@ -481,7 +484,7 @@ def chart_04(cm):
     vals = [r[1] for r in rows]
     colors = [ORANGE if r[0] == "US dollar" else RED for r in rows]
     end_lbl = dt.date.fromisoformat(end).strftime("%b %-d, %Y")
-    issues = render_hbars(gid, title, labels, vals, f"Bitcoin return, Dec 31, 2025 to {end_lbl}",
+    issues = render_hbars(gid, title, labels, vals, f"Bitcoin return, Dec 31, {year - 1} to {end_lbl}",
                           lambda v, pos=None: f"{v:.1f}%",
                           "Source: Coin Metrics; Federal Reserve exchange rates (FRED)",
                           colors=colors, left=0.19)

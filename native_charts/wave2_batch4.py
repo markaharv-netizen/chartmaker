@@ -187,7 +187,8 @@ def run_bot3_194766241(repo: str, cache: dict) -> dict:
     gid = 194766241
     adj = {t: _yahoo(cache, t)[1] for t in MAG7}
     latest = min(_latest_us(adj[t]) for t in MAG7)
-    base_day = "2025-12-31"
+    year = int(latest[:4])
+    base_day = f"{year - 1}-12-31"
     res = []
     for t in MAG7:
         b = adj[t].get(base_day) or _asof(adj[t], base_day, back=5)
@@ -196,16 +197,17 @@ def run_bot3_194766241(repo: str, cache: dict) -> dict:
     res.sort(key=lambda x: -x[3])
     write_csv(_csv_path(repo, f"{gid}.csv"), ["ticker", "base_date", "base_adj_close", "asof", "adj_close", "ytd_pct"],
               [[t, base_day, _f(b, 4), latest, _f(l, 4), _f(v, 2)] for t, b, l, v in res])
-    render_columns(_full_png(repo, gid), "Magnificent 7 — 2026 YTD Returns", [x[0] for x in res],
+    render_columns(_full_png(repo, gid), f"Magnificent 7 — {year} YTD Returns", [x[0] for x in res],
                    [("YTD return", [x[3] for x in res], "#14B8A6")], "YTD return (%)",
-                   f"Source: Yahoo Finance adjusted closes (total return), Dec 31, 2025 to {_short_day(latest)} close",
+                   f"Source: Yahoo Finance adjusted closes (total return), Dec 31, {year - 1} to {_short_day(latest)} close",
                    lambda v: f"{v:.1f}%")
     _thumb(repo, gid)
     _update_json(repo, gid, [x[0] for x in res], [_r([x[3] for x in res], 2)],
-                 "Yahoo Finance adjusted closes · native Python pipeline")
+                 "Yahoo Finance adjusted closes · native Python pipeline",
+                 title=f"Magnificent 7 — {year} YTD Returns")
     return {"key": f"{BOOK}/{gid}", "tab": "Mag 7", "latest": latest,
             "val": "; ".join(f"{t} {v:+.1f}%" for t, _, _, v in res), "rows": len(res),
-            "mode": "live Yahoo Finance adjusted closes (YTD vs Dec 31, 2025)"}
+            "mode": f"live Yahoo Finance adjusted closes (YTD vs Dec 31, {year - 1})"}
 
 
 # ---------------------------------------------------------------------------
