@@ -1,8 +1,10 @@
-"""Biggest 13-Week Bitcoin Declines must stay in the Sheets library as a chartless table tab.
+"""Worst Bitcoin Quarters must stay in the Sheets library as a chartless table tab.
 
 The My Bot's Sheets tab "BTC Quarterly Declines" (gid 1231662205) has no
-native chart. The library PNG is Steve's dark Python table of the top 15 of
-38 non-overlapping 13-week Bitcoin declines and their forward returns.
+native Google Sheets chart. The library title is "Worst Bitcoin Quarters".
+The library PNG is Steve's dark Python table of the 15 worst calendar-quarter
+Bitcoin declines and their forward returns, from Q4 2014 to Q4 2026 initially,
+using Yahoo Finance BTC-USD daily closes.
 Pin the tab so a truncated spreadsheets.get cannot drop it, list it when
 "Has a chart" is on, keep Monday's importer from overwriting the Python PNG,
 and leave Open in Sheets on because the tab is real (not sheetless).
@@ -10,6 +12,7 @@ and leave Open in Sheets on because the tab is real (not sheetless).
 import hashlib
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -24,10 +27,11 @@ import sheets_catalog
 BOT3 = "1BiV5QZti6uHTK1xBFDrTxcY9pimy0tR9o5YZb2fIqNU"
 GID = 1231662205
 TAB = "BTC Quarterly Declines"
+TITLE = "Worst Bitcoin Quarters"
 SOURCES = "sheets/full/bot3/1231662205.SOURCES.md"
-PNG_SHA256 = "e2b955d1f8d6bee5d0baac5897e6f1b340781f4fb7dc7f0008327fcb912a9c48"
-PNG_SIZE = 748533
-THUMB_SIZE = 18871
+PNG_SHA256 = "167d561772279c1d4cd96c83934117eb66b107f37e1307e855082aa300b61e3f"
+PNG_SIZE = 692736
+THUMB_SIZE = 19741
 
 
 def _dump(path, sheets, spreadsheet_id=BOT3, title="My Bot's Sheets"):
@@ -50,7 +54,7 @@ def _sheet(title, gid, charts=None, hidden=False, index=0):
 class Btc13wDeclinesTest(unittest.TestCase):
     def test_tab_is_pinned_and_not_sheetless_or_excluded(self):
         self.assertIn(("bot3", GID), sheets_catalog.PINNED_TABS)
-        self.assertEqual(sheets_catalog.PINNED_TABS[("bot3", GID)], TAB)
+        self.assertEqual(sheets_catalog.PINNED_TABS[("bot3", GID)], TITLE)
         self.assertNotIn(("bot3", GID), sheets_catalog.SHEETLESS_TABS)
         self.assertNotIn(("bot3", GID), sheets_catalog.TABLE_ONLY_TABS)
         self.assertLess(GID, sheets_catalog.SYNTHETIC_GID_MIN)
@@ -65,7 +69,7 @@ class Btc13wDeclinesTest(unittest.TestCase):
             cat = json.load(f)
         hit = next((t for t in cat["tabs"] if t.get("book") == "bot3" and t.get("gid") == GID), None)
         self.assertIsNotNone(hit, "catalog.json is missing BTC Quarterly Declines")
-        self.assertEqual(hit.get("tab"), TAB)
+        self.assertEqual(hit.get("tab"), TITLE)
         self.assertEqual(hit.get("charts") or [], [])
         self.assertEqual(hit.get("chartList") or [], [])
         self.assertTrue(hit.get("pin"))
@@ -89,8 +93,10 @@ class Btc13wDeclinesTest(unittest.TestCase):
         text = open(sources, encoding="utf-8").read()
         self.assertIn("Yahoo Finance", text)
         self.assertIn("KEEP_MANUAL_PNGS", text)
-        self.assertIn("non-overlapping", text.lower())
-        self.assertIn("12/5/2026", text)
+        self.assertIn("calendar-quarter", text.lower())
+        self.assertIn("Q4 2014", text)
+        self.assertIn("Q4 2026", text)
+        self.assertIn("12/31/2026", text)
         keys = {(t.get("book"), t.get("gid")) for t in cat["tabs"]}
         self.assertEqual(len(keys), len(cat["tabs"]))
         self.assertIn(("bot3", GID), keys)
@@ -136,7 +142,7 @@ class Btc13wDeclinesTest(unittest.TestCase):
             by_gid = {t["gid"]: t for t in built["tabs"]}
             self.assertIn(42, by_gid)
             self.assertIn(GID, by_gid)
-            self.assertEqual(by_gid[GID]["tab"], TAB)
+            self.assertEqual(by_gid[GID]["tab"], TITLE)
             self.assertEqual(by_gid[GID].get("charts") or [], [])
             self.assertEqual(by_gid[GID].get("chartList") or [], [])
             self.assertEqual(by_gid[GID].get("thumb"), thumb_rel)
@@ -156,7 +162,7 @@ class Btc13wDeclinesTest(unittest.TestCase):
             built, warns = sheets_catalog.build_catalog([dump], repo, allow_partial=True)
             hit = next(t for t in built["tabs"] if t["gid"] == GID)
             self.assertEqual(hit["book"], "bot3")
-            self.assertEqual(hit["tab"], TAB)
+            self.assertEqual(hit["tab"], TITLE)
             self.assertEqual(hit["charts"], [])
             self.assertEqual(hit["chartList"], [])
             self.assertTrue(hit.get("pin"))
@@ -167,11 +173,11 @@ class Btc13wDeclinesTest(unittest.TestCase):
 
     def test_importer_skips_a_native_export(self):
         self.assertIn(("bot3", GID), import_full_pngs.KEEP_MANUAL_PNGS)
-        tabs = [{"book": "bot3", "gid": GID, "chartList": [{"n": 1, "title": "Biggest 13-Week Bitcoin Declines"}]}]
+        tabs = [{"book": "bot3", "gid": GID, "chartList": [{"n": 1, "title": "Worst Bitcoin Quarters"}]}]
         self.assertTrue(import_full_pngs.skip_chart_image(tabs, "bot3", GID, 1))
         self.assertTrue(import_full_pngs.skip_chart_image(tabs, "bot3", str(GID), 1))
-        other = [{"book": "bot3", "gid": 1618426207, "chartList": [{"n": 1, "title": "ASST 30-Day Average Daily Trading Volume"}]}]
-        self.assertFalse(import_full_pngs.skip_chart_image(other, "bot3", 1618426207, 1))
+        other = [{"book": "bot2", "gid": 983027961, "chartList": [{"n": 1, "title": "Robotaxi cost per mile"}]}]
+        self.assertFalse(import_full_pngs.skip_chart_image(other, "bot2", 983027961, 1))
 
     def test_sheets_search_finds_the_tab_and_keeps_open_in_sheets(self):
         with open(os.path.join(ROOT, "static", "index.html"), encoding="utf-8") as fh:
@@ -197,7 +203,65 @@ class Btc13wDeclinesTest(unittest.TestCase):
             w, h = im.size
         self.assertGreater(w, h)
         self.assertGreaterEqual(w, 2000)
-        self.assertEqual((w, h), (3200, 2212))
+        self.assertEqual((w, h), (3200, 2230))
+
+
+    def test_rebuild_from_original_sheet_name_keeps_library_title(self):
+        repo = tempfile.mkdtemp(prefix="btc-quarters-title-")
+        try:
+            dump = _dump(os.path.join(repo, "bot3.json"), [_sheet(TAB, GID, [], index=0)])
+            built, _ = sheets_catalog.build_catalog([dump], repo, allow_partial=True)
+            hits = [t for t in built["tabs"] if t.get("book") == "bot3" and t.get("gid") == GID]
+            self.assertEqual(len(hits), 1)
+            self.assertEqual(hits[0]["tab"], TITLE)
+            self.assertEqual(hits[0]["chartList"], [])
+        finally:
+            shutil.rmtree(repo, ignore_errors=True)
+
+    def test_data_and_refresh_use_calendar_quarters(self):
+        import csv
+        import datetime as dt
+        from unittest import mock
+
+        if ROOT not in sys.path:
+            sys.path.insert(0, ROOT)
+        from native_charts import btc_worst_quarters, wave4_batch1
+
+        with open(os.path.join(ROOT, "data", "charts", "bot3", "%d.csv" % GID), encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+        self.assertEqual(len(rows), 15)
+        self.assertTrue(all(re.fullmatch(r"Q[1-4] \d{4}", r["quarter"]) for r in rows))
+        self.assertNotIn("decline_13w_pct", rows[0])
+        self.assertFalse(os.path.exists(os.path.join(ROOT, "static", "sheets", "data", "bot3", "%d.json" % GID)))
+
+        daily = {
+            "2014-09-17": 450.0,
+            "2014-09-30": 400.0,
+            "2014-12-31": 320.0,
+            "2015-03-31": 336.0,
+            "2015-06-30": 300.0,
+            "2015-07-01": 100.0,
+        }
+        now = dt.datetime(2015, 7, 1, 12, tzinfo=dt.timezone.utc)
+        res = btc_worst_quarters.calculate(daily, now=now)
+        self.assertEqual([r["label"] for r in res["all_quarters"]], ["Q4 2014", "Q1 2015", "Q2 2015"])
+        self.assertEqual(res["rows"][0]["label"], "Q4 2014")
+        self.assertAlmostEqual(res["rows"][0]["decline"], -0.20)
+        self.assertAlmostEqual(res["rows"][0]["1-Quarter"], 0.05)
+
+        with mock.patch.object(wave4_batch1, "_fetch_btc_daily_full", return_value=daily), \
+             mock.patch.object(btc_worst_quarters, "build", return_value={"ok": True}) as build:
+            self.assertEqual(wave4_batch1.build_btc_quarterly_declines("/unused"), {"ok": True})
+            build.assert_called_once_with("/unused", daily)
+
+    def test_old_favorite_title_is_preserved_under_new_name(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("_chartmaker_server_btc", os.path.join(ROOT, "server.py"))
+        server = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(server)
+        key = "bot3/%d/1" % GID
+        fav = server._norm_fav({"items": [{"k": key, "title": TAB, "rev": 1}], "rev": 1})
+        self.assertEqual(fav["items"], [{"k": key, "title": TITLE, "rev": 1}])
 
 
 if __name__ == "__main__":

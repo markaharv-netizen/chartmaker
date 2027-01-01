@@ -205,7 +205,7 @@ NATIVE_CHARTS = {
     ("bot3", 1137793313),    # USD Purchasing Power (FRED CPIAUCNS)
     ("bot3", 1936154568),    # US Income vs Outlays (OMB Historical Tables)
     ("bot3", 2096217393),    # BTC Missing Best Days (Yahoo BTC-USD 10y daily)
-    ("bot3", 1231662205),    # BTC Quarterly Declines (Yahoo BTC-USD Sat weekly closes)
+    ("bot3", 1231662205),    # Worst Bitcoin Quarters (Yahoo BTC-USD daily closes, calendar quarters)
     ("bot3", 1921102868),    # Share Count Change (SEC 10-Q/10-K canonical CSV)
     ("bot3", 970035917),     # Buybacks TTM (SEC EDGAR XBRL TTM)
     ("bot3", 1120646409),    # Hyperscaler Net Cash (SEC/S-1 canonical CSV)

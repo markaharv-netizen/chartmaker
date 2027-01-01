@@ -95,6 +95,14 @@ def _fav_retired(key):
     m = FAV_KEY_RE.fullmatch(key or "")
     if not m: return True
     return (m.group(1), int(m.group(2))) in FAV_RETIRED
+def _renamed_fav_title(key, title):
+    title = _fav_title(title)
+    if key == "bot3/1231662205/1" and title in (
+        "BTC Quarterly Declines", "Biggest 13-Week Bitcoin Declines",
+        "Biggest 13-Week Bitcoin Declines ...and what BTC did next",
+    ):
+        return "Worst Bitcoin Quarters"
+    return title
 def _norm_fav(raw):
     """Canonical favorites document. Drops retired keys and keeps a bounded tombstone list."""
     if not isinstance(raw, dict): raw = {}
@@ -109,7 +117,7 @@ def _norm_fav(raw):
         try: added = int(item.get("rev") or 0)
         except (TypeError, ValueError): added = 0
         if added < 0: added = 0
-        items.append({"k": k, "title": _fav_title(item.get("title")), "rev": added})
+        items.append({"k": k, "title": _renamed_fav_title(k, item.get("title")), "rev": added})
         seen.add(k)
         if len(items) >= FAV_MAX: break
     items.sort(key=lambda x: (x["rev"], x["k"]))
@@ -183,7 +191,7 @@ def favorites_change(doc, body):
             skipped.append({"k": str(k)[:80], "reason": "invalid"}); return
         if _fav_retired(k):
             skipped.append({"k": k, "reason": "retired"}); return
-        title = _fav_title(title)
+        title = _renamed_fav_title(k, title)
         if k in by_k:
             if title and by_k[k]["title"] != title and not by_k[k]["title"]:
                 by_k[k]["title"] = title; changed = True

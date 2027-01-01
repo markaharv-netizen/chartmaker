@@ -251,12 +251,12 @@ EXCLUDED_TABS = retired_charts.library_pairs()
 # month (routine bitcoin-monthly-returns-monthly-update). The library PNG is a
 # Python render of the sheet's displayed values; Monday's exporter skips the
 # tab because it is chartless. Script: /workspace/btc_monthly_returns_table/render.py.
-# ("bot3", 1231662205) is "BTC Quarterly Declines" in My Bot's Sheets: no
-# native chart. A dark table of the top 15 of 38 non-overlapping 13-week
-# Bitcoin declines and their forward 3m/6m/1y/2y/3y returns (current episode
-# highlighted). The library PNG is Steve's Python render; KEEP_MANUAL_PNGS
-# blocks any later native export from overwriting it. Monday's exporter also
-# skips the tab because it is chartless. Script: /workspace/btc_13w_declines/build.py.
+# ("bot3", 1231662205) is "Worst Bitcoin Quarters", from the My Bot's Sheets
+# tab "BTC Quarterly Declines": a dark table of the worst calendar-quarter
+# Bitcoin declines since Q4 2014 and their forward returns. The library name
+# stays "Worst Bitcoin Quarters" across catalog rebuilds. The native Python
+# refresh is native_charts/btc_worst_quarters.py; KEEP_MANUAL_PNGS blocks
+# Monday's importer from overwriting the PNG.
 # ("bot3", 1088933824) is "SPCX Largest Shareholders" in My Bot's Sheets: no
 # native chart. A top-10 13F institutional holders table (Q3 2026 vs Q2 2026,
 # valued at the latest close). The sheet is refreshed on the same quarterly
@@ -559,7 +559,7 @@ PINNED_TABS = {
     ("bot3", 1284634184): "TSLA Energy Gross Margin",
     ("bot3", 1898460187): "TSLA Energy Revenue",
     ("bot3", 1146551181): "Bitcoin Monthly returns",
-    ("bot3", 1231662205): "BTC Quarterly Declines",
+    ("bot3", 1231662205): "Worst Bitcoin Quarters",
     ("bot3", 1831652715): "BTC Rating",
     ("bot3", 1088933824): "SPCX Largest Shareholders",
     ("bot3", 9000000005): "Bitcoin treasury companies: monthly net BTC flows",
@@ -1058,6 +1058,9 @@ def apply_pinned_flags(tabs):
             continue
         if key in PINNED_TABS and not tab_excluded(*key):
             t["pin"] = True
+        if key == ("bot3", 1231662205) and not tab_excluded(*key):
+            # Catalog-only rename; the Google Sheets tab keeps its original name.
+            t["tab"] = "Worst Bitcoin Quarters"
         if key in SHEETLESS_TABS and not tab_excluded(*key):
             t["sheetless"] = True
             chart_title = SHEETLESS_TABS[key]

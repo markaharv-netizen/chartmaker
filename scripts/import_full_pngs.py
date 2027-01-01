@@ -55,7 +55,7 @@ CHART_SUFFIX = re.compile(r"\s+\((\d{1,2})\)(?=(?:\s+\d{4}-\d{2}-\d{2})?\.png$)"
 # Bitcoin Monthly returns (bot3 1146551181) are chartless, so the exporter
 # already skips them;
 # bot3 1231662205 ("BTC Quarterly Declines") is also chartless; its library
-# PNG is Steve's dark "Biggest 13-Week Bitcoin Declines" table. KEEP_MANUAL_PNGS
+# PNG is Steve's dark "Worst Bitcoin Quarters" calendar-quarter table. KEEP_MANUAL_PNGS
 # still lists it so a later native export cannot overwrite that render.
 # bot3 1088933824 ("SPCX Largest Shareholders") is also chartless; its
 # library PNG is Steve's dark "Who Owns SpaceX (SPCX)?" card and is

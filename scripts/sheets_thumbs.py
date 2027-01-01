@@ -388,6 +388,11 @@ def publish(repo, chosen, dry):
             # Chart 1 was removed; use chart 2 for this tab's preview.
             lib = os.path.join(repo, "static", "sheets", "full", "bot3", "729377719_2.png")
             cands = [{"path": lib, "how": "library"}] if os.path.isfile(lib) else []
+        if key == ("bot3", 1231662205):
+            # Worst Bitcoin Quarters: never use an old sheet-export thumbnail.
+            lib = os.path.join(repo, "static", "sheets", "full", "bot3", "1231662205.png")
+            if os.path.isfile(lib):
+                cands = [{"path": lib, "how": "library"}]
         # Style-locked tabs keep Steve's (or other locked) library PNG.
         # Ignore Drive exports or table renders from --from-dir / --from-cotd;
         # rebuild the thumb only from static/sheets/full/<book>/<gid>.png.

@@ -11,7 +11,7 @@ bot3 (My Bot's Sheets):
   7.  1137793313  USD Purchasing Power             Live FRED CPIAUCNS since 1913 (IPv4)
   8.  1936154568  US Income vs Outlays             Live OMB Historical Tables
   9.  2096217393  BTC Missing Best Days            Live Yahoo Finance BTC-USD (trailing 10y daily)
-  10. 1231662205  BTC Quarterly Declines           Live Yahoo Finance BTC-USD (Sat weekly closes since 2014)
+  10. 1231662205  Worst Bitcoin Quarters           Live Yahoo Finance BTC-USD (calendar quarters since 2014)
   11. 1921102868  Share Count Change               Live SEC EDGAR XBRL + canonical CSV seed
   12. 970035917   Buybacks TTM                     Live SEC EDGAR XBRL TTM + canonical CSV fallback
   13. 1120646409  Hyperscaler Net Cash             Live SEC EDGAR XBRL + SpaceX canonical CSV
@@ -582,121 +582,11 @@ def build_btc_missing_best_days(repo: str) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# 10. bot3/1231662205 — BTC Quarterly Declines (Live Yahoo BTC-USD Sat closes)
+# 10. bot3/1231662205 — Worst Bitcoin Quarters (Live Yahoo BTC-USD daily closes)
 # ---------------------------------------------------------------------------
 def build_btc_quarterly_declines(repo: str) -> dict:
-    gid = 1231662205
-    btc = _fetch_btc_daily_full()
-    sats: List[Tuple[str, float]] = []
-    for d in sorted(btc.keys()):
-        if d < "2014-09-20":
-            continue
-        if dt.date.fromisoformat(d).weekday() == 5:
-            sats.append((d, btc[d]))
-    candidates = []
-    for i in range(13, len(sats)):
-        d_end, p_end = sats[i]
-        d_start, p_start = sats[i - 13]
-        pct = (p_end / p_start) - 1.0
-        if pct < -0.15:
-            candidates.append((pct, i, d_end, p_start, p_end))
-    candidates.sort(key=lambda x: x[0])
-    chosen = []
-    for cand in candidates:
-        idx = cand[1]
-        if any(abs(idx - c[1]) < 13 for c in chosen):
-            continue
-        chosen.append(cand)
-        if len(chosen) >= 15:
-            break
-
-    horizons = [("3M", 13), ("6M", 26), ("1Y", 52), ("2Y", 104), ("3Y", 156)]
-    csv_rows = []
-    table_rows = []
-    fwd_buckets: Dict[str, List[float]] = {h[0]: [] for h in horizons}
-    declines_all: List[float] = []
-    for rank, (pct, idx, d_end, p_start, p_end) in enumerate(chosen, 1):
-        declines_all.append(pct)
-        fwds: Dict[str, Optional[float]] = {}
-        for h_lbl, step in horizons:
-            if idx + step < len(sats):
-                r = (sats[idx + step][1] / p_end) - 1.0
-                fwds[h_lbl] = r
-                fwd_buckets[h_lbl].append(r)
-            else:
-                fwds[h_lbl] = None
-        d_disp = dt.date.fromisoformat(d_end).strftime("%-m/%-d/%Y")
-        csv_rows.append([
-            rank, d_end, round(p_start, 2), round(p_end, 2), round(pct * 100, 1),
-            *["" if fwds[h] is None else round(fwds[h] * 100, 1) for h, _ in horizons],
-        ])
-        table_rows.append([
-            str(rank), d_disp, "$" + f"{p_start:,.0f}", "$" + f"{p_end:,.0f}", f"{pct*100:+.0f}%",
-            *["—" if fwds[h] is None else f"{fwds[h]*100:+.0f}%" for h, _ in horizons],
-        ])
-
-    avg_row = ["AVG", "n=15", "", "", f"{(sum(declines_all)/len(declines_all))*100:+.0f}%"]
-    med_row = ["MED", "n=15", "", "", f"{statistics.median(declines_all)*100:+.0f}%"]
-    for h_lbl, _ in horizons:
-        arr = fwd_buckets[h_lbl]
-        avg_row.append(f"{(sum(arr)/len(arr))*100:+.0f}%" if arr else "—")
-        med_row.append(f"{statistics.median(arr)*100:+.0f}%" if arr else "—")
-    table_rows.extend([avg_row, med_row])
-
-    write_csv(_csv_p(repo, str(gid)),
-              ["rank", "week_ending", "start_btc", "end_btc", "decline_13w_pct", "fwd_3m_pct", "fwd_6m_pct", "fwd_1y_pct", "fwd_2y_pct", "fwd_3y_pct"],
-              csv_rows)
-
-    out_png = _png_p(repo, gid)
-    os.makedirs(os.path.dirname(out_png), exist_ok=True)
-    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 14})
-    bg = "#0B1220"
-    fig = plt.figure(figsize=(15.5, 9.0), dpi=150, facecolor=bg)
-    ax = fig.add_axes([0.03, 0.09, 0.94, 0.79])
-    ax.set_facecolor(bg)
-    ax.axis("off")
-
-    headers = ["RANK", "WEEK ENDING", "START BTC", "END BTC", "13-WK DECLINE", "3 MONTHS", "6 MONTHS", "1 YEAR", "2 YEARS", "3 YEARS"]
-    raw_w = [0.65, 1.25, 1.05, 1.05, 1.35, 1.0, 1.0, 0.95, 0.95, 0.95]
-    col_w = [x / sum(raw_w) for x in raw_w]
-    tbl = ax.table(cellText=table_rows, colLabels=headers, colWidths=col_w, cellLoc="center", colLoc="center", loc="center", bbox=[0.0, 0.0, 1.0, 1.0])
-    tbl.auto_set_font_size(False)
-    tbl.set_fontsize(13)
-    for (r_idx, c_idx), cell in tbl.get_celld().items():
-        cell.set_edgecolor("#1E293B")
-        cell.set_linewidth(0.8)
-        if r_idx == 0:
-            cell.set_facecolor("#1E293B")
-            cell.set_text_props(color="#CBD5E1", weight="bold", fontsize=12)
-        else:
-            txt = cell.get_text().get_text()
-            is_summary = r_idx >= len(table_rows) - 1
-            base_bg = "#172554" if is_summary else ("#0F172A" if r_idx % 2 == 1 else "#131C31")
-            cell.set_facecolor(base_bg)
-            cell.set_text_props(color="#F8FAFC", weight="bold" if is_summary else "normal", fontsize=13)
-            if c_idx == 4 and txt.startswith("-"):
-                cell.set_facecolor("#991B1B")
-                cell.set_text_props(color="white", weight="bold", fontsize=13)
-            elif c_idx >= 5 and txt not in ("—", ""):
-                try:
-                    v = float(txt.replace("%", "").replace("+", "").replace(",", ""))
-                    if v > 50:
-                        cell.set_facecolor("#065F46")
-                    elif v > 0:
-                        cell.set_facecolor("#0F3D3E")
-                    else:
-                        cell.set_facecolor("#4C1D24")
-                    cell.set_text_props(color="white", weight="bold", fontsize=13)
-                except ValueError:
-                    pass
-
-    last_sat = sats[-1][0]
-    fig.text(0.03, 0.92, "Biggest 13-Week Bitcoin Declines ...and what BTC did next", fontsize=22, fontweight="bold", color="white", ha="left")
-    fig.text(0.03, 0.045, f"Source: Yahoo Finance BTC-USD Saturday weekly closes (Sep 20, 2014 to {last_sat}). Non-overlapping 13-week windows.", fontsize=11, color="#94A3B8", ha="left")
-    fig.savefig(out_png, dpi=150, facecolor=bg)
-    plt.close(fig)
-    build_thumbnail(out_png, _thumb_p(repo, gid))
-    return {"key": f"{BOOK}/{gid}", "tab": "BTC Quarterly Declines", "latest": last_sat, "rows": len(csv_rows)}
+    from native_charts.btc_worst_quarters import build
+    return build(repo, _fetch_btc_daily_full())
 
 
 # ---------------------------------------------------------------------------
