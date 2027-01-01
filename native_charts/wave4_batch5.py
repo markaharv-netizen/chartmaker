@@ -373,7 +373,8 @@ def _render_column_chart(
         ax.legend(frameon=False, fontsize=15, loc="upper left", ncol=min(4, len(series_list)))
 
     top_margin = 0.87 if "\n" not in wrapped else 0.83
-    fig.text(0.06, 0.022, source_line, fontsize=15, color="#6B7280", ha="left", va="bottom")
+    if source_line:
+        fig.text(0.06, 0.022, source_line, fontsize=15, color="#6B7280", ha="left", va="bottom")
     fig.subplots_adjust(left=0.11, right=0.96, top=top_margin, bottom=bottom_pad)
     fig.savefig(out_png, dpi=150, facecolor="#FFFFFF")
     plt.close(fig)
@@ -1287,7 +1288,7 @@ def build_btc_treasury_amplification(repo: str) -> dict:
     cats = [x[1] for x in items]
     vals = [x[0] for x in items]
     title = f"Bitcoin treasury amplification ({_fmt_date_short(asof)})"
-    src = f"Source: SEC/TSE/RNS filings, btctop100.json & Yahoo BTC-USD (${btc_px:,.0f}); formula: (debt + pref) ÷ BTC value"
+    src = ""  # Source line removed at Mark's request (2027-01-01).
     _render_column_chart(
         _png_p(repo, gid),
         title,
@@ -1298,6 +1299,7 @@ def build_btc_treasury_amplification(repo: str) -> dict:
         y_formatter=lambda v, _: f"{v:.0f}%",
         y_max=max(vals) * 1.18,
         bar_label_fmt=lambda v: f"{v:.1f}%",
+        bottom_pad=0.10,
     )
     build_thumbnail(_png_p(repo, gid), _thumb_p(repo, gid))
     _update_existing_json(repo, gid, cats, [vals], src, title=title)
