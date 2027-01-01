@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Sheetless bot3/9000000030: S&P 500 Returns By Year.
 
-Annual price returns of the S&P 500 (^GSPC, excluding dividends), from 2011
+Annual price returns of the S&P 500 (^GSPC, excluding dividends), from 2010
 through the current year to date. Year Start is the prior year's last close;
 Year End is that year's last close, or the latest completed daily close for
 the current year. Only closes after 16:15 ET on the trading day are used.
@@ -32,7 +32,7 @@ BOOK = "bot3"
 GID = 9000000030
 TITLE = "S&P 500 Returns By Year"
 TAB = TITLE
-FIRST_YEAR = 2011
+FIRST_YEAR = 2010
 FIELDS = ["year", "start_date", "year_start", "end_date", "year_end", "pct_change"]
 
 
@@ -40,19 +40,45 @@ def _round(v: float) -> int:
     return int(Decimal(str(v)).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
 
 
-def build_rows(series: dict, now: dt.datetime | None = None) -> List[dict]:
+def _final_trading_day(year: int) -> str:
+    day = dt.date(year, 12, 31)
+    while day.weekday() >= 5:
+        day -= dt.timedelta(days=1)
+    return day.isoformat()
+
+
+def _is_final(row: dict, now: dt.datetime) -> bool:
+    final_day = _final_trading_day(row["year"])
+    closed_at = dt.datetime.combine(dt.date.fromisoformat(final_day), dt.time(16, 15),
+                                    tzinfo=ZoneInfo("America/New_York"))
+    return now >= closed_at and row["end_date"] == final_day
+
+
+def build_rows(series: dict, now: dt.datetime | None = None,
+               saved: List[dict] | None = None) -> List[dict]:
     now = now or dt.datetime.now(dt.timezone.utc)
     et = now.astimezone(ZoneInfo("America/New_York"))
     today = et.date()
     closed = (et.hour, et.minute) >= (16, 15)
     cutoff = (today if closed else today - dt.timedelta(days=1)).isoformat()
+    frozen = {r["year"]: dict(r) for r in (saved or [])
+              if r["year"] >= FIRST_YEAR and _is_final(r, now)}
+    series = dict(series)
+    # Completed years are immutable, even if a later fetch omits or revises them.
+    for y in sorted(frozen):
+        r = frozen[y]
+        if y - 1 not in frozen:
+            series[r["start_date"]] = {"c": r["year_start"]}
+        series = {d: v for d, v in series.items()
+                  if not (int(d[:4]) == y and d > r["end_date"])}
+        series[r["end_date"]] = {"c": r["year_end"]}
     ends = {}
     for d in sorted(series):
         c = float(series[d]["c"])
         if d <= cutoff and math.isfinite(c) and c > 0:
             ends[int(d[:4])] = (d, round(c, 2))
     if FIRST_YEAR - 1 not in ends:
-        raise ValueError("Missing 2010 year-end close")
+        raise ValueError("Missing %d year-end close" % (FIRST_YEAR - 1))
     last_year = max(ends)
     if last_year < today.year - 1:
         raise ValueError("S&P 500 data is stale: %s" % ends[last_year][0])
@@ -64,8 +90,11 @@ def build_rows(series: dict, now: dt.datetime | None = None) -> List[dict]:
         ed, e = ends[y]
         if sd[5:7] != "12" or int(sd[8:]) < 24:
             raise ValueError("Incomplete year-end close: %s" % sd)
-        rows.append({"year": y, "start_date": sd, "year_start": s, "end_date": ed,
-                     "year_end": e, "pct_change": round((e / s - 1) * 100, 4)})
+        if y in frozen:
+            rows.append(frozen[y])
+        else:
+            rows.append({"year": y, "start_date": sd, "year_start": s, "end_date": ed,
+                         "year_end": e, "pct_change": round((e / s - 1) * 100, 4)})
     return rows
 
 
@@ -82,7 +111,7 @@ def refresh(path: str):
     saved = load_csv(path) if os.path.exists(path) else None
     try:
         from native_charts.wave1_batch3 import _fetch_yahoo_period
-        rows = build_rows(_fetch_yahoo_period("^GSPC", start_year=FIRST_YEAR - 1))
+        rows = build_rows(_fetch_yahoo_period("^GSPC", start_year=FIRST_YEAR - 1), saved=saved)
         if saved and rows[-1]["end_date"] < saved[-1]["end_date"]:
             raise ValueError("live data ends before saved data")
         write_csv(path, FIELDS, [[r[k] for k in FIELDS] for r in rows])
