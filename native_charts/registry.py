@@ -359,4 +359,5 @@ NATIVE_CHARTS = {
     ("bot3", 9000000067),  # SpaceX revenue vs. capex ($bn)
     ("bot3", 9000000068),  # Tesla revenue vs. capex ($bn)
     ("bot3", 9000000069),  # Bitcoin Yearly Candles
+    ("bot3", 9000000070),  # YoY Change in US Public Debt
 }

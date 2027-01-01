@@ -40,7 +40,7 @@ class SpacexRevenueByYearTest(unittest.TestCase):
         self.assertEqual(len(keys), len(cat["tabs"]))
         self.assertNotIn(pair, keys)
         self.assertIn(("bot3", 9000000067), keys)
-        self.assertEqual(len(cat["tabs"]), 356)
+        self.assertEqual(len(cat["tabs"]), 358)
         for rel in (
             "data/charts/bot2/818663135.csv",
             "static/sheets/data/bot2/818663135.json",
