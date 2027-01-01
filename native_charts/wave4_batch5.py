@@ -26,7 +26,6 @@ bot2 (bot experiments 2):
   22. 1193697114  92 Data center capacity                Canonical operational data center capacity (GW) CSV
   23. 1373480110  VIX vs S&P 500                         Live Yahoo Finance (^GSPC & ^VIX 10Y weekly dual-axis)
   24. 572335799   95 Tesla revenue by year               Canonical Tesla SEC 10-K actuals + estimates CSV
-  25. 818663135   96 SpaceX revenue by year              Canonical SpaceX actuals + estimates CSV
   26. 711535746   97 MSTR position Jun 1 vs now          Hybrid: canonical May 31 & 8-K CSV + Live btctop100 & Yahoo BTC-USD
 """
 from __future__ import annotations
@@ -1646,35 +1645,6 @@ def build_tesla_revenue_by_year(repo: str) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# 25. 818663135 — 96 SpaceX revenue by year (canonical CSV)
-# ---------------------------------------------------------------------------
-def build_spacex_revenue_by_year(repo: str) -> dict:
-    gid = 818663135
-    _, rows = _read_csv_rows(_csv_p(repo, gid))
-    cats = [r[0] for r in rows]
-    disp_cats = [str(int(float(c))) for c in cats]
-    actual = [_opt_float(r[1]) for r in rows]
-    est = [_opt_float(r[2]) for r in rows]
-    title = "SpaceX revenue by year: actuals (2023–2025) & estimates (2026–2028)"
-    src = "Source: SpaceX 424B4 prospectus (SEC); analyst consensus avg: Yahoo Finance & Koyfin, Dec 24, 2026"
-    _render_column_chart(
-        _png_p(repo, gid),
-        title,
-        "Revenue ($B)",
-        disp_cats,
-        [("Actual ($B)", actual, "#F7931A"), ("Estimate ($B)", est, "#8B5CF6")],
-        src,
-        y_formatter=lambda v, _: f"${v:.0f}B",
-        y_max=max(v for v in (actual + est) if v is not None) * 1.16,
-        bar_label_fmt=lambda v: f"${v:.1f}B",
-        legend=True,
-    )
-    build_thumbnail(_png_p(repo, gid), _thumb_p(repo, gid))
-    _update_existing_json(repo, gid, cats, [actual, est], src, title=title)
-    return {"gid": gid, "tab": "96 SpaceX revenue by year", "mode": "canonical", "latest": f"2028E=${est[-1]:.1f}B"}
-
-
-# ---------------------------------------------------------------------------
 # 26. 711535746 — 97 MSTR position Jun 1 vs now (Hybrid LIVE: canonical + btctop100 & Yahoo BTC-USD)
 # ---------------------------------------------------------------------------
 def build_mstr_position_jun1_vs_now(repo: str) -> dict:
@@ -1739,7 +1709,6 @@ BUILDERS = [
     build_data_center_capacity,
     build_vix_vs_sp500,
     build_tesla_revenue_by_year,
-    build_spacex_revenue_by_year,
     build_mstr_position_jun1_vs_now,
 ]
 

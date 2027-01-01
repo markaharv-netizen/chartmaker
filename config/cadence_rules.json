@@ -529,14 +529,6 @@
     {
       "book": "bot2",
       "gids": [
-        818663135
-      ],
-      "cadence": "updates monthly",
-      "source": "96 SpaceX revenue by year: monthly refresh of SpaceX actuals and analyst consensus estimates, starting Dec 26, 2026 (Mark)"
-    },
-    {
-      "book": "bot2",
-      "gids": [
         1953355223
       ],
       "cadence": "updates twice a month",
@@ -1104,11 +1096,6 @@
         "cadence": "not on a schedule",
         "manual": true,
         "data": "Manual: US spot ETF BTC holdings across 12 issuers have no unified primary API"
-      },
-      "bot2/818663135": {
-        "cadence": "not on a schedule",
-        "manual": true,
-        "data": "Manual: SpaceX is private; annual revenue actuals & estimates come from private/analyst disclosures"
       },
       "bot2/855902063": {
         "cadence": "updates monthly",

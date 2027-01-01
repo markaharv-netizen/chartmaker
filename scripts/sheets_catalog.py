@@ -199,12 +199,6 @@ EXCLUDED_TABS = retired_charts.library_pairs()
 # KEEP_MANUAL_PNGS blocks Monday's native export from overwriting that PNG.
 # The tab is real, so the catalog row is not sheetless and Open in Sheets
 # stays on. Script: /workspace/tsla_revenue/plot_tsla_revenue.py.
-# ("bot2", 818663135) is "96 SpaceX revenue by year" in bot experiments 2:
-# it has a native column chart, but the library PNG is Steve's Python render
-# (purple bars, cream background, shaded estimates band, no watermark).
-# KEEP_MANUAL_PNGS blocks Monday's native export from overwriting that PNG.
-# The tab is real, so the catalog row is not sheetless and Open in Sheets
-# stays on. Script: /workspace/spcx_revenue/plot_spcx_revenue.py.
 # ("bot3", 19854586) is "Options OI % of Market Cap" in My Bot's Sheets: it has a
 # native column chart, but the library PNG is Steve's monthly Python render
 # (black / X-dark background, grey bars, MSTR in orange). KEEP_MANUAL_PNGS
@@ -554,7 +548,6 @@ PINNED_TABS = {
     ("bot3", 922821390): "Nasdaq-100 Forward PE",
     ("bot2", 73869283): "93 BTC treasury buys vs sales",
     ("bot2", 572335799): "95 Tesla revenue by year",
-    ("bot2", 818663135): "96 SpaceX revenue by year",
     ("bot2", 2038679142): "98 ETF buyers paper losses",
     ("bot2", 8440843): "99 TSLA per SPCX ratio",
     ("bot3", 19854586): "Options OI % of Market Cap",
@@ -1396,6 +1389,7 @@ def self_test():
     assert tab_excluded("bot3", 1863510679)  # S&P 500 Market Caps (retired 2026-12-31)
     assert tab_excluded("bot1", 1121141532)  # 273 S&P 500 by calendar month (retired 2026-12-31)
     assert tab_excluded("bot1", 1836327978)  # 85 TSLA deliveries vs price (retired 2026-12-31)
+    assert tab_excluded("bot2", 818663135)  # 96 SpaceX revenue by year (retired 2026-12-31)
     assert tab_excluded("bot2", 749256220)  # 47 EV market cap per car (retired 2026-12-25)
     assert not tab_excluded("bot1", 1798867607)  # 08 Real home prices (kept)
     assert not tab_excluded("bot1", 639374194)  # 13 Real oil price (kept)
@@ -1515,6 +1509,7 @@ def self_test():
     assert tab_excluded("bot3", 1863510679)  # S&P 500 Market Caps (retired 2026-12-31)
     assert tab_excluded("bot1", 1121141532)  # 273 S&P 500 by calendar month (retired 2026-12-31)
     assert tab_excluded("bot1", 1836327978)  # 85 TSLA deliveries vs price (retired 2026-12-31)
+    assert tab_excluded("bot2", 818663135)  # 96 SpaceX revenue by year (retired 2026-12-31)
     assert tab_excluded("bot2", 749256220)  # 47 EV market cap per car (retired 2026-12-25)
     assert not tab_excluded("bot3", 1828716508)  # Meta Active Users (kept)
     assert not tab_excluded("bot1", 868062827)  # 172 Job openings per jobless (kept)
@@ -1625,6 +1620,7 @@ def self_test():
     assert tab_excluded("bot3", 1863510679)  # S&P 500 Market Caps (retired 2026-12-31)
     assert tab_excluded("bot1", 1121141532)  # 273 S&P 500 by calendar month (retired 2026-12-31)
     assert tab_excluded("bot1", 1836327978)  # 85 TSLA deliveries vs price (retired 2026-12-31)
+    assert tab_excluded("bot2", 818663135)  # 96 SpaceX revenue by year (retired 2026-12-31)
     assert tab_excluded("bot2", 749256220)  # 47 EV market cap per car (retired 2026-12-25)
     assert tab_excluded("bot1", 1538787023)  # 238 Health care job gains (retired 2026-11-30)
     assert tab_excluded("bot1", 1358538622)  # 208 Depreciation vs revenue (retired 2026-11-30)
@@ -1827,6 +1823,7 @@ def self_test():
     assert ("bot3", 1863510679) not in live  # S&P 500 Market Caps (retired 2026-12-31)
     assert ("bot1", 1121141532) not in live  # 273 S&P 500 by calendar month (retired 2026-12-31)
     assert ("bot1", 1836327978) not in live  # 85 TSLA deliveries vs price (retired 2026-12-31)
+    assert ("bot2", 818663135) not in live  # 96 SpaceX revenue by year (retired 2026-12-31)
     assert ("bot2", 749256220) not in live  # 47 EV market cap per car (retired 2026-12-25)
     blob = json.dumps(cat)
     assert "09 Real S&P 500" not in blob

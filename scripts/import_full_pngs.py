@@ -124,9 +124,6 @@ CHART_SUFFIX = re.compile(r"\s+\((\d{1,2})\)(?=(?:\s+\d{4}-\d{2}-\d{2})?\.png$)"
 # bot2 572335799 ("95 Tesla revenue by year") has a native column chart;
 # its library PNG is Steve's Python render at
 # static/sheets/full/bot2/572335799.png.
-# bot2 818663135 ("96 SpaceX revenue by year") has a native column chart;
-# its library PNG is Steve's Python render at
-# static/sheets/full/bot2/818663135.png.
 # bot3 19854586 ("Options OI % of Market Cap") has a native column chart;
 # its library PNG is Steve's monthly Python render at
 # static/sheets/full/bot3/19854586.png.
@@ -170,7 +167,6 @@ KEEP_MANUAL_PNGS = {
     ("bot3", 922821390),  # Nasdaq-100 Forward PE (Python render)
     ("bot2", 73869283),  # 93 BTC treasury buys vs sales (Python render)
     ("bot2", 572335799),  # 95 Tesla revenue by year (Python render)
-    ("bot2", 818663135),  # 96 SpaceX revenue by year (Python render)
     ("bot2", 2038679142),  # 98 ETF buyers paper losses ("Spot Bitcoin ETF Buyers Are Underwater", light Python render)
     ("bot2", 8440843),  # 99 TSLA per SPCX ratio ("TSLA/SPCX price ratio", violet Python render)
     ("bot3", 19854586),  # Options OI % of Market Cap (Python render)
