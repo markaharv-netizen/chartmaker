@@ -1489,15 +1489,33 @@ def run_bot3_37354382(repo: str, cache: dict) -> dict:
     ]
     rows = []
     latest_dates = []
+    prices = {}
     for name, sym in companies:
-        d = _get_yahoo(cache, sym, "1y")
+        d = dict(_get_yahoo(cache, sym, "1y"))
+        if not d:
+            raise ValueError(f"No price data for {sym}")
+        prices[sym] = d
+    # Use the year of the latest available close, including completed-year
+    # returns before the first trading session of the new year.
+    year = max(int(max(d)[:4]) for d in prices.values())
+    if year < 2026:
+        raise ValueError(f"Stale Bitcoin treasury company data: {year}")
+    for name, sym in companies:
+        d = prices[sym]
+        if not any(x.startswith(f"{year - 1}-") for x in d):
+            merged = _fetch_yahoo_period(sym, start_year=year - 1)
+            merged.update(d)
+            d = merged
         ds = sorted(d)
-        d25 = [x for x in ds if x.startswith("2025-")]
-        c25 = d[d25[-1]]["c"]
+        base_dates = [x for x in ds if x.startswith(f"{year - 1}-")]
+        if not base_dates:
+            raise ValueError(f"Missing {year - 1} year-end price data for {sym}")
+        base_date = base_dates[-1]
+        base_close = d[base_date]["c"]
         dn = ds[-1]
         cn = d[dn]["c"]
-        ytd = round((cn / c25 - 1.0) * 100.0, 2)
-        rows.append((name, sym, d25[-1], round(c25, 4), dn, round(cn, 4), ytd))
+        ytd = round((cn / base_close - 1.0) * 100.0, 2)
+        rows.append((name, sym, base_date, round(base_close, 4), dn, round(cn, 4), ytd))
         latest_dates.append(dn)
 
     rows.sort(key=lambda x: x[6], reverse=True)
@@ -1505,13 +1523,13 @@ def run_bot3_37354382(repo: str, cache: dict) -> dict:
 
     write_csv(
         os.path.join(repo, "data", "charts", "bot3", "37354382.csv"),
-        ["company", "ticker", "base_date_2025", "base_close", "latest_date", "latest_close", "ytd_pct"],
+        ["company", "ticker", f"base_date_{year - 1}", "base_close", "latest_date", "latest_close", "ytd_pct"],
         rows,
     )
 
     names = [r[0] for r in rows]
     ytds = [r[6] for r in rows]
-    title = "Bitcoin Treasury Companies: 2026 Return YTD"
+    title = f"Bitcoin Treasury Companies: {year} Return YTD"
     full_png = os.path.join(repo, "static", "sheets", "full", "bot3", "37354382.png")
     thumb_jpg = os.path.join(repo, "static", "sheets", "thumbs", "bot3", "37354382.jpg")
 
@@ -1532,13 +1550,13 @@ def run_bot3_37354382(repo: str, cache: dict) -> dict:
     hi_x = max(max(ytds) + 18, 10)
     ax.set_xlim(lo_x, hi_x)
     ax.xaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: f"{v:.0f}%"))
-    ax.set_xlabel("2026 YTD Return (%)", fontsize=15, color="#374151", labelpad=8)
+    ax.set_xlabel(f"{year} YTD Return (%)", fontsize=15, color="#374151", labelpad=8)
     ax.set_title(title, loc="left", fontsize=21, fontweight="bold", color="#111827", pad=18)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
     ax.grid(axis="x", color="#E5E7EB", linewidth=1.0, zorder=1)
     ax.tick_params(axis="x", labelsize=15, colors="#374151")
-    fig.text(0.24, 0.015, f"Source: Yahoo Finance. 2026 YTD returns through {as_of}.", fontsize=15, color="#6B7280", ha="left", va="bottom")
+    fig.text(0.24, 0.015, f"Source: Yahoo Finance. {year} YTD returns through {as_of}.", fontsize=15, color="#6B7280", ha="left", va="bottom")
     fig.subplots_adjust(left=0.24, right=0.96, top=0.89, bottom=0.14)
     fig.savefig(full_png, dpi=150, facecolor="#FFFFFF")
     plt.close(fig)

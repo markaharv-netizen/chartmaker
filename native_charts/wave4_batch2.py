@@ -924,13 +924,14 @@ def run_country_etf_scoreboard(repo: str) -> dict:
         ("China (MCHI)", "MCHI"),
     ]
     rows_out = []
-    latest_all = ""
+    # Use one year for every asset, matching the chart title, even when some
+    # markets have not yet traded in the new year.
+    fetched = {sym: _fetch_yahoo_series(sym, "2y", use_adjclose=True) for label, sym in etfs}
+    latest_all = max(max(values.keys()) for values in fetched.values())
+    yr = int(latest_all[:4])
     for label, sym in etfs:
-        s = _fetch_yahoo_series(sym, "2y", use_adjclose=True)
+        s = fetched[sym]
         latest = max(s.keys())
-        if latest > latest_all:
-            latest_all = latest
-        yr = int(latest[:4])
         _, prev_ye = _val_on_or_before(s, f"{yr - 1}-12-31")
         d1y = (dt.date.fromisoformat(latest) - dt.timedelta(days=365)).isoformat()
         _, prev_1y = _val_on_or_before(s, d1y)
@@ -985,13 +986,14 @@ def run_crypto_vs_stocks(repo: str) -> dict:
         ("Gold (GLD)", "GLD", False),
     ]
     rows_out = []
-    latest_all = ""
+    # Use one year for every asset, matching the chart title, even when some
+    # markets have not yet traded in the new year.
+    fetched = {sym: _fetch_yahoo_series(sym, "2y", use_adjclose=use_adj) for label, sym, use_adj in assets}
+    latest_all = max(max(values.keys()) for values in fetched.values())
+    yr = int(latest_all[:4])
     for label, sym, use_adj in assets:
-        s = _fetch_yahoo_series(sym, "2y", use_adjclose=use_adj)
+        s = fetched[sym]
         latest = max(s.keys())
-        if latest > latest_all:
-            latest_all = latest
-        yr = int(latest[:4])
         _, prev_ye = _val_on_or_before(s, f"{yr - 1}-12-31")
         d1y = (dt.date.fromisoformat(latest) - dt.timedelta(days=365)).isoformat()
         _, prev_1y = _val_on_or_before(s, d1y)
@@ -1227,13 +1229,14 @@ def run_fx_vs_dollar(repo: str) -> dict:
         ("Indian rupee", "INR=X", True),
     ]
     rows_out = []
-    latest_all = ""
+    # Use one year for every asset, matching the chart title, even when some
+    # markets have not yet traded in the new year.
+    fetched = {sym: _fetch_yahoo_series(sym, "2y", use_adjclose=False) for label, sym, invert in pairs}
+    latest_all = max(max(values.keys()) for values in fetched.values())
+    yr = int(latest_all[:4])
     for label, sym, invert in pairs:
-        s = _fetch_yahoo_series(sym, "2y", use_adjclose=False)
+        s = fetched[sym]
         latest = max(s.keys())
-        if latest > latest_all:
-            latest_all = latest
-        yr = int(latest[:4])
         _, prev_ye = _val_on_or_before(s, f"{yr - 1}-12-31")
         d1y = (dt.date.fromisoformat(latest) - dt.timedelta(days=365)).isoformat()
         _, prev_1y = _val_on_or_before(s, d1y)
