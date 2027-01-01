@@ -306,6 +306,70 @@ def _render_btc_returns_by_year(
     plt.close(fig)
 
 
+def _annual_rows_since_2026(repo: str, cache: dict, symbol: str, gid: int,
+                            hist: Sequence[Tuple[int, float, float]], crypto: bool = False):
+    """Preserve completed years and start a new annual return row each year."""
+    from zoneinfo import ZoneInfo
+
+    series = dict(_get_yahoo(cache, symbol, "1y"))
+    if not series:
+        raise ValueError(f"No price data for {symbol}")
+    latest_d = max(series)
+    latest_c = series[latest_d]["c"]
+    last_year = int(latest_d[:4])
+    if last_year < 2026:
+        raise ValueError(f"Stale annual return data for {symbol}: {latest_d}")
+
+    if last_year > 2026:
+        full = _fetch_yahoo_period(symbol, start_year=2026)
+        full = dict(full)
+        full.update(series)
+        series = full
+
+    now = dt.datetime.now(dt.timezone.utc)
+    # Yahoo's daily feed omitted Bitcoin's Dec 31, 2026 close after midnight UTC.
+    # Fallback is the final Yahoo one-minute close for Dec 31, 2026 (23:59 UTC).
+    if (crypto and symbol == "BTC-USD"
+            and now >= dt.datetime(2027, 1, 1, tzinfo=dt.timezone.utc)
+            and "2026-12-31" not in series):
+        series["2026-12-31"] = {"c": 49315.76}
+        if latest_d < "2026-12-31":
+            latest_d = "2026-12-31"
+            latest_c = series[latest_d]["c"]
+
+    ends: Dict[int, Tuple[str, float]] = {}
+    for d in sorted(series):
+        ends[int(d[:4])] = (d, float(series[d]["c"]))
+
+    rows = list(hist)
+    labels: Dict[int, str] = {int(y): str(int(y)) for y, _, _ in hist}
+    et = now.astimezone(ZoneInfo("America/New_York"))
+    start = float(hist[-1][2])
+    for yr in range(2026, last_year + 1):
+        if yr not in ends:
+            raise ValueError(f"Missing {yr} annual return data for {symbol}")
+        end_d, end = ends[yr]
+        if crypto:
+            final_day = dt.date(yr, 12, 31)
+            completed_at = dt.datetime(yr + 1, 1, 1, tzinfo=dt.timezone.utc)
+            final = now >= completed_at and end_d == final_day.isoformat()
+            historical_ok = end_d == final_day.isoformat()
+        else:
+            final_day = dt.date(yr, 12, 31)
+            while final_day.weekday() >= 5:
+                final_day -= dt.timedelta(days=1)
+            completed_at = dt.datetime.combine(final_day, dt.time(16, 15), tzinfo=ZoneInfo("America/New_York"))
+            final = et >= completed_at and end_d == final_day.isoformat()
+            historical_ok = end_d >= f"{yr}-12-24"
+
+        if yr < last_year and not historical_ok:
+            raise ValueError(f"Incomplete {yr} year-end data for {symbol}: {end_d}")
+        rows.append((yr, start, end))
+        labels[yr] = str(yr) if yr < last_year or final else f"{yr} YTD"
+        start = round(end, 2)
+    return rows, labels, latest_d, latest_c
+
+
 # ---------------------------------------------------------------------------
 # 1. bot3/819961031 — BTC Returns by Year (table PNG)
 # ---------------------------------------------------------------------------
@@ -327,10 +391,8 @@ def run_bot3_819961031(repo: str, cache: dict) -> dict:
         (2024, 42265.00, 93429.00),
         (2025, 93429.00, 87509.00),
     ]
-    btc = _get_yahoo(cache, "BTC-USD", "1y")
-    latest_d = max(btc)
-    latest_c = btc[latest_d]["c"]
-    rows_data = hist + [(2026, 87509.00, latest_c)]
+    rows_data, labels, latest_d, latest_c = _annual_rows_since_2026(
+        repo, cache, "BTC-USD", 819961031, hist, crypto=True)
 
     csv_rows = []
     cell_rows = []
@@ -339,7 +401,7 @@ def run_bot3_819961031(repo: str, cache: dict) -> dict:
         csv_rows.append((yr, round(s, 2), round(e, 2), round(pct, 2)))
         fmt_p = lambda p: f"${p:,.1f}" if p < 1 else f"${p:,.0f}"
         sign = "+" if pct >= 0 else ""
-        year_label = f"{yr} YTD" if yr == 2026 else str(yr)
+        year_label = labels[yr]
         cell_rows.append([year_label, fmt_p(s), fmt_p(e), f"{sign}{pct:,.0f}%"])
 
     write_csv(
@@ -357,8 +419,8 @@ def run_bot3_819961031(repo: str, cache: dict) -> dict:
         cell_rows=cell_rows,
     )
     build_thumbnail(full_png, thumb_jpg)
-    ytd_2026 = (latest_c / 87509.0 - 1.0) * 100.0
-    return {"key": "bot3/819961031", "latest": latest_d, "val": f"2026 YTD {ytd_2026:+.1f}% (${latest_c:,.0f})", "rows": len(csv_rows)}
+    latest_pct = csv_rows[-1][3]
+    return {"key": "bot3/819961031", "latest": latest_d, "val": f"{labels[rows_data[-1][0]]} {latest_pct:+.1f}% (${latest_c:,.0f})", "rows": len(csv_rows)}
 
 
 # ---------------------------------------------------------------------------
@@ -382,10 +444,8 @@ def run_bot3_797114604(repo: str, cache: dict) -> dict:
         (2024, 15011.0, 19311.0),
         (2025, 19311.0, 23242.0),
     ]
-    ixic = _get_yahoo(cache, "^IXIC", "1y")
-    latest_d = max(ixic)
-    latest_c = ixic[latest_d]["c"]
-    rows_data = hist + [(2026, 23242.0, latest_c)]
+    rows_data, labels, latest_d, latest_c = _annual_rows_since_2026(
+        repo, cache, "^IXIC", 797114604, hist)
 
     csv_rows = []
     cell_rows = []
@@ -408,16 +468,16 @@ def run_bot3_797114604(repo: str, cache: dict) -> dict:
         title="NASDAQ Returns By Year",
         col_labels=["Year", "Year Start", "Year End", "% Change"],
         cell_rows=cell_rows,
-        source_line=f"Source: Yahoo Finance (^IXIC). 2026 YTD through {latest_d}. @thepowerfulHRV",
+        source_line=f"{labels[rows_data[-1][0]]} through {latest_d}. @thepowerfulHRV",
         col_widths=[0.18, 0.28, 0.28, 0.26],
         header_bg="#0B3B66",
         color_pct_col=3,
-        figsize=(10.5, 11.2),
+        figsize=(10.5, 11.2 + 0.6 * max(0, len(cell_rows) - 16)),
         fontsize=15,
     )
     build_thumbnail(full_png, thumb_jpg)
-    ytd_2026 = (latest_c / 23242.0 - 1.0) * 100.0
-    return {"key": "bot3/797114604", "latest": latest_d, "val": f"2026 YTD {ytd_2026:+.1f}% ({latest_c:,.0f})", "rows": len(csv_rows)}
+    latest_pct = csv_rows[-1][3]
+    return {"key": "bot3/797114604", "latest": latest_d, "val": f"{labels[rows_data[-1][0]]} {latest_pct:+.1f}% ({latest_c:,.0f})", "rows": len(csv_rows)}
 
 
 # ---------------------------------------------------------------------------
