@@ -1882,10 +1882,16 @@ def run_bot3_564681563(repo: str, cache: dict) -> dict:
     return {"key": "bot3/564681563", "latest": dates[-1], "val": f"B200 ${series_data['B200'][-1]:.2f} | H100 SXM ${series_data['H100 SXM'][-1]:.2f}", "rows": len(dates)}
 
 
+def run_bot3_9000000069(repo: str, cache: dict) -> dict:
+    from native_charts import btc_yearly_candles
+    return btc_yearly_candles.run(repo, cache)
+
+
 def run_all(repo: str = REPO_DEFAULT) -> List[dict]:
     cache: dict = {}
     runners = [
         run_bot3_819961031,
+        run_bot3_9000000069,
         run_bot3_797114604,
         run_bot3_133433935,
         run_bot3_161117315,
