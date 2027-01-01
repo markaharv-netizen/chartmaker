@@ -5,8 +5,8 @@ Canonical data: data/charts/bot3/9000000010.csv.
 Columns: date,miles,source_type,source_url,note,series,plot,precision.
 Append a sourced live_counter reading and run:
     python3 -m native_charts.tesla_robotaxi_miles
-The CSV retains the two historical series; the chart joins them into one line
-and annotates the 2 Dec 2026 counter re-base.
+The CSV retains the two historical series; the chart draws one line
+which starts at the 2 Dec 2026 counter re-base.
 """
 from pathlib import Path
 import sys
@@ -68,6 +68,11 @@ def _render(csv_path, out_png):
         df["precision"] = df["precision"].fillna("exact").astype(str).str.lower()
 
     shown = df[df["plot"].isin(("y", "yes", "1", "true"))].sort_values(["date", "miles"])
+    # Retain earlier readings in the CSV, but plot only the re-based live counter.
+    shown = shown[
+        (shown["series"] != "prior_counter")
+        & (shown["date"] >= pd.Timestamp("2026-12-02"))
+    ]
     if len(shown) < 2:
         print("only", len(shown), "plotted reading(s); chart needs 2+")
         raise ValueError("at least two plotted readings are required")
@@ -83,7 +88,7 @@ def _render(csv_path, out_png):
 
     # One continuous line through every plotted reading, in chronological order.
     ax.fill_between(shown["date"], shown["miles"], 0, color=TEAL, alpha=0.12, lw=0, zorder=2)
-    ax.plot(shown["date"], shown["miles"], color=TEAL, lw=3, marker="o", ms=5.5,
+    ax.plot(shown["date"], shown["miles"], color=TEAL, lw=3, marker="o", ms=7,
             markerfacecolor=TEAL, markeredgecolor=TEAL, zorder=3)
     last = shown.iloc[-1]
     ax.annotate(
@@ -99,21 +104,6 @@ def _render(csv_path, out_png):
         clip_on=False,
     )
 
-    rebase = pd.Timestamp("2026-12-02")
-    at_rebase = shown[shown["date"] == rebase]
-    if not at_rebase.empty:
-        midpoint = (at_rebase["miles"].min() + at_rebase["miles"].max()) / 2
-        ax.annotate(
-            "Dec 2: Tesla re-based counter",
-            xy=(rebase, midpoint),
-            xytext=(-12, 18),
-            textcoords="offset points",
-            color=MUTED,
-            fontsize=FONT,
-            ha="right",
-            va="center",
-        )
-
     ax.set_title(
         "Tesla Robotaxi miles driven autonomously",
         loc="left",
@@ -122,22 +112,35 @@ def _render(csv_path, out_png):
         color=TEXT,
         pad=14,
     )
-    ymax = max(13_000_000, int(-(-(shown["miles"].max() * 1.10) // 2_000_000)) * 2_000_000)
+    max_miles = float(shown["miles"].max())
+    step = 4_000_000
+    while max_miles * 1.10 / step > 7:
+        step *= 2
+    ymax = int(-(-(max_miles * 1.10) // step)) * step
+    # Zero baseline preserves the actual scale of the change.
     ax.set_ylim(0, ymax)
-    ax.set_yticks(range(0, ymax + 1, 2_000_000))
+    ax.set_yticks(range(0, ymax + 1, step))
     ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v/1_000_000:.0f}M" if v else "0"))
+
+    first_date = shown["date"].min()
     last_date = shown["date"].max()
-    end_date = max(pd.Timestamp("2026-12-22"), last_date + pd.Timedelta(days=6))
-    ax.set_xlim(pd.Timestamp("2026-01-01"), end_date)
-    ax.xaxis.set_major_locator(mdates.MonthLocator())
+    span = max(1, (last_date - first_date).days)
+    pad = pd.Timedelta(days=max(0.4, span * 0.015))
+    ax.set_xlim(first_date - pad, last_date + pad)
 
-    def month_label(v, _):
-        d = mdates.num2date(v)
-        if d.month == 1 and d.year > 2026:
-            return d.strftime("%b %Y")
-        return d.strftime("%b")
-
-    ax.xaxis.set_major_formatter(FuncFormatter(month_label))
+    interval = next((n for n in (7, 14, 28, 56, 84, 168, 336) if span / n <= 6), 336)
+    if span / interval > 6:
+        interval = 7 * int(-(-(span / 7) // 6))
+    ticks = list(pd.date_range(first_date, last_date, freq=pd.Timedelta(days=interval)))
+    if ticks[-1] != last_date:
+        if (last_date - ticks[-1]).days < interval * 0.6 and len(ticks) > 1:
+            ticks[-1] = last_date
+        else:
+            ticks.append(last_date)
+    ax.set_xticks(ticks)
+    ax.xaxis.set_major_formatter(FuncFormatter(
+        lambda v, _: (lambda d: f"{d.strftime('%b')} {d.day}")(mdates.num2date(v))
+    ))
     ax.xaxis.set_minor_locator(NullLocator())
     ax.tick_params(axis="both", colors=MUTED, labelsize=FONT, length=0)
 

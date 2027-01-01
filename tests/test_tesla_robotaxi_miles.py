@@ -262,7 +262,13 @@ class TeslaRobotaxiMilesTest(unittest.TestCase):
         self.assertEqual(len(doc["series"]), 1)
         self.assertFalse(doc["legend"])
         self.assertEqual(doc["source"], "")
-        expected = sorted((r["date"], int(r["miles"])) for r in shown)
+        expected = sorted(
+            (r["date"], int(r["miles"])) for r in shown
+            if (r.get("series") or "live_counter") != "prior_counter" and r["date"] >= "2026-12-02"
+        )
+        self.assertTrue(any(r.get("series") == "prior_counter" for r in rows))
+        self.assertEqual(doc["categories"][0], "2026-12-02")
+        self.assertEqual(doc["series"][0]["data"][0], 10175060)
         actual = list(zip(doc["categories"], doc["series"][0]["data"]))
         self.assertEqual(actual, expected)
         self.assertNotIn(None, doc["series"][0]["data"])
