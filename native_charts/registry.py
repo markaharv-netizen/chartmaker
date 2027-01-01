@@ -360,5 +360,6 @@ NATIVE_CHARTS = {
     ("bot3", 9000000068),  # Tesla revenue vs. capex ($bn)
     ("bot3", 9000000069),  # Bitcoin Yearly Candles
     ("bot3", 9000000070),  # YoY Change in US Public Debt
+    ("bot3", 9000000081),  # Sector Performance, Last 12 Months
     ("bot3", 9000000010),  # Tesla Robotaxi miles driven autonomously (canonical CSV)
 }

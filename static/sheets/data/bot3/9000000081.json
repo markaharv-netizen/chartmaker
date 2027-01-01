@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "generated": "2027-01-01T21:49:52Z",
+  "supported": true,
+  "book": "bot3",
+  "gid": 9000000081,
+  "n": 1,
+  "chartId": 9000000081,
+  "title": "Sector Performance, Last 12 Months",
+  "subtitle": "",
+  "type": "bar",
+  "horizontal": true,
+  "stacked": null,
+  "connectNulls": false,
+  "legend": true,
+  "categories": [
+    "Energy (XLE)",
+    "Health Care (XLV)",
+    "Consumer Staples (XLP)",
+    "Technology (XLK)",
+    "Real Estate (XLRE)",
+    "Materials (XLB)",
+    "Industrials (XLI)",
+    "S&P 500 (SPY)",
+    "Utilities (XLU)",
+    "Financials (XLF)",
+    "Consumer Discretionary (XLY)",
+    "Communication Services (XLC)"
+  ],
+  "x": {
+    "title": ""
+  },
+  "y": [
+    {
+      "title": "Total return (%)",
+      "format": "number",
+      "log": false
+    }
+  ],
+  "series": [
+    {
+      "name": "Trailing 12-month total return",
+      "type": "bar",
+      "axis": "left",
+      "color": "#176B87",
+      "data": [
+        44.062446,
+        17.971577,
+        16.474594,
+        13.792557,
+        11.99097,
+        10.159709,
+        7.825438,
+        7.261446,
+        2.756891,
+        1.858496,
+        -1.32429,
+        -2.028697
+      ],
+      "labels": true,
+      "smooth": false,
+      "step": false
+    }
+  ],
+  "source": "",
+  "tab": "Sector Performance, Last 12 Months",
+  "workbook": "My Bot's Sheets"
+}
