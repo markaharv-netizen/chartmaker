@@ -80,7 +80,7 @@ SPEC = {
     9000000057: ("column", "year", [("Florida", "Florida"), ("California", "California"), ("Texas", "Texas")], "Launches"),
     9000000058: ("line", "date", [("cash_bn", "Cash ($B)"), ("debt_bn", "Long-term debt ($B)")], "$ billions"),
     9000000059: ("line", "quarter_end", [("Microsoft", "Microsoft"), ("Alphabet", "Alphabet"), ("Amazon", "Amazon"), ("Meta", "Meta"), ("Oracle", "Oracle")], "Interest expense ($ billions)"),
-    9000000060: ("line", "date", [("Microsoft", "Microsoft"), ("Alphabet", "Alphabet"), ("Amazon", "Amazon"), ("Meta", "Meta")], "$ billions"),
+    9000000060: ("line", "date", [(name, name) for name in ("Microsoft", "Alphabet", "Amazon", "Meta", "NVIDIA", "Salesforce", "Anthropic", "SpaceX")], "$ billions"),
     9000000061: ("line", "date", [("headroom_bn", "Headroom ($B)")], "$ billions"),
     9000000062: ("column", "maturity_year", [("amount_tn", "Maturing ($T)")], "$ trillions"),
     9000000063: ("line", "date", [("debt_per_person", "Debt per person ($)")], "Debt per person ($)"),
@@ -166,6 +166,14 @@ def _write_json(repo: str, gid: int) -> None:
         series.append({"name": name, "type": "column" if ctype in ("column", "bar") else "line", "axis": "left",
                        "color": COLORS[i % len(COLORS)], "data": [_num(v) for v in df[col]],
                        "labels": False, "smooth": False, "step": gid == 9000000065})
+    if gid == 9000000060:
+        from native_charts.dec30_new_charts import BLUE, ORANGE
+        private_colors = {
+            "Microsoft": BLUE, "Alphabet": "#3E8E41", "Amazon": ORANGE, "Meta": "#6B4C9A",
+            "NVIDIA": "#007F86", "Salesforce": "#C2297E", "Anthropic": "#8A6500", "SpaceX": "#333333",
+        }
+        for item in series:
+            item["color"] = private_colors[item["name"]]
     title = TITLES[gid]
     if gid == 9000000044:
         title = f"Bitcoin's {int(str(max(df['fx_end_date']))[:4])} Return by Currency"
@@ -178,6 +186,13 @@ def _write_json(repo: str, gid: int) -> None:
         doc = json.load(f)
     if ctype == "bar":
         doc["horizontal"] = True
+    if gid == 9000000060:
+        # Companies report on different fiscal calendars; connect each company's reported points.
+        doc["connectNulls"] = True
+        doc["source"] = ("SEC filings. Equity securities without readily determinable fair value (mostly private-company stakes). "
+                         "Anthropic: fair value of warrants to acquire shares of a private company. "
+                         "SpaceX: equity-method investments from September 2026 when the standard measure is not reported; "
+                         "earlier periods use the standard measure.")
     if gid in TABLES:
         doc["table"] = {"columns": list(df.columns), "rows": df.astype(str).values.tolist()}
     with open(out, "w", encoding="utf-8") as f:

@@ -147,7 +147,8 @@ def save(fig, ax, gid: int):
 
 
 def multiline(gid, title, series, y_title, y_fmt, step_years, source, y_min=None, y_max=None,
-              y_step=None, rect=None, step_draw=False, right_pad_days=40):
+              y_step=None, rect=None, step_draw=False, right_pad_days=40, source_notes=None,
+              end_label_gap=0.06):
     fig, ax = new_fig(title, rect or (0.085, 0.12, 0.79, 0.74))
     labels = []
     all_dates = []
@@ -171,8 +172,13 @@ def multiline(gid, title, series, y_title, y_fmt, step_years, source, y_min=None
     year_ticks(ax, pd.Timestamp(min(all_dates)), pd.Timestamp(max(all_dates)), step_years, right_pad_days)
     style_axes(ax, y_fmt, y_step)
     ax.set_ylabel(y_title, fontsize=19, labelpad=12)
-    end_labels(ax, labels)
-    source_line(fig, source)
+    end_labels(ax, labels, min_gap_frac=end_label_gap)
+    if source_notes:
+        source_line(fig, source, y=0.018 + 0.030 * len(source_notes))
+        for i, note in enumerate(source_notes):
+            source_line(fig, note, y=0.018 + 0.030 * (len(source_notes) - 1 - i))
+    else:
+        source_line(fig, source)
     return save(fig, ax, gid)
 
 
@@ -545,22 +551,193 @@ def chart_59():
 # ---------------------------------------------------------------------------
 # 60: #30 Big Tech investments in private companies
 # ---------------------------------------------------------------------------
+PRIVATE_EQUITY_TAG = "EquitySecuritiesWithoutReadilyDeterminableFairValueAmount"
+
+# Historical IPO prospectus disclosures absent from SEC companyfacts (USD billions).
+# SpaceX final prospectus (424B4), filed 2026-06-12.
+SPACEX_PROSPECTUS = {"2024-12-31": 0.154, "2025-12-31": 0.157, "2026-03-31": 0.168}
+# Anthropic final prospectus (424B4), filed 2026-11-19, Note 4:
+# fair value of warrants to acquire common shares of a privately held company.
+ANTHROPIC_PROSPECTUS = {"2024-12-31": 0.0, "2025-12-31": 0.345, "2026-09-30": 1.128}
+
+
+def _instant_equity_facts(g: dict, tag: str, extra_forms: Sequence[str] = ()) -> Dict[str, float]:
+    inst = {}
+    forms = ("10-Q", "10-K") + tuple(extra_forms)
+    for r in g.get(tag, {}).get("units", {}).get("USD", []):
+        if "start" in r or r.get("form") not in forms:
+            continue
+        if r["end"] not in inst or r["filed"] > inst[r["end"]][1]:
+            inst[r["end"]] = (float(r["val"]), r["filed"])
+    return {k: v[0] / 1e9 for k, v in inst.items() if k >= "2019-01-01"}
+
+
+def _salesforce_private(standard: Dict[str, float], saved: Dict[str, float]) -> Dict[str, float]:
+    """Salesforce reports the same measurement-alternative equity balance with XBRL dimensions since 2021."""
+    import time
+    import xml.etree.ElementTree as ET
+
+    values = dict(standard)
+    values.update(saved)
+    cutoff = max(saved) if saved else "2021-04-30"
+    sub = json.loads(curl("https://data.sec.gov/submissions/CIK0001108524.json", ua=SEC_UA))
+    parts = [sub["filings"]["recent"]]
+    recent = parts[0]
+    recent_dates = [d for d, f in zip(recent.get("reportDate", []), recent.get("form", []))
+                    if d and f in ("10-Q", "10-K", "10-Q/A", "10-K/A")]
+    if not recent_dates or min(recent_dates) > cutoff:
+        for info in sub["filings"].get("files", []):
+            if info.get("filingTo", "") >= cutoff:
+                parts.append(json.loads(curl("https://data.sec.gov/submissions/" + info["name"], ua=SEC_UA)))
+    filings = {}
+    for r in parts:
+        for i, form in enumerate(r["form"]):
+            if form in ("10-Q", "10-K", "10-Q/A", "10-K/A") and r["reportDate"][i] >= cutoff:
+                filings[r["accessionNumber"][i]] = (
+                    r["filingDate"][i], r["accessionNumber"][i], r["reportDate"][i],
+                    r["primaryDocument"][i], form)
+    if not filings:
+        raise ValueError("No Salesforce filings found for private investments")
+
+    def local(tag):
+        return tag.rsplit("}", 1)[-1]
+
+    wanted = {"us-gaap:ChangeDuringPeriodFairValueDisclosureMember", "us-gaap:EquitySecuritiesMember"}
+    for _, acc, report, doc, form in sorted(filings.values()):
+        time.sleep(0.15)
+        url = (f"https://www.sec.gov/Archives/edgar/data/1108524/{acc.replace('-', '')}/"
+               f"{doc.rsplit('.', 1)[0]}_htm.xml")
+        root = ET.fromstring(curl(url, ua=SEC_UA, timeout=90))
+        contexts = {}
+        for c in root:
+            if local(c.tag) != "context":
+                continue
+            instant, dims, typed = None, set(), False
+            for e in c.iter():
+                n = local(e.tag)
+                if n == "instant":
+                    instant = (e.text or "").strip()
+                elif n == "explicitMember":
+                    dims.add((e.text or "").strip())
+                elif n == "typedMember":
+                    typed = True
+            if instant and not typed and dims == wanted:
+                contexts[c.attrib["id"]] = instant
+        found = {}
+        for e in root:
+            if (local(e.tag) == "OtherLongTermInvestments" and e.get("contextRef") in contexts
+                    and e.text and e.text.strip()):
+                d = contexts[e.get("contextRef")]
+                if d >= "2019-01-01":
+                    found[d] = float(e.text.strip()) / 1e9
+        if report not in found and not form.endswith("/A"):
+            raise ValueError(f"Salesforce private investment balance missing for {report}")
+        values.update(found)
+    return values
+
+
+def _anthropic_warrants(saved: Dict[str, float]) -> Dict[str, float]:
+    """Use prospectus values, then read future periodic filings' explicitly named warrant-right facts."""
+    import time
+    import xml.etree.ElementTree as ET
+
+    values = {**ANTHROPIC_PROSPECTUS, **saved}
+    cutoff = max(values)
+    sub = json.loads(curl("https://data.sec.gov/submissions/CIK0002130357.json", ua=SEC_UA))
+    r = sub["filings"]["recent"]
+    filings = []
+    for i, form in enumerate(r["form"]):
+        if form in ("10-Q", "10-K", "10-Q/A", "10-K/A") and r["reportDate"][i] > cutoff:
+            filings.append((r["filingDate"][i], r["accessionNumber"][i], r["reportDate"][i], r["primaryDocument"][i]))
+
+    def local(tag):
+        return tag.rsplit("}", 1)[-1]
+
+    for _, acc, report, doc in sorted(filings):
+        time.sleep(0.15)
+        url = (f"https://www.sec.gov/Archives/edgar/data/2130357/{acc.replace('-', '')}/"
+               f"{doc.rsplit('.', 1)[0]}_htm.xml")
+        root = ET.fromstring(curl(url, ua=SEC_UA, timeout=90))
+        contexts = {}
+        for c in root:
+            if local(c.tag) != "context":
+                continue
+            instant = next((e.text for e in c.iter() if local(e.tag) == "instant"), None)
+            dims = [e.text or "" for e in c.iter() if local(e.tag) == "explicitMember"]
+            if instant:
+                contexts[c.attrib["id"]] = (instant, dims)
+        found = set()
+        for e in root:
+            c = contexts.get(e.get("contextRef"))
+            if not c or c[0] != report or not e.text or not e.text.strip():
+                continue
+            name = local(e.tag)
+            dims = c[1]
+            named = re.search(r"WarrantRights?", name, re.I) or (
+                len(dims) == 1 and re.search(r"WarrantRights?", dims[0], re.I)
+                and name in ("AssetsFairValueDisclosure", "DerivativeAssets", "OtherAssetsNoncurrent",
+                             "FairValueMeasurementWithUnobservableInputsReconciliationsRecurringBasisAssetValue"))
+            if named and not re.search(r"Liability", name, re.I):
+                try:
+                    found.add(float(e.text.strip()) / 1e9)
+                except ValueError:
+                    pass
+        if len(found) != 1:
+            print(f"Anthropic warrant rights unavailable or ambiguous for {report}; leaving that period unplotted.",
+                  file=sys.stderr)
+            continue
+        values[report] = found.pop()
+    return values
+
+
+def _private_value_label(v: float) -> str:
+    import math
+    if not math.isfinite(v):
+        raise ValueError("Private investment value must be finite")
+    sign = "-" if v < 0 else ""
+    a = abs(v)
+    if a == 0:
+        return "$0B"
+    if a < 9.95:
+        return f"{sign}${a:.1f}B"
+    return f"{sign}${a:,.0f}B"
+
+
 def chart_60():
     gid = 9000000060
     spec = [("Microsoft", "0000789019", BLUE), ("Alphabet", "0001652044", GREEN),
-            ("Amazon", "0001018724", ORANGE), ("Meta", "0001326801", PURPLE)]
+            ("Amazon", "0001018724", ORANGE), ("Meta", "0001326801", PURPLE),
+            ("NVIDIA", "0001045810", "#007F86"), ("Salesforce", "0001108524", "#C2297E"),
+            ("Anthropic", "0002130357", "#8A6500"), ("SpaceX", "0001181412", "#333333")]
 
     def loader():
+        saved = {}
+        path = csv_path(gid)
+        if os.path.exists(path):
+            old = pd.read_csv(path, dtype={"date": str})
+            for name in old.columns:
+                if name != "date":
+                    saved[name] = {str(d)[:10]: float(v) for d, v in zip(old["date"], old[name]) if pd.notna(v)}
         cols = {}
         for name, cik, _ in spec:
-            g = companyfacts(cik)["facts"]["us-gaap"]
-            inst = {}
-            for r in g["EquitySecuritiesWithoutReadilyDeterminableFairValueAmount"]["units"]["USD"]:
-                if "start" in r or r.get("form") not in ("10-Q", "10-K"):
-                    continue
-                if r["end"] not in inst or r["filed"] > inst[r["end"]][1]:
-                    inst[r["end"]] = (float(r["val"]), r["filed"])
-            cols[name] = {k: v[0] / 1e9 for k, v in inst.items() if k >= "2019-01-01"}
+            g = companyfacts(cik).get("facts", {}).get("us-gaap", {})
+            forms = ("10-Q/A", "10-K/A", "S-1", "S-1/A", "424B4") if name in ("Anthropic", "SpaceX") else ()
+            values = _instant_equity_facts(g, PRIVATE_EQUITY_TAG, forms)
+            if name == "Salesforce":
+                values = _salesforce_private(values, saved.get(name, {}))
+            elif name == "SpaceX":
+                standard = dict(values)
+                values = {**SPACEX_PROSPECTUS, **saved.get(name, {}), **standard}
+                # From Q3 2026, SpaceX reports unconsolidated investments as equity-method investments.
+                equity = _instant_equity_facts(g, "EquityMethodInvestments", forms)
+                for d, v in equity.items():
+                    if d >= "2026-09-30" and d not in standard:
+                        values[d] = v
+            elif name == "Anthropic":
+                values = _anthropic_warrants(saved.get(name, {}))
+            if not values:
+                raise ValueError(f"No private investment data for {name}")
+            cols[name] = values
         df = pd.DataFrame(cols).sort_index()
         df.index.name = "date"
         return df.reset_index()
@@ -568,14 +745,26 @@ def chart_60():
     df, mode = with_fallback(gid, loader)
     df["date"] = pd.to_datetime(df["date"])
     series, latest = [], {}
+    marks = {"Anthropic": "*", "SpaceX": "**"}
     for name, _, col in spec:
         sub = df[["date", name]].dropna()
+        value = float(sub[name].iloc[-1])
+        label = f"{name}{marks.get(name, '')} {_private_value_label(value)}"
         series.append({"name": name, "dates": sub["date"], "values": sub[name], "color": col, "marker": "o",
-                       "label": f"{name} ${sub[name].iloc[-1]:.0f}B"})
-        latest[name] = (str(sub["date"].iloc[-1].date()), round(float(sub[name].iloc[-1]), 1))
-    src = "Source: SEC filings (XBRL: equity securities without readily determinable fair value, mostly private-company stakes)."
+                       "label": label})
+        latest[name] = (str(sub["date"].iloc[-1].date()), round(value, 1))
+    src = "Source: SEC filings (XBRL and IPO prospectuses): equity securities without readily determinable fair value, mostly private-company stakes."
+    notes = [
+        "* Anthropic: fair value of warrants to acquire shares of a private company.",
+        "** SpaceX: standard measure through June 2026; equity-method investments from September 2026 when the standard measure is not reported.",
+    ]
+    minimum = float(df[[name for name, _, _ in spec]].min().min())
+    maximum = float(df[[name for name, _, _ in spec]].max().max())
+    y_min = 0 if minimum >= 0 else minimum - 0.08 * max(maximum - minimum, 1)
     _, issues = multiline(gid, "Big Tech Investments in Private Companies", series, "$ billions",
-                          lambda v, _: f"${v:,.0f}B", 1, src, y_min=0, rect=(0.085, 0.12, 0.79, 0.74))
+                          lambda v, _: ("-" if v < 0 else "") + f"${abs(v):,.0f}B", 1, src, y_min=y_min,
+                          rect=(0.085, 0.175, 0.735, 0.685), source_notes=notes,
+                          end_label_gap=0.058)
     NOTES[gid] = dict(mode=mode, issues=issues, latest=latest)
 
 
