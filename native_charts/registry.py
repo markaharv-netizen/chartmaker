@@ -262,7 +262,7 @@ NATIVE_CHARTS = {
     ("bot2", 1172553519),    # 4 MSTR preferred stack (canonical weekly stated-amount CSV)
     ("bot2", 49428948),      # 5 MSTR USD reserve vs dividends (canonical weekly CSV)
     ("bot2", 1690294676),    # 6 MSTR vs ASST leverage (canonical + Yahoo BTC-USD & btctop100.json)
-    ("bot2", 1268488619),    # 7 MSTR preferred yields (Yahoo STRF/STRC/STRK/STRD + FRED BAMLH0A0HYM2EY)
+    ("bot2", 1268488619),    # 7 MSTR preferred yields (Yahoo STRF/STRC/STRK/STRD/SATA/SATS + Strive dividends + FRED BAMLH0A0HYM2EY)
     ("bot2", 847213730),     # 8 MSTR BTC cost by year (canonical cost CSV + Yahoo BTC-USD)
     ("bot2", 1132545646),    # 10 MSTR convertibles table (canonical notes CSV + Yahoo MSTR table PNG)
     ("bot2", 557289630),     # 14 MSTR quarterly BTC gains (canonical SEC 10-Q/10-K CSV)

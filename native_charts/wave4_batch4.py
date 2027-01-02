@@ -8,7 +8,7 @@ bot2 (bot experiments 2):
   4.  1172553519  4 MSTR preferred stack           Canonical weekly preferred stock stated-amount CSV
   5.  49428948    5 MSTR USD reserve vs dividends  Canonical weekly USD reserve & dividend obligation CSV
   6.  1690294676  6 MSTR vs ASST leverage          Hybrid: canonical weekly history + Live Yahoo BTC-USD & btctop100.json
-  7.  1268488619  7 MSTR preferred yields          Live Yahoo Finance (STRF/STRC/STRK/STRD) + FRED IPv4 (BAMLH0A0HYM2EY)
+  7.  1268488619  7 MSTR preferred yields          Live Yahoo Finance (STRF/STRC/STRK/STRD/SATA/SATS) + Strive dividends + FRED IPv4 (BAMLH0A0HYM2EY)
   8.  847213730   8 MSTR BTC cost by year          Hybrid: canonical yearly cost CSV + Live Yahoo BTC-USD close
   9.  1132545646  10 MSTR convertibles table       Hybrid table PNG: canonical notes CSV + Live Yahoo MSTR price
   10. 557289630   14 MSTR quarterly BTC gains      Canonical Strategy 10-Q/10-K quarterly BTC P&L CSV
@@ -881,7 +881,105 @@ def build_mstr_vs_asst_leverage(repo: str) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# 7. 1268488619 — 7 MSTR preferred yields (LIVE Yahoo STRF/STRC/STRK/STRD + FRED HY)
+_STRIVE_RATES_URL = "https://strive.com/api/treasury"
+
+
+def _strive_rate_on(rates: Dict[str, Dict[str, float]], ticker: str, day: str) -> Optional[float]:
+    return _latest_on_or_before(rates.get(ticker, {}), day)
+
+
+def _fetch_strive_preferred(repo: str, cats: Sequence[str]):
+    """Strive preferred current yields: annual dividend per share / closing price."""
+    path = os.path.join(repo, "data", "charts", BOOK, "1268488619_strive_rates.csv")
+    _, rows = _read_csv_rows(path)
+    rates: Dict[str, Dict[str, float]] = {"SATA": {}, "SATS": {}}
+    sources: Dict[Tuple[str, str], str] = {}
+    for ticker, day, annual, source in rows:
+        rates[ticker][day] = float(annual)
+        sources[(ticker, day)] = source
+
+    # The CSV records SEC-verified effective dates. Strive's issuer feed supplies
+    # later changes to the variable SATA dividend.
+    try:
+        r = subprocess.run(
+            ["curl", "-4", "-fsSL", "--max-time", "25", "-H", "User-Agent: Mozilla/5.0", _STRIVE_RATES_URL],
+            capture_output=True, text=True, check=True,
+        )
+        feed = json.loads(r.stdout)["treasury"]["sataDividends"]
+        observations: Dict[str, float] = {}
+        paid = sorted(feed.get("paid") or [], key=lambda p: p["payment_date"])
+        previous_month = None
+        for p in paid:
+            day = dt.date.fromisoformat(p["payment_date"]).isoformat()
+            month = day[:7]
+            effective = day
+            # Daily SATA dividends accrue in monthly periods; the first business
+            # day of a month can fall after the 1st.
+            if day >= "2026-07-01" and previous_month is not None and previous_month != month:
+                effective = month + "-01"
+            previous_month = month
+            observations[effective] = float(p["rate"])
+        current = feed.get("current") or {}
+        if current.get("month") and current.get("rate") is not None:
+            day = dt.date.fromisoformat(current["month"] + "-01").isoformat()
+            observations[day] = float(current["rate"])
+        validated = []
+        for day, rate in sorted(observations.items()):
+            if not (0 < rate < 1):
+                raise ValueError(f"Invalid Strive dividend rate: {rate}")
+            validated.append((day, round(rate * 100.0, 4)))
+        for day, annual in validated:
+            # Preserve the SEC-verified historical schedule through its initial
+            # coverage; only apply observations from the latest recorded period onward.
+            if day >= "2027-01-01" and abs((_strive_rate_on(rates, "SATA", day) or 0) - annual) > 0.0001:
+                rates["SATA"][day] = annual
+                sources[("SATA", day)] = _STRIVE_RATES_URL
+    except (subprocess.SubprocessError, ValueError, KeyError, TypeError) as e:
+        print(f"[wave4_batch4] Strive dividend feed unavailable; using saved dividend rates: {e}", file=sys.stderr)
+
+    result = {}
+    prices_by_ticker = {}
+    for ticker in ("SATA", "SATS"):
+        first = min(rates[ticker])
+        start = int(dt.datetime.strptime(first, "%Y-%m-%d").replace(tzinfo=dt.timezone.utc).timestamp())
+        now = int(time.time()) + 86400
+        url = f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?period1={start}&period2={now}&interval=1d"
+        r = subprocess.run(
+            ["curl", "-4", "-fsSL", "--max-time", "25", "-H", "User-Agent: Mozilla/5.0", url],
+            capture_output=True, text=True, check=True,
+        )
+        res = json.loads(r.stdout)["chart"]["result"][0]
+        issuer = str(res["meta"].get("longName") or "")
+        if res["meta"].get("symbol") != ticker or not issuer.lower().startswith("strive"):
+            raise ValueError(f"{ticker} is not identified as a Strive preferred stock: {issuer!r}")
+        prices = {}
+        for t, c in zip(res["timestamp"], res["indicators"]["quote"][0]["close"]):
+            day = dt.datetime.fromtimestamp(int(t), tz=dt.timezone.utc).strftime("%Y-%m-%d")
+            if c is not None and float(c) > 0 and day >= first:
+                prices[day] = float(c)
+        if not prices:
+            raise ValueError(f"No closing prices for {ticker}")
+        prices_by_ticker[ticker] = prices
+        vals: List[Optional[float]] = []
+        for day in cats:
+            price = _latest_on_or_before(prices, day)
+            annual = _strive_rate_on(rates, ticker, day)
+            vals.append(round(annual / price * 100.0, 2) if price and annual is not None else None)
+        result[ticker] = vals
+
+    write_csv(
+        path,
+        ["ticker", "effective_date", "annual_dividend_usd", "source"],
+        [
+            [ticker, day, f"{annual:.2f}", sources[(ticker, day)]]
+            for ticker in ("SATA", "SATS")
+            for day, annual in sorted(rates[ticker].items())
+        ],
+    )
+    return result["SATA"], result["SATS"]
+
+
+# 7. 1268488619 — 7 MSTR preferred yields (LIVE Yahoo STRF/STRC/STRK/STRD/SATA/SATS + Strive dividends + FRED HY)
 # ---------------------------------------------------------------------------
 def build_mstr_preferred_yields(repo: str) -> dict:
     gid = 1268488619
@@ -927,19 +1025,21 @@ def build_mstr_preferred_yields(repo: str) -> dict:
         s_strd.append(round(10.0 / pd * 100.0, 2) if pd else None)
         s_hy.append(round(phy, 2) if phy is not None else None)
 
+    s_sata, s_sats = _fetch_strive_preferred(repo, cats)
+
     write_csv(
         csv_p,
-        ["week_date", "strf_yield_pct", "strc_yield_pct", "strk_yield_pct", "strd_yield_pct", "us_hy_yield_pct"],
+        ["week_date", "strf_yield_pct", "strc_yield_pct", "strk_yield_pct", "strd_yield_pct", "us_hy_yield_pct", "sata_yield_pct", "sats_yield_pct"],
         [
-            [c, "" if a is None else a, "" if b is None else b, "" if k is None else k, "" if d is None else d, "" if h is None else h]
-            for c, a, b, k, d, h in zip(cats, s_strf, s_strc, s_strk, s_strd, s_hy)
+            [c, "" if a is None else a, "" if b is None else b, "" if k is None else k, "" if d is None else d, "" if h is None else h, "" if sa is None else sa, "" if ss is None else ss]
+            for c, a, b, k, d, h, sa, ss in zip(cats, s_strf, s_strc, s_strk, s_strd, s_hy, s_sata, s_sats)
         ],
     )
 
     latest_vals = [v for v in (s_strf[-1], s_strc[-1], s_strk[-1], s_strd[-1]) if v is not None]
     lo_y, hi_y = min(latest_vals), max(latest_vals)
-    title = f"Strategy preferreds yield {lo_y:.1f}–{hi_y:.1f}% vs {s_hy[-1]:.1f}% US HY"
-    src = f"Source: Yahoo Finance (STRF, STRC, STRK, STRD) & FRED BAMLH0A0HYM2EY (through {cats[-1]})"
+    title = "Strategy preferred yields"
+    src = ""  # Source footer removed at Mark's request (2027-01-01).
     render_minimalist_line_chart(
         _png_p(repo, gid),
         title,
@@ -949,16 +1049,45 @@ def build_mstr_preferred_yields(repo: str) -> dict:
             LineSeries("STRC", cats, s_strc, color="#F7931A", end_label_fmt=lambda v: f"STRC: {v:.1f}%"),
             LineSeries("STRK", cats, s_strk, color="#1F77B4", end_label_fmt=lambda v: f"STRK: {v:.1f}%"),
             LineSeries("STRD", cats, s_strd, color="#7F7F7F", end_label_fmt=lambda v: f"STRD: {v:.1f}%"),
+            LineSeries("SATA", cats, s_sata, color="#059669", end_label_fmt=lambda v: f"SATA: {v:.1f}%"),
+            LineSeries("SATS", cats, s_sats, color="#DC2626", end_label_fmt=lambda v: f"SATS: {v:.1f}%"),
             LineSeries("US High Yield", cats, s_hy, color="#111827", linestyle="--", end_label_fmt=lambda v: f"US HY: {v:.1f}%"),
         ],
         src,
         y_tick_formatter=lambda v, _: f"{v:.0f}%",
         y_min=0.0,
-        y_max=max([v for v in (s_strd + s_strk) if v is not None]) * 1.15,
+        y_max=max([v for v in (s_strf + s_strc + s_strd + s_strk + s_sata + s_sats + s_hy) if v is not None]) * 1.15,
         right_pad_frac=0.22,
+        trim_footer=True,
     )
     build_thumbnail(_png_p(repo, gid), _thumb_p(repo, gid))
-    _update_existing_json(repo, gid, cats, [s_strf, s_strc, s_strk, s_strd, s_hy], src, title=title)
+    json_p = _json_p(repo, gid)
+    all_vals = [s_strf, s_strc, s_strk, s_strd, s_sata, s_sats, s_hy]
+    y_max = max(v for vals in all_vals for v in vals if v is not None) * 1.15
+    if os.path.isfile(json_p):
+        with open(json_p, encoding="utf-8") as fh:
+            doc = json.load(fh)
+        old = {series["name"]: series for series in doc["series"]}
+        definitions = [
+            ("STRF current yield (%)", "#8B5CF6"),
+            ("STRC current yield (%)", "#F7931A"),
+            ("STRK current yield (%)", "#1F77B4"),
+            ("STRD current yield (%)", "#7F7F7F"),
+            ("SATA current yield (%)", "#059669"),
+            ("SATS current yield (%)", "#DC2626"),
+            ("US high-yield bonds, effective yield (%)", "#000000"),
+        ]
+        doc["series"] = [
+            old.get(name) or {"name": name, "type": "line", "axis": "left", "color": color,
+                              "labels": False, "smooth": False, "step": False, "data": []}
+            for name, color in definitions
+        ]
+        previous_max = doc["y"][0].get("max") or 0
+        doc["y"][0]["max"] = max(float(previous_max), float(int((y_max + 4.999) // 5) * 5))
+        with open(json_p, "w", encoding="utf-8") as fh:
+            json.dump(doc, fh, indent=2)
+            fh.write("\n")
+    _update_existing_json(repo, gid, cats, all_vals, src, title=title)
     return {"gid": gid, "tab": "7 MSTR preferred yields", "mode": "live", "latest": f"{lo_y:.1f}-{hi_y:.1f}% vs HY {s_hy[-1]:.1f}%"}
 
 
