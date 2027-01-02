@@ -121,8 +121,8 @@
       "gids": [
         9000000010
       ],
-      "cadence": "updates weekly",
-      "source": "Tesla Robotaxi miles: canonical CSV; append a sourced tesla.com/robotaxi reading and run native_charts.tesla_robotaxi_miles. Steve's former Sunday combined update was paused on 2026-12-22."
+      "cadence": "updates monthly",
+      "source": "Tesla Robotaxi miles: canonical CSV; readings are recorded on the 1st of each month by Chief's routine reading tesla.com/robotaxi. Append a sourced reading and run native_charts.tesla_robotaxi_miles."
     },
     {
       "book": "bot3",
@@ -585,8 +585,8 @@
     },
     "overrides": {
       "bot3/9000000010": {
-        "cadence": "updates weekly",
-        "data": "Tesla Robotaxi miles: canonical CSV; append a sourced tesla.com/robotaxi reading and run native_charts.tesla_robotaxi_miles. Steve's former Sunday combined update was paused on 2026-12-22."
+        "cadence": "updates monthly",
+        "data": "Tesla Robotaxi miles: canonical CSV; readings are recorded on the 1st of each month by Chief's routine reading tesla.com/robotaxi. Append a sourced reading and run native_charts.tesla_robotaxi_miles."
       },
       "bot1/29052839": {
         "cadence": "updates quarterly",
