@@ -509,6 +509,11 @@ def run_bot3_1802341250(repo: str, cache: dict) -> dict:
         mode = f"canonical BEA annual history CSV + live BEA FT-900 time series ({os.path.basename(link)})"
     except Exception as exc:
         print(f"WARN bot3/{gid}: BEA refresh skipped: {exc}", file=sys.stderr)
+        saved = _csv_path(repo, f"{gid}.csv")
+        if os.path.exists(saved):
+            for r in _read_csv(saved):
+                hist[int(r["year"])] = float(r["balance_musd"])
+            mode = "saved CSV fallback (BEA unavailable)"
     years = sorted(hist)
     vals = [hist[y] / 1000.0 for y in years]
     write_csv(_csv_path(repo, f"{gid}.csv"), ["year", "balance_musd", "balance_busd"],
