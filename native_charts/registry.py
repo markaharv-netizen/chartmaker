@@ -63,7 +63,7 @@ NATIVE_CHARTS = {
     ("bot3", 1358850029),  # SATA ATM (canonical CSV -> table PNG)
     ("bot3", 771002940),   # SATA BTC Purchase Estimates (canonical CSV -> table PNG)
     ("bot3", 996995418),   # STRC ATM (table-only: canonical CSV, no PNG)
-    # Wave 2 Batch 1 — 12 bot1 weekly charts (Bot experiments), live FRED / Yahoo Finance
+    # Wave 2 Batch 1 — 11 bot1 weekly charts (Bot experiments), live FRED / Yahoo Finance
     ("bot1", 1169775304),  # 02 ETH-BTC ratio (FRED CBETHUSD / CBBTCUSD)
     ("bot1", 1810821762),  # 04 BTC vs 200-week MA (FRED CBBTCUSD)
     ("bot1", 739558050),   # 24 BTC vs ETH volatility (FRED 30d realized vol)
@@ -74,7 +74,6 @@ NATIVE_CHARTS = {
     ("bot1", 614337209),   # 121 India vs China stocks (Yahoo adj INDA, MCHI, dual axis)
     ("bot1", 386604193),   # 138 Utilities vs S&P (Yahoo adj XLU, SPY, dual axis)
     ("bot1", 2125842791),  # 141 SOL vs ETH ratio (Yahoo SOL-USD, ETH-USD, BTC-USD, dual axis)
-    ("bot1", 1286532189),  # 143 Coinbase vs BTC (Yahoo COIN, BTC-USD, dual axis)
     ("bot1", 1003143037),  # 193 Stocks vs 200-day average (Yahoo ^GSPC, ^NDX)
     # Wave 2 Batch 2 — 15 bot1 weekly charts (Bot experiments), live public APIs (+ Lightning history CSV)
     ("bot1", 1546024641),  # 01 BTC vol vs VIX (FRED CBBTCUSD 30d realized vol, VIXCLS)

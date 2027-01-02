@@ -180,6 +180,7 @@ LIBRARY = {
     ("bot3", 1863510679),  # S&P 500 Market Caps (retired 2026-12-31)
     ("bot1", 1121141532),  # 273 S&P 500 by calendar month (retired 2026-12-31)
     ("bot1", 1836327978),  # 85 TSLA deliveries vs price (retired 2026-12-31)
+    ("bot1", 1286532189),  # 143 Coinbase vs BTC (retired 2027-01-01)
     ("bot2", 818663135),  # 96 SpaceX revenue by year (retired 2026-12-31)
     ("bot2", 749256220),  # 47 EV market cap per car (retired 2026-12-25)
 }

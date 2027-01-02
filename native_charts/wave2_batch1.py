@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Wave 2 Batch 1 native Python chart generators: 12 bot1 weekly charts (Bot experiments).
+"""Wave 2 Batch 1 native Python chart generators: 11 bot1 weekly charts (Bot experiments).
 
 Live sources only (no Google Sheets):
 - FRED (IPv4 curl via pipeline.fetch_fred_csv): CBBTCUSD, CBETHUSD
 - Yahoo Finance daily chart API: GC=F, TSLA, ^NDX, MSTR, IBIT, INDA, MCHI, XLU, SPY,
-  SOL-USD, ETH-USD, BTC-USD, COIN, IREN, CIFR, WULF, MARA, ^GSPC, KWEB, QQQ, ITA
+  SOL-USD, ETH-USD, BTC-USD, IREN, CIFR, WULF, MARA, ^GSPC, KWEB, QQQ, ITA
 
 Each tab writes its canonical CSV to data/charts/bot1/<gid>.csv, a minimalist full PNG
 (static/sheets/full/bot1/<gid>.png) + thumbnail, and refreshes the interactive JSON
@@ -690,38 +690,6 @@ def run_bot1_2125842791(repo: str, cache: dict) -> dict:
             "val": f"SOL/ETH {se[-1]:.4f} / SOL/BTC×1000 {sb[-1]:.3f}", "rows": len(dates)}
 
 
-def run_bot1_1286532189(repo: str, cache: dict) -> dict:
-    """143 Coinbase vs BTC (Yahoo COIN, BTC-USD; 52-wk beta of weekly log returns)."""
-    gid = 1286532189
-    coin, _ = _yahoo(cache, "COIN"); btc, _ = _yahoo(cache, "BTC-USD")
-    base = coin["2021-04-16"] / btc["2021-04-16"]
-    dates = _weekly_dates("2022-04-14", _last_friday(), holiday_series=coin)
-    rel, beta = [], []
-    for d in dates:
-        rel.append((_asof(coin, d) / _asof(btc, d)) / base * 100)
-        # beta windows step back in whole weeks from the Friday of that week (holiday weeks are dated Thursday)
-        fri = d if dt.date.fromisoformat(d).weekday() == 4 else _shift(d, days=1)
-        ds = [_shift(fri, weeks=-k) for k in range(53)][::-1]
-        c = [_asof(coin, x) for x in ds]; b = [_asof(btc, x) for x in ds]
-        rc = [math.log(c[i] / c[i - 1]) for i in range(1, len(c))]
-        rb = [math.log(b[i] / b[i - 1]) for i in range(1, len(b))]
-        beta.append(_beta(rc, rb))
-    csvp, png = _paths(repo, gid)
-    write_csv(csvp, ["date", "coin_div_btc_index", "coin_52w_beta_to_btc"],
-              [[d, f"{x:.3f}", f"{y:.4f}"] for d, x, y in zip(dates, rel, beta)])
-    title = "Coinbase stock vs bitcoin: relative price and 52-week beta"
-    render_chart(png, title, "Relative index, Apr 2021=100",
-                 [_S("COIN ÷ BTC", dates, rel, "#0052FF", lambda v: f"COIN÷BTC {v:.1f}")],
-                 f"Source: Yahoo Finance (COIN, BTC-USD), through {dates[-1]}",
-                 right=[_S("52-wk beta", dates, beta, "#6B7280", lambda v: f"Beta {v:.2f}")],
-                 y2_title="Beta (x)", left_fmt=lambda v: f"{v:.0f}", right_fmt=lambda v: f"{v:.1f}",
-                 left_lim=(0.0, None), right_lim=(0.0, None))
-    _finish(repo, gid, png)
-    _update_json(repo, gid, dates, [_r(rel, 3), _r(beta, 3)], "Yahoo Finance COIN, BTC-USD · native Python pipeline")
-    return {"key": f"bot1/{gid}", "tab": "143 Coinbase vs BTC", "latest": dates[-1],
-            "val": f"rel {rel[-1]:.1f} / beta {beta[-1]:.2f}", "rows": len(dates)}
-
-
 def _vs_sma(series: Dict[str, float], d: str, n: int = 200) -> Optional[float]:
     ds = sorted(x for x in series if x <= d)
     if len(ds) < n:
@@ -762,7 +730,6 @@ RUNNERS = [
     run_bot1_614337209,
     run_bot1_386604193,
     run_bot1_2125842791,
-    run_bot1_1286532189,
     run_bot1_1003143037,
 ]
 

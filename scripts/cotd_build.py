@@ -993,6 +993,7 @@ def self_test():
     assert pick_excluded({"spreadsheetId": bot3, "gid": 1863510679})  # S&P 500 Market Caps (retired 2026-12-31)
     assert pick_excluded({"spreadsheetId": bot1, "gid": 1121141532})  # 273 S&P 500 by calendar month (retired 2026-12-31)
     assert pick_excluded({"spreadsheetId": bot1, "gid": 1836327978})  # 85 TSLA deliveries vs price (retired 2026-12-31)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 1286532189})  # 143 Coinbase vs BTC (retired 2027-01-01)
     assert pick_excluded({"spreadsheetId": bot2, "gid": 818663135})  # 96 SpaceX revenue by year (retired 2026-12-31)
     assert not pick_excluded({"spreadsheetId": bot1, "gid": 1798867607})  # 08 Real home prices (kept)
     assert not pick_excluded({"spreadsheetId": bot1, "gid": 639374194})  # 13 Real oil price (kept)
@@ -1129,6 +1130,7 @@ def self_test():
     assert pick_excluded({"spreadsheetId": bot3, "gid": 1863510679})  # S&P 500 Market Caps (retired 2026-12-31)
     assert pick_excluded({"spreadsheetId": bot1, "gid": 1121141532})  # 273 S&P 500 by calendar month (retired 2026-12-31)
     assert pick_excluded({"spreadsheetId": bot1, "gid": 1836327978})  # 85 TSLA deliveries vs price (retired 2026-12-31)
+    assert pick_excluded({"spreadsheetId": bot1, "gid": 1286532189})  # 143 Coinbase vs BTC (retired 2027-01-01)
     assert pick_excluded({"spreadsheetId": bot2, "gid": 818663135})  # 96 SpaceX revenue by year (retired 2026-12-31)
     assert pick_excluded({"spreadsheetId": bot2, "gid": 749256220})  # 47 EV market cap per car (retired 2026-12-25)
     assert not pick_excluded({"spreadsheetId": bot2, "gid": 530554790})  # 75 CoreWeave backlog vs revenue
