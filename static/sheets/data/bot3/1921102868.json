@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2027-01-01T12:13:58Z",
+  "generated": "2027-01-02T02:39:07Z",
   "supported": true,
   "book": "bot3",
   "gid": 1921102868,
@@ -11,7 +11,7 @@
   "type": "line",
   "horizontal": false,
   "stacked": null,
-  "connectNulls": false,
+  "connectNulls": true,
   "legend": true,
   "categories": [
     "Q1 2021",
@@ -53,7 +53,7 @@
       "name": "MSFT % chg",
       "type": "line",
       "axis": "left",
-      "color": "#4285F4",
+      "color": "#2563EB",
       "data": [
         0.0,
         -0.222,
@@ -87,7 +87,7 @@
       "name": "AMZN % chg",
       "type": "line",
       "axis": "left",
-      "color": "#EA4335",
+      "color": "#DC2626",
       "data": [
         0.0,
         0.42,
@@ -121,7 +121,7 @@
       "name": "GOOGL % chg",
       "type": "line",
       "axis": "left",
-      "color": "#FBBC04",
+      "color": "#7C3AED",
       "data": [
         0.0,
         -0.509,
@@ -155,7 +155,7 @@
       "name": "META % chg",
       "type": "line",
       "axis": "left",
-      "color": "#34A853",
+      "color": "#16A34A",
       "data": [
         0.0,
         -0.565,
@@ -189,7 +189,7 @@
       "name": "ORCL % chg",
       "type": "line",
       "axis": "left",
-      "color": "#FF6D01",
+      "color": "#EA580C",
       "data": [
         0.0,
         -3.174,
@@ -218,9 +218,43 @@
       "labels": false,
       "smooth": false,
       "step": false
+    },
+    {
+      "name": "SPCX % chg (vs Q4 2022)",
+      "type": "line",
+      "axis": "left",
+      "color": "#111827",
+      "data": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        0.0,
+        null,
+        null,
+        null,
+        7.912,
+        null,
+        null,
+        null,
+        14.735,
+        14.641,
+        15.573,
+        15.72,
+        17.177,
+        31.22,
+        38.084,
+        42.308
+      ],
+      "labels": false,
+      "smooth": false,
+      "step": false
     }
   ],
-  "source": "Source: SEC 10-Q/10-K filings \u00b7 Through Q3 2026",
+  "source": "",
   "tab": "Share Count Change",
   "workbook": "My Bot's Sheets"
 }

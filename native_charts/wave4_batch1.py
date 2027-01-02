@@ -12,7 +12,7 @@ bot3 (My Bot's Sheets):
   8.  1936154568  US Income vs Outlays             Live OMB Historical Tables
   9.  2096217393  BTC Missing Best Days            Live Yahoo Finance BTC-USD (trailing 10y daily)
   10. 1231662205  Worst Bitcoin Quarters           Live Yahoo Finance BTC-USD (calendar quarters since 2014)
-  11. 1921102868  Share Count Change               Live SEC EDGAR XBRL + canonical CSV seed
+  11. 1921102868  Share Count Change               Live SEC EDGAR XBRL + canonical CSV seed (incl. SPCX)
   12. 970035917   Buybacks TTM                     Live SEC EDGAR XBRL TTM + canonical CSV fallback
   13. 1120646409  Hyperscaler Net Cash             Live SEC EDGAR XBRL + SpaceX canonical CSV
   14. 1428522791  Debt-to-GDP ratio of countries   Canonical IMF WEO CSV (IMF API Akamai 403)
@@ -593,30 +593,78 @@ def build_btc_quarterly_declines(repo: str) -> dict:
 # 11. bot3/1921102868 — Share Count Change (SEC 10-Q/10-K canonical CSV)
 # ---------------------------------------------------------------------------
 def build_share_count_change(repo: str) -> dict:
+    from copy import deepcopy
+    from native_charts import spcx_shares
+
     gid = 1921102868
     csv_path = _csv_p(repo, str(gid))
-    _, rows = _read_csv_rows(csv_path)
-    tickers = ["MSFT", "AMZN", "GOOGL", "META", "ORCL"]
+    header, rows = _read_csv_rows(csv_path)
+    base_tickers = ["MSFT", "AMZN", "GOOGL", "META", "ORCL"]
+    tickers = base_tickers + ["SPCX"]
     ciks = {"MSFT": "0000789019", "AMZN": "0001018724", "GOOGL": "0001652044", "META": "0001326801", "ORCL": "0001341439"}
-    # Extend with any new completed calendar quarter where all 5 SEC XBRL filings are live
+    spcx = spcx_shares.load(repo)
+    original_spcx = deepcopy(spcx)
+
+    def _fmt(v: float) -> str:
+        return f"{v:.3f}"
+
+    changed = header != ["quarter"] + tickers
+    normalized = []
+    for r in rows:
+        old = dict(zip(header, r))
+        nr = [old["quarter"]] + [old.get(t, "") for t in base_tickers]
+        sv = old.get("SPCX", "")
+        if sv == "" and nr[0] in spcx["observations"]:
+            sv = _fmt(spcx_shares.percentage(spcx, nr[0]))
+        nr.append(sv)
+        normalized.append(nr)
+    rows = normalized
+
+    # Extend with any new completed calendar quarter where all 6 companies' SEC filings are live
     try:
         def _q_key(ql: str) -> Tuple[int, int]:
             p = ql.split()
             return (int(p[1]), int(p[0][1:]))
+
+        # Recover a SpaceX value if an already-published quarter is missing it.
+        last_known = max(spcx["observations"], key=_q_key)
+        missing = [r[0] for r in rows if _q_key(r[0]) > _q_key(last_known) and r[-1] == ""]
+        if missing:
+            recovered = spcx_shares.fetch_new(spcx, missing)
+            for mq in missing:
+                if mq not in recovered:
+                    break
+                value = spcx_shares.add_observation(spcx, recovered[mq])
+                for r in rows:
+                    if r[0] == mq:
+                        r[-1] = _fmt(value)
+                        changed = True
+
         last_q = rows[-1][0]
         last_k = _q_key(last_q)
-        sec_map = {t: sec_quarterly_shares_by_cyq(ciks[t]) for t in tickers}
+        sec_map = {t: sec_quarterly_shares_by_cyq(ciks[t]) for t in base_tickers}
         cand_qs = sorted(
             {q for m in sec_map.values() for q in m.keys() if _q_key(q) > last_k},
             key=_q_key,
         )
-        changed = False
+        eligible = [
+            nq for nq in cand_qs
+            if all(nq in sec_map[t] for t in base_tickers)
+        ]
+        new_spcx = {}
+        if eligible and rows[-1][-1] != "":
+            try:
+                new_spcx = spcx_shares.fetch_new(spcx, eligible)
+            except Exception as exc:
+                spcx_shares.warn(exc)
         for nq in cand_qs:
-            if not all(nq in sec_map[t] and last_q in sec_map[t] for t in tickers):
+            if not all(nq in sec_map[t] and last_q in sec_map[t] for t in base_tickers):
                 continue
+            if nq not in new_spcx or rows[-1][-1] == "":
+                break
             new_vals = []
             ok = True
-            for idx_t, t in enumerate(tickers):
+            for idx_t, t in enumerate(base_tickers):
                 prev_pct = float(rows[-1][idx_t + 1])
                 ratio = sec_map[t][nq] / sec_map[t][last_q]
                 if not (0.7 <= ratio <= 1.3):
@@ -625,29 +673,57 @@ def build_share_count_change(repo: str) -> dict:
                 new_pct = round(((1.0 + prev_pct / 100.0) * ratio - 1.0) * 100.0, 3)
                 new_vals.append(f"{new_pct:.3f}")
             if ok:
+                try:
+                    spcx_value = spcx_shares.add_observation(spcx, new_spcx[nq])
+                except Exception as exc:
+                    spcx_shares.warn(exc)
+                    break
+                new_vals.append(_fmt(spcx_value))
                 rows.append([nq] + new_vals)
                 last_q = nq
                 changed = True
-        if changed:
-            write_csv(csv_path, ["quarter"] + tickers, rows)
-    except Exception:
-        pass
+    except Exception as exc:
+        print(f"Share-count refresh: {exc}", file=sys.stderr)
+    if changed:
+        if spcx != original_spcx:
+            spcx_shares.save(repo, spcx)
+        write_csv(csv_path, ["quarter"] + tickers, rows)
+    elif spcx != original_spcx:
+        spcx_shares.save(repo, spcx)
+
     quarters = [r[0] for r in rows]
-    colors = ["#2563EB", "#DC2626", "#D97706", "#16A34A", "#EA580C"]
-    series_vals: List[List[float]] = []
-    for i in range(1, 6):
-        series_vals.append([float(r[i]) for r in rows])
+    colors = ["#2563EB", "#DC2626", "#7C3AED", "#16A34A", "#EA580C", "#111827"]
+    series_vals: List[List[Optional[float]]] = []
+    for i in range(1, len(tickers) + 1):
+        series_vals.append([float(r[i]) if r[i] != "" else None for r in rows])
 
     out_png = _png_p(repo, gid)
     os.makedirs(os.path.dirname(out_png), exist_ok=True)
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 15})
-    fig, ax = plt.subplots(figsize=(12.5, 6.8), dpi=150)
+    fig, ax = plt.subplots(figsize=(13.2, 7.2), dpi=150)
     fig.patch.set_facecolor("white")
     ax.set_facecolor("white")
     xs = list(range(len(quarters)))
+    labels = []
     for tkr, clr, vals in zip(tickers, colors, series_vals):
-        ax.plot(xs, vals, color=clr, linewidth=2.4, label=tkr)
-        ax.text(xs[-1] + 0.35, vals[-1], f"{tkr} {vals[-1]:+.1f}%", va="center", ha="left", fontsize=14, fontweight="bold", color=clr)
+        points = [(x, v) for x, v in zip(xs, vals) if v is not None]
+        if not points:
+            continue
+        px, py = zip(*points)
+        # Connect disclosed SpaceX observations; markers identify the reported quarters.
+        ax.plot(
+            px, py, color=clr, linewidth=2.4, label=tkr,
+            marker="o" if tkr == "SPCX" else None,
+            markersize=5 if tkr == "SPCX" else None,
+        )
+        text = f"{tkr} {py[-1]:+.1f}%"
+        if tkr == "SPCX" and spcx["base_quarter"] != quarters[0]:
+            text += f"\nvs {spcx['base_quarter']}"
+        if px[-1] != xs[-1]:
+            text += f"\n({quarters[px[-1]]})"
+        artist = ax.text(xs[-1] + 0.35, py[-1], text, va="center", ha="left",
+                         fontsize=15, fontweight="bold", color=clr, linespacing=1.15)
+        labels.append({"artist": artist, "x": px[-1], "y": py[-1], "color": clr})
     ax.axhline(0, color="#6B7280", linewidth=1.0, linestyle="--")
     step = max(1, len(quarters) // 6)
     tick_idx = list(range(0, len(quarters), step))
@@ -657,21 +733,87 @@ def build_share_count_change(repo: str) -> dict:
         else:
             tick_idx.append(len(quarters) - 1)
     ax.set_xticks(tick_idx)
-    ax.set_xticklabels([quarters[i] for i in tick_idx], fontsize=14, color="#374151")
-    ax.set_xlim(0, len(quarters) + 3.2)
-    ax.set_ylabel("% change since Q1 2021", fontsize=15, color="#374151")
-    ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: f"{v:+.0f}%"))
+    ax.set_xticklabels([quarters[i] for i in tick_idx], fontsize=15, color="#374151")
+    ax.set_xlim(-0.25, len(quarters) + 3.4)
+    ax.margins(y=0.06)
+    ax.set_ylabel("% change since Q1 2021", fontsize=16, color="#374151")
+    ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: "0%" if abs(v) < 1e-9 else f"{v:+.0f}%"))
     ax.yaxis.grid(True, color="#E5E7EB", linewidth=0.8)
     for sp in ("top", "right"):
         ax.spines[sp].set_visible(False)
-    ax.tick_params(axis="both", labelsize=14)
-    ax.set_title("Hyperscaler share count, % change since Q1 2021", loc="left", fontsize=19, fontweight="bold", color="#111827", pad=14)
-    src = f"Source: SEC 10-Q/10-K filings · Through {quarters[-1]}"
-    fig.text(0.06, 0.018, src, fontsize=12, color="#6B7280", ha="left")
-    plt.tight_layout(rect=[0.02, 0.05, 0.99, 0.98])
+    ax.tick_params(axis="both", labelsize=15)
+    ax.set_title("Hyperscaler share count, % change since Q1 2021", loc="left", fontsize=21, fontweight="bold", color="#111827", pad=14)
+
+    # Mark asked to remove the source line; keep it removed on every refresh.
+    src = ""
+    plt.tight_layout(rect=[0.02, 0.02, 0.99, 0.98])
+    fig.canvas.draw()
+
+    # Reserve enough room on the right for the longest end label.
+    renderer = fig.canvas.get_renderer()
+    axes_width = ax.get_window_extent(renderer).width
+    max_label = max(item["artist"].get_window_extent(renderer).width for item in labels)
+    gap_x = 0.35
+    span = xs[-1] + gap_x
+    available = max(0.45, 1.0 - (max_label + 12) / axes_width)
+    ax.set_xlim(-0.25, (span + 0.25) / available - 0.25)
+
+    # Separate end labels vertically in display space, preserving their order.
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    labels.sort(key=lambda item: item["y"])
+    heights = [item["artist"].get_window_extent(renderer).height for item in labels]
+    desired = [float(ax.transData.transform((item["x"], item["y"]))[1]) for item in labels]
+    offsets = [0.0]
+    for i in range(1, len(labels)):
+        offsets.append(offsets[-1] + (heights[i - 1] + heights[i]) / 2.0 + 16.0)
+    clusters = []
+    for i, y in enumerate(desired):
+        clusters.append([y - offsets[i], 1])
+        while len(clusters) > 1 and clusters[-2][0] / clusters[-2][1] > clusters[-1][0] / clusters[-1][1]:
+            right = clusters.pop()
+            clusters[-1][0] += right[0]
+            clusters[-1][1] += right[1]
+    placed = []
+    for total, count in clusters:
+        for _ in range(count):
+            placed.append(total / count + offsets[len(placed)])
+    bounds = ax.get_window_extent(renderer)
+    lower = bounds.y0 + heights[0] / 2.0
+    upper = bounds.y1 - heights[-1] / 2.0
+    if placed[-1] > upper:
+        placed = [y - (placed[-1] - upper) for y in placed]
+    if placed[0] < lower:
+        placed = [y + (lower - placed[0]) for y in placed]
+    for item, y, original in zip(labels, placed, desired):
+        data_y = float(ax.transData.inverted().transform((bounds.x0, y))[1])
+        item["artist"].set_y(data_y)
+        if abs(y - original) > 2 or item["x"] != xs[-1]:
+            ax.plot([item["x"], xs[-1] + 0.25], [item["y"], data_y],
+                    color=item["color"], linewidth=1.0, clip_on=False)
+
     fig.savefig(out_png, dpi=150, facecolor="white")
     plt.close(fig)
     build_thumbnail(out_png, _thumb_p(repo, gid))
+
+    jp = _json_p(repo, gid)
+    if os.path.isfile(jp):
+        with open(jp, encoding="utf-8") as f:
+            doc = json.load(f)
+        template = doc["series"][0]
+        doc["series"] = []
+        for t, clr, vals in zip(tickers, colors, series_vals):
+            s = deepcopy(template)
+            name = f"{t} % chg"
+            if t == "SPCX" and spcx["base_quarter"] != quarters[0]:
+                name = f"SPCX % chg (vs {spcx['base_quarter']})"
+            s.update({"name": name, "color": clr, "data": vals})
+            doc["series"].append(s)
+        doc["connectNulls"] = True
+        doc["source"] = src
+        with open(jp, "w", encoding="utf-8") as f:
+            json.dump(doc, f, indent=2)
+            f.write("\n")
     _update_existing_json(repo, gid, quarters, series_vals, src)
     return {"key": f"{BOOK}/{gid}", "tab": "Share Count Change", "latest": quarters[-1], "rows": len(quarters)}
 

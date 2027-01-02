@@ -1,0 +1,90 @@
+{
+  "company": "Space Exploration Technologies Corp.",
+  "ticker": "SPCX",
+  "cik": "0001181412",
+  "base_quarter": "Q4 2022",
+  "units": "millions of shares",
+  "method": "Quarter-end outstanding common stock of all classes (A, B, C and D), net of treasury shares, plus outstanding redeemable convertible preferred stock on an as-converted basis. Options, RSUs and warrants are excluded. SEC filings already reflect the May 2026 five-for-one split. Undisclosed quarters are left blank in the chart CSV.",
+  "observations": {
+    "Q4 2022": {
+      "common_millions": 2742,
+      "preferred_equivalent_millions": 6800,
+      "normalized_common_millions": 2742,
+      "normalized_millions": 9542,
+      "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+      "note": "136 million preferred shares outstanding × 50 common shares per SpaceX preferred share. xAI was founded in 2023; the 2023 preferred issuance was 750 million xAI Series A shares."
+    },
+    "Q4 2023": {
+      "common_millions": 2980,
+      "preferred_equivalent_millions": 7317,
+      "normalized_common_millions": 2980,
+      "normalized_millions": 10297,
+      "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+      "note": "Disclosed as-converted preferred: SpaceX 6,780 million; xAI 537 million."
+    },
+    "Q4 2024": {
+      "common_millions": 3023,
+      "preferred_equivalent_millions": 7924.998,
+      "normalized_common_millions": 3023,
+      "normalized_millions": 10947.998,
+      "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+      "note": "SpaceX preferred 135.4 million × 50; xAI preferred 1,612.0 million × 0.1433 × 5 for the 2026 split."
+    },
+    "Q1 2025": {
+      "common_millions": 3024,
+      "preferred_equivalent_millions": 7915,
+      "normalized_common_millions": 3024,
+      "normalized_millions": 10939,
+      "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+      "note": "Disclosed as-converted preferred: SpaceX 6,760 million; xAI 1,155 million."
+    },
+    "Q2 2025": {
+      "common_millions": 3048,
+      "preferred_equivalent_millions": 7980,
+      "normalized_common_millions": 3048,
+      "normalized_millions": 11028,
+      "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026052535/spcx-20260630.htm",
+      "note": "Disclosed as-converted preferred: SpaceX 6,760 million; xAI 1,220 million."
+    },
+    "Q3 2025": {
+      "common_millions": 3041,
+      "preferred_equivalent_millions": 8001,
+      "normalized_common_millions": 3041,
+      "normalized_millions": 11042,
+      "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm",
+      "note": "Disclosed as-converted preferred: SpaceX 6,760 million; xAI 1,241 million."
+    },
+    "Q4 2025": {
+      "common_millions": 3079,
+      "preferred_equivalent_millions": 8102,
+      "normalized_common_millions": 3079,
+      "normalized_millions": 11181,
+      "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+      "note": "Disclosed as-converted preferred: SpaceX 6,733 million; xAI 1,369 million."
+    },
+    "Q1 2026": {
+      "common_millions": 5798,
+      "preferred_equivalent_millions": 6723,
+      "normalized_common_millions": 5798,
+      "normalized_millions": 12521,
+      "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+      "note": "Disclosed as-converted preferred: SpaceX 6,723 million; xAI 0."
+    },
+    "Q2 2026": {
+      "common_millions": 13176,
+      "preferred_equivalent_millions": 0,
+      "normalized_common_millions": 13176,
+      "normalized_millions": 13176,
+      "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026052535/spcx-20260630.htm",
+      "note": "Class A 7,607 million + Class B 5,569 million; no preferred outstanding."
+    },
+    "Q3 2026": {
+      "common_millions": 13579,
+      "preferred_equivalent_millions": 0,
+      "normalized_common_millions": 13579,
+      "normalized_millions": 13579,
+      "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm",
+      "note": "Class A 8,240 million + Class B 5,339 million; no preferred outstanding."
+    }
+  }
+}
