@@ -1525,6 +1525,10 @@
       "bot3/9000000065": {
         "cadence": "updates weekly",
         "data": "Federal Funds Target Rate (Upper Bound) (native Python)"
+      },
+      "bot3/9000000082": {
+        "cadence": "updates weekly",
+        "data": "US dollar strength (Federal Reserve Nominal Broad U.S. Dollar Index, FRED DTWEXBGS; published weekly)"
       }
     },
     "daily_data": {
@@ -1628,7 +1632,8 @@
       "bot3/9000000066": "S&P 500 Maximum Drawdown Each Year (native Python, daily data)",
       "bot3/9000000069": "Bitcoin Yearly Candles (native Python, daily data; Bitstamp, CoinMetrics)",
       "bot3/9000000070": "YoY Change in US Public Debt (U.S. Treasury Fiscal Data, Debt to the Penny, daily data)",
-      "bot3/9000000081": "Sector Performance, Last 12 Months (11 SPDR Select Sector ETFs and SPY, total return; Nasdaq, State Street, Yahoo Finance fallback; daily data)"
+      "bot3/9000000081": "Sector Performance, Last 12 Months (11 SPDR Select Sector ETFs and SPY, total return; Nasdaq, State Street, Yahoo Finance fallback; daily data)",
+      "bot3/9000000083": "US Dollar Index (DXY), daily closes"
     },
     "recorded_inventory_conflicts": {
       "bot1/1934181206": {

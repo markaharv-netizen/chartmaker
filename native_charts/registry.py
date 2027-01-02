@@ -360,5 +360,7 @@ NATIVE_CHARTS = {
     ("bot3", 9000000069),  # Bitcoin Yearly Candles
     ("bot3", 9000000070),  # YoY Change in US Public Debt
     ("bot3", 9000000081),  # Sector Performance, Last 12 Months
+    ("bot3", 9000000082),  # US dollar strength
+    ("bot3", 9000000083),  # US Dollar Index (DXY)
     ("bot3", 9000000010),  # Tesla Robotaxi miles driven autonomously (canonical CSV)
 }
